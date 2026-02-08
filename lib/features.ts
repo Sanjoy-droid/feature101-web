@@ -1,0 +1,72 @@
+import fs from "fs";
+import path from "path";
+import { Feature, FeatureFile } from "./types";
+import { getFeatureBySlug, featureRegistry } from "./registry";
+
+const CONTENT_DIR = path.join(process.cwd(), "content/features");
+
+function getFilesRecursively(dir: string, basePath: string = ""): FeatureFile[] {
+  const files: FeatureFile[] = [];
+  
+  if (!fs.existsSync(dir)) {
+    return files;
+  }
+
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    const relativePath = basePath ? `${basePath}/${entry.name}` : entry.name;
+
+    if (entry.isDirectory()) {
+      files.push(...getFilesRecursively(fullPath, relativePath));
+    } else {
+      const content = fs.readFileSync(fullPath, "utf-8");
+      files.push({
+        name: entry.name,
+        path: relativePath,
+        content,
+      });
+    }
+  }
+
+  return files;
+}
+
+export function getFeature(slug: string): Feature | null {
+  const config = getFeatureBySlug(slug);
+  if (!config) return null;
+
+  const featureDir = path.join(CONTENT_DIR, slug);
+  if (!fs.existsSync(featureDir)) return null;
+
+  const filesDir = path.join(featureDir, "files");
+  const files = getFilesRecursively(filesDir);
+
+  const readmePath = path.join(featureDir, "README.md");
+  const readme = fs.existsSync(readmePath)
+    ? fs.readFileSync(readmePath, "utf-8")
+    : "";
+
+  const demoGifPath = path.join(featureDir, "demo.gif");
+  const demoGif = fs.existsSync(demoGifPath)
+    ? `/content/features/${slug}/demo.gif`
+    : undefined;
+
+  return {
+    ...config,
+    files,
+    readme,
+    demoGif,
+  };
+}
+
+export function getAllFeatures(): Feature[] {
+  return featureRegistry
+    .map((config) => getFeature(config.slug))
+    .filter((f): f is Feature => f !== null);
+}
+
+export function getAllFeatureSlugs(): string[] {
+  return featureRegistry.map((f) => f.slug);
+}

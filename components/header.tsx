@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Github, Terminal } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Terminal } from "lucide-react";
+// import { Button } from "@/components/ui/button";
+import { ModeToggle } from "./ModeToggle";
 
 export function Header() {
   return (
@@ -28,16 +29,17 @@ export function Header() {
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center">
-            <Button variant="ghost" size="icon" asChild>
-              <a
-                href="https://github.com/your-username/feature101"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </a>
-            </Button>
+            {/* <Button variant="ghost" size="icon" asChild> */}
+            {/*   <a */}
+            {/*     href="https://github.com/your-username/feature101" */}
+            {/*     target="_blank" */}
+            {/*     rel="noopener noreferrer" */}
+            {/*   > */}
+            {/*     <Github className="h-4 w-4" /> */}
+            {/*     <span className="sr-only">GitHub</span> */}
+            {/*   </a> */}
+            {/* </Button> */}
+            <ModeToggle />
           </nav>
         </div>
       </div>

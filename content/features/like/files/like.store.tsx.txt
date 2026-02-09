@@ -1,38 +1,104 @@
 import { create } from "zustand";
-import { LikeStats } from "./like.types";
 
-interface LikeState {
-  likes: Record<string, LikeStats>;
-  setLikeStats: (key: string, stats: LikeStats) => void;
-  toggleOptimistic: (key: string) => void;
+import { LikeState, TargetType } from "./like.types";
+
+interface LikeStore {
+  // State for each target (keyed by targetId-targetType)
+  likes: Record<string, LikeState>;
+
+  // Actions
+  setLikeState: (
+    targetId: string,
+    targetType: TargetType,
+    state: LikeState,
+  ) => void;
+  optimisticToggle: (targetId: string, targetType: TargetType) => void;
+  setLoading: (
+    targetId: string,
+    targetType: TargetType,
+    isLoading: boolean,
+  ) => void;
+  updateFromServer: (
+    targetId: string,
+    targetType: TargetType,
+    isLiked: boolean,
+    likeCount: number,
+  ) => void;
+  reset: (targetId: string, targetType: TargetType) => void;
 }
 
-const getKey = (targetType: string, targetId: string) =>
-  `${targetType}:${targetId}`;
+const getKey = (targetId: string, targetType: TargetType) =>
+  `${targetId}-${targetType}`;
 
-export const useLikeStore = create<LikeState>((set) => ({
+const getDefaultState = (): LikeState => ({
+  isLiked: false,
+  likeCount: 0,
+  isLoading: false,
+});
+
+export const useLikeStore = create<LikeStore>((set) => ({
   likes: {},
 
-  setLikeStats: (key, stats) =>
-    set((state) => ({
-      likes: { ...state.likes, [key]: stats },
+  setLikeState: (targetId, targetType, state) =>
+    set((prev) => ({
+      likes: {
+        ...prev.likes,
+        [getKey(targetId, targetType)]: state,
+      },
     })),
 
-  toggleOptimistic: (key) =>
-    set((state) => {
-      const current = state.likes[key];
-      if (!current) return state;
+  optimisticToggle: (targetId, targetType) =>
+    set((prev) => {
+      const key = getKey(targetId, targetType);
+      const current = prev.likes[key] || getDefaultState();
 
       return {
         likes: {
-          ...state.likes,
+          ...prev.likes,
           [key]: {
-            count: current.isLiked ? current.count - 1 : current.count + 1,
+            ...current,
             isLiked: !current.isLiked,
+            likeCount: current.isLiked
+              ? Math.max(0, current.likeCount - 1)
+              : current.likeCount + 1,
+            isLoading: true,
           },
         },
       };
     }),
-}));
 
-export { getKey };
+  setLoading: (targetId, targetType, isLoading) =>
+    set((prev) => {
+      const key = getKey(targetId, targetType);
+      const current = prev.likes[key] || getDefaultState();
+
+      return {
+        likes: {
+          ...prev.likes,
+          [key]: {
+            ...current,
+            isLoading,
+          },
+        },
+      };
+    }),
+
+  updateFromServer: (targetId, targetType, isLiked, likeCount) =>
+    set((prev) => ({
+      likes: {
+        ...prev.likes,
+        [getKey(targetId, targetType)]: {
+          isLiked,
+          likeCount,
+          isLoading: false,
+        },
+      },
+    })),
+
+  reset: (targetId, targetType) =>
+    set((prev) => {
+      const newLikes = { ...prev.likes };
+      delete newLikes[getKey(targetId, targetType)];
+      return { likes: newLikes };
+    }),
+}));

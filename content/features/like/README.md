@@ -6,23 +6,21 @@ Add like/unlike functionality to any content.
 
 ```tsx
 import { LikeButton } from "@/features/like";
-<LikeButton targetType="post" targetId="post_123" userId="user_xyz" />;
+
+<LikeButton userId="user_xyz" targetId="post_123" targetType="post" />;
 ```
 
 ## Props
 
-| Prop           | Type      | Required | Description                        |
-| -------------- | --------- | -------- | ---------------------------------- |
-| `targetType`   | `string`  | ✅       | Type of content being liked        |
-| `targetId`     | `string`  | ✅       | Unique ID of the content           |
-| `userId`       | `string`  | ✅       | User ID performing the like action |
-| `initialLiked` | `boolean` | ❌       | Start as liked (default: `false`)  |
-| `initialCount` | `number`  | ❌       | Starting count (default: `0`)      |
-| `showCount`    | `boolean` | ❌       | Display count (default: `true`)    |
-| `className`    | `string`  | ❌       | Custom CSS classes                 |
-
-**Valid `targetType` values:**
-`"post"`, `"comment"`, `"video"`, `"photo"`, `"product"`, `"review"`
+| Prop           | Type                                                                 | Required | Description                               |
+| -------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `targetType`   | `"post" \| "comment" \| "video" \| "photo" \| "product" \| "review"` | ✅       | Type of content being liked               |
+| `targetId`     | `string`                                                             | ✅       | Unique ID of the content                  |
+| `userId`       | `string`                                                             | ✅       | User ID performing the like action        |
+| `initialLiked` | `boolean`                                                            | ❌       | Start as already liked (default: `false`) |
+| `initialCount` | `number`                                                             | ❌       | Starting like count (default: `0`)        |
+| `showCount`    | `boolean`                                                            | ❌       | Display like count (default: `true`)      |
+| `className`    | `string`                                                             | ❌       | Custom CSS classes for styling            |
 
 ## Examples
 

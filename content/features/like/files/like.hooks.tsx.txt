@@ -1,64 +1,130 @@
+
 "use client";
 
 import { useEffect, useCallback } from "react";
-import axios from "axios";
-import { useLikeStore, getKey } from "./like.store";
-import { toggleLike } from "./like.actions";
-import { LikeStats } from "./like.types";
+
+import { useLikeStore } from "./like.store";
+import { toggleLike, getLikeStats } from "./like.actions";
+import { TargetType } from "./like.types";
 
 interface UseLikeOptions {
-  userId?: string;
-  targetType: string;
-  targetId: string;
+  targetId: string; // What are we liking? "post_123"
+  targetType: TargetType; // What kind? "post", "comment", etc.
+  userId: string; // Who's doing the liking? "user_xyz"
+  initialLiked?: boolean; // Starting state: already liked? (optional)
+  initialCount?: number; // Starting count: how many likes? (optional)
+  onSuccess?: (isLiked: boolean, count: number) => void; // Callback when it works
+  onError?: (error: string) => void; // Callback when it fails
+  revalidatePath?: string; // Next.js path to refresh (optional)
 }
 
-export function useLike({ userId, targetType, targetId }: UseLikeOptions) {
-  const key = getKey(targetType, targetId);
-  const stats = useLikeStore((state) => state.likes[key]);
-  const setLikeStats = useLikeStore((state) => state.setLikeStats);
-  const toggleOptimistic = useLikeStore((state) => state.toggleOptimistic);
+const useLike = ({
+  targetId,
+  targetType,
+  userId,
+  initialLiked = false,
+  initialCount = 0,
+  onSuccess,
+  onError,
+  revalidatePath,
+}: UseLikeOptions) => {
+  const { likes, setLikeState, optimisticToggle, updateFromServer } =
+    useLikeStore();
 
+  const key = `${targetId}-${targetType}`;
+  const likeState = likes[key] || {
+    isLiked: initialLiked,
+    likeCount: initialCount,
+    isLoading: false,
+  };
+
+  // Initialize state on mount
   useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const response = await axios.get<LikeStats>(
-          `/api/likes?targetType=${targetType}&targetId=${targetId}${
-            userId ? `&userId=${userId}` : ""
-          }`
-        );
-        setLikeStats(key, response.data);
-      } catch (error) {
-        console.error("Failed to fetch like stats:", error);
-      }
-    };
+    setLikeState(targetId, targetType, {
+      isLiked: initialLiked,
+      likeCount: initialCount,
+      isLoading: false,
+    });
+  }, [targetId, targetType, initialLiked, initialCount, setLikeState]);
 
-    fetchStats();
-  }, [targetType, targetId, userId, key, setLikeStats]);
-
-  const toggle = useCallback(async () => {
-    if (!userId) return;
-
-    // Optimistic update
-    toggleOptimistic(key);
-
+  // Fetch current state from server
+  const refresh = useCallback(async () => {
     try {
-      const result = await toggleLike({ userId, targetType, targetId });
-
-      if (!result.success) {
-        // Revert on failure
-        toggleOptimistic(key);
+      const result = await getLikeStats(targetId, targetType, userId);
+      if (result.success) {
+        updateFromServer(
+          targetId,
+          targetType,
+          result.isLikedByUser,
+          result.likeCount,
+        );
       }
     } catch (error) {
-      // Revert on error
-      toggleOptimistic(key);
-      console.error("Failed to toggle like:", error);
+      console.error("Error refreshing like stats:", error);
     }
-  }, [userId, targetType, targetId, key, toggleOptimistic]);
+  }, [targetId, targetType, userId, updateFromServer]);
+
+  // Toggle like with optimistic update
+  const handleToggle = useCallback(async () => {
+    if (!userId) {
+      onError?.("User must be logged in to like");
+      return;
+    }
+
+    if (likeState.isLoading) {
+      return; // Prevent double clicks
+    }
+
+    // Optimistic update
+    optimisticToggle(targetId, targetType);
+
+    try {
+      const result = await toggleLike(
+        userId,
+        targetId,
+        targetType,
+        revalidatePath,
+      );
+
+      if (result.success) {
+        // Update with server response
+        updateFromServer(
+          targetId,
+          targetType,
+          result.isLiked,
+          result.likeCount,
+        );
+        onSuccess?.(result.isLiked, result.likeCount);
+      } else {
+        // Revert optimistic update on failure
+        optimisticToggle(targetId, targetType);
+        onError?.(result.message || "Failed to toggle like");
+      }
+    } catch (error) {
+      // Revert optimistic update on error
+      optimisticToggle(targetId, targetType);
+      onError?.("An error occurred");
+      console.error("Error toggling like:", error);
+    }
+  }, [
+    userId,
+    targetId,
+    targetType,
+    likeState.isLoading,
+    optimisticToggle,
+    updateFromServer,
+    onSuccess,
+    onError,
+    revalidatePath,
+  ]);
 
   return {
-    count: stats?.count ?? 0,
-    isLiked: stats?.isLiked ?? false,
-    toggle,
-    isLoading: !stats,
+    isLiked: likeState.isLiked,
+    likeCount: likeState.likeCount,
+    isLoading: likeState.isLoading,
+    toggleLike: handleToggle,
+    refresh,
   };
-}
+};
+
+export { useLike };

@@ -1,4 +1,22 @@
-export * from "./like.types";
-export * from "./like.hooks";
-export * from "./like.actions";
+
+// Components
 export { LikeButton } from "./components/LikeButton";
+
+// Hooks
+export { useLike } from "./like.hooks";
+
+// Actions
+export { toggleLike, getLikeStats } from "./like.actions";
+
+// Store
+export { useLikeStore } from "./like.store";
+
+// Types
+export type {
+  TargetType,
+  LikeState,
+  LikeResponse,
+  LikeStats,
+  ILike,
+} from "./like.types";
+

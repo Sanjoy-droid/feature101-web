@@ -1,54 +1,125 @@
+
 "use server";
 
-import { connectDB } from "@/lib/db";
-import { LikeModel } from "./like.model";
-import { ToggleLikeParams, LikeStats } from "./like.types";
+import { revalidatePath } from "next/cache";
 
-export async function toggleLike({
-  userId,
-  targetType,
-  targetId,
-}: ToggleLikeParams): Promise<{ success: boolean; isLiked: boolean }> {
-  await connectDB();
+import connectDB from "@/lib/db";
+import Like from "./like.model";
+import { LikeResponse, TargetType } from "./like.types";
 
-  const existingLike = await LikeModel.findOne({
-    userId,
-    targetType,
-    targetId,
-  });
+/**
+ * Toggle like on a target (post, comment, video, etc.)
+ * @param userId - ID of the user performing the action
+ * @param targetId - ID of the target being liked
+ * @param targetType - Type of target (post, comment, etc.)
+ * @param revalidate - Optional path to revalidate
+ */
+export async function toggleLike(
+  userId: string,
+  targetId: string,
+  targetType: TargetType,
+  revalidate?: string,
+): Promise<LikeResponse> {
+  try {
+    if (!userId) {
+      return {
+        success: false,
+        isLiked: false,
+        likeCount: 0,
+        message: "User not authenticated",
+      };
+    }
 
-  if (existingLike) {
-    await LikeModel.deleteOne({ _id: existingLike._id });
-    return { success: true, isLiked: false };
+    await connectDB();
+
+    // Check if like exists
+    const existingLike = await Like.findOne({
+      userId,
+      targetId,
+      targetType,
+    });
+
+    let isLiked: boolean;
+
+    if (existingLike) {
+      // Unlike
+      await Like.deleteOne({ _id: existingLike._id });
+      isLiked = false;
+    } else {
+      // Like
+      await Like.create({
+        userId,
+        targetId,
+        targetType,
+      });
+      isLiked = true;
+    }
+
+    // Get updated count
+    const likeCount = await Like.countDocuments({ targetId, targetType });
+
+    // Revalidate if path provided
+    if (revalidate) {
+      revalidatePath(revalidate);
+    }
+
+    return {
+      success: true,
+      isLiked,
+      likeCount,
+    };
+  } catch (error) {
+    console.error("Error toggling like:", error);
+    return {
+      success: false,
+      isLiked: false,
+      likeCount: 0,
+      message: "Failed to toggle like",
+    };
   }
-
-  await LikeModel.create({
-    userId,
-    targetType,
-    targetId,
-  });
-
-  return { success: true, isLiked: true };
 }
 
+/**
+ * Get like stats for a target
+ * @param targetId - ID of the target
+ * @param targetType - Type of target
+ * @param userId - Optional user ID to check if they liked it
+ */
 export async function getLikeStats(
-  targetType: string,
   targetId: string,
-  userId?: string
-): Promise<LikeStats> {
-  await connectDB();
+  targetType: TargetType,
+  userId?: string,
+) {
+  try {
+    await connectDB();
 
-  const count = await LikeModel.countDocuments({ targetType, targetId });
+    const likeCount = await Like.countDocuments({ targetId, targetType });
 
-  let isLiked = false;
-  if (userId) {
-    const userLike = await LikeModel.findOne({
-      userId,
-      targetType,
+    let isLikedByUser = false;
+    if (userId) {
+      const userLike = await Like.findOne({
+        userId,
+        targetId,
+        targetType,
+      });
+      isLikedByUser = !!userLike;
+    }
+
+    return {
+      success: true,
       targetId,
-    });
-    isLiked = !!userLike;
+      targetType,
+      likeCount,
+      isLikedByUser,
+    };
+  } catch (error) {
+    console.error("Error getting like stats:", error);
+    return {
+      success: false,
+      targetId,
+      targetType,
+      likeCount: 0,
+      isLikedByUser: false,
+    };
   }
-
-  return { count, isLiked };
 }

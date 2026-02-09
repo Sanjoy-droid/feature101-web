@@ -1,18 +1,27 @@
-export interface Like {
-  _id: string;
-  userId: string;
-  targetType: string;
-  targetId: string;
-  createdAt: Date;
+export type TargetType =
+  | "post"
+  | "comment"
+  | "video"
+  | "photo"
+  | "product"
+  | "review";
+
+export interface LikeState {
+  isLiked: boolean;
+  likeCount: number;
+  isLoading: boolean;
+}
+
+export interface LikeResponse {
+  success: boolean;
+  isLiked: boolean;
+  likeCount: number;
+  message?: string;
 }
 
 export interface LikeStats {
-  count: number;
-  isLiked: boolean;
-}
-
-export interface ToggleLikeParams {
-  userId: string;
-  targetType: string;
   targetId: string;
+  targetType: TargetType;
+  likeCount: number;
+  isLikedByUser: boolean;
 }

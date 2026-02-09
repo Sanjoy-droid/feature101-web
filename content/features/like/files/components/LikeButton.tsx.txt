@@ -1,45 +1,80 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import { memo, useEffect } from "react";
+
 import { useLike } from "../like.hooks";
-import { cn } from "@/lib/utils";
+import { Heart } from "lucide-react";
 
 interface LikeButtonProps {
-  userId?: string;
-  targetType: string;
-  targetId: string;
-  className?: string;
-  showCount?: boolean;
+  targetId: string; // "post_123" - what we're liking
+  targetType: "post" | "comment" | "video" | "photo" | "product" | "review"; // Type of thing
+  userId: string; // "user_xyz" - who's liking
+  initialLiked?: boolean; // Start as liked? (optional, default: false)
+  initialCount?: number; // Start count (optional, default: 0)
+  showCount?: boolean; // Show the number? (optional, default: true)
+  className?: string; // Custom CSS classes (optional)
 }
 
-export function LikeButton({
-  userId,
-  targetType,
-  targetId,
-  className,
-  showCount = true,
-}: LikeButtonProps) {
-  const { count, isLiked, toggle, isLoading } = useLike({
-    userId,
-    targetType,
+const LikeButton = memo(
+  ({
     targetId,
-  });
+    targetType,
+    userId,
+    initialLiked = false,
+    initialCount = 0,
+    showCount = true,
+    className = "",
+  }: LikeButtonProps) => {
+    // ← Added closing parenthesis here
+    const { isLiked, likeCount, isLoading, toggleLike, refresh } = useLike({
+      targetId,
+      targetType,
+      userId,
+      initialLiked,
+      initialCount,
+      onSuccess: (liked, count) => {
+        console.log(`Like ${liked ? "added" : "removed"}. New count: ${count}`);
+      },
+      onError: (error) => {
+        console.error("Like error:", error);
+      },
+    });
 
-  return (
-    <button
-      onClick={toggle}
-      disabled={!userId || isLoading}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-        "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
-        isLiked && "text-red-500",
-        className
-      )}
-    >
-      <Heart
-        className={cn("h-4 w-4", isLiked && "fill-current")}
-      />
-      {showCount && <span>{count}</span>}
-    </button>
-  );
-}
+    //  Fetch real data from DB on mount
+    useEffect(() => {
+      refresh();
+    }, [refresh]);
+
+    return (
+      <button
+        onClick={toggleLike}
+        disabled={isLoading}
+        className={`flex items-center gap-2 transition-all ${
+          isLoading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
+        } ${className}`}
+        aria-label={isLiked ? "Unlike" : "Like"}
+      >
+        <Heart
+          className={`w-5 h-5 transition-all ${
+            isLiked
+              ? "fill-red-500 text-red-500"
+              : "text-gray-400 hover:text-red-500"
+          }`}
+        />
+        {showCount && (
+          <span
+            className={`text-sm font-medium ${
+              isLiked ? "text-red-500" : "text-gray-600"
+            }`}
+          >
+            {likeCount}
+          </span>
+        )}
+      </button>
+    );
+  },
+);
+
+LikeButton.displayName = "LikeButton";
+
+export { LikeButton };

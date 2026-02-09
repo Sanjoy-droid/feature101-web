@@ -6,15 +6,20 @@ import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface FeatureContentProps {
   feature: Feature;
 }
 
 export function FeatureContent({ feature }: FeatureContentProps) {
-  const [selectedFile, setSelectedFile] = useState(feature.files[0]?.path || "");
+  const [selectedFile, setSelectedFile] = useState(
+    feature.files[0]?.path || "",
+  );
 
-  const selectedFileContent = feature.files.find((f) => f.path === selectedFile);
+  const selectedFileContent = feature.files.find(
+    (f) => f.path === selectedFile,
+  );
 
   return (
     <Tabs defaultValue="code" className="w-full">
@@ -60,6 +65,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
       <TabsContent value="readme" className="mt-0">
         <div className="prose prose-neutral dark:prose-invert max-w-none">
           <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
             components={{
               pre: ({ children }) => (
                 <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-4">
@@ -77,6 +83,28 @@ export function FeatureContent({ feature }: FeatureContentProps) {
                 }
                 return <code className="font-mono text-sm">{children}</code>;
               },
+              table: ({ children }) => (
+                <div className="my-6 overflow-x-auto">
+                  <table className="w-full border-collapse border border-border">
+                    {children}
+                  </table>
+                </div>
+              ),
+              thead: ({ children }) => (
+                <thead className="bg-muted/50">{children}</thead>
+              ),
+              tbody: ({ children }) => <tbody>{children}</tbody>,
+              tr: ({ children }) => (
+                <tr className="border-b border-border">{children}</tr>
+              ),
+              th: ({ children }) => (
+                <th className="border border-border px-4 py-2 text-left font-semibold">
+                  {children}
+                </th>
+              ),
+              td: ({ children }) => (
+                <td className="border border-border px-4 py-2">{children}</td>
+              ),
             }}
           >
             {feature.readme}

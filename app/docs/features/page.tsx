@@ -16,7 +16,7 @@ export default function FeaturesPage() {
       acc[category].push(feature);
       return acc;
     },
-    {} as Record<string, typeof featureRegistry>
+    {} as Record<string, typeof featureRegistry>,
   );
 
   return (
@@ -27,7 +27,8 @@ export default function FeaturesPage() {
             Features
           </h1>
           <p className="mt-2 text-lg text-muted-foreground">
-            Browse all available primitives. Each feature is a complete, production-ready solution.
+            Browse all available primitives. Each feature is a complete,
+            production-ready solution.
           </p>
         </div>
 

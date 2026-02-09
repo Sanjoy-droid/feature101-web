@@ -64,6 +64,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               width={800}
               height={400}
               className="w-full"
+              unoptimized // ← Add this for GIFs
             />
           </div>
         )}

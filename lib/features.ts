@@ -5,9 +5,12 @@ import { getFeatureBySlug, featureRegistry } from "./registry";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/features");
 
-function getFilesRecursively(dir: string, basePath: string = ""): FeatureFile[] {
+function getFilesRecursively(
+  dir: string,
+  basePath: string = "",
+): FeatureFile[] {
   const files: FeatureFile[] = [];
-  
+
   if (!fs.existsSync(dir)) {
     return files;
   }
@@ -50,7 +53,7 @@ export function getFeature(slug: string): Feature | null {
 
   const demoGifPath = path.join(featureDir, "demo.gif");
   const demoGif = fs.existsSync(demoGifPath)
-    ? `/content/features/${slug}/demo.gif`
+    ? `/api/content/features/${slug}/demo.gif` // ← Changed this line
     : undefined;
 
   return {

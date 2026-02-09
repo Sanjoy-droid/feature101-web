@@ -1,4 +1,3 @@
-
 // Components
 export { LikeButton } from "./components/LikeButton";
 
@@ -17,6 +16,4 @@ export type {
   LikeState,
   LikeResponse,
   LikeStats,
-  ILike,
 } from "./like.types";
-

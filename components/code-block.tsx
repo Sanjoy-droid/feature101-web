@@ -77,6 +77,10 @@ export function CodeBlock({
           <pre className="overflow-x-auto p-4">
             <code className="font-mono text-sm">{code}</code>
           </pre>
+        ) : language === "bash" ? (
+          <pre className="overflow-x-auto p-4">
+            <code className="font-mono text-sm text-foreground">{code}</code>
+          </pre>
         ) : (
           <SyntaxHighlighter
             language={language}

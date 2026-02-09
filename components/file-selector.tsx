@@ -1,5 +1,4 @@
 "use client";
-
 import { ChevronDown, File, Folder } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -18,19 +17,20 @@ interface FileNode {
   isDirectory: boolean;
 }
 
+// Strip .txt from display name
+function getDisplayName(name: string): string {
+  return name.replace(/\.txt$/, "");
+}
+
 function buildFileTree(files: FeatureFile[]): FileNode[] {
   const root: FileNode[] = [];
-
   for (const file of files) {
     const parts = file.path.split("/");
     let current = root;
-
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
       const isLast = i === parts.length - 1;
-
       let node = current.find((n) => n.name === part);
-
       if (!node) {
         node = {
           name: part,
@@ -39,13 +39,11 @@ function buildFileTree(files: FeatureFile[]): FileNode[] {
         };
         current.push(node);
       }
-
       if (!isLast && node.children) {
         current = node.children;
       }
     }
   }
-
   return root;
 }
 
@@ -71,7 +69,10 @@ function FileTreeNode({
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
           <ChevronDown
-            className={cn("h-4 w-4 transition-transform", !isOpen && "-rotate-90")}
+            className={cn(
+              "h-4 w-4 transition-transform",
+              !isOpen && "-rotate-90",
+            )}
           />
           <Folder className="h-4 w-4 text-muted-foreground" />
           <span>{node.name}</span>
@@ -98,19 +99,22 @@ function FileTreeNode({
       onClick={() => node.path && onSelectFile(node.path)}
       className={cn(
         "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted",
-        selectedFile === node.path && "bg-muted font-medium"
+        selectedFile === node.path && "bg-muted font-medium",
       )}
       style={{ paddingLeft: `${depth * 12 + 28}px` }}
     >
       <File className="h-4 w-4 text-muted-foreground" />
-      <span className="truncate">{node.name}</span>
+      <span className="truncate">{getDisplayName(node.name)}</span>
     </button>
   );
 }
 
-export function FileSelector({ files, selectedFile, onSelectFile }: FileSelectorProps) {
+export function FileSelector({
+  files,
+  selectedFile,
+  onSelectFile,
+}: FileSelectorProps) {
   const tree = buildFileTree(files);
-
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b px-4 py-3">

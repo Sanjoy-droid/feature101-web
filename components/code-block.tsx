@@ -23,13 +23,36 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  // Fix: Use direct state initialization instead of useEffect
+  if (!mounted) {
+    setMounted(true);
+  }
 
   const copyToClipboard = async () => {
     await navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  if (!mounted) {
+    return (
+      <div className={cn("relative rounded-lg border bg-muted/50", className)}>
+        {filename && (
+          <div className="flex items-center justify-between border-b px-4 py-2">
+            <span className="font-mono text-sm text-muted-foreground">
+              {filename}
+            </span>
+          </div>
+        )}
+        <pre className="overflow-x-auto p-4">
+          <code className="font-mono text-sm">{code}</code>
+        </pre>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("relative rounded-lg border bg-muted/50", className)}>
@@ -65,7 +88,7 @@ export function CodeBlock({
         )}
         <SyntaxHighlighter
           language={language}
-          style={theme === "dark" ? oneDark : oneLight}
+          style={resolvedTheme === "dark" ? oneDark : oneLight}
           customStyle={{
             margin: 0,
             borderRadius: 0,

@@ -45,7 +45,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             >
               {feature.files.map((file) => (
                 <option key={file.path} value={file.path}>
-                  {file.path}
+                  {getDisplayName(file.path)}
                 </option>
               ))}
             </select>
@@ -54,8 +54,8 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             {selectedFileContent && (
               <CodeBlock
                 code={selectedFileContent.content}
-                filename={selectedFileContent.path}
-                language={getLanguageFromFilename(selectedFileContent.name)}
+                filename={getDisplayName(selectedFileContent.path)}
+                language={getLanguageFromPath(selectedFileContent.path)}
               />
             )}
           </div>
@@ -115,8 +115,16 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   );
 }
 
-function getLanguageFromFilename(filename: string): string {
-  const ext = filename.split(".").pop()?.toLowerCase();
+// Convert "components/LikeButton.tsx.txt" -> "components/LikeButton.tsx"
+function getDisplayName(path: string): string {
+  return path.replace(/\.txt$/, "");
+}
+
+// Get language from path for syntax highlighting
+function getLanguageFromPath(path: string): string {
+  const withoutTxt = path.replace(/\.txt$/, "");
+  const ext = withoutTxt.split(".").pop()?.toLowerCase();
+
   const languageMap: Record<string, string> = {
     ts: "typescript",
     tsx: "tsx",
@@ -126,5 +134,6 @@ function getLanguageFromFilename(filename: string): string {
     md: "markdown",
     css: "css",
   };
+
   return languageMap[ext || ""] || "typescript";
 }

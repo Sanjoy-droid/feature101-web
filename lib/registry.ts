@@ -8,13 +8,15 @@ export const featureRegistry: FeatureConfig[] = [
   {
     slug: "like",
     name: "Like",
-    description: "Add like/heart functionality to any content with optimistic updates and real-time counts.",
+    description:
+      "Add like/unlike feature to any content with optimistic updates and real-time counts.",
     category: "engagement",
   },
   {
     slug: "bookmark",
     name: "Bookmark",
-    description: "Let users save and organize content for later with collections support.",
+    description:
+      "Let users save and organize content for later with collections support.",
     category: "engagement",
   },
 ];

@@ -46,8 +46,13 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
         {/* CLI Command */}
         <div className="space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">Install via CLI</h3>
-          <CodeBlock code={`npx feature101@latest add ${feature.slug}`} language="bash" />
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Install via CLI
+          </h3>
+          <CodeBlock
+            code={`npx feature101@latest add ${feature.slug}`}
+            language="bash"
+          />
         </div>
 
         {/* Demo GIF */}

@@ -30,28 +30,13 @@ export default function InstallationPage() {
 
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
-            Install Dependencies
-          </h2>
-          <p className="text-muted-foreground">
-            Install the required peer dependencies:
-          </p>
-          <CodeBlock
-            code="npm install zustand axios mongoose"
-            language="bash"
-          />
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
             Add a Feature
           </h2>
           <p className="text-muted-foreground">
-            Use the CLI to add features to your project:
+            Use the CLI to add features to your project. Dependencies will be
+            installed automatically:
           </p>
-          <CodeBlock
-            code="npx feature101@latest add like"
-            language="bash"
-          />
+          <CodeBlock code="npx feature101@latest add like" language="bash" />
           <p className="text-muted-foreground">
             This will create the following structure in your project:
           </p>
@@ -65,18 +50,26 @@ export default function InstallationPage() {
 ├── like.types.ts        # TypeScript types
 ├── README.md            # Documentation
 └── components/
-    └── LikeButton.tsx   # Ready-to-use component`}
+    └── LikeButton.tsx   # Ready-to-use component
+lib/db.ts                # Database connection
+types/global.d.ts        # Mongoose connection caching for dev mode`}
             language="text"
           />
         </div>
-
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
           <p className="text-muted-foreground">
-            The CLI will also create a database connection helper at <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">lib/db.ts</code> if it doesn&apos;t exist.
-            Make sure to set your <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">MONGODB_URI</code> environment variable:
+            The CLI will also create a database connection helper at{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
+              lib/db.ts
+            </code>{" "}
+            if it doesn&apos;t exist. Make sure to set your{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
+              MONGODB_URI
+            </code>{" "}
+            environment variable:
           </p>
           <CodeBlock
             code="MONGODB_URI=mongodb://localhost:27017/your-database"
@@ -102,8 +95,8 @@ export default function PostPage() {
       
       <LikeButton
         userId="user_123"
-        targetType="post"
         targetId="post_123"
+        targetType="post"
       />
     </article>
   );
@@ -117,7 +110,7 @@ export default function PostPage() {
             Manual Installation
           </h2>
           <p className="text-muted-foreground">
-            Prefer to copy-paste? Each feature page includes all the code files. 
+            Prefer to copy-paste? Each feature page includes all the code files.
             Just copy them into your project and you&apos;re ready to go.
           </p>
         </div>

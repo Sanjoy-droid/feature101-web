@@ -56,18 +56,18 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         </div>
 
         {/* Demo GIF */}
-        {feature.demoGif && (
-          <div className="overflow-hidden rounded-lg border">
-            <Image
-              src={feature.demoGif}
-              alt={`${feature.name} demo`}
-              width={800}
-              height={400}
-              className="w-full"
-              unoptimized // ← Add this for GIFs
-            />
-          </div>
-        )}
+        {/* {feature.demoGif && ( */}
+        {/*   <div className="overflow-hidden rounded-lg border"> */}
+        {/*     <Image */}
+        {/*       src={feature.demoGif} */}
+        {/*       alt={`${feature.name} demo`} */}
+        {/*       width={800} */}
+        {/*       height={400} */}
+        {/*       className="w-full" */}
+        {/*       unoptimized // ← Add this for GIFs */}
+        {/*     /> */}
+        {/*   </div> */}
+        {/* )} */}
 
         {/* Code & README Tabs */}
         {feature.files.length > 0 ? (

@@ -8,14 +8,12 @@ import {
 } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
-
 interface CodeBlockProps {
   code: string;
   filename?: string;
   language?: string;
   className?: string;
 }
-
 // Hook to detect client-side mount
 function useIsMounted() {
   return useSyncExternalStore(
@@ -24,7 +22,6 @@ function useIsMounted() {
     () => false,
   );
 }
-
 export function CodeBlock({
   code,
   filename,
@@ -34,13 +31,11 @@ export function CodeBlock({
   const [copied, setCopied] = useState(false);
   const mounted = useIsMounted();
   const { resolvedTheme } = useTheme();
-
   const copyToClipboard = async () => {
     await navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 800);
   };
-
   return (
     <div className={cn("relative rounded-lg border bg-muted/50", className)}>
       {filename && (
@@ -75,11 +70,15 @@ export function CodeBlock({
         )}
         {!mounted ? (
           <pre className="overflow-x-auto p-4">
-            <code className="font-mono text-sm">{code}</code>
+            <code className="font-mono text-sm text-muted-foreground">
+              {code}
+            </code>
           </pre>
         ) : language === "bash" ? (
           <pre className="overflow-x-auto p-4">
-            <code className="font-mono text-sm text-foreground">{code}</code>
+            <code className="font-mono text-sm text-muted-foreground">
+              {code}
+            </code>
           </pre>
         ) : (
           <SyntaxHighlighter

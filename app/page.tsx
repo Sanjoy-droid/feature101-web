@@ -25,9 +25,9 @@ export default function Home() {
               Copy. Paste. Ship.
             </h1>
             <p className="max-w-[750px] text-lg text-muted-foreground sm:text-xl">
-              Production-ready primitives for likes, bookmarks, comments, and
-              more. Not UI components — complete features with hooks, server
-              actions, and database schemas.
+              Ship features in minutes, not days. Complete primitives with React
+              hooks, server actions, optimistic updates, and database schemas —
+              ready to customize.
             </p>
           </div>
           <div className="flex gap-4">
@@ -42,12 +42,6 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-4 w-full max-w-[600px]">
-            {/* <div className="rounded-lg border bg-muted/50 px-4 py-3"> */}
-            {/*   <code className="font-mono text-sm"> */}
-            {/*     npx feature101@latest add like */}
-            {/*   </code> */}
-            {/* </div> */}
-
             <CodeBlock
               code={`npx feature101@latest add like`}
               language="bash"

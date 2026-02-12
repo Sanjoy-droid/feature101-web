@@ -1,4 +1,5 @@
 import { DocsLayout } from "@/components/docs-layout";
+import Link from "next/link";
 
 export default function GettingStartedPage() {
   return (
@@ -9,7 +10,8 @@ export default function GettingStartedPage() {
             Introduction
           </h1>
           <p className="mt-2 text-lg text-muted-foreground">
-            feature101 is a collection of production-ready, full-stack primitives for your Next.js applications.
+            feature101 is a collection of production-ready, full-stack
+            primitives for your Next.js applications.
           </p>
         </div>
 
@@ -18,16 +20,34 @@ export default function GettingStartedPage() {
             What is feature101?
           </h2>
           <p className="text-muted-foreground">
-            Think of it as shadcn/ui, but for complete features instead of UI components. 
-            Each primitive includes everything you need:
+            Think of it as shadcn/ui, but for complete features instead of UI
+            components. Each primitive includes everything you need:
           </p>
           <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
-            <li><strong className="text-foreground">React Hooks</strong> — Custom hooks for data fetching and state management</li>
-            <li><strong className="text-foreground">Server Actions</strong> — Next.js server actions for mutations</li>
-            <li><strong className="text-foreground">Zustand Stores</strong> — Client-side state with optimistic updates</li>
-            <li><strong className="text-foreground">MongoDB Schemas</strong> — Database models ready to use</li>
-            <li><strong className="text-foreground">TypeScript Types</strong> — Full type safety out of the box</li>
-            <li><strong className="text-foreground">Components</strong> — Ready-to-use React components</li>
+            <li>
+              <strong className="text-foreground">React Hooks</strong> — Custom
+              hooks for data fetching and state management
+            </li>
+            <li>
+              <strong className="text-foreground">Server Actions</strong> —
+              Next.js server actions for mutations
+            </li>
+            <li>
+              <strong className="text-foreground">Zustand Stores</strong> —
+              Client-side state with optimistic updates
+            </li>
+            <li>
+              <strong className="text-foreground">MongoDB Schemas</strong> —
+              Database models ready to use
+            </li>
+            <li>
+              <strong className="text-foreground">TypeScript Types</strong> —
+              Full type safety out of the box
+            </li>
+            <li>
+              <strong className="text-foreground">Components</strong> —
+              Ready-to-use React components
+            </li>
           </ul>
         </div>
 
@@ -36,13 +56,14 @@ export default function GettingStartedPage() {
             Philosophy
           </h2>
           <p className="text-muted-foreground">
-            <strong className="text-foreground">You own the code.</strong> When you add a feature, 
-            the code is copied directly into your project. There are no hidden dependencies, 
-            no magic abstractions. You can read, modify, and customize every line.
+            <strong className="text-foreground">You own the code.</strong> When
+            you add a feature, the code is copied directly into your project.
+            There are no hidden dependencies, no magic abstractions. You can
+            read, modify, and customize every line.
           </p>
           <p className="text-muted-foreground">
-            This approach gives you full control while saving you from rebuilding common 
-            patterns from scratch every time.
+            This approach gives you full control while saving you from
+            rebuilding common patterns from scratch every time.
           </p>
         </div>
 
@@ -66,9 +87,12 @@ export default function GettingStartedPage() {
         <div className="rounded-lg border bg-muted/50 p-4">
           <p className="text-sm text-muted-foreground">
             Ready to get started?{" "}
-            <a href="/docs/installation" className="font-medium text-foreground underline underline-offset-4">
+            <Link
+              href="/docs/installation"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
               Install feature101
-            </a>{" "}
+            </Link>{" "}
             and add your first feature.
           </p>
         </div>

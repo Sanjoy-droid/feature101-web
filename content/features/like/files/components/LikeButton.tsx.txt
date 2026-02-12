@@ -25,7 +25,6 @@ const LikeButton = memo(
     showCount = true,
     className = "",
   }: LikeButtonProps) => {
-    // ← Added closing parenthesis here
     const { isLiked, likeCount, isLoading, toggleLike, refresh } = useLike({
       targetId,
       targetType,

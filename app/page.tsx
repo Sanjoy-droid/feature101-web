@@ -1,7 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, Terminal, Package, Zap, Code2 } from "lucide-react";
+import {
+  ArrowRight,
+  Terminal,
+  Package,
+  Zap,
+  Code2,
+  GitPullRequestCreateArrow,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/header";
+import { CodeBlock } from "@/components/code-block";
 
 export default function Home() {
   return (
@@ -17,8 +25,9 @@ export default function Home() {
               Copy. Paste. Ship.
             </h1>
             <p className="max-w-[750px] text-lg text-muted-foreground sm:text-xl">
-              Production-ready primitives for likes, bookmarks, comments, and more.
-              Not UI components — complete features with hooks, server actions, and database schemas.
+              Production-ready primitives for likes, bookmarks, comments, and
+              more. Not UI components — complete features with hooks, server
+              actions, and database schemas.
             </p>
           </div>
           <div className="flex gap-4">
@@ -33,11 +42,16 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-4 w-full max-w-[600px]">
-            <div className="rounded-lg border bg-muted/50 px-4 py-3">
-              <code className="font-mono text-sm">
-                npx feature101@latest add like
-              </code>
-            </div>
+            {/* <div className="rounded-lg border bg-muted/50 px-4 py-3"> */}
+            {/*   <code className="font-mono text-sm"> */}
+            {/*     npx feature101@latest add like */}
+            {/*   </code> */}
+            {/* </div> */}
+
+            <CodeBlock
+              code={`npx feature101@latest add like`}
+              language="bash"
+            />
           </div>
         </section>
 
@@ -51,7 +65,8 @@ export default function Home() {
               <div className="mt-4">
                 <h3 className="font-semibold">Complete Features</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Not just components. Full-stack primitives with hooks, server actions, Zustand stores, and MongoDB schemas.
+                  Not just components. Full-stack primitives with hooks, server
+                  actions, Zustand stores, and MongoDB schemas.
                 </p>
               </div>
             </div>
@@ -62,7 +77,8 @@ export default function Home() {
               <div className="mt-4">
                 <h3 className="font-semibold">Own Your Code</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Code is copied to your project. No dependencies, no lock-in. Customize everything to fit your needs.
+                  Code is copied to your project. No dependencies, no lock-in.
+                  Customize everything to fit your needs.
                 </p>
               </div>
             </div>
@@ -73,7 +89,8 @@ export default function Home() {
               <div className="mt-4">
                 <h3 className="font-semibold">Optimistic Updates</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Built-in Zustand stores with optimistic updates. Instant UI feedback, seamless user experience.
+                  Built-in Zustand stores with optimistic updates. Instant UI
+                  feedback, seamless user experience.
                 </p>
               </div>
             </div>
@@ -85,26 +102,28 @@ export default function Home() {
           <div className="mx-auto max-w-3xl">
             <h2 className="mb-6 text-center text-2xl font-bold">Quick Start</h2>
             <div className="space-y-4">
-              <div className="rounded-lg border bg-muted/50 p-4">
-                <div className="mb-2 text-sm font-medium text-muted-foreground">
-                  1. Add a feature
-                </div>
-                <code className="font-mono text-sm">npx feature101@latest add like</code>
+              <div className="mb-2 text-sm font-medium text-muted-foreground">
+                1. Add a feature
               </div>
-              <div className="rounded-lg border bg-muted/50 p-4">
-                <div className="mb-2 text-sm font-medium text-muted-foreground">
-                  2. Import and use
-                </div>
-                <pre className="font-mono text-sm">
-{`import { LikeButton } from "@/features/like";
+              <CodeBlock
+                code={`npx feature101@latest add like`}
+                language="bash"
+              />
+
+              <div className="mb-2 text-sm font-medium text-muted-foreground">
+                2. Import and use
+              </div>
+
+              <CodeBlock
+                code={`import { LikeButton } from "@/features/like";
 
 <LikeButton
   userId="user_123"
-  targetType="post"
   targetId="post_123"
+  targetType="post"
 />`}
-                </pre>
-              </div>
+                language="typescript"
+              />
             </div>
           </div>
         </section>
@@ -113,8 +132,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t py-6 md:py-0">
         <div className="container flex flex-col items-center justify-between gap-4 md:h-14 md:flex-row">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Terminal className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground ">
+            <GitPullRequestCreateArrow className="h-4 w-4" />
             <span>feature101</span>
           </div>
           <p className="text-center text-sm text-muted-foreground">

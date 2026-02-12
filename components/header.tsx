@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Terminal } from "lucide-react";
+import { GitPullRequestCreateArrow } from "lucide-react";
 // import { Button } from "@/components/ui/button";
 import { ModeToggle } from "./ModeToggle";
 
@@ -9,7 +9,7 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Terminal className="h-5 w-5" />
+            <GitPullRequestCreateArrow className="h-5 w-5" />
             <span className="font-bold">feature101</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">

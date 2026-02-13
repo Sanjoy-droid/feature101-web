@@ -2,11 +2,32 @@
 
 Add like/unlike functionality to any content.
 
+## Prerequisites
+
+### Required
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Database**: MongoDB
+
+### Environment Variables
+
+Add to your `.env.local`:
+
+```bash
+MONGODB_URI=mongodb://localhost:27017/your-database
+```
+
+### Not Supported
+
+- ❌ JavaScript (TypeScript only)
+- ❌ PostgreSQL (MongoDB only)
+- ❌ Next.js Pages Router
+
 ## Usage
 
 ```tsx
 import { LikeButton } from "@/features/like";
-
 <LikeButton userId="user_xyz" targetId="post_123" targetType="post" />;
 ```
 

@@ -10,7 +10,7 @@ const FollowButton = () => {
     setIsLoading(true);
 
     // Simulate API call delay
-    await new Promise((resolve) => setTimeout(resolve, 500)); // 1 second delay
+    await new Promise((resolve) => setTimeout(resolve, 401));
 
     toggleFollow();
     setIsLoading(false);
@@ -27,15 +27,15 @@ const FollowButton = () => {
         onClick={handleClick}
         disabled={isLoading}
         className={`
-          px-4 py-2 rounded-lg font-medium transition-all
-          min-w-[100px]
-          ${
-            isFollowing
-              ? "bg-gray-200 text-gray-800 hover:bg-gray-300"
-              : "bg-blue-500 text-white hover:bg-blue-600"
-          }
-          disabled:opacity-50 disabled:cursor-not-allowed
-        `}
+    px-4 py-2 rounded-lg font-medium transition-all
+    min-w-25 h-10 flex items-center justify-center
+    ${
+      isFollowing
+        ? "bg-gray-200 text-gray-800 hover:bg-gray-300"
+        : "bg-blue-500 text-white hover:bg-blue-600"
+    }
+    disabled:opacity-50 
+  `}
         aria-label={isFollowing ? "Unfollow" : "Follow"}
       >
         {isLoading ? (

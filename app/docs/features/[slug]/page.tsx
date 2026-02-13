@@ -6,6 +6,7 @@ import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
 import { categoryLabels, Category } from "@/lib/types";
 import { CodeBlock } from "@/components/code-block";
+import { DemoRenderer, hasDemoComponent } from "@/lib/demo-registry";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -43,17 +44,15 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             {feature.description}
           </p>
         </div>
-
-        {/* CLI Command */}
-        <div className="space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">
-            Install via CLI
-          </h3>
-          <CodeBlock
-            code={`npx feature101@latest add ${feature.slug}`}
-            language="bash"
-          />
-        </div>
+        {/* Demo Section - Conditionally render if demo exists */}
+        {hasDemoComponent(slug) && (
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-muted-foreground">Demo</h3>
+            <div className="flex items-center justify-center rounded-lg border bg-background py-20">
+              <DemoRenderer slug={slug} />
+            </div>
+          </div>
+        )}
 
         {/* Demo GIF */}
         {/* {feature.demoGif && ( */}
@@ -68,6 +67,19 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {/*     /> */}
         {/*   </div> */}
         {/* )} */}
+
+        {/* CLI Command */}
+        <div className="space-y-2">
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Install via CLI
+          </h3>
+          <CodeBlock
+            code={`npx feature101@latest add ${feature.slug}`}
+            language="bash"
+          />
+        </div>
+
+        {/* Demo GIF */}
 
         {/* Code & README Tabs */}
         {feature.files.length > 0 ? (

@@ -2,17 +2,25 @@
 
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTheme } from "next-themes"; // Add this import
 import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import {
+  oneDark,
+  oneLight,
+} from "react-syntax-highlighter/dist/esm/styles/prism";
+import type { SyntaxHighlighterProps } from "react-syntax-highlighter";
 
 interface FeatureContentProps {
   feature: Feature;
 }
 
 export function FeatureContent({ feature }: FeatureContentProps) {
+  const { theme, resolvedTheme } = useTheme(); // Add this
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
   );
@@ -20,6 +28,10 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   const selectedFileContent = feature.files.find(
     (f) => f.path === selectedFile,
   );
+
+  // Determine which theme to use
+  const currentTheme = theme === "system" ? resolvedTheme : theme;
+  const codeTheme = currentTheme === "dark" ? oneDark : oneLight;
 
   return (
     <Tabs defaultValue="code" className="w-full">
@@ -67,21 +79,29 @@ export function FeatureContent({ feature }: FeatureContentProps) {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-              pre: ({ children }) => (
-                <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-4">
-                  {children}
-                </pre>
-              ),
-              code: ({ children, className }) => {
+              pre: ({ children }) => <>{children}</>,
+              code: ({ className, children }) => {
+                const match = /language-(\w+)/.exec(className || "");
+                const language = match ? match[1] : "";
                 const isInline = !className;
-                if (isInline) {
+
+                if (isInline || !language) {
                   return (
                     <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
                       {children}
                     </code>
                   );
                 }
-                return <code className="font-mono text-sm">{children}</code>;
+                // Code blocks with syntax highlighting
+                return (
+                  <SyntaxHighlighter
+                    style={codeTheme as SyntaxHighlighterProps["style"]} // Use dynamic theme
+                    language={language}
+                    PreTag="div"
+                  >
+                    {String(children).replace(/\n$/, "")}
+                  </SyntaxHighlighter>
+                );
               },
               table: ({ children }) => (
                 <div className="my-6 overflow-x-auto">

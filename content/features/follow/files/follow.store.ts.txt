@@ -1,0 +1,85 @@
+import { create } from "zustand";
+import { toggleFollow as toggleFollowAction } from "./follow.actions";
+import type { FollowState } from "./follow.types";
+
+interface FollowStoreState {
+  // Cache: "user_123:user_456" → { isFollowing: true, followerCount: 42 }
+  followStates: Record<string, FollowState>;
+
+  // Set state for a user pair
+  setFollowState: (
+    currentUserId: string,
+    targetUserId: string,
+    state: FollowState,
+  ) => void;
+
+  // Get cached state
+  getFollowState: (
+    currentUserId: string,
+    targetUserId: string,
+  ) => FollowState | undefined;
+
+  // Optimistic toggle
+  toggleFollow: (currentUserId: string, targetUserId: string) => Promise<void>;
+}
+
+const useFollowStore = create<FollowStoreState>((set, get) => ({
+  followStates: {},
+
+  setFollowState: (currentUserId, targetUserId, state) => {
+    const key = `${currentUserId}:${targetUserId}`;
+    set((prev) => ({
+      followStates: {
+        ...prev.followStates,
+        [key]: state,
+      },
+    }));
+  },
+
+  getFollowState: (currentUserId, targetUserId) => {
+    const key = `${currentUserId}:${targetUserId}`;
+    return get().followStates[key];
+  },
+
+  toggleFollow: async (currentUserId, targetUserId) => {
+    const key = `${currentUserId}:${targetUserId}`;
+    const current = get().followStates[key];
+
+    // Optimistic update (instant UI feedback)
+    set((prev) => ({
+      followStates: {
+        ...prev.followStates,
+        [key]: {
+          isFollowing: !current?.isFollowing,
+          followerCount: current
+            ? current.followerCount + (current.isFollowing ? -1 : 1)
+            : 1,
+        },
+      },
+    }));
+
+    try {
+      // Sync with server
+      const result = await toggleFollowAction(currentUserId, targetUserId);
+
+      // Update with real data
+      set((prev) => ({
+        followStates: {
+          ...prev.followStates,
+          [key]: result,
+        },
+      }));
+    } catch (error) {
+      // Rollback on error
+      set((prev) => ({
+        followStates: {
+          ...prev.followStates,
+          [key]: current || { isFollowing: false, followerCount: 0 },
+        },
+      }));
+      throw error;
+    }
+  },
+}));
+
+export default useFollowStore;

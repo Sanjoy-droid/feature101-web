@@ -13,10 +13,9 @@ export const featureRegistry: FeatureConfig[] = [
     category: "engagement",
   },
   {
-    slug: "bookmark",
-    name: "Bookmark",
-    description:
-      "Let users save and organize content for later with collections support.",
+    slug: "follow",
+    name: "Follow",
+    description: "Add follow/unfollow functionality to user profiles.",
     category: "engagement",
   },
 ];

@@ -1,0 +1,31 @@
+// What gets stored in MongoDB
+export interface Follow {
+  _id: string;
+  followerId: string; // user_123 (who clicked follow)
+  followingId: string; // user_456 (who got followed)
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Component props
+export interface FollowButtonProps {
+  currentUserId: string; // Who's clicking
+  targetUserId: string; // Who's being followed
+  initialIsFollowing?: boolean; // Start state (optional)
+  initialFollowerCount?: number;
+  showCount?: boolean; // Show "120 followers"?
+  className?: string;
+  onFollowChange?: (isFollowing: boolean) => void;
+}
+
+// Stats returned from actions
+export interface FollowStats {
+  followerCount: number; // How many follow this user
+  followingCount: number; // How many this user follows
+}
+
+// Single follow state (for cache/store)
+export interface FollowState {
+  isFollowing: boolean;
+  followerCount: number;
+}

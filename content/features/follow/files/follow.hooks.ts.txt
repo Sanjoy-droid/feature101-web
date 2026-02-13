@@ -1,0 +1,100 @@
+"use client";
+import { useEffect, useState } from "react";
+import useFollowStore from "./follow.store";
+import { getFollowStatus, getFollowStats } from "./follow.actions";
+
+interface UseFollowOptions {
+  currentUserId: string;
+  targetUserId: string;
+  initialIsFollowing?: boolean;
+  initialFollowerCount?: number;
+}
+
+interface UseFollowReturn {
+  isFollowing: boolean;
+  followerCount: number;
+  isLoading: boolean;
+  error: string | null;
+  toggleFollow: () => Promise<void>;
+}
+
+export function useFollow({
+  currentUserId,
+  targetUserId,
+  initialIsFollowing,
+  initialFollowerCount,
+}: UseFollowOptions): UseFollowReturn {
+  const {
+    getFollowState,
+    setFollowState,
+    toggleFollow: toggleFollowStore,
+  } = useFollowStore();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Check if we need to fetch
+  const cachedState = getFollowState(currentUserId, targetUserId);
+  const hasInitialData =
+    initialIsFollowing !== undefined && initialFollowerCount !== undefined;
+  const hasData = cachedState || hasInitialData;
+
+  const isFollowing = cachedState?.isFollowing ?? initialIsFollowing ?? false;
+  const followerCount = cachedState?.followerCount ?? initialFollowerCount ?? 0;
+
+  // Fetch initial state if not provided (runs once)
+  useEffect(() => {
+    if (hasData) return; // Already have data
+
+    let cancelled = false;
+
+    const fetchInitialState = async () => {
+      try {
+        const [status, stats] = await Promise.all([
+          getFollowStatus(currentUserId, targetUserId),
+          getFollowStats(targetUserId),
+        ]);
+
+        if (!cancelled) {
+          setFollowState(currentUserId, targetUserId, {
+            isFollowing: status,
+            followerCount: stats.followerCount,
+          });
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : "Failed to fetch follow state",
+          );
+        }
+      }
+    };
+
+    fetchInitialState();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId, targetUserId, hasData, setFollowState]);
+
+  const handleToggle = async () => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      await toggleFollowStore(currentUserId, targetUserId);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to toggle follow");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return {
+    isFollowing,
+    followerCount,
+    isLoading,
+    error,
+    toggleFollow: handleToggle,
+  };
+}

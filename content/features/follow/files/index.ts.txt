@@ -1,0 +1,23 @@
+// Components
+export { default as FollowButton } from "./components/FollowButton";
+
+// Hooks
+export { useFollow } from "./follow.hooks";
+
+// Actions (for custom implementations)
+export {
+  toggleFollow,
+  getFollowStatus,
+  getFollowStats,
+} from "./follow.actions";
+
+// Store (for advanced use cases)
+export { default as useFollowStore } from "./follow.store";
+
+// Types
+export type {
+  Follow,
+  FollowButtonProps,
+  FollowStats,
+  FollowState,
+} from "./follow.types";

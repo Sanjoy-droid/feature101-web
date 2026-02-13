@@ -1,18 +1,18 @@
 import dynamic from "next/dynamic";
 
 // Lazy load demo components
-const SudoLike = dynamic(() => import("@/sudeFeatures/sudeLike"), {
+const SudoLike = dynamic(() => import("@/sudeFeatures/sudoLike"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
 
-const SudoComments = dynamic(() => import("@/sudeFeatures/sudoComments"), {
+const SudoFollow = dynamic(() => import("@/sudeFeatures/sudoFollow"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
 
 // Component registry
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
-  comments: SudoComments,
+  follow: SudoFollow,
   // Add more feature slugs here
 };
 

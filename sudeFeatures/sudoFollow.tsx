@@ -1,40 +1,28 @@
 "use client";
-
 import { useState } from "react";
 
-interface SudoFollowProps {
-  initialFollowerCount?: number;
-  initialIsFollowing?: boolean;
-  showCount?: boolean;
-  className?: string;
-}
-
-export default function SudoFollow({
-  initialFollowerCount = 1520,
-  initialIsFollowing = false,
-  showCount = true,
-  className = "",
-}: SudoFollowProps) {
-  const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
-  const [followerCount, setFollowerCount] = useState(initialFollowerCount);
+const FollowButton = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [followerCount, setFollowerCount] = useState(564);
 
   const handleClick = async () => {
     setIsLoading(true);
 
-    // Optimistic update
-    const newIsFollowing = !isFollowing;
-    setIsFollowing(newIsFollowing);
-    setFollowerCount((prev) => (newIsFollowing ? prev + 1 : prev - 1));
+    // Simulate API call delay
+    await new Promise((resolve) => setTimeout(resolve, 500)); // 1 second delay
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 300));
-
+    toggleFollow();
     setIsLoading(false);
   };
 
+  const toggleFollow = () => {
+    setFollowerCount((prev) => (isFollowing ? prev - 1 : prev + 1));
+    setIsFollowing((prev) => !prev);
+  };
+
   return (
-    <div className={`inline-flex items-center gap-2 ${className}`}>
+    <div className="inline-flex items-center gap-2">
       <button
         onClick={handleClick}
         disabled={isLoading}
@@ -43,9 +31,10 @@ export default function SudoFollow({
           min-w-[100px]
           ${
             isFollowing
-              ? "bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+              ? "bg-gray-200 text-gray-800 hover:bg-gray-300"
               : "bg-blue-500 text-white hover:bg-blue-600"
           }
+          disabled:opacity-50 disabled:cursor-not-allowed
         `}
         aria-label={isFollowing ? "Unfollow" : "Follow"}
       >
@@ -76,13 +65,11 @@ export default function SudoFollow({
           "Follow"
         )}
       </button>
-
-      {showCount && (
-        <span className="text-sm text-gray-600 dark:text-gray-400">
-          {followerCount.toLocaleString()}{" "}
-          {followerCount === 1 ? "follower" : "followers"}
-        </span>
-      )}
+      <span className="text-sm text-gray-600">
+        {followerCount} {followerCount === 1 ? "follower" : "followers"}
+      </span>
     </div>
   );
-}
+};
+
+export default FollowButton;

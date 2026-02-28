@@ -32,10 +32,16 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {/* Header */}
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+            <h1
+              className="scroll-m-20 text-3xl font-bold tracking-tight 
+              "
+            >
               {feature.name}
             </h1>
-            <Badge variant="outline" className="border-emerald/30 bg-emerald/5 text-emerald text-xs font-medium">
+            <Badge
+              variant="outline"
+              className="border-emerald/30 bg-emerald/5 text-emerald text-xs font-medium"
+            >
               {categoryLabels[feature.category as Category] || feature.category}
             </Badge>
           </div>

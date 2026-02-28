@@ -40,7 +40,7 @@ export function Sidebar() {
           {/* Docs Navigation */}
           {docsNav.map((section) => (
             <div key={section.title} className="pb-4">
-              <h4 className="mb-1 rounded-md px-2 py-1 text-sm font-semibold">
+              <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                 {section.title}
               </h4>
               <div className="grid grid-flow-row auto-rows-max text-sm">
@@ -49,13 +49,18 @@ export function Sidebar() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline",
+                      "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                       pathname === item.href
-                        ? "font-medium text-foreground"
-                        : "text-muted-foreground"
+                        ? "font-medium text-emerald"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
-                    {item.title}
+                    {pathname === item.href && (
+                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-emerald" />
+                    )}
+                    <span className={cn(pathname === item.href && "ml-1")}>
+                      {item.title}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -64,12 +69,12 @@ export function Sidebar() {
 
           {/* Features Navigation */}
           <div className="pb-4">
-            <h4 className="mb-1 rounded-md px-2 py-1 text-sm font-semibold">
+            <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
               Features
             </h4>
             {Object.entries(featuresByCategory).map(([category, features]) => (
-              <div key={category} className="mt-2">
-                <h5 className="mb-1 px-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <div key={category} className="mt-3">
+                <h5 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-widest text-muted-foreground/70">
                   {categoryLabels[category as Category] || category}
                 </h5>
                 <div className="grid grid-flow-row auto-rows-max text-sm">
@@ -78,13 +83,18 @@ export function Sidebar() {
                       key={feature.slug}
                       href={`/docs/features/${feature.slug}`}
                       className={cn(
-                        "group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline",
+                        "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                         pathname === `/docs/features/${feature.slug}`
-                          ? "font-medium text-foreground"
-                          : "text-muted-foreground"
+                          ? "font-medium text-emerald"
+                          : "text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      {feature.name}
+                      {pathname === `/docs/features/${feature.slug}` && (
+                        <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-emerald" />
+                      )}
+                      <span className={cn(pathname === `/docs/features/${feature.slug}` && "ml-1")}>
+                        {feature.name}
+                      </span>
                     </Link>
                   ))}
                 </div>

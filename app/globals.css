@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-ubuntu-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,6 +38,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-emerald: var(--emerald);
+  --color-emerald-foreground: var(--emerald-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -47,73 +49,79 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* ─── Light Mode: Warm zinc with emerald accent ─── */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.995 0.002 260);
+  --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0.002 247);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.552 0.016 285.938);
+  --emerald: oklch(0.596 0.145 163.225);
+  --emerald-foreground: oklch(0.985 0.002 247);
+  --chart-1: oklch(0.596 0.145 163.225);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0.002 247);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.596 0.145 163.225);
+  --sidebar-primary-foreground: oklch(0.985 0.002 247);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+/* ─── Dark Mode: Deep charcoal with emerald accent ─── */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0.002 247);
+  --card: oklch(0.19 0.006 285.885);
+  --card-foreground: oklch(0.985 0.002 247);
+  --popover: oklch(0.19 0.006 285.885);
+  --popover-foreground: oklch(0.985 0.002 247);
+  --primary: oklch(0.985 0.002 247);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.254 0.006 285.885);
+  --secondary-foreground: oklch(0.985 0.002 247);
+  --muted: oklch(0.254 0.006 285.885);
+  --muted-foreground: oklch(0.632 0.014 264.436);
+  --accent: oklch(0.254 0.006 285.885);
+  --accent-foreground: oklch(0.985 0.002 247);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.442 0.017 285.786);
+  --emerald: oklch(0.648 0.15 163.225);
+  --emerald-foreground: oklch(0.141 0.005 285.823);
+  --chart-1: oklch(0.648 0.15 163.225);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.17 0.005 285.823);
+  --sidebar-foreground: oklch(0.985 0.002 247);
+  --sidebar-primary: oklch(0.648 0.15 163.225);
+  --sidebar-primary-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-accent: oklch(0.254 0.006 285.885);
+  --sidebar-accent-foreground: oklch(0.985 0.002 247);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.442 0.017 285.786);
 }
 
 @layer base {
@@ -131,7 +139,47 @@
   }
 }
 
-/* Prose styles for markdown content */
+/* ─── Dot grid hero background ─── */
+.dot-grid {
+  background-image: radial-gradient(circle, oklch(0.552 0.016 285.938 / 25%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .dot-grid {
+  background-image: radial-gradient(circle, oklch(0.442 0.017 285.786 / 20%) 1px, transparent 1px);
+}
+
+/* ─── Glow button effect ─── */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+}
+.glow-button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, oklch(0.596 0.145 163.225 / 40%), oklch(0.596 0.145 163.225 / 0%) 50%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.glow-button:hover::after {
+  opacity: 1;
+}
+
+/* ─── Subtle card hover lift ─── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px oklch(0 0 0 / 8%), 0 4px 10px -3px oklch(0 0 0 / 4%);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 8px 25px -5px oklch(0 0 0 / 30%), 0 4px 10px -3px oklch(0 0 0 / 20%);
+}
+
+/* ─── Prose styles for markdown content ─── */
 .prose {
   @apply max-w-none;
 }
@@ -141,15 +189,15 @@
 }
 
 .prose h2 {
-  @apply mt-8 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0;
+  @apply mt-10 scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight first:mt-0;
 }
 
 .prose h3 {
-  @apply mt-6 scroll-m-20 text-xl font-semibold tracking-tight;
+  @apply mt-8 scroll-m-20 text-xl font-semibold tracking-tight;
 }
 
 .prose h4 {
-  @apply mt-4 scroll-m-20 text-lg font-semibold tracking-tight;
+  @apply mt-6 scroll-m-20 text-lg font-semibold tracking-tight;
 }
 
 .prose p {
@@ -165,11 +213,11 @@
 }
 
 .prose a {
-  @apply font-medium underline underline-offset-4;
+  @apply font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80;
 }
 
 .prose blockquote {
-  @apply mt-6 border-l-2 pl-6 italic;
+  @apply mt-6 border-l-2 border-emerald/40 pl-6 italic text-muted-foreground;
 }
 
 .prose table {
@@ -186,4 +234,35 @@
 
 .prose hr {
   @apply my-4 md:my-8;
+}
+
+/* ─── Fade-in animation ─── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fade-in-up 0.5s ease-out 0.1s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fade-in-up 0.5s ease-out 0.3s forwards;
+  opacity: 0;
 }

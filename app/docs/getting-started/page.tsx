@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function GettingStartedPage() {
   return (
     <DocsLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div>
           <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
             Introduction
@@ -16,14 +16,14 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
             What is feature101?
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed text-muted-foreground">
             Think of it as shadcn/ui, but for complete features instead of UI
             components. Each primitive includes everything you need:
           </p>
-          <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
+          <ul className="ml-6 list-disc space-y-2.5 text-muted-foreground">
             <li>
               <strong className="text-foreground">React Hooks</strong> — Custom
               hooks for data fetching and state management
@@ -52,26 +52,26 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
             Philosophy
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed text-muted-foreground">
             <strong className="text-foreground">You own the code.</strong> When
             you add a feature, the code is copied directly into your project.
             There are no hidden dependencies, no magic abstractions. You can
             read, modify, and customize every line.
           </p>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed text-muted-foreground">
             This approach gives you full control while saving you from
             rebuilding common patterns from scratch every time.
           </p>
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
             Tech Stack
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed text-muted-foreground">
             feature101 primitives are built for:
           </p>
           <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
@@ -84,12 +84,12 @@ export default function GettingStartedPage() {
           </ul>
         </div>
 
-        <div className="rounded-lg border bg-muted/50 p-4">
+        <div className="rounded-xl border border-emerald/20 bg-emerald/5 p-5">
           <p className="text-sm text-muted-foreground">
             Ready to get started?{" "}
             <Link
               href="/docs/installation"
-              className="font-medium text-foreground underline underline-offset-4"
+              className="font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80"
             >
               Install feature101
             </Link>{" "}

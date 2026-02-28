@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useTheme } from "next-themes"; // Add this import
+import { useTheme } from "next-themes";
 import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
@@ -20,7 +20,7 @@ interface FeatureContentProps {
 }
 
 export function FeatureContent({ feature }: FeatureContentProps) {
-  const { theme, resolvedTheme } = useTheme(); // Add this
+  const { theme, resolvedTheme } = useTheme();
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
   );
@@ -29,19 +29,18 @@ export function FeatureContent({ feature }: FeatureContentProps) {
     (f) => f.path === selectedFile,
   );
 
-  // Determine which theme to use
   const currentTheme = theme === "system" ? resolvedTheme : theme;
   const codeTheme = currentTheme === "dark" ? oneDark : oneLight;
 
   return (
     <Tabs defaultValue="code" className="w-full">
-      <TabsList className="mb-4">
+      <TabsList className="mb-6">
         <TabsTrigger value="code">Code</TabsTrigger>
         <TabsTrigger value="readme">README</TabsTrigger>
       </TabsList>
 
       <TabsContent value="code" className="mt-0">
-        <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
           <div className="hidden lg:block">
             <FileSelector
               files={feature.files}
@@ -53,7 +52,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             <select
               value={selectedFile}
               onChange={(e) => setSelectedFile(e.target.value)}
-              className="mb-4 w-full rounded-lg border bg-card px-4 py-2 text-sm"
+              className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-emerald/50 focus:outline-none focus:ring-1 focus:ring-emerald/30"
             >
               {feature.files.map((file) => (
                 <option key={file.path} value={file.path}>
@@ -87,15 +86,14 @@ export function FeatureContent({ feature }: FeatureContentProps) {
 
                 if (isInline || !language) {
                   return (
-                    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
+                    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm">
                       {children}
                     </code>
                   );
                 }
-                // Code blocks with syntax highlighting
                 return (
                   <SyntaxHighlighter
-                    style={codeTheme as SyntaxHighlighterProps["style"]} // Use dynamic theme
+                    style={codeTheme as SyntaxHighlighterProps["style"]}
                     language={language}
                     PreTag="div"
                   >
@@ -104,26 +102,28 @@ export function FeatureContent({ feature }: FeatureContentProps) {
                 );
               },
               table: ({ children }) => (
-                <div className="my-6 overflow-x-auto">
-                  <table className="w-full border-collapse border border-border">
+                <div className="my-6 overflow-x-auto rounded-xl border">
+                  <table className="w-full border-collapse">
                     {children}
                   </table>
                 </div>
               ),
               thead: ({ children }) => (
-                <thead className="bg-muted/50">{children}</thead>
+                <thead className="bg-muted/30">{children}</thead>
               ),
               tbody: ({ children }) => <tbody>{children}</tbody>,
               tr: ({ children }) => (
-                <tr className="border-b border-border">{children}</tr>
+                <tr className="border-b border-border/50">{children}</tr>
               ),
               th: ({ children }) => (
-                <th className="border border-border px-4 py-2 text-left font-semibold">
+                <th className="border-r border-border/50 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider last:border-r-0">
                   {children}
                 </th>
               ),
               td: ({ children }) => (
-                <td className="border border-border px-4 py-2">{children}</td>
+                <td className="border-r border-border/50 px-4 py-2.5 last:border-r-0">
+                  {children}
+                </td>
               ),
             }}
           >
@@ -135,12 +135,10 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   );
 }
 
-// Convert "components/LikeButton.tsx.txt" -> "components/LikeButton.tsx"
 function getDisplayName(path: string): string {
   return path.replace(/\.txt$/, "");
 }
 
-// Get language from path for syntax highlighting
 function getLanguageFromPath(path: string): string {
   const withoutTxt = path.replace(/\.txt$/, "");
   const ext = withoutTxt.split(".").pop()?.toLowerCase();

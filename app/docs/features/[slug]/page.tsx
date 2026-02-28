@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { DocsLayout } from "@/components/docs-layout";
 import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
@@ -29,14 +28,14 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
   return (
     <DocsLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Header */}
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            <Badge variant="secondary">
+            <Badge variant="outline" className="border-emerald/30 bg-emerald/5 text-emerald text-xs font-medium">
               {categoryLabels[feature.category as Category] || feature.category}
             </Badge>
           </div>
@@ -44,33 +43,22 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             {feature.description}
           </p>
         </div>
-        {/* Demo Section - Conditionally render if demo exists */}
+
+        {/* Demo Section */}
         {hasDemoComponent(slug) && (
-          <div className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">Demo</h3>
-            <div className="flex items-center justify-center rounded-lg border bg-background py-20">
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Preview
+            </h3>
+            <div className="flex items-center justify-center rounded-xl border bg-card py-20">
               <DemoRenderer slug={slug} />
             </div>
           </div>
         )}
 
-        {/* Demo GIF */}
-        {/* {feature.demoGif && ( */}
-        {/*   <div className="overflow-hidden rounded-lg border"> */}
-        {/*     <Image */}
-        {/*       src={feature.demoGif} */}
-        {/*       alt={`${feature.name} demo`} */}
-        {/*       width={800} */}
-        {/*       height={400} */}
-        {/*       className="w-full" */}
-        {/*       unoptimized // ← Add this for GIFs */}
-        {/*     /> */}
-        {/*   </div> */}
-        {/* )} */}
-
         {/* CLI Command */}
-        <div className="space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">
+        <div className="space-y-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Install via CLI
           </h3>
           <CodeBlock
@@ -79,13 +67,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           />
         </div>
 
-        {/* Demo GIF */}
-
         {/* Code & README Tabs */}
         {feature.files.length > 0 ? (
           <FeatureContent feature={feature} />
         ) : (
-          <div className="rounded-lg border border-dashed p-8 text-center">
+          <div className="rounded-xl border border-dashed p-8 text-center">
             <p className="text-muted-foreground">
               No code files available yet. Check back soon!
             </p>

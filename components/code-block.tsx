@@ -8,13 +8,14 @@ import {
 } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+
 interface CodeBlockProps {
   code: string;
   filename?: string;
   language?: string;
   className?: string;
 }
-// Hook to detect client-side mount
+
 function useIsMounted() {
   return useSyncExternalStore(
     () => () => {},
@@ -22,6 +23,7 @@ function useIsMounted() {
     () => false,
   );
 }
+
 export function CodeBlock({
   code,
   filename,
@@ -31,26 +33,28 @@ export function CodeBlock({
   const [copied, setCopied] = useState(false);
   const mounted = useIsMounted();
   const { resolvedTheme } = useTheme();
+
   const copyToClipboard = async () => {
     await navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 800);
   };
+
   return (
-    <div className={cn("relative rounded-lg border bg-muted/50", className)}>
+    <div className={cn("relative overflow-hidden rounded-xl border bg-card", className)}>
       {filename && (
-        <div className="flex items-center justify-between border-b px-4 py-2">
-          <span className="font-mono text-sm text-muted-foreground">
+        <div className="flex items-center justify-between border-b border-border/50 bg-muted/30 px-4 py-2.5">
+          <span className="font-mono text-xs text-muted-foreground">
             {filename}
           </span>
           <button
             onClick={copyToClipboard}
-            className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-green-500" />
+              <Check className="h-3.5 w-3.5 text-emerald" />
             ) : (
-              <Copy className="h-4 w-4 text-muted-foreground" />
+              <Copy className="h-3.5 w-3.5" />
             )}
           </button>
         </div>
@@ -59,12 +63,12 @@ export function CodeBlock({
         {!filename && (
           <button
             onClick={copyToClipboard}
-            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-md bg-background/80 hover:bg-muted"
+            className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md bg-background/60 text-muted-foreground backdrop-blur-sm transition-colors hover:bg-muted hover:text-foreground"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-green-500" />
+              <Check className="h-3.5 w-3.5 text-emerald" />
             ) : (
-              <Copy className="h-4 w-4 text-muted-foreground" />
+              <Copy className="h-3.5 w-3.5" />
             )}
           </button>
         )}

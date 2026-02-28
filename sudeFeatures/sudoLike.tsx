@@ -23,12 +23,10 @@ export default function SudoLike({
   const toggleLike = async () => {
     setIsLoading(true);
 
-    // Optimistic update
     const newIsLiked = !isLiked;
     setIsLiked(newIsLiked);
     setLikeCount((prev) => (newIsLiked ? prev + 1 : prev - 1));
 
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 300));
 
     setIsLoading(false);
@@ -38,20 +36,20 @@ export default function SudoLike({
     <button
       onClick={toggleLike}
       disabled={isLoading}
-      className={`flex items-center gap-2 transition-all ${className}`}
+      className={`flex items-center gap-2 rounded-lg px-3 py-2 transition-all hover:bg-muted ${className}`}
       aria-label={isLiked ? "Unlike" : "Like"}
     >
       <Heart
         className={`h-5 w-5 transition-all ${
           isLiked
-            ? "fill-red-500 text-red-500"
-            : "text-gray-400 hover:text-red-500"
+            ? "fill-red-500 text-red-500 scale-110"
+            : "text-muted-foreground hover:text-red-500"
         }`}
       />
       {showCount && (
         <span
           className={`text-sm font-medium ${
-            isLiked ? "text-red-500" : "text-gray-600"
+            isLiked ? "text-red-500" : "text-muted-foreground"
           }`}
         >
           {likeCount}

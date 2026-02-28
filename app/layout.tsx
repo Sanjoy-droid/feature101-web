@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "feature101 - Full-stack features for your app",
   description:
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

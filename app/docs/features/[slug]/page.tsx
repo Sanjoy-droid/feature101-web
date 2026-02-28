@@ -50,7 +50,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Preview
             </h3>
-            <div className="flex items-center justify-center rounded-xl border bg-card py-20">
+            <div className="flex items-center justify-center rounded-xl border border-emerald/10 bg-card py-20">
               <DemoRenderer slug={slug} />
             </div>
           </div>

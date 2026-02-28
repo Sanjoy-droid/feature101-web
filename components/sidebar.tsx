@@ -52,7 +52,7 @@ export function Sidebar() {
                       "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                       pathname === item.href
                         ? "font-medium text-emerald"
-                        : "text-muted-foreground hover:text-foreground"
+                        : "text-muted-foreground hover:text-emerald"
                     )}
                   >
                     {pathname === item.href && (
@@ -86,7 +86,7 @@ export function Sidebar() {
                         "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                         pathname === `/docs/features/${feature.slug}`
                           ? "font-medium text-emerald"
-                          : "text-muted-foreground hover:text-foreground"
+                          : "text-muted-foreground hover:text-emerald"
                       )}
                     >
                       {pathname === `/docs/features/${feature.slug}` && (

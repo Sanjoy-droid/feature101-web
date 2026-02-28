@@ -86,7 +86,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
 
                 if (isInline || !language) {
                   return (
-                    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm">
+                    <code className="rounded-md bg-emerald/10 px-1.5 py-0.5 font-mono text-sm text-emerald">
                       {children}
                     </code>
                   );

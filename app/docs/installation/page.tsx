@@ -15,7 +15,7 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Prerequisites
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -29,7 +29,7 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Add a Feature
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -57,7 +57,7 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
           />
         </div>
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -78,7 +78,7 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Usage
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -106,7 +106,7 @@ export default function PostPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Manual Installation
           </h2>
           <p className="leading-relaxed text-muted-foreground">

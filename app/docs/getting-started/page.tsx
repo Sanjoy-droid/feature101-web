@@ -16,7 +16,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             What is feature101?
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -52,7 +52,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Philosophy
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -68,7 +68,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-border/50 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
             Tech Stack
           </h2>
           <p className="leading-relaxed text-muted-foreground">

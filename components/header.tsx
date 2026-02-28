@@ -14,13 +14,13 @@ export function Header() {
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
               href="/docs/getting-started"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="text-muted-foreground transition-colors hover:text-emerald"
             >
               Docs
             </Link>
             <Link
               href="/docs/features"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="text-muted-foreground transition-colors hover:text-emerald"
             >
               Features
             </Link>

@@ -8,19 +8,19 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2 transition-opacity hover:opacity-80">
-            <GitPullRequestCreateArrow className="h-5 w-5 text-emerald" />
+            <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
             <span className="font-semibold tracking-tight">feature101</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
               href="/docs/getting-started"
-              className="text-muted-foreground transition-colors hover:text-emerald"
+              className="text-muted-foreground transition-colors hover:text-brand"
             >
               Docs
             </Link>
             <Link
               href="/docs/features"
-              className="text-muted-foreground transition-colors hover:text-emerald"
+              className="text-muted-foreground transition-colors hover:text-brand"
             >
               Features
             </Link>

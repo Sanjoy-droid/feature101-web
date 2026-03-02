@@ -52,7 +52,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             <select
               value={selectedFile}
               onChange={(e) => setSelectedFile(e.target.value)}
-              className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-emerald/50 focus:outline-none focus:ring-1 focus:ring-emerald/30"
+              className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/30"
             >
               {feature.files.map((file) => (
                 <option key={file.path} value={file.path}>
@@ -86,7 +86,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
 
                 if (isInline || !language) {
                   return (
-                    <code className="rounded-md bg-emerald/10 px-1.5 py-0.5 font-mono text-sm text-emerald">
+                    <code className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-sm text-brand">
                       {children}
                     </code>
                   );

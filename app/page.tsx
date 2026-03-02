@@ -23,7 +23,7 @@ export default function Home() {
           <div className="dot-grid absolute inset-0" />
           <div className="relative container flex flex-col items-center justify-center gap-6 pb-16 pt-20 md:pb-24 md:pt-32">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-emerald/20 bg-emerald/5 px-4 py-1.5 text-sm text-emerald">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 text-sm text-brand">
               <Blocks className="h-3.5 w-3.5" />
               <span className="font-medium">Not UI components — full-stack features</span>
             </div>
@@ -32,7 +32,7 @@ export default function Home() {
               <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl lg:leading-[1.05]">
                 Ship features,
                 <br />
-                <span className="text-emerald">not boilerplate.</span>
+                <span className="text-brand">not boilerplate.</span>
               </h1>
               <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
                 Production-ready primitives with hooks, server actions,
@@ -42,7 +42,7 @@ export default function Home() {
             </div>
 
             <div className="animate-fade-in-up-delay-2 flex flex-col items-center gap-4 sm:flex-row">
-              <Button asChild size="lg" className="bg-emerald text-emerald-foreground hover:bg-emerald/90 glow-button h-12 px-8 text-base font-medium">
+              <Button asChild size="lg" className="bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-12 px-8 text-base font-medium">
                 <Link href="/docs/getting-started">
                   Get Started
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -65,7 +65,7 @@ export default function Home() {
         {/* Features Grid */}
         <section className="container py-16 md:py-24">
           <div className="mb-12 text-center">
-            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-emerald">
+            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
               Why feature101
             </p>
             <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -74,7 +74,7 @@ export default function Home() {
           </div>
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
             <div className="card-hover group relative overflow-hidden rounded-xl border bg-card p-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald/10 text-emerald">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-brand">
                 <Package className="h-5 w-5" />
               </div>
               <div className="mt-5">
@@ -86,7 +86,7 @@ export default function Home() {
               </div>
             </div>
             <div className="card-hover group relative overflow-hidden rounded-xl border bg-card p-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald/10 text-emerald">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-brand">
                 <Code2 className="h-5 w-5" />
               </div>
               <div className="mt-5">
@@ -98,7 +98,7 @@ export default function Home() {
               </div>
             </div>
             <div className="card-hover group relative overflow-hidden rounded-xl border bg-card p-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald/10 text-emerald">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-brand">
                 <Zap className="h-5 w-5" />
               </div>
               <div className="mt-5">
@@ -117,7 +117,7 @@ export default function Home() {
           <div className="container py-16 md:py-24">
             <div className="mx-auto max-w-2xl">
               <div className="mb-10 text-center">
-                <p className="mb-2 text-sm font-medium uppercase tracking-widest text-emerald">
+                <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
                   Quick Start
                 </p>
                 <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -127,7 +127,7 @@ export default function Home() {
               <div className="space-y-6">
                 <div>
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald text-xs font-bold text-emerald-foreground">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-brand-foreground">
                       1
                     </span>
                     <span className="text-sm font-medium">Add a feature</span>
@@ -140,7 +140,7 @@ export default function Home() {
 
                 <div>
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald text-xs font-bold text-emerald-foreground">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-brand-foreground">
                       2
                     </span>
                     <span className="text-sm font-medium">Import and use</span>
@@ -166,7 +166,7 @@ export default function Home() {
       <footer className="border-t border-border/50">
         <div className="container flex flex-col items-center justify-between gap-4 py-8 md:h-16 md:flex-row md:py-0">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <GitPullRequestCreateArrow className="h-4 w-4 text-emerald" />
+            <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
             <span className="font-medium">feature101</span>
           </div>
           <p className="text-center text-sm text-muted-foreground">

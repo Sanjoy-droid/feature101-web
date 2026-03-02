@@ -15,7 +15,7 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Prerequisites
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -29,7 +29,7 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Add a Feature
           </h2>
           <p className="leading-relaxed">
@@ -57,16 +57,16 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
           />
         </div>
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
           <p className="leading-relaxed">
             The CLI will also create a database connection helper at{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-emerald">
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
               lib/db.ts
             </code>{" "}
             if it doesn&apos;t exist. Make sure to set your{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-emerald">
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
               MONGODB_URI
             </code>{" "}
             environment variable:
@@ -78,7 +78,7 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Usage
           </h2>
           <p className="leading-relaxed">
@@ -106,7 +106,7 @@ export default function PostPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Manual Installation
           </h2>
           <p className="leading-relaxed">

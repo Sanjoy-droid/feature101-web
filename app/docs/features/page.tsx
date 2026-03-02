@@ -43,18 +43,18 @@ export default function FeaturesPage() {
                   <Link
                     key={feature.slug}
                     href={`/docs/features/${feature.slug}`}
-                    className="card-hover group relative rounded-xl border bg-card p-6 transition-colors hover:border-emerald/30"
+                    className="card-hover group relative rounded-xl border bg-card p-6 transition-colors hover:border-brand/30"
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="font-semibold tracking-tight group-hover:text-emerald transition-colors">
+                        <h3 className="font-semibold tracking-tight group-hover:text-brand transition-colors">
                           {feature.name}
                         </h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                           {feature.description}
                         </p>
                       </div>
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-1 group-hover:text-emerald" />
+                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-1 group-hover:text-brand" />
                     </div>
                     <div className="mt-4">
                       <Badge variant="outline" className="border-border/50 text-xs text-muted-foreground">

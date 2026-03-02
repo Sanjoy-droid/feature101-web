@@ -51,12 +51,12 @@ export function Sidebar() {
                     className={cn(
                       "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                       pathname === item.href
-                        ? "font-medium text-emerald"
-                        : "text-muted-foreground hover:text-emerald"
+                        ? "font-medium text-brand"
+                        : "text-muted-foreground hover:text-brand"
                     )}
                   >
                     {pathname === item.href && (
-                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-emerald" />
+                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
                     )}
                     <span className={cn(pathname === item.href && "ml-1")}>
                       {item.title}
@@ -85,12 +85,12 @@ export function Sidebar() {
                       className={cn(
                         "group relative flex w-full items-center rounded-md px-2 py-1.5 transition-colors",
                         pathname === `/docs/features/${feature.slug}`
-                          ? "font-medium text-emerald"
-                          : "text-muted-foreground hover:text-emerald"
+                          ? "font-medium text-brand"
+                          : "text-muted-foreground hover:text-brand"
                       )}
                     >
                       {pathname === `/docs/features/${feature.slug}` && (
-                        <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-emerald" />
+                        <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
                       )}
                       <span className={cn(pathname === `/docs/features/${feature.slug}` && "ml-1")}>
                         {feature.name}

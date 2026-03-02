@@ -16,7 +16,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             What is feature101?
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -52,7 +52,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Philosophy
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -68,7 +68,7 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Tech Stack
           </h2>
           <p className="leading-relaxed text-muted-foreground">
@@ -84,12 +84,12 @@ export default function GettingStartedPage() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-emerald/20 bg-emerald/5 p-5">
+        <div className="rounded-xl border border-brand/20 bg-brand/5 p-5">
           <p className="text-sm text-muted-foreground">
             Ready to get started?{" "}
             <Link
               href="/docs/installation"
-              className="font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80"
+              className="font-medium text-brand underline underline-offset-4 transition-colors hover:text-brand/80"
             >
               Install feature101
             </Link>{" "}

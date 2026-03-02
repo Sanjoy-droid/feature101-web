@@ -73,7 +73,7 @@ function FileTreeNode({
               !isOpen && "-rotate-90",
             )}
           />
-          <Folder className="h-3.5 w-3.5 text-emerald/70" />
+          <Folder className="h-3.5 w-3.5 text-brand/70" />
           <span className="text-muted-foreground">{node.name}</span>
         </button>
         {isOpen && node.children && (
@@ -98,13 +98,13 @@ function FileTreeNode({
       onClick={() => node.path && onSelectFile(node.path)}
       className={cn(
         "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
-        selectedFile === node.path && "bg-emerald/10 font-medium text-emerald",
+        selectedFile === node.path && "bg-brand/10 font-medium text-brand",
       )}
       style={{ paddingLeft: `${depth * 12 + 28}px` }}
     >
       <File className={cn(
         "h-3.5 w-3.5",
-        selectedFile === node.path ? "text-emerald" : "text-muted-foreground"
+        selectedFile === node.path ? "text-brand" : "text-muted-foreground"
       )} />
       <span className="truncate">{getDisplayName(node.name)}</span>
     </button>

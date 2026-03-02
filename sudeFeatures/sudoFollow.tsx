@@ -29,7 +29,7 @@ const FollowButton = () => {
           ${
             isFollowing
               ? "border border-border bg-secondary text-secondary-foreground hover:bg-muted"
-              : "bg-emerald text-emerald-foreground hover:bg-emerald/90"
+              : "bg-brand text-brand-foreground hover:bg-brand/90"
           }
           disabled:opacity-50 
         `}

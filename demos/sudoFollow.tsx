@@ -1,15 +1,17 @@
 "use client";
+
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const FollowButton = () => {
+export default function FollowButton() {
   const [isLoading, setIsLoading] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
   const [followerCount, setFollowerCount] = useState(564);
 
   const handleClick = async () => {
     setIsLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 401));
+    await new Promise((resolve) => setTimeout(resolve, 400));
     toggleFollow();
     setIsLoading(false);
   };
@@ -24,15 +26,12 @@ const FollowButton = () => {
       <button
         onClick={handleClick}
         disabled={isLoading}
-        className={`
-          flex h-10 min-w-[100px] items-center justify-center rounded-lg px-5 py-2 text-sm font-medium transition-all
-          ${
-            isFollowing
-              ? "border border-border bg-secondary text-secondary-foreground hover:bg-muted"
-              : "bg-brand text-brand-foreground hover:bg-brand/90"
-          }
-          disabled:opacity-50 
-        `}
+        className={cn(
+          "flex h-10 min-w-[100px] items-center justify-center rounded-lg px-5 py-2 text-sm font-medium transition-colors disabled:opacity-50",
+          isFollowing
+            ? "border border-border bg-secondary text-secondary-foreground hover:bg-muted"
+            : "bg-brand text-brand-foreground hover:bg-brand/90"
+        )}
         aria-label={isFollowing ? "Unfollow" : "Follow"}
       >
         {isLoading ? (
@@ -43,11 +42,9 @@ const FollowButton = () => {
           "Follow"
         )}
       </button>
-      <span className="text-sm text-muted-foreground">
+      <span className="text-sm text-muted-foreground" aria-live="polite">
         {followerCount} {followerCount === 1 ? "follower" : "followers"}
       </span>
     </div>
   );
-};
-
-export default FollowButton;
+}

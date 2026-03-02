@@ -21,6 +21,19 @@ export const metadata: Metadata = {
   title: "feature101 - Full-stack features for your app",
   description:
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
+  openGraph: {
+    title: "feature101",
+    description: "Production-ready full-stack features, not just UI components.",
+    url: "https://feature101.com",
+    siteName: "feature101",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "feature101 - Ship features, not boilerplate",
+    description: "Production-ready full-stack primitives.",
+  },
   icons: {
     icon: "/icon.svg",
   },

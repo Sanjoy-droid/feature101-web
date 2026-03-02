@@ -14,6 +14,7 @@ import { Header } from "@/components/header";
 import { CodeBlock } from "@/components/code-block";
 
 export default function Home() {
+  console.log("hi");
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -25,7 +26,9 @@ export default function Home() {
             {/* Badge */}
             <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 text-sm text-brand">
               <Blocks className="h-3.5 w-3.5" />
-              <span className="font-medium">Not UI components — full-stack features</span>
+              <span className="font-medium">
+                Not UI components — full-stack features
+              </span>
             </div>
 
             <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-4 text-center">
@@ -35,20 +38,29 @@ export default function Home() {
                 <span className="text-brand">not boilerplate.</span>
               </h1>
               <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
-                Production-ready primitives with hooks, server actions,
-                Zustand stores, and MongoDB schemas. Copy into your project
-                and customize freely.
+                Production-ready primitives with hooks, server actions, Zustand
+                stores, and MongoDB schemas. Copy into your project and
+                customize freely.
               </p>
             </div>
 
             <div className="animate-fade-in-up-delay-2 flex flex-col items-center gap-4 sm:flex-row">
-              <Button asChild size="lg" className="bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-12 px-8 text-base font-medium">
+              <Button
+                asChild
+                size="lg"
+                className="bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-12 px-8 text-base font-medium"
+              >
                 <Link href="/docs/getting-started">
                   Get Started
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button variant="outline" size="lg" asChild className="h-12 px-8 text-base">
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="h-12 px-8 text-base"
+              >
                 <Link href="/docs/features">Browse Features</Link>
               </Button>
             </div>
@@ -78,7 +90,9 @@ export default function Home() {
                 <Package className="h-5 w-5" />
               </div>
               <div className="mt-5">
-                <h3 className="font-semibold tracking-tight">Complete Features</h3>
+                <h3 className="font-semibold tracking-tight">
+                  Complete Features
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Not just components. Full-stack primitives with hooks, server
                   actions, Zustand stores, and MongoDB schemas.
@@ -102,7 +116,9 @@ export default function Home() {
                 <Zap className="h-5 w-5" />
               </div>
               <div className="mt-5">
-                <h3 className="font-semibold tracking-tight">Optimistic Updates</h3>
+                <h3 className="font-semibold tracking-tight">
+                  Optimistic Updates
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Built-in Zustand stores with optimistic updates. Instant UI
                   feedback, seamless user experience.

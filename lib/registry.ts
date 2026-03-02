@@ -1,4 +1,4 @@
-import { FeatureConfig } from "./types";
+import { FeatureConfig, Category } from "./types";
 
 /**
  * Feature Registry
@@ -20,14 +20,23 @@ export const featureRegistry: FeatureConfig[] = [
   },
 ];
 
+/**
+ * Group features by category — shared utility used by sidebar and features page.
+ */
+export function groupFeaturesByCategory(): Record<string, FeatureConfig[]> {
+  return featureRegistry.reduce(
+    (acc, feature) => {
+      const category = feature.category;
+      if (!acc[category]) {
+        acc[category] = [];
+      }
+      acc[category].push(feature);
+      return acc;
+    },
+    {} as Record<string, FeatureConfig[]>,
+  );
+}
+
 export function getFeatureBySlug(slug: string): FeatureConfig | undefined {
   return featureRegistry.find((f) => f.slug === slug);
-}
-
-export function getFeaturesByCategory(category: string): FeatureConfig[] {
-  return featureRegistry.filter((f) => f.category === category);
-}
-
-export function getAllCategories(): string[] {
-  return [...new Set(featureRegistry.map((f) => f.category))];
 }

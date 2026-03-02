@@ -1,37 +1,209 @@
+"use client";
+
 import Link from "next/link";
-import { GitPullRequestCreateArrow } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { GitPullRequestCreateArrow, Menu } from "lucide-react";
 import { ModeToggle } from "./ModeToggle";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
+import { groupFeaturesByCategory } from "@/lib/registry";
+import { categoryLabels, Category, FeatureConfig } from "@/lib/types";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+const navLinks = [
+  { href: "/docs/getting-started", label: "Docs" },
+  { href: "/docs/features", label: "Features" },
+];
+
+const docsNav = [
+  {
+    title: "Getting Started",
+    items: [
+      { title: "Introduction", href: "/docs/getting-started" },
+      { title: "Installation", href: "/docs/installation" },
+    ],
+  },
+];
 
 export function Header() {
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/docs/features") {
+      return pathname.startsWith("/docs/features");
+    }
+    return pathname.startsWith(href);
+  };
+
+  const featuresByCategory = groupFeaturesByCategory();
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center">
-        <div className="mr-4 flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2 transition-opacity hover:opacity-80">
-            <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
-            <span className="font-semibold tracking-tight">feature101</span>
-          </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
+    <>
+      {/* Skip to content */}
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[100] -translate-y-16 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-transform focus:translate-y-0"
+      >
+        Skip to main content
+      </a>
+
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 items-center">
+          <div className="mr-4 flex">
             <Link
-              href="/docs/getting-started"
-              className="text-muted-foreground transition-colors hover:text-brand"
+              href="/"
+              className="mr-6 flex items-center space-x-2 transition-opacity hover:opacity-80"
             >
-              Docs
+              <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+              <span className="font-semibold tracking-tight">feature101</span>
             </Link>
-            <Link
-              href="/docs/features"
-              className="text-muted-foreground transition-colors hover:text-brand"
-            >
-              Features
-            </Link>
-          </nav>
+            <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "transition-colors",
+                    isActive(link.href)
+                      ? "text-brand"
+                      : "text-muted-foreground hover:text-brand"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <div className="flex flex-1 items-center justify-end space-x-2">
+            <nav className="flex items-center">
+              <ModeToggle />
+            </nav>
+
+            {/* Mobile hamburger */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 text-muted-foreground hover:text-foreground md:hidden"
+                >
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-72 p-0">
+                <SheetHeader className="border-b border-border/50 px-4 py-3">
+                  <SheetTitle>
+                    <SheetClose asChild>
+                      <Link
+                        href="/"
+                        className="flex items-center space-x-2"
+                      >
+                        <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+                        <span className="font-semibold tracking-tight">
+                          feature101
+                        </span>
+                      </Link>
+                    </SheetClose>
+                  </SheetTitle>
+                </SheetHeader>
+                <ScrollArea className="h-[calc(100vh-57px)]">
+                  <div className="px-4 py-4">
+                    {/* Docs Navigation */}
+                    {docsNav.map((section) => (
+                      <div key={section.title} className="pb-4">
+                        <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                          {section.title}
+                        </h4>
+                        <div className="grid grid-flow-row auto-rows-max text-sm">
+                          {section.items.map((item) => (
+                            <SheetClose asChild key={item.href}>
+                              <Link
+                                href={item.href}
+                                className={cn(
+                                  "group relative flex w-full items-center rounded-md px-2 py-2 transition-colors",
+                                  pathname === item.href
+                                    ? "font-medium text-brand"
+                                    : "text-muted-foreground hover:text-brand"
+                                )}
+                              >
+                                {pathname === item.href && (
+                                  <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
+                                )}
+                                <span
+                                  className={cn(
+                                    pathname === item.href && "ml-1"
+                                  )}
+                                >
+                                  {item.title}
+                                </span>
+                              </Link>
+                            </SheetClose>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+
+                    {/* Features Navigation */}
+                    <div className="pb-4">
+                      <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                        Features
+                      </h4>
+                      {Object.entries(featuresByCategory).map(
+                        ([category, features]) => (
+                          <div key={category} className="mt-3">
+                            <h5 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-widest text-muted-foreground/70">
+                              {categoryLabels[category as Category] || category}
+                            </h5>
+                            <div className="grid grid-flow-row auto-rows-max text-sm">
+                              {features.map((feature) => (
+                                <SheetClose asChild key={feature.slug}>
+                                  <Link
+                                    href={`/docs/features/${feature.slug}`}
+                                    className={cn(
+                                      "group relative flex w-full items-center rounded-md px-2 py-2 transition-colors",
+                                      pathname ===
+                                        `/docs/features/${feature.slug}`
+                                        ? "font-medium text-brand"
+                                        : "text-muted-foreground hover:text-brand"
+                                    )}
+                                  >
+                                    {pathname ===
+                                      `/docs/features/${feature.slug}` && (
+                                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
+                                    )}
+                                    <span
+                                      className={cn(
+                                        pathname ===
+                                          `/docs/features/${feature.slug}` &&
+                                          "ml-1"
+                                      )}
+                                    >
+                                      {feature.name}
+                                    </span>
+                                  </Link>
+                                </SheetClose>
+                              ))}
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                </ScrollArea>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center">
-            <ModeToggle />
-          </nav>
-        </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

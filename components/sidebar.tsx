@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { featureRegistry } from "@/lib/registry";
+import { groupFeaturesByCategory } from "@/lib/registry";
 import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -19,19 +19,7 @@ const docsNav = [
 
 export function Sidebar() {
   const pathname = usePathname();
-
-  // Group features by category
-  const featuresByCategory = featureRegistry.reduce(
-    (acc, feature) => {
-      const category = feature.category;
-      if (!acc[category]) {
-        acc[category] = [];
-      }
-      acc[category].push(feature);
-      return acc;
-    },
-    {} as Record<string, typeof featureRegistry>
-  );
+  const featuresByCategory = groupFeaturesByCategory();
 
   return (
     <aside className="fixed top-14 z-30 hidden h-[calc(100vh-3.5rem)] w-full shrink-0 md:sticky md:block">
@@ -92,7 +80,11 @@ export function Sidebar() {
                       {pathname === `/docs/features/${feature.slug}` && (
                         <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
                       )}
-                      <span className={cn(pathname === `/docs/features/${feature.slug}` && "ml-1")}>
+                      <span
+                        className={cn(
+                          pathname === `/docs/features/${feature.slug}` && "ml-1"
+                        )}
+                      >
                         {feature.name}
                       </span>
                     </Link>

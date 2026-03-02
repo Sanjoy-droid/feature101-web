@@ -7,30 +7,45 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   try {
-    // Await params in Next.js 15
     const { path: pathSegments } = await params;
 
-    const filePath = path.join(process.cwd(), "content", ...pathSegments);
+    // Reject path segments containing ".." to prevent traversal
+    if (pathSegments.some((seg) => seg === ".." || seg.includes("\0"))) {
+      return new NextResponse("Forbidden", { status: 403 });
+    }
 
-    // Check if file exists
+    const contentDir = path.resolve(process.cwd(), "content");
+    const filePath = path.resolve(contentDir, ...pathSegments);
+
+    // Ensure resolved path is within content directory
+    if (!filePath.startsWith(contentDir + path.sep)) {
+      return new NextResponse("Forbidden", { status: 403 });
+    }
+
     if (!fs.existsSync(filePath)) {
       return new NextResponse("Not Found", { status: 404 });
     }
 
-    // Read the file
     const fileBuffer = fs.readFileSync(filePath);
     const ext = path.extname(filePath).toLowerCase();
 
-    // Set correct content type
-    let contentType = "application/octet-stream";
-    if (ext === ".gif") contentType = "image/gif";
-    else if (ext === ".png") contentType = "image/png";
-    else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
+    const mimeTypes: Record<string, string> = {
+      ".gif": "image/gif",
+      ".png": "image/png",
+      ".jpg": "image/jpeg",
+      ".jpeg": "image/jpeg",
+      ".webp": "image/webp",
+      ".svg": "image/svg+xml",
+      ".mp4": "video/mp4",
+      ".webm": "video/webm",
+    };
+
+    const contentType = mimeTypes[ext] || "application/octet-stream";
 
     return new NextResponse(fileBuffer, {
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, max-age=31536000, immutable",
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
       },
     });
   } catch (error) {

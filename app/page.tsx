@@ -1,10 +1,13 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Terminal,
   Package,
   Zap,
   Code2,
+  GitPullRequestCreateArrow,
   Blocks,
+  Copy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/header";
@@ -12,6 +15,7 @@ import { Footer } from "@/components/footer";
 import { CodeBlock } from "@/components/code-block";
 
 export default function Home() {
+  console.log("hi");
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -89,7 +93,7 @@ export default function Home() {
                 <Package className="h-5 w-5" />
               </div>
               <div className="mt-5">
-                <h3 className="font-semibold tracking-tight group-hover:text-brand transition-colors">
+                <h3 className="font-semibold tracking-tight">
                   Complete Features
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -123,7 +127,7 @@ export default function Home() {
                 <Zap className="h-5 w-5" />
               </div>
               <div className="mt-5">
-                <h3 className="font-semibold tracking-tight group-hover:text-brand transition-colors">
+                <h3 className="font-semibold tracking-tight">
                   Optimistic Updates
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

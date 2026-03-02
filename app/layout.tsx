@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
   openGraph: {
     title: "feature101",
-    description: "Production-ready full-stack features, not just UI components.",
+    description:
+      "Production-ready full-stack features, not just UI components.",
     url: "https://feature101.com",
     siteName: "feature101",
     locale: "en_US",

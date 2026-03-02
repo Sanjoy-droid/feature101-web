@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Heart } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface SudoLikeProps {
   initialLikeCount?: number;
@@ -14,7 +15,7 @@ export default function SudoLike({
   initialLikeCount = 42,
   initialIsLiked = false,
   showCount = true,
-  className = "",
+  className,
 }: SudoLikeProps) {
   const [isLiked, setIsLiked] = useState(initialIsLiked);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
@@ -23,12 +24,10 @@ export default function SudoLike({
   const toggleLike = async () => {
     setIsLoading(true);
 
-    // Optimistic update
     const newIsLiked = !isLiked;
     setIsLiked(newIsLiked);
     setLikeCount((prev) => (newIsLiked ? prev + 1 : prev - 1));
 
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 300));
 
     setIsLoading(false);
@@ -38,21 +37,26 @@ export default function SudoLike({
     <button
       onClick={toggleLike}
       disabled={isLoading}
-      className={`flex items-center gap-2 transition-all ${className}`}
+      className={cn(
+        "flex items-center gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-muted",
+        className
+      )}
       aria-label={isLiked ? "Unlike" : "Like"}
     >
       <Heart
-        className={`h-5 w-5 transition-all ${
+        className={cn(
+          "h-5 w-5 transition-transform",
           isLiked
-            ? "fill-red-500 text-red-500"
-            : "text-gray-400 hover:text-red-500"
-        }`}
+            ? "scale-110 fill-red-500 text-red-500"
+            : "text-muted-foreground hover:text-red-500"
+        )}
       />
       {showCount && (
         <span
-          className={`text-sm font-medium ${
-            isLiked ? "text-red-500" : "text-gray-600"
-          }`}
+          className={cn(
+            "text-sm font-medium",
+            isLiked ? "text-red-500" : "text-muted-foreground"
+          )}
         >
           {likeCount}
         </span>

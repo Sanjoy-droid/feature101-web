@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/code-block";
 export default function InstallationPage() {
   return (
     <DocsLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div>
           <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
             Installation
@@ -15,10 +15,10 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Prerequisites
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed text-muted-foreground">
             Before using feature101, make sure you have:
           </p>
           <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
@@ -29,15 +29,15 @@ export default function InstallationPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Add a Feature
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed">
             Use the CLI to add features to your project. Dependencies will be
             installed automatically:
           </p>
           <CodeBlock code="npx feature101@latest add like" language="bash" />
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed">
             This will create the following structure in your project:
           </p>
           <CodeBlock
@@ -57,16 +57,16 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
           />
         </div>
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed">
             The CLI will also create a database connection helper at{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
               lib/db.ts
             </code>{" "}
             if it doesn&apos;t exist. Make sure to set your{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
               MONGODB_URI
             </code>{" "}
             environment variable:
@@ -78,10 +78,10 @@ types/global.d.ts        # Mongoose connection caching for dev mode`}
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Usage
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed">
             Import and use the feature in your components:
           </p>
           <CodeBlock
@@ -106,10 +106,10 @@ export default function PostPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Manual Installation
           </h2>
-          <p className="text-muted-foreground">
+          <p className="leading-relaxed">
             Prefer to copy-paste? Each feature page includes all the code files.
             Just copy them into your project and you&apos;re ready to go.
           </p>

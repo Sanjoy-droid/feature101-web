@@ -53,7 +53,7 @@ export function getFeature(slug: string): Feature | null {
 
   const demoGifPath = path.join(featureDir, "demo.gif");
   const demoGif = fs.existsSync(demoGifPath)
-    ? `/api/content/features/${slug}/demo.gif` // ← Changed this line
+    ? `/api/content/features/${slug}/demo.gif`
     : undefined;
 
   return {

@@ -1,25 +1,42 @@
 import type { Metadata } from "next";
-import { Ubuntu, Geist_Mono } from "next/font/google";
+import { Ubuntu, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
-const ubuntuSans = Ubuntu({
-  variable: "--font-ubuntu--sans",
+const ubuntu = Ubuntu({
+  variable: "--font-ubuntu",
   subsets: ["latin"],
   weight: ["300", "400", "500", "700"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "feature101 - Full-stack features for your app",
   description:
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
+  openGraph: {
+    title: "feature101",
+    description: "Production-ready full-stack features, not just UI components.",
+    url: "https://feature101.com",
+    siteName: "feature101",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "feature101 - Ship features, not boilerplate",
+    description: "Production-ready full-stack primitives.",
+  },
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${ubuntuSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans antialiased`}
+        className={`${ubuntu.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"

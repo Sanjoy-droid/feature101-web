@@ -8,7 +8,7 @@ export interface Feature {
   slug: string;
   name: string;
   description: string;
-  category: string;
+  category: Category;
   files: FeatureFile[];
   readme: string;
   demoGif?: string;
@@ -18,7 +18,7 @@ export interface FeatureConfig {
   slug: string;
   name: string;
   description: string;
-  category: string;
+  category: Category;
 }
 
 export type Category = 

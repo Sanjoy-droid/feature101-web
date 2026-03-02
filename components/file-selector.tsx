@@ -17,7 +17,6 @@ interface FileNode {
   isDirectory: boolean;
 }
 
-// Strip .txt from display name
 function getDisplayName(name: string): string {
   return name.replace(/\.txt$/, "");
 }
@@ -65,17 +64,17 @@ function FileTreeNode({
       <div>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted"
+          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted"
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
           <ChevronDown
             className={cn(
-              "h-4 w-4 transition-transform",
+              "h-3.5 w-3.5 text-muted-foreground transition-transform",
               !isOpen && "-rotate-90",
             )}
           />
-          <Folder className="h-4 w-4 text-muted-foreground" />
-          <span>{node.name}</span>
+          <Folder className="h-3.5 w-3.5 text-brand/70" />
+          <span className="text-muted-foreground">{node.name}</span>
         </button>
         {isOpen && node.children && (
           <div>
@@ -98,12 +97,15 @@ function FileTreeNode({
     <button
       onClick={() => node.path && onSelectFile(node.path)}
       className={cn(
-        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted",
-        selectedFile === node.path && "bg-muted font-medium",
+        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
+        selectedFile === node.path && "bg-brand/10 font-medium text-brand",
       )}
       style={{ paddingLeft: `${depth * 12 + 28}px` }}
     >
-      <File className="h-4 w-4 text-muted-foreground" />
+      <File className={cn(
+        "h-3.5 w-3.5",
+        selectedFile === node.path ? "text-brand" : "text-muted-foreground"
+      )} />
       <span className="truncate">{getDisplayName(node.name)}</span>
     </button>
   );
@@ -116,9 +118,9 @@ export function FileSelector({
 }: FileSelectorProps) {
   const tree = buildFileTree(files);
   return (
-    <div className="rounded-lg border bg-card">
-      <div className="border-b px-4 py-3">
-        <h4 className="font-medium">Files</h4>
+    <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="border-b border-border/50 bg-muted/30 px-4 py-3">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Files</h4>
       </div>
       <div className="p-2">
         {tree.map((node) => (

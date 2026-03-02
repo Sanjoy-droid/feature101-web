@@ -1,11 +1,11 @@
 import dynamic from "next/dynamic";
 
 // Lazy load demo components
-const SudoLike = dynamic(() => import("@/sudeFeatures/sudoLike"), {
+const SudoLike = dynamic(() => import("@/demos/sudoLike"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
 
-const SudoFollow = dynamic(() => import("@/sudeFeatures/sudoFollow"), {
+const SudoFollow = dynamic(() => import("@/demos/sudoFollow"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
 

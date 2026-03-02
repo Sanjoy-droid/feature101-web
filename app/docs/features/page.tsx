@@ -21,7 +21,7 @@ export default function FeaturesPage() {
 
   return (
     <DocsLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div>
           <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
             Features
@@ -32,7 +32,7 @@ export default function FeaturesPage() {
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-10">
           {Object.entries(featuresByCategory).map(([category, features]) => (
             <div key={category} className="space-y-4">
               <h2 className="scroll-m-20 text-xl font-semibold tracking-tight">
@@ -43,19 +43,21 @@ export default function FeaturesPage() {
                   <Link
                     key={feature.slug}
                     href={`/docs/features/${feature.slug}`}
-                    className="group relative rounded-lg border p-6 hover:border-foreground/50"
+                    className="card-hover group relative rounded-xl border bg-card p-6 transition-colors hover:border-brand/30"
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="font-semibold">{feature.name}</h3>
-                        <p className="mt-1 text-sm text-muted-foreground">
+                        <h3 className="font-semibold tracking-tight group-hover:text-brand transition-colors">
+                          {feature.name}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                           {feature.description}
                         </p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-1 group-hover:text-brand" />
                     </div>
                     <div className="mt-4">
-                      <Badge variant="secondary" className="text-xs">
+                      <Badge variant="outline" className="border-border/50 text-xs text-muted-foreground">
                         {categoryLabels[category as Category] || category}
                       </Badge>
                     </div>
@@ -67,7 +69,7 @@ export default function FeaturesPage() {
         </div>
 
         {featureRegistry.length === 0 && (
-          <div className="rounded-lg border border-dashed p-8 text-center">
+          <div className="rounded-xl border border-dashed p-8 text-center">
             <p className="text-muted-foreground">
               No features available yet. Check back soon!
             </p>

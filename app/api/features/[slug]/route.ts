@@ -4,9 +4,9 @@ import { getFeatureBySlug } from "@/lib/registry";
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
-  const { slug } = params;
+  const { slug } = await params;
 
   const config = getFeatureBySlug(slug);
   if (!config) {

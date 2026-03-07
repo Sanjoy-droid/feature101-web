@@ -1,8 +1,9 @@
-import { FeatureConfig, Category } from "./types";
+import { FeatureConfig } from "./types";
 
 /**
  * Feature Registry
- * Add new features here. Each entry maps to a folder in /content/features/[slug]/
+ * Single source of truth for all feature metadata.
+ * Each entry maps to a folder in /content/features/[slug]/
  */
 export const featureRegistry: FeatureConfig[] = [
   {
@@ -11,17 +12,29 @@ export const featureRegistry: FeatureConfig[] = [
     description:
       "Add like/unlike feature to any content with optimistic updates and real-time counts.",
     category: "engagement",
+    dependencies: ["mongoose", "zustand", "lucide-react"],
+    postInstall: [
+      "Add MONGODB_URI to your .env.local file",
+      "Import: import { LikeButton } from '@/features/like'",
+      'Usage: <LikeButton userId="user_123" targetId="post_123" targetType="post" />',
+    ],
   },
   {
     slug: "follow",
     name: "Follow",
     description: "Add follow/unfollow functionality to user profiles.",
     category: "engagement",
+    dependencies: ["mongoose", "zustand", "lucide-react"],
+    postInstall: [
+      "Add MONGODB_URI to your .env.local file",
+      "Import: import { FollowButton } from '@/features/follow'",
+      'Usage: <FollowButton followerId="user_123" followingId="user_456" />',
+    ],
   },
 ];
 
 /**
- * Group features by category — shared utility used by sidebar and features page.
+ * Group features by category — used by sidebar and features page.
  */
 export function groupFeaturesByCategory(): Record<string, FeatureConfig[]> {
   return featureRegistry.reduce(

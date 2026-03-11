@@ -37,15 +37,14 @@ export const featureRegistry: FeatureConfig[] = [
     description: "Add counter functionality to your app.",
     category: "engagement",
     dependencies: [
-      "prisma",
       "@prisma/client",
       "@prisma/adapter-pg",
       "zustand",
       "lucide-react",
     ],
+    devDependencies: ["prisma"],
     postInstall: [
       "Add DATABASE_URL to your .env file",
-      "Run: npx prisma migrate dev --name add_counter",
       "Import: import { CounterButton } from '@/features/counter'",
       'Usage: <CounterButton counterId="product" />',
     ],

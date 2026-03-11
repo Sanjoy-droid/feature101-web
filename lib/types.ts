@@ -23,6 +23,7 @@ export interface FeatureConfig {
   description: string;
   category: Category | string;
   dependencies?: string[];
+  devDependencies?: string[];
   postInstall?: string[];
 }
 

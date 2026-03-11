@@ -35,6 +35,7 @@ export async function GET(
     name: config.name,
     description: config.description,
     dependencies: config.dependencies ?? [],
+    devDependencies: config.devDependencies ?? [],
     postInstall: config.postInstall ?? [],
     files,
   });

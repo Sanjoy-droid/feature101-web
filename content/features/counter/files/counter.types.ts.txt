@@ -1,0 +1,4 @@
+export interface CounterButtonProps {
+  counterId: string;
+  initialCount?: number;
+}

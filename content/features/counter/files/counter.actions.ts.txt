@@ -1,0 +1,26 @@
+"use server";
+
+import { prisma } from "@/lib/prisma";
+
+export async function increment(counterId: string): Promise<number> {
+  const doc = await prisma.counter.upsert({
+    where: { counterId },
+    update: { count: { increment: 1 } },
+    create: { counterId, count: 1 },
+  });
+  return doc.count;
+}
+
+export async function decrement(counterId: string): Promise<number> {
+  const doc = await prisma.counter.upsert({
+    where: { counterId },
+    update: { count: { decrement: 1 } },
+    create: { counterId, count: 0 },
+  });
+  return doc.count;
+}
+
+export async function getCount(counterId: string): Promise<number> {
+  const doc = await prisma.counter.findUnique({ where: { counterId } });
+  return doc?.count ?? 0;
+}

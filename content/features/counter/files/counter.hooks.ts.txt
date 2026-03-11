@@ -1,0 +1,36 @@
+import { useEffect } from "react";
+import { useCounterStore } from "./counter.store";
+import { increment, decrement, getCount } from "./counter.actions";
+
+export function useCounter(counterId: string, initialCount = 0) {
+  const { counts, setCount } = useCounterStore();
+  const count = counts[counterId] ?? initialCount;
+
+  useEffect(() => {
+    getCount(counterId).then((val) => setCount(counterId, val));
+  }, [counterId]);
+
+  async function handleIncrement() {
+    const prev = count;
+    setCount(counterId, count + 1);
+    try {
+      const real = await increment(counterId);
+      setCount(counterId, real);
+    } catch {
+      setCount(counterId, prev);
+    }
+  }
+
+  async function handleDecrement() {
+    const prev = count;
+    setCount(counterId, count - 1);
+    try {
+      const real = await decrement(counterId);
+      setCount(counterId, real);
+    } catch {
+      setCount(counterId, prev);
+    }
+  }
+
+  return { count, handleIncrement, handleDecrement };
+}

@@ -1,0 +1,12 @@
+import { create } from "zustand";
+
+interface Store {
+  counts: Record<string, number>;
+  setCount: (id: string, value: number) => void;
+}
+
+export const useCounterStore = create<Store>((set) => ({
+  counts: {},
+  setCount: (id, value) =>
+    set((s) => ({ counts: { ...s.counts, [id]: value } })),
+}));

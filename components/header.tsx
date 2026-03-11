@@ -74,7 +74,7 @@ export function Header() {
                     "transition-colors",
                     isActive(link.href)
                       ? "text-brand"
-                      : "text-muted-foreground hover:text-brand"
+                      : "text-muted-foreground hover:text-brand",
                   )}
                 >
                   {link.label}
@@ -103,10 +103,7 @@ export function Header() {
                 <SheetHeader className="border-b border-border/50 px-4 py-3">
                   <SheetTitle>
                     <SheetClose asChild>
-                      <Link
-                        href="/"
-                        className="flex items-center space-x-2"
-                      >
+                      <Link href="/" className="flex items-center space-x-2">
                         <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
                         <span className="font-semibold tracking-tight">
                           feature101
@@ -132,7 +129,7 @@ export function Header() {
                                   "group relative flex w-full items-center rounded-md px-2 py-2 transition-colors",
                                   pathname === item.href
                                     ? "font-medium text-brand"
-                                    : "text-muted-foreground hover:text-brand"
+                                    : "text-muted-foreground hover:text-brand",
                                 )}
                               >
                                 {pathname === item.href && (
@@ -140,7 +137,7 @@ export function Header() {
                                 )}
                                 <span
                                   className={cn(
-                                    pathname === item.href && "ml-1"
+                                    pathname === item.href && "ml-1",
                                   )}
                                 >
                                   {item.title}
@@ -173,7 +170,7 @@ export function Header() {
                                       pathname ===
                                         `/docs/features/${feature.slug}`
                                         ? "font-medium text-brand"
-                                        : "text-muted-foreground hover:text-brand"
+                                        : "text-muted-foreground hover:text-brand",
                                     )}
                                   >
                                     {pathname ===
@@ -184,7 +181,7 @@ export function Header() {
                                       className={cn(
                                         pathname ===
                                           `/docs/features/${feature.slug}` &&
-                                          "ml-1"
+                                          "ml-1",
                                       )}
                                     >
                                       {feature.name}
@@ -194,7 +191,7 @@ export function Header() {
                               ))}
                             </div>
                           </div>
-                        )
+                        ),
                       )}
                     </div>
                   </div>

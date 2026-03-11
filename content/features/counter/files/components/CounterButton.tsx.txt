@@ -1,0 +1,21 @@
+"use client";
+import { useCounter } from "../counter.hooks";
+import type { CounterButtonProps } from "../counter.types";
+
+export default function CounterButton({
+  counterId,
+  initialCount = 0,
+}: CounterButtonProps) {
+  const { count, handleIncrement, handleDecrement } = useCounter(
+    counterId,
+    initialCount,
+  );
+
+  return (
+    <div>
+      <button onClick={handleDecrement}>−</button>
+      <strong>{count}</strong>
+      <button onClick={handleIncrement}>+</button>
+    </div>
+  );
+}

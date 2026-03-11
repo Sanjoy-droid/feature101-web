@@ -9,10 +9,16 @@ const SudoFollow = dynamic(() => import("@/demos/sudoFollow"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
 
+const SudoCounter = dynamic(() => import("@/demos/sudoCounter"), {
+  loading: () => <div className="text-muted-foreground">Loading demo...</div>,
+});
+
 // Component registry
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
   follow: SudoFollow,
+
+  counter: SudoCounter,
   // Add more feature slugs here
 };
 

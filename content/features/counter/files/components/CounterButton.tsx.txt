@@ -12,7 +12,7 @@ export default function CounterButton({
   );
 
   return (
-    <div>
+    <div className="space-x-4">
       <button onClick={handleDecrement}>−</button>
       <strong>{count}</strong>
       <button onClick={handleIncrement}>+</button>

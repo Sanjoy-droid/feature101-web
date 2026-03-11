@@ -39,12 +39,14 @@ export const featureRegistry: FeatureConfig[] = [
     dependencies: [
       "@prisma/client",
       "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
       "zustand",
       "lucide-react",
     ],
-    devDependencies: ["prisma"],
+    devDependencies: ["prisma", "@types/pg"],
     postInstall: [
-      "Add DATABASE_URL to your .env file",
+      "Ensure DATABASE_URL is set in your .env file",
       "Import: import { CounterButton } from '@/features/counter'",
       'Usage: <CounterButton counterId="product" />',
     ],

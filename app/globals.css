@@ -184,6 +184,90 @@
   );
 }
 
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 1: Hero radial spotlight glow
+   Sits above dot-grid, creates a soft focal
+   point behind the headline text.
+════════════════════════════════════════════ */
+.hero-glow {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      oklch(0.6 0.12 265 / 10%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 50% 0%,
+      oklch(0.65 0.18 280 / 6%) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+}
+.dark .hero-glow {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      oklch(0.6 0.15 265 / 16%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 50% 0%,
+      oklch(0.65 0.2 280 / 10%) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 2: Hero bottom vignette
+   Smooth fade into the next section.
+════════════════════════════════════════════ */
+.hero-vignette {
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    oklch(0.98 0.005 80 / 80%) 100%
+  );
+  pointer-events: none;
+}
+.dark .hero-vignette {
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    oklch(0.14 0.02 280 / 80%) 100%
+  );
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 3: Gradient hero headline text
+   Replaces flat text-brand on "not boilerplate."
+════════════════════════════════════════════ */
+.hero-gradient-text {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.18 265) 0%,
+    oklch(0.6 0.2 280) 40%,
+    oklch(0.58 0.22 300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.dark .hero-gradient-text {
+  background: linear-gradient(
+    135deg,
+    oklch(0.7 0.18 265) 0%,
+    oklch(0.72 0.2 280) 40%,
+    oklch(0.68 0.22 300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
 /* ─── Glow button effect ─── */
 .glow-button {
   position: relative;
@@ -374,13 +458,47 @@
   background: oklch(0.16 0.02 280);
   border-color: oklch(0.25 0.03 280 / 30%);
 }
+
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 4: feature101 panel glow beam
+   A soft radial in the top-right corner gives
+   the panel a premium, lit-from-within feel.
+════════════════════════════════════════════ */
 .panel-feature101 {
+  position: relative;
+  overflow: hidden;
   border-color: oklch(0.55 0.1 270 / 30%);
   box-shadow: 0 0 30px -8px oklch(0.55 0.1 270 / 10%);
+}
+.panel-feature101::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 65%;
+  height: 65%;
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 8%) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.panel-feature101 > * {
+  position: relative;
+  z-index: 1;
 }
 .dark .panel-feature101 {
   border-color: oklch(0.6 0.15 265 / 25%);
   box-shadow: 0 0 30px -8px oklch(0.6 0.15 265 / 12%);
+}
+.dark .panel-feature101::before {
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 14%) 0%,
+    transparent 70%
+  );
 }
 
 /* ─── Category grid cards ─── */
@@ -399,6 +517,40 @@
   border-color: oklch(0.6 0.15 265 / 30%);
 }
 
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 5: Coming-soon card disabled state
+   Replaces plain opacity-60 with a frosted,
+   scanline texture that reads as "locked".
+════════════════════════════════════════════ */
+.category-card-disabled {
+  position: relative;
+  opacity: 0.55;
+  cursor: default;
+}
+.category-card-disabled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    oklch(0 0 0 / 2%) 3px,
+    oklch(0 0 0 / 2%) 4px
+  );
+  pointer-events: none;
+}
+.dark .category-card-disabled::after {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    oklch(1 0 0 / 1.5%) 3px,
+    oklch(1 0 0 / 1.5%) 4px
+  );
+}
+
 /* ─── Step numbers ─── */
 .step-number {
   display: flex;
@@ -412,10 +564,35 @@
   flex-shrink: 0;
 }
 
+/* ════════════════════════════════════════════
+   ✨ ENHANCEMENT 6: Step connector line draw animation
+   The vertical line between steps draws downward
+   when the step scrolls into view.
+════════════════════════════════════════════ */
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.step-connector {
+  transform-origin: top;
+  animation: draw-line 0.5s ease-out 0.35s forwards;
+  transform: scaleY(0);
+}
+
 /* ─── Coming soon pulse ─── */
 @keyframes subtle-pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 .coming-soon-badge {
   animation: subtle-pulse 3s ease-in-out infinite;
@@ -471,4 +648,37 @@
     oklch(0.18 0.02 280 / 90%) 70%,
     oklch(0.18 0.02 280) 100%
   );
+}
+
+/* ════════════════════════════════════════════
+   ✨ HEADER ENHANCEMENTS
+════════════════════════════════════════════ */
+
+/* ─── Header: fully transparent, no background of its own ─── */
+.header-root {
+  background: transparent !important;
+  border-bottom-color: oklch(0.55 0.1 270 / 15%);
+}
+.dark .header-root {
+  background: transparent !important;
+  border-bottom-color: oklch(0.6 0.15 265 / 12%);
+  box-shadow: 0 1px 0 0 oklch(0.6 0.15 265 / 8%);
+}
+
+/* ─── Logo icon wrap: subtle glow on hover ─── */
+.logo-icon-wrap {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+a:hover .logo-icon-wrap {
+  background-color: oklch(0.55 0.1 270 / 18%);
+  border-color: oklch(0.55 0.1 270 / 50%);
+  box-shadow: 0 0 10px -2px oklch(0.55 0.1 270 / 20%);
+}
+.dark a:hover .logo-icon-wrap {
+  background-color: oklch(0.6 0.15 265 / 20%);
+  border-color: oklch(0.6 0.15 265 / 45%);
+  box-shadow: 0 0 12px -2px oklch(0.6 0.15 265 / 25%);
 }

@@ -55,25 +55,30 @@ export function Header() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex">
+            {/* ✨ ENHANCEMENT: logo gets a glowing icon wrapper */}
             <Link
               href="/"
-              className="mr-6 flex items-center space-x-2 transition-opacity hover:opacity-80"
+              className="mr-6 flex items-center gap-2 transition-opacity hover:opacity-80"
             >
-              <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+              <span className="logo-icon-wrap flex h-7 w-7 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
+                <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
+              </span>
               <span className="font-semibold tracking-tight">feature101</span>
             </Link>
+
+            {/* ✨ ENHANCEMENT: active nav link gets an underline dot indicator */}
             <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "transition-colors",
+                    "relative transition-colors",
                     isActive(link.href)
-                      ? "text-brand"
+                      ? "text-brand after:absolute after:-bottom-[18px] after:left-1/2 after:h-px after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-['']"
                       : "text-muted-foreground hover:text-brand",
                   )}
                 >
@@ -82,17 +87,18 @@ export function Header() {
               ))}
             </nav>
           </div>
-          <div className="flex flex-1 items-center justify-end space-x-1">
-            <nav className="flex items-center gap-1">
-              {/* <a */}
-              {/*   href="https://github.com/feature101" */}
-              {/*   target="_blank" */}
-              {/*   rel="noopener noreferrer" */}
-              {/*   className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" */}
-              {/* > */}
-              {/*   <Github className="h-[1.1rem] w-[1.1rem]" /> */}
-              {/*   <span className="sr-only">GitHub</span> */}
-              {/* </a> */}
+
+          <div className="flex flex-1 items-center justify-end space-x-2">
+            <nav className="flex items-center gap-2">
+              {/* ✨ ENHANCEMENT: subtle Get Started CTA in header */}
+              <Button
+                asChild
+                size="sm"
+                className="hidden md:inline-flex h-8 px-3 text-xs font-medium bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 shadow-none"
+              >
+                <Link href="/docs/getting-started">Get Started</Link>
+              </Button>
+
               <ModeToggle />
             </nav>
 
@@ -112,8 +118,10 @@ export function Header() {
                 <SheetHeader className="border-b border-border/50 px-4 py-3">
                   <SheetTitle>
                     <SheetClose asChild>
-                      <Link href="/" className="flex items-center space-x-2">
-                        <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+                      <Link href="/" className="flex items-center gap-2">
+                        <span className="logo-icon-wrap flex h-7 w-7 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
+                          <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
+                        </span>
                         <span className="font-semibold tracking-tight">
                           feature101
                         </span>

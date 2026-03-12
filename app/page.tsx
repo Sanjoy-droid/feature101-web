@@ -177,13 +177,18 @@ export default function Home() {
         {/* ════════════════════════════════════════════
             HERO
         ════════════════════════════════════════════ */}
-        <section className="relative overflow-hidden border-b border-border/50">
+        <section className="relative -mt-14 overflow-hidden border-b border-border/50">
+          {/* Layered backgrounds extend up behind the transparent header */}
           <div className="dot-grid absolute inset-0" />
-          <div className="relative container flex flex-col items-center justify-center gap-6 pb-16 pt-20 md:pb-24 md:pt-32">
+          <div className="hero-glow absolute inset-0" />
+          {/* Subtle vignette at bottom to blend into next section */}
+          <div className="hero-vignette absolute inset-0" />
+
+          <div className="relative container flex flex-col items-center justify-center gap-6 pb-16 pt-[calc(5rem+3.5rem)] md:pb-24 md:pt-[calc(8rem+3.5rem)]">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-4 py-1.5 text-sm text-brand ">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-4 py-1.5 text-sm text-brand">
               <Blocks className="h-3.5 w-3.5" />
-              <span className="font-medium ">
+              <span className="font-medium">
                 Not UI components — full-stack features
               </span>
             </div>
@@ -191,7 +196,8 @@ export default function Home() {
             <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-4 text-center">
               <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl lg:leading-[1.05]">
                 <span className="block">Ship features,</span>
-                <span className="text-brand">not boilerplate.</span>
+                {/* ✨ ENHANCEMENT: gradient text instead of flat text-brand */}
+                <span className="hero-gradient-text">not boilerplate.</span>
               </h1>
               <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
                 Production-ready primitives with hooks, server actions, Zustand
@@ -246,15 +252,12 @@ export default function Home() {
             </div>
           </AnimateIn>
 
-          {/* Layer cards */}
-          <AnimateIn delay={100}>
-            <div className="mx-auto max-w-5xl">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {anatomyLayers.map((layer) => (
-                  <div
-                    key={layer.label}
-                    className="anatomy-card group rounded-xl border bg-card p-5"
-                  >
+          {/* ✨ ENHANCEMENT: Each card staggered individually */}
+          <div className="mx-auto max-w-5xl">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {anatomyLayers.map((layer, i) => (
+                <AnimateIn key={layer.label} delay={100 + i * 70}>
+                  <div className="anatomy-card group rounded-xl border bg-card p-5 h-full">
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-lg ${layer.bg}`}
                     >
@@ -270,16 +273,16 @@ export default function Home() {
                       {layer.code}
                     </pre>
                   </div>
-                ))}
-              </div>
-
-              {/* Connector line */}
-              <div className="connector-line mx-auto mt-6 hidden h-px max-w-3xl lg:block" />
-              <p className="mt-4 text-center text-xs text-muted-foreground/60">
-                Component → Hook → Store → Server Action → Database Model
-              </p>
+                </AnimateIn>
+              ))}
             </div>
-          </AnimateIn>
+
+            {/* Connector line */}
+            <div className="connector-line mx-auto mt-6 hidden h-px max-w-3xl lg:block" />
+            <p className="mt-4 text-center text-xs text-muted-foreground/60">
+              Component → Hook → Store → Server Action → Database Model
+            </p>
+          </div>
         </section>
 
         {/* ════════════════════════════════════════════
@@ -341,7 +344,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* feature101 way */}
+                {/* feature101 way — ✨ ENHANCEMENT: panel-feature101 now has beam via CSS */}
                 <div className="panel-feature101 rounded-xl border bg-card p-6">
                   <div className="mb-4 flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10">
@@ -477,7 +480,8 @@ export default function Home() {
                   key={cat.slug}
                   delay={80 + categories.indexOf(cat) * 50}
                 >
-                  <div className="category-card group rounded-xl border bg-card p-6 opacity-60">
+                  {/* ✨ ENHANCEMENT: category-card-disabled replaces opacity-60 */}
+                  <div className="category-card category-card-disabled group rounded-xl border bg-card p-6">
                     {cardContent}
                   </div>
                 </AnimateIn>
@@ -511,7 +515,8 @@ export default function Home() {
                       <span className="step-number bg-brand text-brand-foreground">
                         1
                       </span>
-                      <div className="mt-2 flex-1 w-px bg-border/50" />
+                      {/* ✨ ENHANCEMENT: animated connector line */}
+                      <div className="mt-2 flex-1 w-px step-connector bg-border/50" />
                     </div>
                     <div className="flex-1 pb-8">
                       <h3 className="font-semibold tracking-tight">
@@ -548,7 +553,8 @@ export default function Home() {
                       <span className="step-number bg-brand text-brand-foreground">
                         2
                       </span>
-                      <div className="mt-2 flex-1 w-px bg-border/50" />
+                      {/* ✨ ENHANCEMENT: animated connector line */}
+                      <div className="mt-2 flex-1 w-px step-connector bg-border/50" />
                     </div>
                     <div className="flex-1 pb-8">
                       <h3 className="font-semibold tracking-tight">
@@ -607,66 +613,6 @@ export default function Post() {
             </div>
           </div>
         </section>
-
-        {/* ════════════════════════════════════════════
-            OPEN SOURCE CTA
-        ════════════════════════════════════════════ */}
-        {/* <section className="cta-gradient border-t border-border/50"> */}
-        {/*   <div className="container py-16 md:py-24"> */}
-        {/*     <div className="mx-auto max-w-2xl text-center"> */}
-        {/*       <h2 className="text-2xl font-bold tracking-tight md:text-3xl"> */}
-        {/*         Open source. Community driven. */}
-        {/*       </h2> */}
-        {/*       <p className="mx-auto mt-3 max-w-lg text-muted-foreground"> */}
-        {/*         feature101 is free and open source. Star us on GitHub, */}
-        {/*         contribute a feature, or just use it to ship faster. */}
-        {/*       </p> */}
-        {/**/}
-        {/*       <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"> */}
-        {/*         <Button */}
-        {/*           asChild */}
-        {/*           size="lg" */}
-        {/*           className="bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-12 px-8 text-base font-medium" */}
-        {/*         > */}
-        {/*           <a */}
-        {/*             href="https://github.com/feature101" */}
-        {/*             target="_blank" */}
-        {/*             rel="noopener noreferrer" */}
-        {/*           > */}
-        {/*             <Github className="mr-2 h-4 w-4" /> */}
-        {/*             Star on GitHub */}
-        {/*           </a> */}
-        {/*         </Button> */}
-        {/*         <Button */}
-        {/*           variant="outline" */}
-        {/*           size="lg" */}
-        {/*           asChild */}
-        {/*           className="h-12 px-8 text-base" */}
-        {/*         > */}
-        {/*           <Link href="/docs/getting-started">Read the Docs</Link> */}
-        {/*         </Button> */}
-        {/*       </div> */}
-        {/**/}
-        {/*       <div className="mt-10 flex flex-wrap items-center justify-center gap-3"> */}
-        {/*         {[ */}
-        {/*           "Next.js", */}
-        {/*           "TypeScript", */}
-        {/*           "Prisma", */}
-        {/*           "Zustand", */}
-        {/*           "Server Actions", */}
-        {/*           "Tailwind CSS", */}
-        {/*         ].map((tech) => ( */}
-        {/*           <span */}
-        {/*             key={tech} */}
-        {/*             className="rounded-full border border-border/50 bg-card px-3 py-1 text-xs text-muted-foreground" */}
-        {/*           > */}
-        {/*             {tech} */}
-        {/*           </span> */}
-        {/*         ))} */}
-        {/*       </div> */}
-        {/*     </div> */}
-        {/*   </div> */}
-        {/* </section> */}
       </main>
 
       <Footer />

@@ -181,9 +181,9 @@ export default function Home() {
           <div className="dot-grid absolute inset-0" />
           <div className="relative container flex flex-col items-center justify-center gap-6 pb-16 pt-20 md:pb-24 md:pt-32">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-4 py-1.5 text-sm text-brand">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-4 py-1.5 text-sm text-brand ">
               <Blocks className="h-3.5 w-3.5" />
-              <span className="font-medium">
+              <span className="font-medium ">
                 Not UI components — full-stack features
               </span>
             </div>

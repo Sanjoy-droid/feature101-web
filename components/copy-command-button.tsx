@@ -51,7 +51,7 @@ export function CopyCommandButton({
       <button
         onClick={copyCommand}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs transition-all",
+          "inline-flex h-9 items-center gap-2 rounded-md px-3 py-1 font-mono text-xs transition-all",
           "border border-border/60 bg-background/80 text-muted-foreground",
           "hover:border-brand/30 hover:text-brand",
           "focus:outline-none focus:ring-2 focus:ring-brand/20",
@@ -60,14 +60,14 @@ export function CopyCommandButton({
       >
         {copied ? (
           <>
-            <Check className="h-3 w-3 text-brand" />
+            <Check className="h-3.5 w-3.5 text-brand" />
             <span className="text-brand">Copied!</span>
           </>
         ) : (
           <>
-            <Terminal className="h-3 w-3" />
+            <Terminal className="h-3.5 w-3.5" />
             <span>{command}</span>
-            <Copy className="h-3 w-3 opacity-60" />
+            <Copy className="h-3.5 w-3.5 opacity-60" />
           </>
         )}
       </button>

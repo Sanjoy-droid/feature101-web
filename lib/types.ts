@@ -17,6 +17,14 @@ export const categoryLabels: Record<Category, string> = {
   universal: "Universal",
 };
 
+export interface PropDefinition {
+  name: string;
+  type: string;
+  required?: boolean;
+  default?: string;
+  description: string;
+}
+
 export interface FeatureConfig {
   slug: string;
   name: string;
@@ -25,6 +33,8 @@ export interface FeatureConfig {
   dependencies?: string[];
   devDependencies?: string[];
   postInstall?: string[];
+  isNew?: boolean;
+  props?: PropDefinition[];
 }
 
 export interface FeatureFile {

@@ -4,6 +4,7 @@ import { DocsLayout } from "@/components/docs-layout";
 import { featureRegistry } from "@/lib/registry";
 import { categoryLabels, Category } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
+import { CopyCommandButton } from "@/components/copy-command-button";
 
 export default function FeaturesPage() {
   // Group features by category
@@ -40,28 +41,49 @@ export default function FeaturesPage() {
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {features.map((feature) => (
-                  <Link
+                  <div
                     key={feature.slug}
-                    href={`/docs/features/${feature.slug}`}
                     className="card-hover group relative rounded-xl border bg-card p-6 transition-colors hover:border-brand/30"
                   >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h3 className="font-semibold tracking-tight group-hover:text-brand transition-colors">
-                          {feature.name}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                          {feature.description}
-                        </p>
+                    <Link
+                      href={`/docs/features/${feature.slug}`}
+                      className="block"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="font-semibold tracking-tight transition-colors group-hover:text-brand">
+                            {feature.name}
+                          </h3>
+                          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                            {feature.description}
+                          </p>
+                        </div>
+                        <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-1 group-hover:text-brand" />
                       </div>
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-1 group-hover:text-brand" />
-                    </div>
-                    <div className="mt-4">
-                      <Badge variant="outline" className="border-border/50 text-xs text-muted-foreground">
+                    </Link>
+
+                    <div className="mt-4 flex items-center gap-2">
+                      <Badge
+                        variant="outline"
+                        className="border-border/50 text-xs text-muted-foreground"
+                      >
                         {categoryLabels[category as Category] || category}
                       </Badge>
+                      {feature.isNew && (
+                        <Badge className="bg-brand/10 text-xs font-medium text-brand hover:bg-brand/10">
+                          New
+                        </Badge>
+                      )}
                     </div>
-                  </Link>
+
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/50 pt-4">
+                      <CopyCommandButton
+                        command={`npx feature101@latest add ${feature.slug}`}
+                        variant="inline"
+                        className="flex-1"
+                      />
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>

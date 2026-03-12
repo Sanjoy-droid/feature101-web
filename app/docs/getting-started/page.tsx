@@ -1,10 +1,23 @@
 import { DocsLayout } from "@/components/docs-layout";
 import Link from "next/link";
+import { Callout } from "@/components/callout";
 
 export default function GettingStartedPage() {
   return (
     <DocsLayout>
       <div className="space-y-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <Link
+            href="/docs/getting-started"
+            className="transition-colors hover:text-foreground"
+          >
+            Docs
+          </Link>
+          <span className="text-muted-foreground/40">/</span>
+          <span className="font-medium text-foreground">Introduction</span>
+        </nav>
+
         <div>
           <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
             Introduction
@@ -37,8 +50,8 @@ export default function GettingStartedPage() {
               Client-side state with optimistic updates
             </li>
             <li>
-              <strong className="text-foreground">MongoDB Schemas</strong> —
-              Database models ready to use
+              <strong className="text-foreground">Prisma Models</strong> —
+              DB-agnostic database schemas
             </li>
             <li>
               <strong className="text-foreground">TypeScript Types</strong> —
@@ -78,24 +91,20 @@ export default function GettingStartedPage() {
             <li>Next.js 14+ (App Router)</li>
             <li>TypeScript</li>
             <li>Zustand for state management</li>
-            <li>MongoDB with Mongoose</li>
+            <li>Prisma (DB-agnostic ORM)</li>
             <li>Server Actions for mutations</li>
-            <li>Axios for data fetching</li>
           </ul>
         </div>
 
-        <div className="rounded-xl border border-brand/20 bg-brand/5 p-5">
-          <p className="text-sm text-muted-foreground">
-            Ready to get started?{" "}
-            <Link
-              href="/docs/installation"
-              className="font-medium text-brand underline underline-offset-4 transition-colors hover:text-brand/80"
-            >
-              Install feature101
-            </Link>{" "}
-            and add your first feature.
-          </p>
-        </div>
+        <Callout variant="tip" title="Ready to get started?">
+          <Link
+            href="/docs/installation"
+            className="font-medium text-brand underline underline-offset-4 transition-colors hover:text-brand/80"
+          >
+            Install feature101
+          </Link>{" "}
+          and add your first feature in under 30 seconds.
+        </Callout>
       </div>
     </DocsLayout>
   );

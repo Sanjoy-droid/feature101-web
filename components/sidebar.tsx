@@ -87,6 +87,11 @@ export function Sidebar() {
                       >
                         {feature.name}
                       </span>
+                      {feature.isNew && (
+                        <span className="ml-auto rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-brand">
+                          New
+                        </span>
+                      )}
                     </Link>
                   ))}
                 </div>

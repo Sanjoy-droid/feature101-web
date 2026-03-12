@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
 import { FeatureContent } from "@/components/feature-content";
@@ -6,6 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { categoryLabels, Category } from "@/lib/types";
 import { CodeBlock } from "@/components/code-block";
 import { DemoRenderer, hasDemoComponent } from "@/lib/demo-registry";
+import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
+import { Package, FileCode } from "lucide-react";
+import { PropsTable } from "@/components/props-table";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -18,24 +22,53 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+function getRelatedFeatures(slug: string, category: string) {
+  return featureRegistry
+    .filter((f) => f.category === category && f.slug !== slug)
+    .slice(0, 3);
+}
+
 export default async function FeaturePage({ params }: FeaturePageProps) {
   const { slug } = await params;
   const feature = getFeature(slug);
+  const config = getFeatureBySlug(slug);
 
   if (!feature) {
     notFound();
   }
 
+  const allDeps = [
+    ...(config?.dependencies || []),
+    ...(config?.devDependencies || []),
+  ];
+  const relatedFeatures = getRelatedFeatures(slug, feature.category as string);
+
   return (
     <DocsLayout>
       <div className="space-y-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <Link
+            href="/docs/getting-started"
+            className="transition-colors hover:text-foreground"
+          >
+            Docs
+          </Link>
+          <span className="text-muted-foreground/40">/</span>
+          <Link
+            href="/docs/features"
+            className="transition-colors hover:text-foreground"
+          >
+            Features
+          </Link>
+          <span className="text-muted-foreground/40">/</span>
+          <span className="font-medium text-foreground">{feature.name}</span>
+        </nav>
+
         {/* Header */}
         <div>
           <div className="flex items-center gap-3">
-            <h1
-              className="scroll-m-20 text-3xl font-bold tracking-tight 
-              "
-            >
+            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
             <Badge
@@ -48,6 +81,32 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <p className="mt-2 text-lg text-muted-foreground">
             {feature.description}
           </p>
+
+          {/* Meta: dependencies + file count */}
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {allDeps.length > 0 && (
+              <div className="flex items-center gap-2">
+                <Package className="h-3.5 w-3.5 text-muted-foreground/60" />
+                <div className="flex flex-wrap gap-1.5">
+                  {allDeps.map((dep) => (
+                    <span
+                      key={dep}
+                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    >
+                      {dep}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground/60">
+              <FileCode className="h-3.5 w-3.5" />
+              <span>
+                {feature.files.length} file
+                {feature.files.length !== 1 ? "s" : ""}
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* Demo Section */}
@@ -73,6 +132,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           />
         </div>
 
+        {/* Props Table */}
+        {config?.props && config.props.length > 0 && (
+          <PropsTable props={config.props} />
+        )}
+
         {/* Code & README Tabs */}
         {feature.files.length > 0 ? (
           <FeatureContent feature={feature} />
@@ -81,6 +145,31 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <p className="text-muted-foreground">
               No code files available yet. Check back soon!
             </p>
+          </div>
+        )}
+
+        {/* Related Features */}
+        {relatedFeatures.length > 0 && (
+          <div className="border-t border-border/50 pt-8">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Pairs well with
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedFeatures.map((rf) => (
+                <Link
+                  key={rf.slug}
+                  href={`/docs/features/${rf.slug}`}
+                  className="group rounded-xl border bg-card p-4 transition-colors hover:border-brand/30"
+                >
+                  <h3 className="text-sm font-semibold tracking-tight transition-colors group-hover:text-brand">
+                    {rf.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {rf.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
         )}
       </div>

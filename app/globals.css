@@ -454,3 +454,21 @@
     oklch(0.6 0.15 265 / 0%)
   );
 }
+
+/* ─── Code collapse gradient ─── */
+.code-collapse-gradient {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.98 0.005 80 / 0%) 0%,
+    oklch(0.98 0.005 80 / 90%) 70%,
+    oklch(0.98 0.005 80) 100%
+  );
+}
+.dark .code-collapse-gradient {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.18 0.02 280 / 0%) 0%,
+    oklch(0.18 0.02 280 / 90%) 70%,
+    oklch(0.18 0.02 280) 100%
+  );
+}

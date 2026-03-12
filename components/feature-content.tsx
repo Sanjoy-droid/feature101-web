@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTheme } from "next-themes";
 import { CodeBlock } from "@/components/code-block";
@@ -19,11 +19,19 @@ interface FeatureContentProps {
   feature: Feature;
 }
 
+const tabs = [
+  { id: "code", label: "Code" },
+  { id: "readme", label: "README" },
+] as const;
+
 export function FeatureContent({ feature }: FeatureContentProps) {
   const { theme, resolvedTheme } = useTheme();
+  const [activeTab, setActiveTab] = useState<"code" | "readme">("code");
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
   );
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 4, width: 104 });
+  const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   const selectedFileContent = feature.files.find(
     (f) => f.path === selectedFile,
@@ -32,11 +40,44 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   const currentTheme = theme === "system" ? resolvedTheme : theme;
   const codeTheme = currentTheme === "dark" ? oneDark : oneLight;
 
+  useEffect(() => {
+    const activeButton = tabRefs.current.get(activeTab);
+    if (activeButton) {
+      const parent = activeButton.parentElement;
+      if (parent) {
+        const parentRect = parent.getBoundingClientRect();
+        const buttonRect = activeButton.getBoundingClientRect();
+        setIndicatorStyle({
+          left: buttonRect.left - parentRect.left + 4,
+          width: buttonRect.width - 8,
+        });
+      }
+    }
+  }, [activeTab]);
+
   return (
-    <Tabs defaultValue="code" className="w-full">
-      <TabsList className="mb-6">
-        <TabsTrigger value="code">Code</TabsTrigger>
-        <TabsTrigger value="readme">README</TabsTrigger>
+    <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "code" | "readme")} className="w-full">
+      <TabsList className="relative mb-6 inline-grid h-auto grid-cols-2 gap-1 rounded-xl border border-border/60 bg-muted/30 p-1">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1 h-[calc(100%-0.5rem)] rounded-lg border border-border/60 bg-background shadow-sm transition-all duration-300 ease-out"
+          style={{
+            left: indicatorStyle.left,
+            width: indicatorStyle.width,
+          }}
+        />
+        {tabs.map((tab) => (
+          <TabsTrigger
+            key={tab.id}
+            value={tab.id}
+            ref={(el) => {
+              if (el) tabRefs.current.set(tab.id, el);
+            }}
+            className="relative z-10 h-10 rounded-lg border-0 px-4 py-2 after:hidden data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent"
+          >
+            {tab.label}
+          </TabsTrigger>
+        ))}
       </TabsList>
 
       <TabsContent value="code" className="mt-0">
@@ -67,6 +108,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
                 code={selectedFileContent.content}
                 filename={getDisplayName(selectedFileContent.path)}
                 language={getLanguageFromPath(selectedFileContent.path)}
+                collapsible
               />
             )}
           </div>

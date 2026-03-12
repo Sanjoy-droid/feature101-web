@@ -1,10 +1,24 @@
+import Link from "next/link";
 import { DocsLayout } from "@/components/docs-layout";
 import { CodeBlock } from "@/components/code-block";
+import { Callout } from "@/components/callout";
 
 export default function InstallationPage() {
   return (
     <DocsLayout>
       <div className="space-y-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <Link
+            href="/docs/getting-started"
+            className="transition-colors hover:text-foreground"
+          >
+            Docs
+          </Link>
+          <span className="text-muted-foreground/40">/</span>
+          <span className="font-medium text-foreground">Installation</span>
+        </nav>
+
         <div>
           <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
             Installation
@@ -24,7 +38,7 @@ export default function InstallationPage() {
           <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
             <li>Next.js 14+ with App Router</li>
             <li>TypeScript configured</li>
-            <li>MongoDB database (local or Atlas)</li>
+            <li>A database supported by Prisma (PostgreSQL, MySQL, SQLite, etc.)</li>
           </ul>
         </div>
 
@@ -42,39 +56,48 @@ export default function InstallationPage() {
           </p>
           <CodeBlock
             code={`features/like/
-├── index.ts             # Barrel export
-├── like.actions.ts      # Server actions
-├── like.hooks.ts        # React hooks
-├── like.store.ts        # Zustand store
-├── like.model.ts        # MongoDB schema
-├── like.types.ts        # TypeScript types
-├── README.md            # Documentation
+├── index.ts                  # Barrel export
+├── like.actions.ts           # Server actions
+├── like.hooks.ts             # React hooks
+├── like.store.ts             # Zustand store
+├── like.types.ts             # TypeScript types
+├── README.md                 # Documentation
 └── components/
-    └── LikeButton.tsx   # Ready-to-use component
-lib/db.ts                # Database connection
-types/global.d.ts        # Mongoose connection caching for dev mode`}
+    └── LikeButton.tsx        # Ready-to-use component
+
+lib/
+└── prisma.ts                 # Prisma singleton (shared)
+
+prisma/
+└── schema.prisma             # Like model merged`}
             language="text"
           />
         </div>
+
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
           <p className="leading-relaxed">
-            The CLI will also create a database connection helper at{" "}
+            The CLI will create a Prisma singleton at{" "}
             <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              lib/db.ts
+              lib/prisma.ts
             </code>{" "}
             if it doesn&apos;t exist. Make sure to set your{" "}
             <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              MONGODB_URI
+              DATABASE_URL
             </code>{" "}
             environment variable:
           </p>
           <CodeBlock
-            code="MONGODB_URI=mongodb://localhost:27017/your-database"
+            code="DATABASE_URL=postgresql://user:password@localhost:5432/mydb"
             language="bash"
           />
+          <Callout variant="info" title="DB-agnostic">
+            feature101 uses Prisma, which supports PostgreSQL, MySQL, SQLite,
+            SQL Server, MongoDB, and CockroachDB. Use whichever database you
+            prefer.
+          </Callout>
         </div>
 
         <div className="space-y-4">
@@ -113,6 +136,10 @@ export default function PostPage() {
             Prefer to copy-paste? Each feature page includes all the code files.
             Just copy them into your project and you&apos;re ready to go.
           </p>
+          <Callout variant="tip">
+            Visit any feature page to browse and copy individual files. The Code
+            tab shows every file with syntax highlighting.
+          </Callout>
         </div>
       </div>
     </DocsLayout>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GitPullRequestCreateArrow, Github } from "lucide-react";
+import { GitPullRequestCreateArrow } from "lucide-react";
 
 const footerLinks = {
   product: [

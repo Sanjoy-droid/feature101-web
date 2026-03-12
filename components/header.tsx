@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GitPullRequestCreateArrow, Menu, Github } from "lucide-react";
+import { GitPullRequestCreateArrow, Menu } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { groupFeaturesByCategory } from "@/lib/registry";
-import { categoryLabels, Category, FeatureConfig } from "@/lib/types";
+import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const navLinks = [
@@ -195,6 +195,11 @@ export function Header() {
                                     >
                                       {feature.name}
                                     </span>
+                                    {feature.isNew && (
+                                      <span className="ml-auto rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-brand">
+                                        New
+                                      </span>
+                                    )}
                                   </Link>
                                 </SheetClose>
                               ))}

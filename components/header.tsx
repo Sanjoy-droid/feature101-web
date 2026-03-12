@@ -55,7 +55,7 @@ export function Header() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-50 w-full">
+      <header className="sticky top-0 z-[100] w-full border-b border-border/20 bg-background/60 backdrop-blur-md">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex">
             {/* ✨ ENHANCEMENT: logo gets a glowing icon wrapper */}

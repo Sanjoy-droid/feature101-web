@@ -171,16 +171,16 @@
 .dot-grid {
   background-image: radial-gradient(
     circle,
-    oklch(0.55 0.1 270 / 12%) 1px,
-    transparent 1px
+    oklch(0.55 0.1 270 / 12%) 2px,
+    transparent 2px
   );
   background-size: 24px 24px;
 }
 .dark .dot-grid {
   background-image: radial-gradient(
     circle,
-    oklch(0.6 0.15 265 / 12%) 1px,
-    transparent 1px
+    oklch(0.6 0.15 265 / 12%) 2px,
+    transparent 2px
   );
 }
 

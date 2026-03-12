@@ -1,17 +1,101 @@
 import Link from "next/link";
-import { GitPullRequestCreateArrow } from "lucide-react";
+import { GitPullRequestCreateArrow, Github } from "lucide-react";
+
+const footerLinks = {
+  product: [
+    { label: "Getting Started", href: "/docs/getting-started" },
+    { label: "Installation", href: "/docs/installation" },
+    { label: "Features", href: "/docs/features" },
+  ],
+  resources: [
+    // {
+    //   label: "GitHub",
+    //   href: "https://github.com/feature101",
+    //   external: true,
+    // },
+    {
+      label: "npm",
+      href: "https://www.npmjs.com/package/feature101",
+      external: true,
+    },
+  ],
+};
 
 export function Footer() {
   return (
     <footer className="border-t border-border/50">
-      <div className="container flex flex-col items-center justify-between gap-4 py-8 md:h-16 md:flex-row md:py-0">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
-          <span className="font-medium">feature101</span>
+      <div className="container py-12 md:py-16">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+          {/* Brand */}
+          <div className="sm:col-span-2 md:col-span-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+            >
+              <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+              <span className="font-semibold tracking-tight">feature101</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Production-ready, full-stack primitives for Next.js. Ship
+              features, not boilerplate.
+            </p>
+            {/* <a */}
+            {/*   href="https://github.com/feature101" */}
+            {/*   target="_blank" */}
+            {/*   rel="noopener noreferrer" */}
+            {/*   className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground" */}
+            {/* > */}
+            {/*   <Github className="h-4 w-4" /> */}
+            {/*   <span>Star on GitHub</span> */}
+            {/* </a> */}
+          </div>
+
+          {/* Product */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-tight">Product</h4>
+            <ul className="mt-3 space-y-2.5">
+              {footerLinks.product.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-tight">Resources</h4>
+            <ul className="mt-3 space-y-2.5">
+              {footerLinks.resources.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <p className="text-center text-sm text-muted-foreground">
-          Built for developers who ship fast.
-        </p>
+
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row">
+          <p className="text-xs text-muted-foreground/60">
+            Built for developers who ship fast.
+          </p>
+          <p className="text-xs text-muted-foreground/60">
+            Next.js &middot; Prisma &middot; Zustand &middot; TypeScript
+          </p>
+        </div>
       </div>
     </footer>
   );

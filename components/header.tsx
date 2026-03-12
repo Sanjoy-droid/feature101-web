@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GitPullRequestCreateArrow, Menu } from "lucide-react";
+import { GitPullRequestCreateArrow, Menu, Github } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -82,8 +82,17 @@ export function Header() {
               ))}
             </nav>
           </div>
-          <div className="flex flex-1 items-center justify-end space-x-2">
-            <nav className="flex items-center">
+          <div className="flex flex-1 items-center justify-end space-x-1">
+            <nav className="flex items-center gap-1">
+              {/* <a */}
+              {/*   href="https://github.com/feature101" */}
+              {/*   target="_blank" */}
+              {/*   rel="noopener noreferrer" */}
+              {/*   className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" */}
+              {/* > */}
+              {/*   <Github className="h-[1.1rem] w-[1.1rem]" /> */}
+              {/*   <span className="sr-only">GitHub</span> */}
+              {/* </a> */}
               <ModeToggle />
             </nav>
 

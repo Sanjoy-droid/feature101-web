@@ -315,3 +315,142 @@
   animation: fade-in-up 0.5s ease-out 0.3s forwards;
   opacity: 0;
 }
+
+.animate-fade-in-up-delay-4 {
+  animation: fade-in-up 0.5s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+/* ─── Terminal window ─── */
+.terminal-window {
+  background: oklch(0.13 0.02 280);
+  border-radius: 0.75rem;
+  border: 1px solid oklch(0.25 0.03 280 / 50%);
+  overflow: hidden;
+  box-shadow:
+    0 25px 50px -12px oklch(0 0 0 / 40%),
+    0 0 0 1px oklch(0.25 0.03 280 / 20%);
+}
+
+@keyframes terminal-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terminal-line-appear {
+  animation: terminal-line-in 0.15s ease-out forwards;
+}
+
+/* ─── Anatomy layer cards ─── */
+.anatomy-card {
+  position: relative;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.anatomy-card:hover {
+  transform: translateY(-3px);
+  border-color: oklch(0.55 0.1 270 / 40%);
+  box-shadow: 0 8px 20px -4px oklch(0.55 0.1 270 / 10%);
+}
+.dark .anatomy-card:hover {
+  border-color: oklch(0.6 0.15 265 / 35%);
+  box-shadow: 0 8px 20px -4px oklch(0.6 0.15 265 / 12%);
+}
+
+/* ─── Before/After panels ─── */
+.panel-manual {
+  background: oklch(0.96 0.005 80);
+  border-color: oklch(0.88 0.02 80);
+}
+.dark .panel-manual {
+  background: oklch(0.16 0.02 280);
+  border-color: oklch(0.25 0.03 280 / 30%);
+}
+.panel-feature101 {
+  border-color: oklch(0.55 0.1 270 / 30%);
+  box-shadow: 0 0 30px -8px oklch(0.55 0.1 270 / 10%);
+}
+.dark .panel-feature101 {
+  border-color: oklch(0.6 0.15 265 / 25%);
+  box-shadow: 0 0 30px -8px oklch(0.6 0.15 265 / 12%);
+}
+
+/* ─── Category grid cards ─── */
+.category-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.category-card:hover {
+  transform: translateY(-2px);
+}
+.category-card-available:hover {
+  border-color: oklch(0.55 0.1 270 / 35%);
+}
+.dark .category-card-available:hover {
+  border-color: oklch(0.6 0.15 265 / 30%);
+}
+
+/* ─── Step numbers ─── */
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Coming soon pulse ─── */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.coming-soon-badge {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+/* ─── CTA section gradient ─── */
+.cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.1 270 / 5%) 0%,
+    oklch(0.55 0.1 270 / 2%) 100%
+  );
+}
+.dark .cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.6 0.15 265 / 8%) 0%,
+    oklch(0.6 0.15 265 / 3%) 100%
+  );
+}
+
+/* ─── Connector line (anatomy section) ─── */
+.connector-line {
+  background: linear-gradient(
+    90deg,
+    oklch(0.55 0.1 270 / 0%),
+    oklch(0.55 0.1 270 / 20%),
+    oklch(0.55 0.1 270 / 0%)
+  );
+}
+.dark .connector-line {
+  background: linear-gradient(
+    90deg,
+    oklch(0.6 0.15 265 / 0%),
+    oklch(0.6 0.15 265 / 25%),
+    oklch(0.6 0.15 265 / 0%)
+  );
+}

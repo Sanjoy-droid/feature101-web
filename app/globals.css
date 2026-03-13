@@ -35,7 +35,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
+  --color-popover: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-emerald: var(--emerald);
@@ -50,78 +50,159 @@
 }
 
 /* ─── Light Mode: Catppuccin Latte ─── */
+/* Fallback for browsers without oklch support */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.98 0.005 80);
-  --foreground: oklch(0.2 0.02 80);
-  --card: oklch(0.98 0.005 80);
-  --card-foreground: oklch(0.2 0.02 80);
-  --popover: oklch(0.98 0.005 80);
-  --popover-foreground: oklch(0.2 0.02 80);
-  --primary: oklch(0.55 0.1 270);
-  --primary-foreground: oklch(0.98 0.005 80);
-  --secondary: oklch(0.95 0.01 80);
-  --secondary-foreground: oklch(0.2 0.02 80);
-  --muted: oklch(0.95 0.01 80);
-  --muted-foreground: oklch(0.5 0.03 80);
-  --accent: oklch(0.95 0.01 80);
-  --accent-foreground: oklch(0.2 0.02 80);
-  --destructive: oklch(0.6 0.18 20);
-  --border: oklch(0.9 0.02 80);
-  --input: oklch(0.9 0.02 80);
-  --ring: oklch(0.55 0.1 270);
-  --emerald: oklch(0.55 0.1 270);
-  --emerald-foreground: oklch(0.98 0.005 80);
-  --chart-1: oklch(0.55 0.1 270);
-  --chart-2: oklch(0.55 0.12 200);
-  --chart-3: oklch(0.55 0.15 330);
-  --chart-4: oklch(0.5 0.15 150);
-  --chart-5: oklch(0.55 0.1 30);
-  --sidebar: oklch(0.96 0.005 80);
-  --sidebar-foreground: oklch(0.25 0.04 270);
-  --sidebar-primary: oklch(0.55 0.1 270);
-  --sidebar-primary-foreground: oklch(0.98 0.005 80);
-  --sidebar-accent: oklch(0.94 0.01 80);
-  --sidebar-accent-foreground: oklch(0.25 0.04 270);
-  --sidebar-border: oklch(0.88 0.02 80);
-  --sidebar-ring: oklch(0.55 0.1 270);
+  --background: #faf4ed;
+  --foreground: #575279;
+  --card: #faf4ed;
+  --card-foreground: #575279;
+  --popover: #faf4ed;
+  --popover-foreground: #575279;
+  --primary: #7c6eea;
+  --primary-foreground: #faf4ed;
+  --secondary: #f2e9de;
+  --secondary-foreground: #575279;
+  --muted: #f2e9de;
+  --muted-foreground: #9893a5;
+  --accent: #f2e9de;
+  --accent-foreground: #575279;
+  --destructive: #d7827a;
+  --border: #dfdad9;
+  --input: #dfdad9;
+  --ring: #7c6eea;
+  --emerald: #7c6eea;
+  --emerald-foreground: #faf4ed;
+  --chart-1: #7c6eea;
+  --chart-2: #569fba;
+  --chart-3: #c06ea0;
+  --chart-4: #56a25a;
+  --chart-5: #d7827a;
+  --sidebar: #f4ede8;
+  --sidebar-foreground: #56526e;
+  --sidebar-primary: #7c6eea;
+  --sidebar-primary-foreground: #faf4ed;
+  --sidebar-accent: #ede8e3;
+  --sidebar-accent-foreground: #56526e;
+  --sidebar-border: #d5cfc9;
+  --sidebar-ring: #7c6eea;
 }
 
 /* ─── Dark Mode: Catppuccin Mocha ─── */
+/* Fallback for browsers without oklch support */
 .dark {
-  --background: oklch(0.14 0.02 280);
-  --foreground: oklch(0.92 0.01 280);
-  --card: oklch(0.18 0.02 280);
-  --card-foreground: oklch(0.92 0.01 280);
-  --popover: oklch(0.18 0.02 280);
-  --popover-foreground: oklch(0.92 0.01 280);
-  --primary: oklch(0.6 0.15 265);
-  --primary-foreground: oklch(0.18 0.02 280);
-  --secondary: oklch(0.22 0.03 280);
-  --secondary-foreground: oklch(0.92 0.01 280);
-  --muted: oklch(0.22 0.03 280);
-  --muted-foreground: oklch(0.6 0.04 280);
-  --accent: oklch(0.22 0.03 280);
-  --accent-foreground: oklch(0.92 0.01 280);
-  --destructive: oklch(0.65 0.18 20);
-  --border: oklch(0.3 0.05 280 / 15%);
-  --input: oklch(0.3 0.05 280 / 15%);
-  --ring: oklch(0.6 0.15 265 / 40%);
-  --emerald: oklch(0.6 0.15 265);
-  --emerald-foreground: oklch(0.14 0.02 280);
-  --chart-1: oklch(0.6 0.15 265);
-  --chart-2: oklch(0.55 0.15 200);
-  --chart-3: oklch(0.6 0.18 330);
-  --chart-4: oklch(0.55 0.18 150);
-  --chart-5: oklch(0.6 0.15 30);
-  --sidebar: oklch(0.14 0.02 280);
-  --sidebar-foreground: oklch(0.78 0.05 265);
-  --sidebar-primary: oklch(0.6 0.15 265);
-  --sidebar-primary-foreground: oklch(0.14 0.02 280);
-  --sidebar-accent: oklch(0.18 0.03 280);
-  --sidebar-accent-foreground: oklch(0.78 0.05 265);
-  --sidebar-border: oklch(0.3 0.05 280 / 10%);
-  --sidebar-ring: oklch(0.6 0.15 265 / 40%);
+  --background: #1e1e2e;
+  --foreground: #cdd6f4;
+  --card: #181825;
+  --card-foreground: #cdd6f4;
+  --popover: #181825;
+  --popover-foreground: #cdd6f4;
+  --primary: #89b4fa;
+  --primary-foreground: #181825;
+  --secondary: #313244;
+  --secondary-foreground: #cdd6f4;
+  --muted: #313244;
+  --muted-foreground: #a6adc8;
+  --accent: #313244;
+  --accent-foreground: #cdd6f4;
+  --destructive: #f38ba8;
+  --border: rgb(137 180 250 / 15%);
+  --input: rgb(137 180 250 / 15%);
+  --ring: rgb(137 180 250 / 40%);
+  --emerald: #89b4fa;
+  --emerald-foreground: #1e1e2e;
+  --chart-1: #89b4fa;
+  --chart-2: #89dceb;
+  --chart-3: #f5c2e7;
+  --chart-4: #a6e3a1;
+  --chart-5: #fab387;
+  --sidebar: #1e1e2e;
+  --sidebar-foreground: #b4befe;
+  --sidebar-primary: #89b4fa;
+  --sidebar-primary-foreground: #1e1e2e;
+  --sidebar-accent: #181825;
+  --sidebar-accent-foreground: #b4befe;
+  --sidebar-border: rgb(137 180 250 / 10%);
+  --sidebar-ring: rgb(137 180 250 / 40%);
+}
+
+/* ─── oklch overrides: applied when browser supports oklch natively ─── */
+/* This bypasses Tailwind's PostCSS lab() conversion entirely,           */
+/* giving identical results in dev and production.                        */
+@supports (color: oklch(0 0 0)) {
+  /* ─── Light Mode: Catppuccin Latte ─── */
+  :root {
+    --background: oklch(0.98 0.005 80);
+    --foreground: oklch(0.2 0.02 80);
+    --card: oklch(0.98 0.005 80);
+    --card-foreground: oklch(0.2 0.02 80);
+    --popover: oklch(0.98 0.005 80);
+    --popover-foreground: oklch(0.2 0.02 80);
+    --primary: oklch(0.55 0.1 270);
+    --primary-foreground: oklch(0.98 0.005 80);
+    --secondary: oklch(0.95 0.01 80);
+    --secondary-foreground: oklch(0.2 0.02 80);
+    --muted: oklch(0.95 0.01 80);
+    --muted-foreground: oklch(0.5 0.03 80);
+    --accent: oklch(0.95 0.01 80);
+    --accent-foreground: oklch(0.2 0.02 80);
+    --destructive: oklch(0.6 0.18 20);
+    --border: oklch(0.9 0.02 80);
+    --input: oklch(0.9 0.02 80);
+    --ring: oklch(0.55 0.1 270);
+    --emerald: oklch(0.55 0.1 270);
+    --emerald-foreground: oklch(0.98 0.005 80);
+    --chart-1: oklch(0.55 0.1 270);
+    --chart-2: oklch(0.55 0.12 200);
+    --chart-3: oklch(0.55 0.15 330);
+    --chart-4: oklch(0.5 0.15 150);
+    --chart-5: oklch(0.55 0.1 30);
+    --sidebar: oklch(0.96 0.005 80);
+    --sidebar-foreground: oklch(0.25 0.04 270);
+    --sidebar-primary: oklch(0.55 0.1 270);
+    --sidebar-primary-foreground: oklch(0.98 0.005 80);
+    --sidebar-accent: oklch(0.94 0.01 80);
+    --sidebar-accent-foreground: oklch(0.25 0.04 270);
+    --sidebar-border: oklch(0.88 0.02 80);
+    --sidebar-ring: oklch(0.55 0.1 270);
+  }
+
+  /* ─── Dark Mode: Catppuccin Mocha ─── */
+  .dark {
+    --background: oklch(0.14 0.02 280);
+    --foreground: oklch(0.92 0.01 280);
+    --card: oklch(0.18 0.02 280);
+    --card-foreground: oklch(0.92 0.01 280);
+    --popover: oklch(0.18 0.02 280);
+    --popover-foreground: oklch(0.92 0.01 280);
+    --primary: oklch(0.6 0.15 265);
+    --primary-foreground: oklch(0.18 0.02 280);
+    --secondary: oklch(0.22 0.03 280);
+    --secondary-foreground: oklch(0.92 0.01 280);
+    --muted: oklch(0.22 0.03 280);
+    --muted-foreground: oklch(0.6 0.04 280);
+    --accent: oklch(0.22 0.03 280);
+    --accent-foreground: oklch(0.92 0.01 280);
+    --destructive: oklch(0.65 0.18 20);
+    --border: oklch(0.3 0.05 280 / 15%);
+    --input: oklch(0.3 0.05 280 / 15%);
+    --ring: oklch(0.6 0.15 265 / 40%);
+    --emerald: oklch(0.6 0.15 265);
+    --emerald-foreground: oklch(0.14 0.02 280);
+    --chart-1: oklch(0.6 0.15 265);
+    --chart-2: oklch(0.55 0.15 200);
+    --chart-3: oklch(0.6 0.18 330);
+    --chart-4: oklch(0.55 0.18 150);
+    --chart-5: oklch(0.6 0.15 30);
+    --sidebar: oklch(0.14 0.02 280);
+    --sidebar-foreground: oklch(0.78 0.05 265);
+    --sidebar-primary: oklch(0.6 0.15 265);
+    --sidebar-primary-foreground: oklch(0.14 0.02 280);
+    --sidebar-accent: oklch(0.18 0.03 280);
+    --sidebar-accent-foreground: oklch(0.78 0.05 265);
+    --sidebar-border: oklch(0.3 0.05 280 / 10%);
+    --sidebar-ring: oklch(0.6 0.15 265 / 40%);
+  }
 }
 
 @layer base {

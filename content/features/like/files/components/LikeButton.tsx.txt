@@ -60,7 +60,7 @@ const LikeButton = memo(
         />
         {showCount && (
           <span
-            className={`text-sm font-medium ${
+            className={`text-sm font-medium tabular-nums ${
               isLiked ? "text-red-500" : "text-gray-600"
             }`}
           >

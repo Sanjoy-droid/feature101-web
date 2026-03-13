@@ -12,16 +12,49 @@ export const featureRegistry: FeatureConfig[] = [
     description:
       "Add like/unlike feature to any content with optimistic updates and real-time counts.",
     category: "engagement",
-    dependencies: ["mongoose", "zustand", "lucide-react"],
+    dependencies: [
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+      "lucide-react",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
     props: [
-      { name: "userId", type: "string", required: true, description: "The ID of the current user performing the action." },
-      { name: "targetId", type: "string", required: true, description: "The ID of the content being liked (post, comment, etc.)." },
-      { name: "targetType", type: "string", required: true, description: "The type of content being liked (e.g. \"post\", \"comment\")." },
-      { name: "showCount", type: "boolean", default: "true", description: "Whether to display the like count next to the button." },
-      { name: "className", type: "string", description: "Additional CSS classes for the button wrapper." },
+      {
+        name: "userId",
+        type: "string",
+        required: true,
+        description: "The ID of the current user performing the action.",
+      },
+      {
+        name: "targetId",
+        type: "string",
+        required: true,
+        description: "The ID of the content being liked (post, comment, etc.).",
+      },
+      {
+        name: "targetType",
+        type: "string",
+        required: true,
+        description:
+          'The type of content being liked (e.g. "post", "comment").',
+      },
+      {
+        name: "showCount",
+        type: "boolean",
+        default: "true",
+        description: "Whether to display the like count next to the button.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Additional CSS classes for the button wrapper.",
+      },
     ],
     postInstall: [
-      "Add MONGODB_URI to your .env.local file",
+      "Ensure DATABASE_URL is set in your .env file",
       "Import: import { LikeButton } from '@/features/like'",
       'Usage: <LikeButton userId="user_123" targetId="post_123" targetType="post" />',
     ],
@@ -33,9 +66,23 @@ export const featureRegistry: FeatureConfig[] = [
     category: "engagement",
     dependencies: ["mongoose", "zustand", "lucide-react"],
     props: [
-      { name: "followerId", type: "string", required: true, description: "The ID of the user who is following." },
-      { name: "followingId", type: "string", required: true, description: "The ID of the user being followed." },
-      { name: "className", type: "string", description: "Additional CSS classes for the button." },
+      {
+        name: "followerId",
+        type: "string",
+        required: true,
+        description: "The ID of the user who is following.",
+      },
+      {
+        name: "followingId",
+        type: "string",
+        required: true,
+        description: "The ID of the user being followed.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Additional CSS classes for the button.",
+      },
     ],
     postInstall: [
       "Add MONGODB_URI to your .env.local file",
@@ -50,8 +97,18 @@ export const featureRegistry: FeatureConfig[] = [
     category: "engagement",
     isNew: true,
     props: [
-      { name: "counterId", type: "string", required: true, description: "Unique identifier for this counter instance." },
-      { name: "initialCount", type: "number", default: "0", description: "The starting count value." },
+      {
+        name: "counterId",
+        type: "string",
+        required: true,
+        description: "Unique identifier for this counter instance.",
+      },
+      {
+        name: "initialCount",
+        type: "number",
+        default: "0",
+        description: "The starting count value.",
+      },
     ],
     dependencies: [
       "@prisma/client",

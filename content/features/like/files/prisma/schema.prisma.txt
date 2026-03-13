@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Like {
+  id         String @id @default(cuid())
+  userId     String
+  targetId   String
+  targetType String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, targetId, targetType])
+  @@index([targetId, targetType])
+  @@index([userId])
+}

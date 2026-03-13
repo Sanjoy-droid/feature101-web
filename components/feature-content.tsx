@@ -35,7 +35,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   return (
     <div className="w-full">
       {/* Custom tab bar — no shadcn TabsList */}
-      <div className="mb-6 inline-flex rounded-xl border border-border/60 bg-muted/30 p-1 gap-1">
+      <div className="mb-6 inline-flex rounded-xl border border-border/60 bg-muted/90 p-1 gap-1">
         {(["code", "readme"] as const).map((tab) => (
           <button
             key={tab}
@@ -43,7 +43,7 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             className={[
               "h-10 min-w-[100px] rounded-lg px-6 py-2 text-sm font-medium capitalize transition-all duration-200",
               activeTab === tab
-                ? "bg-background text-foreground shadow-sm border border-border/60"
+                ? "bg-background text-foreground shadow-sm border border-border/60 bg-card"
                 : "text-muted-foreground hover:text-foreground",
             ].join(" ")}
           >

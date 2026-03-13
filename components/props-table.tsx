@@ -7,10 +7,10 @@ interface PropsTableProps {
 export function PropsTable({ props }: PropsTableProps) {
   return (
     <div className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ">
         Props
       </h2>
-      <div className="overflow-hidden rounded-xl border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>

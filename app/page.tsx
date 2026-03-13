@@ -343,7 +343,7 @@ export default function Home() {
                 </div>
 
                 {/* feature101 way */}
-                <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6">
+                <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6 lg:w-120">
                   <div className="mb-4 flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 flex-shrink-0">
                       <Zap className="h-4 w-4 text-brand" />
@@ -360,7 +360,8 @@ export default function Home() {
                       language="bash"
                     />
                     <CodeBlock
-                      code={`import { LikeButton } from "@/features/like";
+                      code={`
+import { LikeButton } from "@/features/like"
 
 <LikeButton
   userId="user_123"

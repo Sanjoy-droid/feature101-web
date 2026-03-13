@@ -178,38 +178,35 @@ export default function Home() {
             HERO
         ════════════════════════════════════════════ */}
         <section className="relative -mt-14 overflow-hidden border-b border-border/50">
-          {/* Layered backgrounds extend up behind the transparent header */}
           <div className="dot-grid absolute inset-0" />
           <div className="hero-glow absolute inset-0" />
-          {/* Subtle vignette at bottom to blend into next section */}
           <div className="hero-vignette absolute inset-0" />
 
-          <div className="relative container flex flex-col items-center justify-center gap-6 pb-16 pt-[calc(5rem+3.5rem)] md:pb-24 md:pt-[calc(8rem+3.5rem)]">
+          <div className="relative container flex flex-col items-center justify-center gap-5 pb-12 pt-[calc(4rem+3.5rem)] md:gap-6 md:pb-24 md:pt-[calc(8rem+3.5rem)]">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-4 py-1.5 text-sm text-brand">
-              <Blocks className="h-3.5 w-3.5" />
-              <span className="font-medium">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-3 py-1.5 text-xs text-brand sm:px-4 sm:text-sm">
+              <Blocks className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
+              <span className="font-medium text-center">
                 Not UI components — full-stack features
               </span>
             </div>
 
-            <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-4 text-center">
-              <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl lg:leading-[1.05]">
+            <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-3 text-center md:gap-4">
+              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-6xl lg:text-7xl lg:leading-[1.05]">
                 <span className="block">Ship features,</span>
-                {/* ✨ ENHANCEMENT: gradient text instead of flat text-brand */}
                 <span className="hero-gradient-text">not boilerplate.</span>
               </h1>
-              <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
+              <p className="max-w-[560px] text-base text-muted-foreground sm:text-lg md:text-xl">
                 Production-ready primitives with hooks, server actions, Zustand
                 stores, and Prisma schemas. One command. You own the code.
               </p>
             </div>
 
-            <div className="animate-fade-in-up-delay-2 flex flex-col items-center gap-4 sm:flex-row">
+            <div className="animate-fade-in-up-delay-2 flex w-full flex-col items-center gap-3 px-4 sm:w-auto sm:flex-row sm:px-0">
               <Button
                 asChild
                 size="lg"
-                className="bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-12 px-8 text-base font-medium"
+                className="w-full bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-11 px-6 text-sm font-medium sm:w-auto sm:h-12 sm:px-8 sm:text-base"
               >
                 <Link href="/docs/getting-started">
                   Get Started
@@ -220,56 +217,58 @@ export default function Home() {
                 variant="outline"
                 size="lg"
                 asChild
-                className="h-12 px-8 text-base"
+                className="w-full h-11 px-6 text-sm sm:w-auto sm:h-12 sm:px-8 sm:text-base"
               >
                 <Link href="/docs/features">Browse Features</Link>
               </Button>
             </div>
 
             {/* Terminal Demo */}
-            <div className="animate-fade-in-up-delay-3 mt-4 w-full max-w-[600px]">
+            <div className="animate-fade-in-up-delay-3 mt-2 w-full max-w-[600px] px-0">
               <TerminalDemo />
             </div>
           </div>
         </section>
 
         {/* ════════════════════════════════════════════
-            FEATURE ANATOMY — "What one command gives you"
+            FEATURE ANATOMY
         ════════════════════════════════════════════ */}
-        <section className="container py-16 md:py-24">
+        <section className="container py-12 md:py-24">
           <AnimateIn>
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
+            <div className="mb-8 text-center md:mb-12">
+              <p className="mb-2 text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
                 Anatomy of a feature
               </p>
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+              <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                 What one command gives you
               </h2>
-              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3">
                 Each primitive is a complete vertical slice — from UI to
                 database. Not just a component.
               </p>
             </div>
           </AnimateIn>
 
-          {/* ✨ ENHANCEMENT: Each card staggered individually */}
           <div className="mx-auto max-w-5xl">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Mobile: horizontal scroll snap; md+: 5-col grid */}
+            <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 sm:pb-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible">
               {anatomyLayers.map((layer, i) => (
                 <AnimateIn key={layer.label} delay={100 + i * 70}>
-                  <div className="anatomy-card group rounded-xl border bg-card p-5 h-full">
+                  <div className="anatomy-card group w-[200px] flex-shrink-0 snap-start rounded-xl border bg-card p-4 sm:w-[220px] md:w-auto md:h-full md:p-5">
                     <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-lg ${layer.bg}`}
+                      className={`flex h-9 w-9 items-center justify-center rounded-lg ${layer.bg} md:h-10 md:w-10`}
                     >
-                      <layer.icon className={`h-5 w-5 ${layer.color}`} />
+                      <layer.icon
+                        className={`h-4 w-4 ${layer.color} md:h-5 md:w-5`}
+                      />
                     </div>
-                    <h3 className="mt-3 text-sm font-semibold tracking-tight">
+                    <h3 className="mt-3 text-xs font-semibold tracking-tight sm:text-sm">
                       {layer.label}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
                       {layer.description}
                     </p>
-                    <pre className="mt-3 overflow-hidden rounded-lg bg-muted/50 p-2.5 font-mono text-[10px] leading-relaxed text-muted-foreground">
+                    <pre className="mt-3 overflow-hidden rounded-lg bg-muted/50 p-2 font-mono text-[9px] leading-relaxed text-muted-foreground sm:text-[10px] sm:p-2.5">
                       {layer.code}
                     </pre>
                   </div>
@@ -277,9 +276,8 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Connector line */}
             <div className="connector-line mx-auto mt-6 hidden h-px max-w-3xl lg:block" />
-            <p className="mt-4 text-center text-xs text-muted-foreground/60">
+            <p className="mt-4 text-center text-[10px] text-muted-foreground/60 sm:text-xs">
               Component → Hook → Store → Server Action → Database Model
             </p>
           </div>
@@ -289,46 +287,46 @@ export default function Home() {
             BEFORE / AFTER
         ════════════════════════════════════════════ */}
         <section className="border-t border-border/50 bg-muted/20">
-          <div className="container py-16 md:py-24">
+          <div className="container py-12 md:py-24">
             <AnimateIn>
-              <div className="mb-12 text-center">
-                <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
+              <div className="mb-8 text-center md:mb-12">
+                <p className="mb-2 text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
                   Why feature101
                 </p>
-                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                   Stop rebuilding the same patterns
                 </h2>
               </div>
             </AnimateIn>
 
             <AnimateIn delay={100}>
-              <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+              <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 md:gap-6">
                 {/* Manual way */}
-                <div className="panel-manual rounded-xl border p-6">
+                <div className="panel-manual rounded-xl border p-4 sm:p-6">
                   <div className="mb-4 flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted flex-shrink-0">
                       <FileCode className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <h3 className="text-sm font-semibold text-muted-foreground">
                       The manual way
                     </h3>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5 sm:space-y-2">
                     {manualSteps.map((step) => (
                       <div
                         key={step.file}
-                        className="flex items-center justify-between rounded-lg bg-background/50 px-3 py-2 text-sm"
+                        className="flex items-center justify-between rounded-lg bg-background/50 px-2.5 py-1.5 text-sm sm:px-3 sm:py-2"
                       >
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="font-mono text-[11px] text-muted-foreground sm:text-xs">
                           {step.file}
                         </span>
-                        <span className="text-xs text-muted-foreground/50">
+                        <span className="ml-2 flex-shrink-0 text-[11px] text-muted-foreground/50 sm:text-xs">
                           ~{step.lines} lines
                         </span>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center gap-4 border-t border-border/50 pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border/50 pt-4 sm:gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground/60">
                       <FileCode className="h-3.5 w-3.5" />
                       <span>{manualSteps.length} files</span>
@@ -344,10 +342,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* feature101 way — ✨ ENHANCEMENT: panel-feature101 now has beam via CSS */}
-                <div className="panel-feature101 rounded-xl border bg-card p-6">
+                {/* feature101 way */}
+                <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6">
                   <div className="mb-4 flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 flex-shrink-0">
                       <Zap className="h-4 w-4 text-brand" />
                     </div>
                     <h3 className="text-sm font-semibold">
@@ -355,7 +353,8 @@ export default function Home() {
                     </h3>
                   </div>
 
-                  <div className="space-y-4">
+                  {/* min-w-0 prevents children from blowing out the container */}
+                  <div className="min-w-0 space-y-3 sm:space-y-4">
                     <CodeBlock
                       code="npx feature101@latest add like"
                       language="bash"
@@ -372,7 +371,7 @@ export default function Home() {
                     />
                   </div>
 
-                  <div className="mt-4 flex items-center gap-4 border-t border-border/50 pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border/50 pt-4 sm:gap-4">
                     <div className="flex items-center gap-1.5 text-xs text-brand">
                       <Terminal className="h-3.5 w-3.5" />
                       <span>1 command</span>
@@ -395,32 +394,32 @@ export default function Home() {
         {/* ════════════════════════════════════════════
             CATEGORIES GRID
         ════════════════════════════════════════════ */}
-        <section className="container py-16 md:py-24">
+        <section className="container py-12 md:py-24">
           <AnimateIn>
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
+            <div className="mb-8 text-center md:mb-12">
+              <p className="mb-2 text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
                 Roadmap
               </p>
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+              <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                 Features for every use case
               </h2>
-              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3">
                 From social engagement to ecommerce checkout. Each category
                 ships with production-ready primitives.
               </p>
             </div>
           </AnimateIn>
 
-          <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {categories.map((cat) => {
               const isAvailable = cat.available > 0;
 
               const cardContent = (
                 <>
                   <div className="flex items-start justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand/10 sm:h-10 sm:w-10">
                       <cat.icon
-                        className={`h-5 w-5 ${
+                        className={`h-4 w-4 sm:h-5 sm:w-5 ${
                           isAvailable ? "text-brand" : "text-muted-foreground"
                         }`}
                       />
@@ -442,7 +441,7 @@ export default function Home() {
                     )}
                   </div>
                   <h3
-                    className={`mt-4 font-semibold tracking-tight ${
+                    className={`mt-3 text-sm font-semibold tracking-tight sm:mt-4 sm:text-base ${
                       isAvailable
                         ? "group-hover:text-brand transition-colors"
                         : "text-muted-foreground"
@@ -450,11 +449,11 @@ export default function Home() {
                   >
                     {cat.label}
                   </h3>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
                     {cat.features.map((f) => (
                       <span
                         key={f}
-                        className="rounded-md bg-muted/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                        className="rounded-md bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
                       >
                         {f}
                       </span>
@@ -470,7 +469,7 @@ export default function Home() {
                 >
                   <Link
                     href={cat.href!}
-                    className="category-card category-card-available group block cursor-pointer rounded-xl border bg-card p-6"
+                    className="category-card category-card-available group block cursor-pointer rounded-xl border bg-card p-4 sm:p-6"
                   >
                     {cardContent}
                   </Link>
@@ -480,8 +479,7 @@ export default function Home() {
                   key={cat.slug}
                   delay={80 + categories.indexOf(cat) * 50}
                 >
-                  {/* ✨ ENHANCEMENT: category-card-disabled replaces opacity-60 */}
-                  <div className="category-card category-card-disabled group rounded-xl border bg-card p-6">
+                  <div className="category-card category-card-disabled group rounded-xl border bg-card p-4 sm:p-6">
                     {cardContent}
                   </div>
                 </AnimateIn>
@@ -494,39 +492,38 @@ export default function Home() {
             HOW IT WORKS
         ════════════════════════════════════════════ */}
         <section className="border-t border-border/50 bg-muted/20">
-          <div className="container py-16 md:py-24">
+          <div className="container py-12 md:py-24">
             <AnimateIn>
-              <div className="mb-12 text-center">
-                <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
+              <div className="mb-8 text-center md:mb-12">
+                <p className="mb-2 text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
                   How it works
                 </p>
-                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
                   Three steps. Ship in seconds.
                 </h2>
               </div>
             </AnimateIn>
 
             <div className="mx-auto max-w-3xl">
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 {/* Step 1 */}
                 <AnimateIn delay={80}>
-                  <div className="flex gap-5">
+                  <div className="flex gap-4 sm:gap-5">
                     <div className="flex flex-col items-center">
-                      <span className="step-number bg-brand text-brand-foreground">
+                      <span className="step-number bg-brand text-brand-foreground text-xs sm:text-sm">
                         1
                       </span>
-                      {/* ✨ ENHANCEMENT: animated connector line */}
                       <div className="mt-2 flex-1 w-px step-connector bg-border/50" />
                     </div>
-                    <div className="flex-1 pb-8">
-                      <h3 className="font-semibold tracking-tight">
+                    <div className="flex-1 min-w-0 pb-6 sm:pb-8">
+                      <h3 className="text-sm font-semibold tracking-tight sm:text-base">
                         Pick a feature
                       </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                         Browse the registry for the primitive you need — like,
                         follow, counter, and more coming.
                       </p>
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                         {[
                           "like",
                           "follow",
@@ -536,7 +533,7 @@ export default function Home() {
                         ].map((f) => (
                           <span
                             key={f}
-                            className="rounded-lg border bg-card px-3 py-1.5 font-mono text-xs text-muted-foreground"
+                            className="rounded-lg border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground sm:px-3 sm:py-1.5 sm:text-xs"
                           >
                             {f}
                           </span>
@@ -548,23 +545,22 @@ export default function Home() {
 
                 {/* Step 2 */}
                 <AnimateIn delay={150}>
-                  <div className="flex gap-5">
+                  <div className="flex gap-4 sm:gap-5">
                     <div className="flex flex-col items-center">
-                      <span className="step-number bg-brand text-brand-foreground">
+                      <span className="step-number bg-brand text-brand-foreground text-xs sm:text-sm">
                         2
                       </span>
-                      {/* ✨ ENHANCEMENT: animated connector line */}
                       <div className="mt-2 flex-1 w-px step-connector bg-border/50" />
                     </div>
-                    <div className="flex-1 pb-8">
-                      <h3 className="font-semibold tracking-tight">
+                    <div className="flex-1 min-w-0 pb-6 sm:pb-8">
+                      <h3 className="text-sm font-semibold tracking-tight sm:text-base">
                         Run one command
                       </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                         The CLI scaffolds all files and installs dependencies
                         automatically.
                       </p>
-                      <div className="mt-4">
+                      <div className="mt-3 sm:mt-4">
                         <CodeBlock
                           code="npx feature101@latest add like"
                           language="bash"
@@ -576,21 +572,21 @@ export default function Home() {
 
                 {/* Step 3 */}
                 <AnimateIn delay={220}>
-                  <div className="flex gap-5">
+                  <div className="flex gap-4 sm:gap-5">
                     <div className="flex flex-col items-center">
-                      <span className="step-number bg-brand text-brand-foreground">
+                      <span className="step-number bg-brand text-brand-foreground text-xs sm:text-sm">
                         3
                       </span>
                     </div>
-                    <div className="flex-1">
-                      <h3 className="font-semibold tracking-tight">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-semibold tracking-tight sm:text-base">
                         Import and use
                       </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                         The code is yours. Import the component and start
                         shipping.
                       </p>
-                      <div className="mt-4">
+                      <div className="mt-3 sm:mt-4">
                         <CodeBlock
                           code={`import { LikeButton } from "@/features/like";
 

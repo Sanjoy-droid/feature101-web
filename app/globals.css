@@ -169,9 +169,10 @@
 
   /* ─── Dark Mode: Catppuccin Mocha ─── */
   .dark {
-    --background: oklch(0.14 0.02 280);
+    --background: oklch(0.22 0.005 280);
+    --sidebar: oklch(0.24 0.005 280);
+    --card: oklch(0.27 0.005 280);
     --foreground: oklch(0.92 0.01 280);
-    --card: oklch(0.18 0.02 280);
     --card-foreground: oklch(0.92 0.01 280);
     --popover: oklch(0.18 0.02 280);
     --popover-foreground: oklch(0.92 0.01 280);
@@ -180,11 +181,10 @@
     --secondary: oklch(0.22 0.03 280);
     --secondary-foreground: oklch(0.92 0.01 280);
     --muted: oklch(0.22 0.03 280);
-    --muted-foreground: oklch(0.6 0.04 280);
+    --muted-foreground: oklch(0.72 0.06 280); /* was oklch(0.6 0.04 280) */
     --accent: oklch(0.22 0.03 280);
     --accent-foreground: oklch(0.92 0.01 280);
     --destructive: oklch(0.65 0.18 20);
-    --border: oklch(0.3 0.05 280 / 15%);
     --input: oklch(0.3 0.05 280 / 15%);
     --ring: oklch(0.6 0.15 265 / 40%);
     --emerald: oklch(0.6 0.15 265);
@@ -194,7 +194,7 @@
     --chart-3: oklch(0.6 0.18 330);
     --chart-4: oklch(0.55 0.18 150);
     --chart-5: oklch(0.6 0.15 30);
-    --sidebar: oklch(0.14 0.02 280);
+    --border: oklch(0.35 0.05 280 / 20%); /* was 0.3 0.05 280 / 15% */
     --sidebar-foreground: oklch(0.78 0.05 265);
     --sidebar-primary: oklch(0.6 0.15 265);
     --sidebar-primary-foreground: oklch(0.14 0.02 280);

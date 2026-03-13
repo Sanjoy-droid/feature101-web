@@ -1,6 +1,18 @@
 "use client";
-import { ChevronDown, File, Folder } from "lucide-react";
+
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiPrisma,
+  // SiCss3,
+  SiMarkdown,
+  SiDotenv,
+  SiJson,
+  SiReact,
+} from "react-icons/si";
+import { VscFile } from "react-icons/vsc";
 import { cn } from "@/lib/utils";
 import { FeatureFile } from "@/lib/types";
 
@@ -19,6 +31,30 @@ interface FileNode {
 
 function getDisplayName(name: string): string {
   return name.replace(/\.txt$/, "");
+}
+
+function getFileIcon(filename: string) {
+  const clean = getDisplayName(filename).toLowerCase();
+  const ext = clean.split(".").pop();
+
+  if (ext === "tsx")
+    return <SiReact className="h-3.5 w-3.5 shrink-0 text-cyan-400" />;
+  if (ext === "ts")
+    return <SiTypescript className="h-3.5 w-3.5 shrink-0 text-blue-400" />;
+  if (ext === "js")
+    return <SiJavascript className="h-3.5 w-3.5 shrink-0 text-yellow-400" />;
+  if (ext === "prisma")
+    return <SiPrisma className="h-3.5 w-3.5 shrink-0 text-emerald-400" />;
+  // if (ext === "css")
+  //   return <SiCss3 className="h-3.5 w-3.5 shrink-0 text-blue-300" />;
+  if (ext === "md")
+    return <SiMarkdown className="h-3.5 w-3.5 shrink-0 text-gray-400" />;
+  if (ext === "json")
+    return <SiJson className="h-3.5 w-3.5 shrink-0 text-yellow-300" />;
+  if (clean.startsWith(".env") || clean === "env")
+    return <SiDotenv className="h-3.5 w-3.5 shrink-0 text-orange-400" />;
+
+  return <VscFile className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />;
 }
 
 function buildFileTree(files: FeatureFile[]): FileNode[] {
@@ -58,23 +94,24 @@ function FileTreeNode({
   onSelectFile: (path: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(true);
+  const isSelected = selectedFile === node.path;
 
   if (node.isDirectory) {
     return (
       <div>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted"
+          className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted"
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
-          <ChevronDown
-            className={cn(
-              "h-3.5 w-3.5 text-muted-foreground transition-transform",
-              !isOpen && "-rotate-90",
-            )}
-          />
-          <Folder className="h-3.5 w-3.5 text-brand/70" />
-          <span className="text-muted-foreground">{node.name}</span>
+          {isOpen ? (
+            <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground/50" />
+          ) : (
+            <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/50" />
+          )}
+          <span className="text-xs text-muted-foreground font-medium tracking-wide">
+            {node.name}
+          </span>
         </button>
         {isOpen && node.children && (
           <div>
@@ -97,16 +134,26 @@ function FileTreeNode({
     <button
       onClick={() => node.path && onSelectFile(node.path)}
       className={cn(
-        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
-        selectedFile === node.path && "bg-brand/10 font-medium text-brand",
+        "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-all hover:bg-muted hover:text-foreground",
+        isSelected ? "bg-muted text-foreground" : "text-muted-foreground",
       )}
-      style={{ paddingLeft: `${depth * 12 + 28}px` }}
+      style={{ paddingLeft: `${depth * 12 + 24}px` }}
     >
-      <File className={cn(
-        "h-3.5 w-3.5",
-        selectedFile === node.path ? "text-brand" : "text-muted-foreground"
-      )} />
-      <span className="truncate">{getDisplayName(node.name)}</span>
+      {/* Active left border */}
+      {isSelected && (
+        <span className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-brand" />
+      )}
+
+      {getFileIcon(node.name)}
+
+      <span
+        className={cn(
+          "truncate text-[13px] font-mono",
+          isSelected ? "font-medium" : "font-normal",
+        )}
+      >
+        {getDisplayName(node.name)}
+      </span>
     </button>
   );
 }
@@ -120,7 +167,9 @@ export function FileSelector({
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
       <div className="border-b border-border/50 bg-muted/30 px-4 py-3">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Files</h4>
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Files
+        </h4>
       </div>
       <div className="p-2">
         {tree.map((node) => (

@@ -50,7 +50,12 @@ export function CodeBlock({
   };
 
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border bg-card", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-xl border bg-card",
+        className,
+      )}
+    >
       {filename && (
         <div className="flex items-center justify-between border-b border-border/50 bg-muted/30 px-4 py-2.5">
           <span className="font-mono text-xs text-muted-foreground">
@@ -86,7 +91,7 @@ export function CodeBlock({
         <div
           className={cn(
             "relative transition-[max-height] duration-300 ease-in-out",
-            isCollapsed && "max-h-[380px] overflow-hidden"
+            isCollapsed && "max-h-[380px] overflow-hidden",
           )}
         >
           {!mounted ? (
@@ -109,7 +114,10 @@ export function CodeBlock({
               lineNumberStyle={{
                 minWidth: "2.5em",
                 paddingRight: "1em",
-                color: resolvedTheme === "dark" ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.15)",
+                color:
+                  resolvedTheme === "dark"
+                    ? "rgba(255,255,255,0.15)"
+                    : "rgba(0,0,0,0.15)",
                 fontSize: "0.75rem",
                 userSelect: "none",
               }}
@@ -141,7 +149,7 @@ export function CodeBlock({
           <div className="border-t border-border/50">
             <button
               onClick={() => setExpanded(!expanded)}
-              className="flex w-full items-center justify-center gap-1.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-brand"
+              className="flex w-full items-center justify-center gap-1.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-brand cursor-pointer"
             >
               {expanded ? (
                 <>

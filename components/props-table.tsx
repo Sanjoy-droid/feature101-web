@@ -37,7 +37,7 @@ export function PropsTable({ props }: PropsTableProps) {
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <code className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-xs font-medium text-brand">
+                      <code className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-sm font-medium text-brand">
                         {prop.name}
                       </code>
                       {prop.required && (
@@ -48,13 +48,13 @@ export function PropsTable({ props }: PropsTableProps) {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
                       {prop.type}
                     </code>
                   </td>
                   <td className="hidden px-4 py-3 sm:table-cell">
                     {prop.default ? (
-                      <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                      <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
                         {prop.default}
                       </code>
                     ) : (
@@ -63,7 +63,7 @@ export function PropsTable({ props }: PropsTableProps) {
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                  <td className="px-4 py-3 text-sm leading-relaxed text-muted-foreground">
                     {prop.description}
                   </td>
                 </tr>

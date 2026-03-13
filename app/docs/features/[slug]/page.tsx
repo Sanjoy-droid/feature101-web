@@ -91,7 +91,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                   {allDeps.map((dep) => (
                     <span
                       key={dep}
-                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground"
                     >
                       {dep}
                     </span>
@@ -115,7 +115,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Preview
             </h2>
-            <div className="flex items-center justify-center rounded-xl border border-brand/10 bg-card py-12">
+            <div className="flex items-center justify-center rounded-xl border border-brand/10 bg-card py-16">
               <DemoRenderer slug={slug} />
             </div>
           </div>

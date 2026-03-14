@@ -64,7 +64,14 @@ export const featureRegistry: FeatureConfig[] = [
     name: "Follow",
     description: "Add follow/unfollow functionality to user profiles.",
     category: "engagement",
-    dependencies: ["mongoose", "zustand", "lucide-react"],
+    dependencies: [
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
     props: [
       {
         name: "followerId",
@@ -85,9 +92,9 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
     postInstall: [
-      "Add MONGODB_URI to your .env.local file",
+      "Ensure DATABASE_URL is set in your .env file",
       "Import: import { FollowButton } from '@/features/follow'",
-      'Usage: <FollowButton followerId="user_123" followingId="user_456" />',
+      'Usage: <FollowButton currentUserId="user_123" targetUserId="user_456" />',
     ],
   },
   {

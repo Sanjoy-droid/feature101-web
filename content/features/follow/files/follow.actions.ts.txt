@@ -1,7 +1,6 @@
 "use server";
 
-import connectDB from "@/lib/db";
-import FollowModel from "./follow.model";
+import { prisma } from "@/lib/prisma";
 import type { FollowStats, FollowState } from "./follow.types";
 
 // Toggle follow/unfollow
@@ -9,33 +8,34 @@ export async function toggleFollow(
   currentUserId: string,
   targetUserId: string,
 ): Promise<FollowState> {
-  await connectDB();
-
-  // Prevent self-follow
   if (currentUserId === targetUserId) {
     throw new Error("Cannot follow yourself");
   }
 
-  // Check if already following
-  const existingFollow = await FollowModel.findOne({
-    followerId: currentUserId,
-    followingId: targetUserId,
+  const existingFollow = await prisma.follow.findUnique({
+    where: {
+      followerId_followingId: {
+        followerId: currentUserId,
+        followingId: targetUserId,
+      },
+    },
   });
 
   if (existingFollow) {
-    // Unfollow
-    await FollowModel.deleteOne({ _id: existingFollow._id });
+    await prisma.follow.delete({
+      where: { id: existingFollow.id },
+    });
   } else {
-    // Follow
-    await FollowModel.create({
-      followerId: currentUserId,
-      followingId: targetUserId,
+    await prisma.follow.create({
+      data: {
+        followerId: currentUserId,
+        followingId: targetUserId,
+      },
     });
   }
 
-  // Get updated count
-  const followerCount = await FollowModel.countDocuments({
-    followingId: targetUserId,
+  const followerCount = await prisma.follow.count({
+    where: { followingId: targetUserId },
   });
 
   return {
@@ -49,11 +49,13 @@ export async function getFollowStatus(
   currentUserId: string,
   targetUserId: string,
 ): Promise<boolean> {
-  await connectDB();
-
-  const follow = await FollowModel.findOne({
-    followerId: currentUserId,
-    followingId: targetUserId,
+  const follow = await prisma.follow.findUnique({
+    where: {
+      followerId_followingId: {
+        followerId: currentUserId,
+        followingId: targetUserId,
+      },
+    },
   });
 
   return !!follow;
@@ -61,11 +63,9 @@ export async function getFollowStatus(
 
 // Get follower/following stats
 export async function getFollowStats(userId: string): Promise<FollowStats> {
-  await connectDB();
-
   const [followerCount, followingCount] = await Promise.all([
-    FollowModel.countDocuments({ followingId: userId }), // Who follows me
-    FollowModel.countDocuments({ followerId: userId }), // Who I follow
+    prisma.follow.count({ where: { followingId: userId } }),
+    prisma.follow.count({ where: { followerId: userId } }),
   ]);
 
   return { followerCount, followingCount };

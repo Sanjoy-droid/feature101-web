@@ -36,6 +36,7 @@ export async function GET(
     description: config.description,
     dependencies: config.dependencies ?? [],
     devDependencies: config.devDependencies ?? [],
+    shadcnComponents: config.shadcnComponents ?? [],
     postInstall: config.postInstall ?? [],
     files,
   });

@@ -72,6 +72,7 @@ export const featureRegistry: FeatureConfig[] = [
       "zustand",
     ],
     devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["button"],
     props: [
       {
         name: "followerId",

@@ -32,6 +32,7 @@ export interface FeatureConfig {
   category: Category | string;
   dependencies?: string[];
   devDependencies?: string[];
+  shadcnComponents?: string[];
   postInstall?: string[];
   isNew?: boolean;
   props?: PropDefinition[];

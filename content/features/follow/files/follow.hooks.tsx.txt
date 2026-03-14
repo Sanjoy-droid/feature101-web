@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import useFollowStore from "./follow.store";
 import { getFollowStatus, getFollowStats } from "./follow.actions";
 
@@ -30,21 +31,33 @@ export function useFollow({
     toggleFollow: toggleFollowStore,
   } = useFollowStore();
 
+  // Tracks in-flight request — blocks double-clicks, does NOT block UI
+  const inflightRef = useRef(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Check if we need to fetch
   const cachedState = getFollowState(currentUserId, targetUserId);
   const hasInitialData =
     initialIsFollowing !== undefined && initialFollowerCount !== undefined;
   const hasData = cachedState || hasInitialData;
 
+  // Optimistic values from store — update instantly
   const isFollowing = cachedState?.isFollowing ?? initialIsFollowing ?? false;
   const followerCount = cachedState?.followerCount ?? initialFollowerCount ?? 0;
 
-  // Fetch initial state if not provided (runs once)
+  // Seed the store with initial props so optimistic logic has a base to work from
   useEffect(() => {
-    if (hasData) return; // Already have data
+    if (hasInitialData && !cachedState) {
+      setFollowState(currentUserId, targetUserId, {
+        isFollowing: initialIsFollowing!,
+        followerCount: initialFollowerCount!,
+      });
+    }
+  }, [currentUserId, targetUserId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fetch from server only if no initial data was passed
+  useEffect(() => {
+    if (hasData) return;
 
     let cancelled = false;
 
@@ -71,21 +84,25 @@ export function useFollow({
     };
 
     fetchInitialState();
-
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [currentUserId, targetUserId, hasData, setFollowState]);
 
   const handleToggle = async () => {
+    // Race condition guard — ignore clicks while request is in-flight
+    if (inflightRef.current) return;
+
+    inflightRef.current = true;
     setIsLoading(true);
     setError(null);
 
     try {
+      // Store optimistically updates UI immediately, then syncs with server
       await toggleFollowStore(currentUserId, targetUserId);
     } catch (err) {
+      // Store already rolled back — just surface the error
       setError(err instanceof Error ? err.message : "Failed to toggle follow");
     } finally {
+      inflightRef.current = false;
       setIsLoading(false);
     }
   };

@@ -56,7 +56,7 @@ export const featureRegistry: FeatureConfig[] = [
     postInstall: [
       "Ensure DATABASE_URL is set in your .env file",
       "Import: import { LikeButton } from '@/features/like'",
-      'Usage: <LikeButton userId="user_123" targetId="post_123" targetType="post" />',
+      'Usage: <LikeButton userId="user_123" targetId="post_xyz" targetType="post" />',
     ],
   },
   {
@@ -95,44 +95,44 @@ export const featureRegistry: FeatureConfig[] = [
     postInstall: [
       "Ensure DATABASE_URL is set in your .env file",
       "Import: import { FollowButton } from '@/features/follow'",
-      'Usage: <FollowButton currentUserId="user_123" targetUserId="user_456" />',
+      'Usage: <FollowButton currentUserId="user_123" targetUserId="user_xyz" />',
     ],
   },
-  {
-    slug: "counter",
-    name: "Counter",
-    description: "Add counter functionality to your app.",
-    category: "engagement",
-    isNew: true,
-    props: [
-      {
-        name: "counterId",
-        type: "string",
-        required: true,
-        description: "Unique identifier for this counter instance.",
-      },
-      {
-        name: "initialCount",
-        type: "number",
-        default: "0",
-        description: "The starting count value.",
-      },
-    ],
-    dependencies: [
-      "@prisma/client",
-      "@prisma/adapter-pg",
-      "pg",
-      "dotenv",
-      "zustand",
-      "lucide-react",
-    ],
-    devDependencies: ["prisma", "@types/pg"],
-    postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Import: import { CounterButton } from '@/features/counter'",
-      'Usage: <CounterButton counterId="product" />',
-    ],
-  },
+  // {
+  //   slug: "counter",
+  //   name: "Counter",
+  //   description: "Add counter functionality to your app.",
+  //   category: "engagement",
+  //   isNew: true,
+  //   props: [
+  //     {
+  //       name: "counterId",
+  //       type: "string",
+  //       required: true,
+  //       description: "Unique identifier for this counter instance.",
+  //     },
+  //     {
+  //       name: "initialCount",
+  //       type: "number",
+  //       default: "0",
+  //       description: "The starting count value.",
+  //     },
+  //   ],
+  //   dependencies: [
+  //     "@prisma/client",
+  //     "@prisma/adapter-pg",
+  //     "pg",
+  //     "dotenv",
+  //     "zustand",
+  //     "lucide-react",
+  //   ],
+  //   devDependencies: ["prisma", "@types/pg"],
+  //   postInstall: [
+  //     "Ensure DATABASE_URL is set in your .env file",
+  //     "Import: import { CounterButton } from '@/features/counter'",
+  //     'Usage: <CounterButton counterId="product" />',
+  //   ],
+  // },
 ];
 
 /**

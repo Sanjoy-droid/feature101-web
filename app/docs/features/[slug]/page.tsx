@@ -33,6 +33,14 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
   const feature = getFeature(slug);
   const config = getFeatureBySlug(slug);
 
+  const importLine = config?.postInstall
+    ?.find((s) => s.startsWith("Import:"))
+    ?.replace("Import: ", "");
+
+  const usageLine = config?.postInstall
+    ?.find((s) => s.startsWith("Usage:"))
+    ?.replace("Usage: ", "");
+
   if (!feature) {
     notFound();
   }
@@ -115,7 +123,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Preview
             </h2>
-            <div className="flex items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-16">
+            <div className="flex items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-40">
               <DemoRenderer slug={slug} />
             </div>
           </div>
@@ -131,6 +139,25 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             language="bash"
           />
         </div>
+        {/* Import */}
+        {importLine && (
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Import
+            </h2>
+            <CodeBlock code={importLine} language="ts" />
+          </div>
+        )}
+
+        {/* Usage */}
+        {usageLine && (
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Usage
+            </h2>
+            <CodeBlock code={usageLine} language="tsx" />
+          </div>
+        )}
 
         {/* Props Table */}
         {config?.props && config.props.length > 0 && (

@@ -13,21 +13,45 @@ const outputLines = [
   { text: "  Creating features/like/...", type: "info" as const },
   { text: "", type: "blank" as const },
   { text: "  ✓ index.ts", type: "success" as const },
-  { text: "  ✓ like.actions.ts        server actions", type: "success" as const },
-  { text: "  ✓ like.hooks.ts          optimistic updates", type: "success" as const },
-  { text: "  ✓ like.store.ts          zustand store", type: "success" as const },
-  { text: "  ✓ like.types.ts          type definitions", type: "success" as const },
+  {
+    text: "  ✓ like.actions.ts        server actions",
+    type: "success" as const,
+  },
+  {
+    text: "  ✓ like.hooks.ts          optimistic updates",
+    type: "success" as const,
+  },
+  {
+    text: "  ✓ like.store.ts          zustand store",
+    type: "success" as const,
+  },
+  {
+    text: "  ✓ like.types.ts          type definitions",
+    type: "success" as const,
+  },
   { text: "  ✓ components/LikeButton.tsx", type: "success" as const },
   { text: "", type: "blank" as const },
-  { text: "  ✓ prisma/schema.prisma   Like model merged", type: "success" as const },
-  { text: "  ✓ lib/prisma.ts          singleton created", type: "success" as const },
+  {
+    text: "  ✓ prisma/schema.prisma   Like model merged",
+    type: "success" as const,
+  },
+  {
+    text: "  ✓ lib/prisma.ts          singleton created",
+    type: "success" as const,
+  },
   { text: "", type: "blank" as const },
-  { text: "  Installing @prisma/client zustand lucide-react...", type: "info" as const },
+  {
+    text: "  Installing @prisma/client zustand lucide-react...",
+    type: "info" as const,
+  },
   { text: "  ✓ Dependencies installed", type: "success" as const },
   { text: "", type: "blank" as const },
   { text: "  Done. Import and use:", type: "done" as const },
   { text: "", type: "blank" as const },
-  { text: '  import { LikeButton } from "@/features/like"', type: "code" as const },
+  {
+    text: '  import { LikeButton } from "@/features/like"',
+    type: "code" as const,
+  },
 ];
 
 export function TerminalDemo() {
@@ -94,12 +118,14 @@ export function TerminalDemo() {
       </div>
 
       {/* Terminal body */}
-      <div className="p-4 font-mono text-[13px] leading-relaxed">
+      <div className="p-4 font-mono text-[13px] leading-relaxed h-104 overflow-hidden">
         {/* Command line */}
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>
           <span className="text-white/90">{typedCommand}</span>
-          <span className="terminal-cursor ml-[1px] text-white/70">{cursor}</span>
+          <span className="terminal-cursor ml-[1px] text-white/70">
+            {cursor}
+          </span>
         </div>
 
         {/* Output */}

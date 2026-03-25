@@ -66,7 +66,7 @@ export function Header() {
               <span className="logo-icon-wrap flex h-7 w-7 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
                 <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
               </span>
-              <span className="font-semibold tracking-tight">feature101</span>
+              {/* <span className="font-semibold tracking-tight">feature101</span> */}
             </Link>
 
             {/* ✨ ENHANCEMENT: active nav link gets an underline dot indicator */}

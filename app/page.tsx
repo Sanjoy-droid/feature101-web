@@ -184,9 +184,9 @@ export default function Home() {
 
           <div className="relative container flex flex-col items-center justify-center gap-5 pb-12 pt-[calc(4rem+3.5rem)] md:gap-6 md:pb-24 md:pt-[calc(8rem+3.5rem)]">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/20 dark:bg-slate-900 px-3 py-1.5 text-xs text-brand sm:px-4 sm:text-sm">
-              <Blocks className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
-              <span className="font-medium text-center">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-1.5 text-xs text-brand backdrop-blur-sm sm:text-sm">
+              <Blocks className="h-3.5 w-3.5 flex-shrink-0 opacity-80" />
+              <span className="font-medium">
                 Not UI components — full-stack features
               </span>
             </div>

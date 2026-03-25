@@ -1,4 +1,3 @@
-// What gets stored in MongoDB
 export interface Follow {
   _id: string;
   followerId: string; // user_123 (who clicked follow)

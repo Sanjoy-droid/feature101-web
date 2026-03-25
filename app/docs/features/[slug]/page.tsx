@@ -45,10 +45,12 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     notFound();
   }
 
+  console.log(config);
   const allDeps = [
     ...(config?.dependencies || []),
     ...(config?.devDependencies || []),
   ];
+  console.log(allDeps);
   const relatedFeatures = getRelatedFeatures(slug, feature.category as string);
 
   return (
@@ -91,22 +93,40 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           </p>
 
           {/* Meta: dependencies + file count */}
-          <div className="mt-4 flex flex-wrap items-center gap-4">
+          <div className="mt-4 flex flex-col gap-3">
+            {/* npm deps */}
             {allDeps.length > 0 && (
-              <div className="flex items-center gap-2">
-                <Package className="h-3.5 w-3.5 text-muted-foreground/60" />
-                <div className="flex flex-wrap gap-1.5">
-                  {allDeps.map((dep) => (
-                    <span
-                      key={dep}
-                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground"
-                    >
-                      {dep}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Package className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
+                {allDeps.map((dep) => (
+                  <span
+                    key={dep}
+                    className="rounded-md bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground"
+                  >
+                    {dep}
+                  </span>
+                ))}
               </div>
             )}
+
+            {/* shadcn components */}
+            {config?.shadcnComponents && config.shadcnComponents.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                  shadcn/ui
+                </span>
+                {config.shadcnComponents.map((comp) => (
+                  <span
+                    key={comp}
+                    className="rounded-md border border-brand/25 bg-brand/10 px-2 py-0.5 font-mono text-[12px] text-brand"
+                  >
+                    {comp}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* file count */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground/60">
               <FileCode className="h-3.5 w-3.5" />
               <span>

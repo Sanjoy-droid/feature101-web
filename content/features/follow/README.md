@@ -23,14 +23,6 @@ DATABASE_URL=postgresql://user:password@localhost:5432/mydb
 - ❌ JavaScript (TypeScript only)
 - ❌ Next.js Pages Router
 
-## Usage
-
-```tsx
-import { FollowButton } from "@/features/follow";
-
-<FollowButton currentUserId="user_123" targetUserId="user_456" />;
-```
-
 ## Props
 
 | Prop                   | Type                             | Required | Description                                   |

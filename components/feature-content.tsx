@@ -1,26 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useTheme } from "next-themes";
 import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import {
-  oneDark,
-  oneLight,
-} from "react-syntax-highlighter/dist/esm/styles/prism";
-import type { SyntaxHighlighterProps } from "react-syntax-highlighter";
 
 interface FeatureContentProps {
   feature: Feature;
 }
 
 export function FeatureContent({ feature }: FeatureContentProps) {
-  const { theme, resolvedTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<"code" | "readme">("code");
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
@@ -29,8 +20,6 @@ export function FeatureContent({ feature }: FeatureContentProps) {
   const selectedFileContent = feature.files.find(
     (f) => f.path === selectedFile,
   );
-  const currentTheme = theme === "system" ? resolvedTheme : theme;
-  const codeTheme = currentTheme === "dark" ? oneDark : oneLight;
 
   return (
     <div className="w-full">
@@ -95,10 +84,32 @@ export function FeatureContent({ feature }: FeatureContentProps) {
             remarkPlugins={[remarkGfm]}
             components={{
               pre: ({ children }) => <>{children}</>,
+              // code: ({ className, children }) => {
+              //   const match = /language-(\w+)/.exec(className || "");
+              //   const language = match ? match[1] : "";
+              //   const isInline = !className;
+              //   if (isInline || !language) {
+              //     return (
+              //       <code className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-sm text-brand">
+              //         {children}
+              //       </code>
+              //     );
+              //   }
+              //   return (
+              //     <SyntaxHighlighter
+              //       style={codeTheme as SyntaxHighlighterProps["style"]}
+              //       language={language}
+              //       PreTag="div"
+              //     >
+              //       {String(children).replace(/\n$/, "")}
+              //     </SyntaxHighlighter>
+              //   );
+              // },
               code: ({ className, children }) => {
                 const match = /language-(\w+)/.exec(className || "");
                 const language = match ? match[1] : "";
                 const isInline = !className;
+
                 if (isInline || !language) {
                   return (
                     <code className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-sm text-brand">
@@ -106,14 +117,12 @@ export function FeatureContent({ feature }: FeatureContentProps) {
                     </code>
                   );
                 }
+
                 return (
-                  <SyntaxHighlighter
-                    style={codeTheme as SyntaxHighlighterProps["style"]}
+                  <CodeBlock
+                    code={String(children).replace(/\n$/, "")}
                     language={language}
-                    PreTag="div"
-                  >
-                    {String(children).replace(/\n$/, "")}
-                  </SyntaxHighlighter>
+                  />
                 );
               },
               table: ({ children }) => (

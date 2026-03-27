@@ -24,14 +24,6 @@ DATABASE_URL=postgresql://user:password@localhost:5432/your-database
 - ❌ MongoDB (PostgreSQL only)
 - ❌ Next.js Pages Router
 
-## Usage
-
-```tsx
-import { LikeButton } from "@/features/like";
-
-<LikeButton userId="user_xyz" targetId="post_123" targetType="post" />;
-```
-
 ## Props
 
 | Prop           | Type                                                                 | Required | Default | Description                        |

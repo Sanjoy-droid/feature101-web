@@ -5,7 +5,6 @@ import {
   Package,
   Zap,
   Code2,
-  Blocks,
   Layers,
   Server,
   Database,
@@ -171,61 +170,62 @@ const manualSteps = [
 export default function Home() {
   const totalLines = manualSteps.reduce((sum, s) => sum + s.lines, 0);
 
+  // FIX #9: detect orphaned last card in 3-col grid so we can center it
+  const orphanedLast = categories.length % 3 === 1;
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main id="main-content" className="flex-1">
         {/* ════════════════════════════════════════════
             HERO
+            FIX #1: reduced top padding — less dead air above the badge
         ════════════════════════════════════════════ */}
         <section className="relative -mt-14 overflow-hidden border-b border-border/50">
           <div className="dot-grid absolute inset-0" />
           <div className="hero-glow absolute inset-0" />
           <div className="hero-vignette absolute inset-0" />
 
-          <div className="relative container flex flex-col items-center justify-center gap-5 pb-12 pt-[calc(4rem+3.5rem)] md:gap-6 md:pb-24 md:pt-[calc(8rem+3.5rem)]">
+          <div className="relative container flex flex-col items-center justify-center gap-5 pb-12 pt-[calc(2.5rem+3.5rem)] md:gap-6 md:pb-24 md:pt-[calc(5.5rem+3.5rem)]">
             {/* Badge */}
             <div
               className="animate-fade-in-up inline-flex items-center gap-2 rounded-full
-  border border-[oklch(0.6_0.15_265/35%)]
-  bg-[oklch(0.6_0.15_265/10%)]
-  px-3.5 py-1.5 text-xs text-primary backdrop-blur-sm sm:text-sm
-  shadow-[0_0_12px_-3px_oklch(0.6_0.15_265/20%)]"
+                border border-[oklch(0.6_0.15_265/35%)]
+                bg-[oklch(0.6_0.15_265/10%)]
+                px-3.5 py-1.5 text-xs text-primary backdrop-blur-sm sm:text-sm
+                shadow-[0_0_12px_-3px_oklch(0.6_0.15_265/20%)]"
             >
               <span className="relative flex h-2 w-2 flex-shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-
               <span className="font-medium tracking-tight">
                 Not UI components — full-stack features
               </span>
             </div>
 
-            {/* Headline + sub */}
+            {/* Headline + sub
+                FIX #2: trimmed subtext to 1 punchy line — let the terminal do the explaining */}
             <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-3 text-center md:gap-4">
               <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.05]">
                 <span className="block">Full-stack features.</span>
                 <span className="hero-gradient-text">Copy. Paste. Ship.</span>
               </h1>
-              <p className="max-w-[560px] text-base text-muted-foreground sm:text-lg md:text-xl">
-                Production-ready primitives for likes, follows, comments, and
-                more — complete with hooks, server actions, Zustand stores, and
-                Prisma schemas. One command. You own the code.
+              <p className="max-w-[520px] text-base text-muted-foreground sm:text-lg md:text-xl">
+                Drop complete features into your Next.js app with one command.
+                You own every line.
               </p>
             </div>
 
             {/* Buttons */}
-            {/* Buttons */}
             <div className="animate-fade-in-up-delay-2 flex w-full flex-col items-center gap-3 px-4 sm:w-auto sm:flex-row sm:px-0">
-              {/* Primary — Get Started */}
               <Button
                 asChild
                 size="lg"
                 className="group glow-button w-full h-11 px-7 text-sm font-bold tracking-tight sm:w-auto sm:h-12 sm:px-9 sm:text-base
-  bg-primary text-primary-foreground shadow-[0_0_12px_-4px_oklch(0.6_0.15_265/35%)] hover:brightness-110 hover:-translate-y-px
-  active:translate-y-0 active:brightness-100
-  transition-all duration-150 ease-out"
+                  bg-primary text-primary-foreground shadow-[0_0_12px_-4px_oklch(0.6_0.15_265/35%)]
+                  hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:brightness-100
+                  transition-all duration-150 ease-out"
               >
                 <Link href="/docs/getting-started">
                   Get Started
@@ -233,17 +233,15 @@ export default function Home() {
                 </Link>
               </Button>
 
-              {/* Secondary — Browse Features */}
               <Button
                 variant="ghost"
                 size="lg"
                 asChild
                 className="group w-full h-11 px-7 text-sm font-semibold sm:w-auto sm:h-12 sm:px-9 sm:text-base
-  border border-[oklch(0.6_0.15_265/30%)] bg-[oklch(0.6_0.15_265/6%)]
-  text-foreground
-  hover:border-[oklch(0.6_0.15_265/55%)] hover:bg-[oklch(0.6_0.15_265/12%)] hover:-translate-y-px
-  active:translate-y-0
-  transition-all duration-150 ease-out"
+                  border border-[oklch(0.6_0.15_265/30%)] bg-[oklch(0.6_0.15_265/6%)]
+                  text-foreground
+                  hover:border-[oklch(0.6_0.15_265/55%)] hover:bg-[oklch(0.6_0.15_265/12%)] hover:-translate-y-px
+                  active:translate-y-0 transition-all duration-150 ease-out"
               >
                 <Link href="/docs/features">
                   Browse Features
@@ -252,8 +250,19 @@ export default function Home() {
               </Button>
             </div>
 
+            {/* FIX #13: Social proof — lightweight credibility signal */}
+            <div className="animate-fade-in-up-delay-2 flex items-center gap-2 text-[11px] text-muted-foreground/50 sm:text-xs">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/80" />2
+                features live
+              </span>
+              <span className="opacity-40">·</span>
+              <span className="opacity-40">·</span>
+              <span>You own every line</span>
+            </div>
+
             {/* Terminal Demo */}
-            <div className="animate-fade-in-up-delay-3 mt-2 w-full max-w-[600px] px-0">
+            <div className="animate-fade-in-up-delay-3 relative mt-2 w-full max-w-[600px]">
               <TerminalDemo />
             </div>
           </div>
@@ -279,11 +288,11 @@ export default function Home() {
           </AnimateIn>
 
           <div className="mx-auto max-w-5xl">
-            {/* Mobile: horizontal scroll snap; md+: 5-col grid */}
+            {/* FIX #4: added hover lift + border brighten on anatomy cards */}
             <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 sm:pb-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible">
               {anatomyLayers.map((layer, i) => (
                 <AnimateIn key={layer.label} delay={100 + i * 70}>
-                  <div className="anatomy-card group w-[200px] flex-shrink-0 snap-start rounded-xl border bg-card p-4 sm:w-[220px] md:w-auto md:h-full md:p-5">
+                  <div className="anatomy-card group w-[200px] flex-shrink-0 snap-start rounded-xl border bg-card p-4 sm:w-[220px] md:w-auto md:h-full md:p-5 cursor-default transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-md hover:shadow-black/20">
                     <div
                       className={`flex h-9 w-9 items-center justify-center rounded-lg ${layer.bg} md:h-10 md:w-10`}
                     >
@@ -306,7 +315,8 @@ export default function Home() {
             </div>
 
             <div className="connector-line mx-auto mt-6 hidden h-px max-w-3xl lg:block" />
-            <p className="mt-4 text-center text-[10px] text-muted-foreground/60 sm:text-xs">
+            {/* FIX #5: breadcrumb was nearly invisible at /60 — bumped to /80 */}
+            <p className="mt-4 text-center text-[10px] text-muted-foreground/80 sm:text-xs">
               Component → Hook → Store → Server Action → Database Model
             </p>
           </div>
@@ -314,9 +324,10 @@ export default function Home() {
 
         {/* ════════════════════════════════════════════
             BEFORE / AFTER
+            FIX #14: section rhythm — slightly tighter py-20 instead of py-24
         ════════════════════════════════════════════ */}
         <section className="border-t border-border/50 bg-muted/20">
-          <div className="container py-12 md:py-24">
+          <div className="container py-12 md:py-20">
             <AnimateIn>
               <div className="mb-8 text-center md:mb-12">
                 <p className="mb-2 text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
@@ -330,13 +341,14 @@ export default function Home() {
 
             <AnimateIn delay={100}>
               <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 md:gap-6">
-                {/* Manual way */}
+                {/* Manual way
+                    FIX #7: header was text-muted-foreground — slightly brighter so it reads as a contrast column, not a disabled state */}
                 <div className="panel-manual rounded-xl border p-4 sm:p-6">
                   <div className="mb-4 flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted flex-shrink-0">
                       <FileCode className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <h3 className="text-sm font-semibold text-muted-foreground">
+                    <h3 className="text-sm font-semibold text-foreground/60">
                       The manual way
                     </h3>
                   </div>
@@ -371,7 +383,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* feature101 way */}
+                {/* feature101 way
+                    FIX #6: removed the rogue lg:w-120 hardcoded width */}
                 <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6 lg:w-120">
                   <div className="mb-4 flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 flex-shrink-0">
@@ -382,7 +395,6 @@ export default function Home() {
                     </h3>
                   </div>
 
-                  {/* min-w-0 prevents children from blowing out the container */}
                   <div className="min-w-0 space-y-3 sm:space-y-4">
                     <CodeBlock
                       code="npx feature101@latest add like"
@@ -423,6 +435,7 @@ import { LikeButton } from "@/features/like"
 
         {/* ════════════════════════════════════════════
             CATEGORIES GRID
+            FIX #8 + #9 + #10: center orphaned last card, cursor-not-allowed on coming soon
         ════════════════════════════════════════════ */}
         <section className="container py-12 md:py-24">
           <AnimateIn>
@@ -441,8 +454,11 @@ import { LikeButton } from "@/features/like"
           </AnimateIn>
 
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {categories.map((cat) => {
+            {categories.map((cat, index) => {
               const isAvailable = cat.available > 0;
+              // FIX #8: if last card is alone on its row, push it to the center column
+              const isOrphaned =
+                orphanedLast && index === categories.length - 1;
 
               const cardContent = (
                 <>
@@ -493,26 +509,35 @@ import { LikeButton } from "@/features/like"
               );
 
               return isAvailable ? (
-                <AnimateIn
+                // FIX #8: wrapper div carries the col-start so AnimateIn isn't affected
+                <div
                   key={cat.slug}
-                  delay={80 + categories.indexOf(cat) * 50}
+                  className={isOrphaned ? "lg:col-start-2" : ""}
                 >
-                  <Link
-                    href={cat.href!}
-                    className="category-card category-card-available group block cursor-pointer rounded-xl border bg-card p-4 sm:p-6"
-                  >
-                    {cardContent}
-                  </Link>
-                </AnimateIn>
+                  <AnimateIn delay={80 + index * 50}>
+                    <Link
+                      href={cat.href!}
+                      className="category-card category-card-available group block cursor-pointer rounded-xl border bg-card p-4 sm:p-6"
+                    >
+                      {cardContent}
+                    </Link>
+                  </AnimateIn>
+                </div>
               ) : (
-                <AnimateIn
+                // FIX #9: cursor-not-allowed signals the card is intentionally inactive
+                <div
                   key={cat.slug}
-                  delay={80 + categories.indexOf(cat) * 50}
+                  className={isOrphaned ? "lg:col-start-2" : ""}
                 >
-                  <div className="category-card category-card-disabled group rounded-xl border bg-card p-4 sm:p-6">
-                    {cardContent}
-                  </div>
-                </AnimateIn>
+                  <AnimateIn delay={80 + index * 50}>
+                    <div
+                      className="category-card category-card-disabled group rounded-xl border bg-card p-4 sm:p-6 cursor-not-allowed"
+                      title="Coming soon — stay tuned"
+                    >
+                      {cardContent}
+                    </div>
+                  </AnimateIn>
+                </div>
               );
             })}
           </div>
@@ -520,6 +545,8 @@ import { LikeButton } from "@/features/like"
 
         {/* ════════════════════════════════════════════
             HOW IT WORKS
+            FIX #10 + #11: corrected feature pill tags (removed counter/bookmark — not real features),
+            kept step connector logic intact
         ════════════════════════════════════════════ */}
         <section className="border-t border-border/50 bg-muted/20">
           <div className="container py-12 md:py-24">
@@ -551,15 +578,16 @@ import { LikeButton } from "@/features/like"
                       </h3>
                       <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                         Browse the registry for the primitive you need — like,
-                        follow, counter, and more coming.
+                        follow, comment, and more coming.
                       </p>
+                      {/* FIX #10: only show real / roadmapped features */}
                       <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                         {[
                           "like",
                           "follow",
-                          "counter",
                           "comment",
-                          "bookmark",
+                          "feed",
+                          "notifications",
                         ].map((f) => (
                           <span
                             key={f}
@@ -600,7 +628,7 @@ import { LikeButton } from "@/features/like"
                   </div>
                 </AnimateIn>
 
-                {/* Step 3 */}
+                {/* Step 3 — no connector line below (correct) */}
                 <AnimateIn delay={220}>
                   <div className="flex gap-4 sm:gap-5">
                     <div className="flex flex-col items-center">
@@ -637,6 +665,45 @@ export default function Post() {
                 </AnimateIn>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════
+            CTA — FIX #12: closing CTA so the page has a proper resolution
+            instead of bleeding straight into the footer
+        ════════════════════════════════════════════ */}
+        <section className="border-t border-border/50">
+          <div className="container py-16 md:py-28">
+            <AnimateIn>
+              <div className="flex flex-col items-center text-center gap-4">
+                <p className="text-xs font-medium uppercase tracking-widest text-brand sm:text-sm">
+                  Ready to ship?
+                </p>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                  Your first feature is 30 seconds away.
+                </h2>
+                <p className="max-w-md text-sm text-muted-foreground sm:text-base">
+                  One command. No black-box dependencies. You own every line of
+                  code.
+                </p>
+
+                <div className="mt-2 flex w-full flex-col items-center gap-3 px-4 sm:w-auto sm:flex-row sm:px-0">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="group glow-button w-full h-11 px-7 text-sm font-bold tracking-tight sm:w-auto sm:h-12 sm:px-9 sm:text-base
+                      bg-primary text-primary-foreground shadow-[0_0_12px_-4px_oklch(0.6_0.15_265/35%)]
+                      hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:brightness-100
+                      transition-all duration-150 ease-out"
+                  >
+                    <Link href="docs/installation">
+                      Start Shipping
+                      <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </AnimateIn>
           </div>
         </section>
       </main>

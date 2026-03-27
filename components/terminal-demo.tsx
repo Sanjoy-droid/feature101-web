@@ -56,6 +56,11 @@ const outputLines = [
     text: '  import { LikeButton } from "@/features/like"',
     type: "code" as const,
   },
+  { text: "", type: "blank" as const },
+  {
+    text: '  <LikeButton userId="user_123" targetId="post_789" targetType="post" />',
+    type: "code" as const,
+  },
 ];
 
 export function TerminalDemo() {
@@ -122,7 +127,7 @@ export function TerminalDemo() {
       </div>
 
       {/* Terminal body */}
-      <div className="p-4 font-mono text-[13px] leading-relaxed h-124 sm:h-120 md:h-112 overflow-hidden">
+      <div className="p-4 font-mono text-[13px] leading-relaxed h-132 sm:h-128 md:h-120 overflow-hidden">
         {/* Command line */}
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>

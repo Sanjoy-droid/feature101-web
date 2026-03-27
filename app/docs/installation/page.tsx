@@ -140,7 +140,7 @@ export default function PostPage() {
       
       <LikeButton
         userId="user_123"
-        targetId="post_123"
+        targetId="post_789"
         targetType="post"
       />
     </article>

@@ -71,7 +71,7 @@ export const featureRegistry: FeatureConfig[] = [
     postInstall: [
       "Ensure DATABASE_URL is set in your .env file",
       "Import: import { LikeButton } from '@/features/like'",
-      'Usage: <LikeButton userId="user_123" targetId="post_xyz" targetType="post" />',
+      'Usage: <LikeButton userId="user_123" targetId="post_789" targetType="post" />',
     ],
   },
   {

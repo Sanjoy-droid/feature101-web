@@ -21,6 +21,7 @@ import {
   FileCode,
   Clock,
   CheckCircle2,
+  ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/header";
@@ -184,42 +185,70 @@ export default function Home() {
 
           <div className="relative container flex flex-col items-center justify-center gap-5 pb-12 pt-[calc(4rem+3.5rem)] md:gap-6 md:pb-24 md:pt-[calc(8rem+3.5rem)]">
             {/* Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-1.5 text-xs text-brand backdrop-blur-sm sm:text-sm">
-              <Blocks className="h-3.5 w-3.5 flex-shrink-0 opacity-80" />
-              <span className="font-medium">
+            <div
+              className="animate-fade-in-up inline-flex items-center gap-2 rounded-full
+  border border-[oklch(0.6_0.15_265/35%)]
+  bg-[oklch(0.6_0.15_265/10%)]
+  px-3.5 py-1.5 text-xs text-primary backdrop-blur-sm sm:text-sm
+  shadow-[0_0_12px_-3px_oklch(0.6_0.15_265/20%)]"
+            >
+              <span className="relative flex h-2 w-2 flex-shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+
+              <span className="font-medium tracking-tight">
                 Not UI components — full-stack features
               </span>
             </div>
 
+            {/* Headline + sub */}
             <div className="animate-fade-in-up-delay-1 flex max-w-[800px] flex-col items-center gap-3 text-center md:gap-4">
-              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-6xl lg:text-7xl lg:leading-[1.05]">
-                <span className="block">Ship features,</span>
-                <span className="hero-gradient-text">not boilerplate.</span>
+              <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.05]">
+                <span className="block">Full-stack features.</span>
+                <span className="hero-gradient-text">Copy. Paste. Ship.</span>
               </h1>
               <p className="max-w-[560px] text-base text-muted-foreground sm:text-lg md:text-xl">
-                Production-ready primitives with hooks, server actions, Zustand
-                stores, and Prisma schemas. One command. You own the code.
+                Production-ready primitives for likes, follows, comments, and
+                more — complete with hooks, server actions, Zustand stores, and
+                Prisma schemas. One command. You own the code.
               </p>
             </div>
 
+            {/* Buttons */}
+            {/* Buttons */}
             <div className="animate-fade-in-up-delay-2 flex w-full flex-col items-center gap-3 px-4 sm:w-auto sm:flex-row sm:px-0">
+              {/* Primary — Get Started */}
               <Button
                 asChild
                 size="lg"
-                className="w-full bg-brand text-brand-foreground hover:bg-brand/90 glow-button h-11 px-6 text-sm font-medium sm:w-auto sm:h-12 sm:px-8 sm:text-base"
+                className="group glow-button w-full h-11 px-7 text-sm font-bold tracking-tight sm:w-auto sm:h-12 sm:px-9 sm:text-base
+  bg-primary text-primary-foreground shadow-[0_0_12px_-4px_oklch(0.6_0.15_265/35%)] hover:brightness-110 hover:-translate-y-px
+  active:translate-y-0 active:brightness-100
+  transition-all duration-150 ease-out"
               >
                 <Link href="/docs/getting-started">
                   Get Started
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
               </Button>
+
+              {/* Secondary — Browse Features */}
               <Button
-                variant="outline"
+                variant="ghost"
                 size="lg"
                 asChild
-                className="w-full h-11 px-6 text-sm sm:w-auto sm:h-12 sm:px-8 sm:text-base"
+                className="group w-full h-11 px-7 text-sm font-semibold sm:w-auto sm:h-12 sm:px-9 sm:text-base
+  border border-[oklch(0.6_0.15_265/30%)] bg-[oklch(0.6_0.15_265/6%)]
+  text-foreground
+  hover:border-[oklch(0.6_0.15_265/55%)] hover:bg-[oklch(0.6_0.15_265/12%)] hover:-translate-y-px
+  active:translate-y-0
+  transition-all duration-150 ease-out"
               >
-                <Link href="/docs/features">Browse Features</Link>
+                <Link href="/docs/features">
+                  Browse Features
+                  <ChevronRight className="h-4 w-4 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </Link>
               </Button>
             </div>
 

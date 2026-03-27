@@ -33,8 +33,17 @@ export default function GettingStartedPage() {
             What is feature101?
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            Think of it as shadcn/ui, but for complete features instead of UI
-            components. Each primitive includes everything you need:
+            Think of it as{" "}
+            <Link
+              href="https://ui.shadcn.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition-colors duration-150"
+            >
+              shadcn/ui
+            </Link>
+            , but for complete features instead of UI components. Each primitive
+            includes everything you need:
           </p>
           <ul className="ml-6 list-disc space-y-2.5 text-muted-foreground">
             <li>

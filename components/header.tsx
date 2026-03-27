@@ -47,14 +47,6 @@ export function Header() {
 
   return (
     <>
-      {/* Skip to content */}
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[100] -translate-y-16 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-transform focus:translate-y-0"
-      >
-        Skip to main content
-      </a>
-
       <header className="sticky top-0 z-[100] w-full border-b border-border/20 bg-background/60 backdrop-blur-md">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex">
@@ -63,8 +55,8 @@ export function Header() {
               href="/"
               className="mr-6 flex items-center gap-2 transition-opacity hover:opacity-80"
             >
-              <span className="logo-icon-wrap flex h-7 w-7 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
-                <GitPullRequestCreateArrow className="h-4 w-4 text-brand" />
+              <span className="logo-icon-wrap flex h-8 w-8 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
+                <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
               </span>
               {/* <span className="font-semibold tracking-tight">feature101</span> */}
             </Link>

@@ -32,6 +32,10 @@ const outputLines = [
   { text: "  ✓ components/LikeButton.tsx", type: "success" as const },
   { text: "", type: "blank" as const },
   {
+    text: "  ✓ prisma.config.ts       prisma client config",
+    type: "success" as const,
+  },
+  {
     text: "  ✓ prisma/schema.prisma   Like model merged",
     type: "success" as const,
   },
@@ -118,7 +122,7 @@ export function TerminalDemo() {
       </div>
 
       {/* Terminal body */}
-      <div className="p-4 font-mono text-[13px] leading-relaxed h-104 overflow-hidden">
+      <div className="p-4 font-mono text-[13px] leading-relaxed h-124 sm:h-120 md:h-112 overflow-hidden">
         {/* Command line */}
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>

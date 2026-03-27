@@ -161,15 +161,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             language="bash"
           />
         </div>
-        <Callout variant="warning" title="Database setup required">
-          This feature includes a Prisma model. The CLI runs{" "}
-          <code className="...">prisma db push</code> automatically if{" "}
-          <code className="...">DATABASE_URL</code> is set at install time. If
-          not, add it to <code className="...">.env</code> then run:
-          <CodeBlock code="npx prisma db push" language="bash" />
-          Skip this and your app will throw:{" "}
-          <code className="...">table does not exist</code>.
-        </Callout>
         {/* Import */}
         {importLine && (
           <div className="space-y-3">
@@ -190,6 +181,13 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           </div>
         )}
 
+        <Callout variant="warning" title="Database setup required">
+          This feature includes a Prisma model. The CLI runs{" "}
+          <code>prisma db push</code> automatically if <code>DATABASE_URL</code>{" "}
+          is set at install time. If not, add it to <code>.env</code> then run:
+          <CodeBlock code="npx prisma db push" language="bash" />
+          Skip this and your app will throw: <code>table does not exist</code>.
+        </Callout>
         {/* Props Table */}
         {config?.props && config.props.length > 0 && (
           <PropsTable props={config.props} />

@@ -66,7 +66,7 @@ const anatomyLayers = [
   {
     icon: Database,
     label: "Prisma Model",
-    description: "DB-agnostic schema",
+    description: "Prisma schema",
     code: `model Like {\n  id     String @id\n  userId String\n}`,
     color: "text-purple-500",
     bg: "bg-purple-500/10",
@@ -86,7 +86,7 @@ const categories = [
       "feed",
       "notifications",
     ],
-    available: 3,
+    available: 2,
     href: "/docs/features",
   },
   {

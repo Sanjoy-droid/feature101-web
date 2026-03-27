@@ -39,7 +39,8 @@ export default function InstallationPage() {
             <li>Next.js 14+ with App Router</li>
             <li>TypeScript configured</li>
             <li>
-              A database supported by Prisma (PostgreSQL, MySQL, SQLite, etc.)
+              PostgreSQL (features ship with pg-compatible Prisma config —
+              adaptable to any Prisma-supported DB)
             </li>
           </ul>
         </div>
@@ -95,10 +96,10 @@ prisma/
             code="DATABASE_URL=postgresql://user:password@localhost:5432/mydb"
             language="bash"
           />
-          <Callout variant="info" title="DB-agnostic">
-            feature101 uses Prisma, which supports PostgreSQL, MySQL, SQLite,
-            SQL Server, MongoDB, and CockroachDB. Use whichever database you
-            prefer.
+          <Callout variant="info" title="PostgreSQL by default">
+            Features ship with <code>@prisma/adapter-pg</code> pre-configured
+            for PostgreSQL. Since it's Prisma under the hood, you can adapt the
+            config to any supported database — MySQL, SQLite, MongoDB, and more.
           </Callout>
           <Callout variant="warning" title="Database URL at install time">
             The CLI runs{" "}

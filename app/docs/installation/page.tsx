@@ -38,7 +38,9 @@ export default function InstallationPage() {
           <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
             <li>Next.js 14+ with App Router</li>
             <li>TypeScript configured</li>
-            <li>A database supported by Prisma (PostgreSQL, MySQL, SQLite, etc.)</li>
+            <li>
+              A database supported by Prisma (PostgreSQL, MySQL, SQLite, etc.)
+            </li>
           </ul>
         </div>
 
@@ -97,6 +99,23 @@ prisma/
             feature101 uses Prisma, which supports PostgreSQL, MySQL, SQLite,
             SQL Server, MongoDB, and CockroachDB. Use whichever database you
             prefer.
+          </Callout>
+          <Callout variant="warning" title="Database URL at install time">
+            The CLI runs{" "}
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              prisma db push
+            </code>{" "}
+            automatically — but only if{" "}
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              DATABASE_URL
+            </code>{" "}
+            is present in your{" "}
+            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              .env
+            </code>{" "}
+            at install time. If you add it later, you must run this manually or
+            your app will crash:
+            <CodeBlock code="npx prisma db push" language="bash" />
           </Callout>
         </div>
 

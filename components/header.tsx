@@ -83,13 +83,13 @@ export function Header() {
           <div className="flex flex-1 items-center justify-end space-x-2">
             <nav className="flex items-center gap-2">
               {/* ✨ ENHANCEMENT: subtle Get Started CTA in header */}
-              <Button
-                asChild
-                size="sm"
-                className="hidden md:inline-flex h-8 px-3 text-xs font-medium bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 shadow-none"
-              >
-                <Link href="/docs/getting-started">Get Started</Link>
-              </Button>
+              {/* <Button */}
+              {/*   asChild */}
+              {/*   size="sm" */}
+              {/*   className="hidden md:inline-flex h-8 px-3 text-xs font-medium bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 shadow-none" */}
+              {/* > */}
+              {/*   <Link href="/docs/getting-started">Get Started</Link> */}
+              {/* </Button> */}
 
               <ModeToggle />
             </nav>

@@ -8,27 +8,27 @@ Add follow/unfollow functionality to user profiles.
 
 - **Framework**: Next.js (App Router)
 - **Language**: TypeScript
-- **Database**: MongoDB
+- **Database**: PostgreSQL
 
 ### Environment Variables
 
-Add to your `.env.local`:
+Add to your `.env`:
 
 ```bash
-MONGODB_URI=mongodb://localhost:27017/your-database
+DATABASE_URL=postgresql://user:password@localhost:5432/mydb
 ```
 
 ### Not Supported
 
 - ❌ JavaScript (TypeScript only)
-- ❌ PostgreSQL (MongoDB only)
 - ❌ Next.js Pages Router
 
 ## Usage
 
 ```tsx
 import { FollowButton } from "@/features/follow";
-<FollowButton currentUserId="user_123" targetUserId="user_456" />
+
+<FollowButton currentUserId="user_123" targetUserId="user_456" />;
 ```
 
 ## Props
@@ -79,7 +79,8 @@ import { FollowButton } from "@/features/follow";
 
 - ✅ Optimistic UI updates
 - ✅ Real-time follower count
-- ✅ MongoDB persistence
+- ✅ PostgreSQL persistence via Prisma
 - ✅ Follow/unfollow toggle
+- ✅ Zustand store with rollback on error
 - ✅ Customizable styling
 - ✅ Callback support for analytics

@@ -61,10 +61,9 @@ export default function InstallationPage() {
             code={`features/like/
 ├── index.ts                  # Barrel export
 ├── like.actions.ts           # Server actions
-├── like.hooks.ts             # React hooks
+├── like.hooks.tsx            # React hooks
 ├── like.store.ts             # Zustand store
 ├── like.types.ts             # TypeScript types
-├── README.md                 # Documentation
 └── components/
     └── LikeButton.tsx        # Ready-to-use component
 
@@ -72,7 +71,9 @@ lib/
 └── prisma.ts                 # Prisma singleton (shared)
 
 prisma/
-└── schema.prisma             # Like model merged`}
+└── schema.prisma             # Like model merged
+
+prisma.config.ts              # Prisma config`}
             language="text"
           />
         </div>
@@ -98,8 +99,9 @@ prisma/
           />
           <Callout variant="info" title="PostgreSQL by default">
             Features ship with <code>@prisma/adapter-pg</code> pre-configured
-            for PostgreSQL. Since it's Prisma under the hood, you can adapt the
-            config to any supported database — MySQL, SQLite, MongoDB, and more.
+            for PostgreSQL. Since it&apos;s Prisma under the hood, you can adapt
+            the config to any supported database — MySQL, SQLite, MongoDB, and
+            more.
           </Callout>
           <Callout variant="warning" title="Database URL at install time">
             The CLI runs{" "}

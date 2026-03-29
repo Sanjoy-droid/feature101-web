@@ -5,10 +5,20 @@ import { cn } from "@/lib/utils";
 import { groupFeaturesByCategory } from "@/lib/registry";
 import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { featureRegistry } from "@/lib/registry";
+import {
+  BookOpen,
+  Download,
+  Zap,
+  ExternalLink,
+  ChevronRight,
+} from "lucide-react";
 
+/* ─── Static nav ─────────────────────────────────────────── */
 const docsNav = [
   {
     title: "Getting Started",
+    icon: BookOpen,
     items: [
       { title: "Introduction", href: "/docs/getting-started" },
       { title: "Installation", href: "/docs/installation" },
@@ -16,6 +26,7 @@ const docsNav = [
   },
 ];
 
+/* ─── NavLink ─────────────────────────────────────────────── */
 function NavLink({
   href,
   children,
@@ -29,125 +40,171 @@ function NavLink({
     <Link
       href={href}
       className={cn(
-        "group relative flex items-center w-full rounded-md px-3 py-1.5 text-sm transition-all duration-150",
+        "group relative flex items-center gap-2 w-full rounded-lg px-3 py-1.5 text-sm transition-all duration-150 select-none",
         isActive
           ? "bg-primary/10 text-primary font-medium"
-          : "text-foreground/70 hover:bg-muted hover:text-foreground",
+          : "text-foreground/80 hover:text-foreground/95 hover:bg-muted/70",
       )}
     >
+      {/* Active glow bar */}
       <span
         className={cn(
-          "absolute left-0 top-1 bottom-1 w-0.5 rounded-full transition-all duration-150",
-          isActive ? "bg-primary opacity-100" : "opacity-0",
+          "absolute left-0 inset-y-1.5 w-[2.5px] rounded-full transition-all duration-200",
+          isActive
+            ? "bg-primary opacity-100 shadow-[0_0_6px_0px] shadow-primary/60"
+            : "opacity-0 bg-primary",
         )}
       />
-      {children}
+
+      {/* Content */}
+      <span className="pl-1 flex-1 truncate">{children}</span>
+
+      {/* Chevron — only on hover for inactive */}
+      {!isActive && (
+        <ChevronRight className="h-3 w-3 opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-30 group-hover:translate-x-0 shrink-0" />
+      )}
     </Link>
   );
 }
 
-/**
- * SectionLabel — top-level section headings like "GETTING STARTED" and "FEATURES"
- * Bold, wide tracking, slightly muted. These are structural anchors.
- */
-function SectionLabel({ children }: { children: React.ReactNode }) {
+/* ─── SectionLabel ────────────────────────────────────────── */
+function SectionLabel({
+  children,
+  count,
+}: {
+  children: React.ReactNode;
+  count?: number;
+}) {
   return (
-    <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-widest text-foreground/50 flex items-center gap-1.5">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary/60 flex-shrink-0" />
+    <div className="flex items-center gap-2 px-3 mb-1.5">
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/45">
+        {children}
+      </p>
+      {count !== undefined && (
+        <span className="ml-auto inline-flex items-center rounded-full bg-primary/10 border border-primary/15 px-1.5 py-px text-[9px] font-bold leading-none text-primary/70 tabular-nums">
+          {count}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/* ─── CategoryLabel ───────────────────────────────────────── */
+function CategoryLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-4 mb-0.5 px-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/35 first:mt-1">
       {children}
     </p>
   );
 }
 
-/**
- * CategoryLabel — sub-group labels like "ENGAGEMENT" within Features.
- *
- * Visual strategy: instead of competing with SectionLabel on brightness,
- * we use a completely different treatment:
- *   • Not all-caps — uses Title Case instead
- *   • A 2px left rule in primary color (low opacity) as a visual anchor
- *   • Slightly larger than the section label (12px vs 11px)
- *   • Italic to read as a descriptor, not a heading
- *   • Color drawn from primary hue at moderate opacity — readable but subordinate
- *
- * This lets it be legible without ever being confused for a section header.
- */
-function CategoryLabel({ children }: { children: React.ReactNode }) {
+/* ─── Divider ─────────────────────────────────────────────── */
+function Divider() {
   return (
-    <div className="flex items-center gap-2 mb-1 mt-3 first:mt-0 px-3">
-      {/* Left accent rule */}
-      <span
-        className="block h-3 w-px flex-shrink-0 rounded-full bg-primary/40"
-        aria-hidden="true"
-      />
-      <p className="text-[11px] font-medium tracking-wide text-primary/60 italic">
-        {children}
-      </p>
+    <div className="relative my-1">
+      <div className="h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
     </div>
   );
 }
 
+/* ─── Sidebar ─────────────────────────────────────────────── */
 export function Sidebar() {
   const pathname = usePathname();
   const featuresByCategory = groupFeaturesByCategory();
+  const totalFeatures = featureRegistry.length;
 
   return (
     <aside className="fixed top-14 z-30 hidden h-[calc(100vh-3.5rem)] w-full shrink-0 md:sticky md:block">
-      <ScrollArea className="h-full py-6 pr-6 lg:py-8">
-        <div className="w-full space-y-6">
-          {/* ── Docs Navigation ────────────────────────── */}
-          {docsNav.map((section) => (
-            <div key={section.title}>
-              <SectionLabel>{section.title}</SectionLabel>
-              <div className="space-y-0.5">
-                {section.items.map((item) => (
-                  <NavLink
-                    key={item.href}
-                    href={item.href}
-                    isActive={pathname === item.href}
-                  >
-                    {item.title}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          {/* ── Divider ────────────────────────────────── */}
-          <div className="h-px bg-border/50" />
-
-          {/* ── Features Navigation ────────────────────── */}
-          <div className="space-y-1">
-            <SectionLabel>Features</SectionLabel>
-
-            {Object.entries(featuresByCategory).map(([category, features]) => (
-              <div key={category}>
-                <CategoryLabel>
-                  {categoryLabels[category as Category] || category}
-                </CategoryLabel>
-
-                <div className="space-y-0.5">
-                  {features.map((feature) => {
-                    const isActive =
-                      pathname === `/docs/features/${feature.slug}`;
-                    return (
-                      <NavLink
-                        key={feature.slug}
-                        href={`/docs/features/${feature.slug}`}
-                        isActive={isActive}
-                      >
-                        {feature.name}
-                        {feature.isNew && (
-                          <span className="ml-auto rounded-sm bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-primary">
-                            New
-                          </span>
-                        )}
-                      </NavLink>
-                    );
-                  })}
+      <ScrollArea className="h-full">
+        <div className="py-6 pr-4 lg:py-8">
+          <div className="w-full space-y-5">
+            {/* ── Docs nav ──────────────────────────────────── */}
+            {docsNav.map((section) => (
+              <div key={section.title}>
+                <SectionLabel>{section.title}</SectionLabel>
+                <div className="space-y-px">
+                  {section.items.map((item) => (
+                    <NavLink
+                      key={item.href}
+                      href={item.href}
+                      isActive={pathname === item.href}
+                    >
+                      {item.title}
+                    </NavLink>
+                  ))}
                 </div>
               </div>
             ))}
+
+            <Divider />
+
+            {/* ── Features nav ──────────────────────────────── */}
+            <div>
+              <SectionLabel count={totalFeatures}>Features</SectionLabel>
+
+              <div className="space-y-px">
+                {Object.entries(featuresByCategory).map(
+                  ([category, features]) => (
+                    <div key={category}>
+                      <CategoryLabel>
+                        {categoryLabels[category as Category] || category}
+                      </CategoryLabel>
+
+                      {features.map((feature) => {
+                        const isActive =
+                          pathname === `/docs/features/${feature.slug}`;
+                        return (
+                          <NavLink
+                            key={feature.slug}
+                            href={`/docs/features/${feature.slug}`}
+                            isActive={isActive}
+                          >
+                            <span className="flex-1 truncate">
+                              {feature.name}
+                            </span>
+                            {feature.isNew && (
+                              <span className="ml-auto shrink-0 rounded-sm bg-primary/12 border border-primary/20 px-1.5 py-px text-[9px] font-bold leading-none text-primary tracking-wide">
+                                NEW
+                              </span>
+                            )}
+                          </NavLink>
+                        );
+                      })}
+                    </div>
+                  ),
+                )}
+              </div>
+            </div>
+
+            <Divider />
+
+            {/* ── Footer strip ──────────────────────────────── */}
+            <div className="space-y-1 px-1">
+              <a
+                href="https://www.npmjs.com/package/feature101"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs text-foreground/55 transition-all duration-150 hover:bg-muted/60 hover:text-foreground/80"
+              >
+                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-border/50 bg-muted/80 transition-colors group-hover:border-primary/20 group-hover:bg-primary/5">
+                  <Download className="h-2.5 w-2.5" />
+                </div>
+                <span>npm · feature101</span>
+                <ExternalLink className="ml-auto h-2.5 w-2.5 opacity-0 transition-opacity group-hover:opacity-50" />
+              </a>
+
+              <div className="flex items-center gap-2 rounded-lg px-3 py-1.5">
+                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-primary/15 bg-primary/6">
+                  <Zap className="h-2.5 w-2.5 text-primary/60" />
+                </div>
+                <span className="text-[10px] font-mono text-foreground/35 tracking-wide">
+                  v0.1.0
+                </span>
+                <span className="ml-auto rounded-full border border-emerald-500/20 bg-emerald-500/8 px-1.5 py-px text-[9px] font-semibold text-emerald-500/60 leading-none">
+                  beta
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </ScrollArea>

@@ -208,13 +208,15 @@ export default function GettingStartedPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="space-y-1.5 rounded-lg border border-border/50 bg-muted/30 p-4"
+                className="card-hover space-y-3 rounded-xl border border-border/60 bg-card p-5"
               >
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand" />
-                  <span className="text-sm font-semibold">{item.label}</span>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand/20 bg-brand/8">
+                    <CheckCircle2 className="h-4 w-4 text-brand" />
+                  </div>
+                  <h3 className="text-sm font-semibold">{item.label}</h3>
                 </div>
-                <p className="pl-5 text-xs leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {item.desc}
                 </p>
               </div>

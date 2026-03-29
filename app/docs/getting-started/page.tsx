@@ -87,211 +87,70 @@ export default function GettingStartedPage() {
           </p>
 
           {/* Comparison table */}
-          <div className="overflow-hidden rounded-xl border border-border/60">
-            <div className="grid grid-cols-3 border-b border-border/60 bg-muted/40 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <div className="px-4 py-3" />
-              <div className="border-l border-border/60 px-4 py-3">
-                shadcn/ui
-              </div>
-              <div className="border-l border-border/60 px-4 py-3 text-brand">
-                feature101
-              </div>
-            </div>
-            {[
-              {
-                label: "What it drops",
-                shadcn: "UI component",
-                f101: "Full-stack feature",
-              },
-              {
-                label: "Covers",
-                shadcn: "Styling + accessibility",
-                f101: "UI → Hook → Store → API → DB",
-              },
-              { label: "You own the code", shadcn: "✓ Yes", f101: "✓ Yes" },
-              {
-                label: "Database layer",
-                shadcn: "—",
-                f101: "Prisma model + migration",
-              },
-              {
-                label: "State management",
-                shadcn: "—",
-                f101: "Zustand + optimistic updates",
-              },
-              {
-                label: "Server mutations",
-                shadcn: "—",
-                f101: "Server Actions included",
-              },
-            ].map((row, i) => (
-              <div
-                key={i}
-                className={`grid grid-cols-3 border-b border-border/40 text-sm last:border-0 ${
-                  i % 2 !== 0 ? "bg-muted/20" : ""
-                }`}
-              >
-                <div className="px-4 py-3 font-medium text-foreground/80">
-                  {row.label}
-                </div>
-                <div className="border-l border-border/40 px-4 py-3 text-muted-foreground">
-                  {row.shadcn}
-                </div>
-                <div className="border-l border-border/40 px-4 py-3 font-medium text-brand">
-                  {row.f101}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* What one command generates */}
-        <div className="space-y-6">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
-            What one command generates
-          </h2>
-          <p className="leading-relaxed text-muted-foreground">
-            Running{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              npx feature101@latest add like
-            </code>{" "}
-            creates this complete file structure in your project:
-          </p>
-
-          {/* File tree with layer tags */}
-          <div className="overflow-hidden rounded-xl border border-border/60 bg-card font-mono text-sm">
-            <div className="border-b border-border/60 bg-muted/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Generated output
-            </div>
-            <div className="space-y-0.5 p-4">
-              {(
-                [
-                  {
-                    indent: 0,
-                    name: "features/like/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "index.ts",
-                    type: "file",
-                    label: "barrel export",
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "like.types.ts",
-                    type: "file",
-                    label: "TypeScript interfaces",
-                    tag: "client",
-                  },
-                  {
-                    indent: 1,
-                    name: "like.store.ts",
-                    type: "file",
-                    label: "Zustand store",
-                    tag: "zustand",
-                  },
-                  {
-                    indent: 1,
-                    name: "like.hooks.tsx",
-                    type: "file",
-                    label: "optimistic updates",
-                    tag: "client",
-                  },
-                  {
-                    indent: 1,
-                    name: "like.actions.ts",
-                    type: "file",
-                    label: "DB mutations",
-                    tag: "server",
-                  },
-                  {
-                    indent: 1,
-                    name: "components/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 2,
-                    name: "LikeButton.tsx",
-                    type: "file",
-                    label: "ready-to-use component",
-                    tag: "client",
-                  },
-                  {
-                    indent: 0,
-                    name: "lib/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "prisma.ts",
-                    type: "file",
-                    label: "singleton (shared)",
-                    tag: null,
-                  },
-                  {
-                    indent: 0,
-                    name: "prisma/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "schema.prisma",
-                    type: "file",
-                    label: "Like model merged in",
-                    tag: "prisma",
-                  },
-                  {
-                    indent: 0,
-                    name: "prisma.config.ts",
-                    type: "file",
-                    label: "Prisma + dotenv config",
-                    tag: null,
-                  },
-                ] as {
-                  indent: number;
-                  name: string;
-                  type: string;
-                  label: string | null;
-                  tag: string | null;
-                }[]
-              ).map((item, i) => (
-                <div
-                  key={i}
-                  className={`flex items-center gap-2 py-0.5 ${
-                    item.type === "dir"
-                      ? "text-muted-foreground"
-                      : "text-foreground/80"
-                  }`}
-                  style={{ paddingLeft: `${item.indent * 1.25}rem` }}
-                >
-                  <span className="select-none text-muted-foreground/40">
-                    {item.type === "dir" ? "▸" : "├─"}
-                  </span>
-                  <span className={item.type === "dir" ? "font-semibold" : ""}>
-                    {item.name}
-                  </span>
-                  {item.label && (
-                    <span className="ml-1 font-sans text-xs text-muted-foreground/50">
-                      — {item.label}
-                    </span>
-                  )}
-                  {item.tag && (
-                    <span className={`fp-tag ml-auto tag-${item.tag}`}>
-                      {item.tag}
-                    </span>
-                  )}
-                </div>
-              ))}
+          <div className="overflow-hidden rounded-xl border bg-card">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-border/50 bg-muted/30">
+                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground" />
+                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      shadcn/ui
+                    </th>
+                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-brand">
+                      feature101
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      label: "What it drops",
+                      shadcn: "UI component",
+                      f101: "Full-stack feature",
+                    },
+                    {
+                      label: "Covers",
+                      shadcn: "Styling + accessibility",
+                      f101: "UI → Hook → Store → API → DB",
+                    },
+                    {
+                      label: "You own the code",
+                      shadcn: "✓ Yes",
+                      f101: "✓ Yes",
+                    },
+                    {
+                      label: "Database layer",
+                      shadcn: "—",
+                      f101: "Prisma model + migration",
+                    },
+                    {
+                      label: "State management",
+                      shadcn: "—",
+                      f101: "Zustand + optimistic updates",
+                    },
+                    {
+                      label: "Server mutations",
+                      shadcn: "—",
+                      f101: "Server Actions included",
+                    },
+                  ].map((row, i) => (
+                    <tr
+                      key={i}
+                      className="border-b border-border/30 last:border-0"
+                    >
+                      <td className="px-4 py-3 font-medium text-foreground/80">
+                        {row.label}
+                      </td>
+                      <td className="px-4 py-3 text-muted-foreground">
+                        {row.shadcn}
+                      </td>
+                      <td className="px-4 py-3 font-medium text-brand">
+                        {row.f101}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

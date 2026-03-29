@@ -143,25 +143,151 @@ export default function InstallationPage() {
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Generated File Structure
           </h2>
-          <CodeBlock
-            code={`features/like/
-├── index.ts                  # Barrel export
-├── like.actions.ts           # Server actions   ("use server")
-├── like.hooks.tsx            # React hooks      ("use client")
-├── like.store.ts             # Zustand store    ("use client")
-├── like.types.ts             # TypeScript types
-└── components/
-    └── LikeButton.tsx        # Ready-to-use component
 
-lib/
-└── prisma.ts                 # Prisma singleton (shared across features)
+          <p className="leading-relaxed text-muted-foreground">
+            Running{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              npx feature101@latest add like
+            </code>{" "}
+            creates this complete file structure in your project:
+          </p>
 
-prisma/
-└── schema.prisma             # Like model merged into existing schema
-
-prisma.config.ts              # Prisma config with dotenv/config + env()`}
-            language="text"
-          />
+          {/* File tree with layer tags */}
+          <div className="overflow-hidden rounded-xl border border-border/60 bg-card font-mono text-sm">
+            <div className="border-b border-border/60 bg-muted/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Generated output
+            </div>
+            <div className="space-y-0.5 p-4">
+              {(
+                [
+                  {
+                    indent: 0,
+                    name: "features/like/",
+                    type: "dir",
+                    label: null,
+                    tag: null,
+                  },
+                  {
+                    indent: 1,
+                    name: "index.ts",
+                    type: "file",
+                    label: "barrel export",
+                    tag: null,
+                  },
+                  {
+                    indent: 1,
+                    name: "like.types.ts",
+                    type: "file",
+                    label: "TypeScript interfaces",
+                    tag: "client",
+                  },
+                  {
+                    indent: 1,
+                    name: "like.store.ts",
+                    type: "file",
+                    label: "Zustand store",
+                    tag: "zustand",
+                  },
+                  {
+                    indent: 1,
+                    name: "like.hooks.tsx",
+                    type: "file",
+                    label: "optimistic updates",
+                    tag: "client",
+                  },
+                  {
+                    indent: 1,
+                    name: "like.actions.ts",
+                    type: "file",
+                    label: "DB mutations",
+                    tag: "server",
+                  },
+                  {
+                    indent: 1,
+                    name: "components/",
+                    type: "dir",
+                    label: null,
+                    tag: null,
+                  },
+                  {
+                    indent: 2,
+                    name: "LikeButton.tsx",
+                    type: "file",
+                    label: "ready-to-use component",
+                    tag: "client",
+                  },
+                  {
+                    indent: 0,
+                    name: "lib/",
+                    type: "dir",
+                    label: null,
+                    tag: null,
+                  },
+                  {
+                    indent: 1,
+                    name: "prisma.ts",
+                    type: "file",
+                    label: "singleton (shared)",
+                    tag: null,
+                  },
+                  {
+                    indent: 0,
+                    name: "prisma/",
+                    type: "dir",
+                    label: null,
+                    tag: null,
+                  },
+                  {
+                    indent: 1,
+                    name: "schema.prisma",
+                    type: "file",
+                    label: "Like model merged in",
+                    tag: "prisma",
+                  },
+                  {
+                    indent: 0,
+                    name: "prisma.config.ts",
+                    type: "file",
+                    label: "Prisma + dotenv config",
+                    tag: null,
+                  },
+                ] as {
+                  indent: number;
+                  name: string;
+                  type: string;
+                  label: string | null;
+                  tag: string | null;
+                }[]
+              ).map((item, i) => (
+                <div
+                  key={i}
+                  className={`flex items-center gap-2 py-0.5 ${
+                    item.type === "dir"
+                      ? "text-muted-foreground"
+                      : "text-foreground/80"
+                  }`}
+                  style={{ paddingLeft: `${item.indent * 1.25}rem` }}
+                >
+                  <span className="select-none text-muted-foreground/40">
+                    {item.type === "dir" ? "▸" : "├─"}
+                  </span>
+                  <span className={item.type === "dir" ? "font-semibold" : ""}>
+                    {item.name}
+                  </span>
+                  {item.label && (
+                    <span className="ml-1 font-sans text-xs text-muted-foreground/50">
+                      — {item.label}
+                    </span>
+                  )}
+                  {item.tag && (
+                    <span className={`fp-tag ml-auto tag-${item.tag}`}>
+                      {item.tag}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Database Connection */}

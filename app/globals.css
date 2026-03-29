@@ -1,9 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════
+   globals.css — feature101 (COMPLETE MERGED v4)
+   This is the single authoritative file. Replace your existing
+   globals.css entirely with this file.
+   ═══════════════════════════════════════════════════════════════ */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─────────────────────────────────────────────────
+   THEME INLINE
+───────────────────────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -49,8 +58,9 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
-/* ─── Light Mode: Catppuccin Latte ─── */
-/* Fallback for browsers without oklch support */
+/* ─────────────────────────────────────────────────
+   LIGHT MODE — Catppuccin Latte (hex fallbacks)
+───────────────────────────────────────────────── */
 :root {
   --radius: 0.625rem;
   --background: #faf4ed;
@@ -88,8 +98,9 @@
   --sidebar-ring: #7c6eea;
 }
 
-/* ─── Dark Mode: Catppuccin Mocha ─── */
-/* Fallback for browsers without oklch support */
+/* ─────────────────────────────────────────────────
+   DARK MODE — Catppuccin Mocha (hex fallbacks)
+───────────────────────────────────────────────── */
 .dark {
   --background: #1e1e2e;
   --foreground: #cdd6f4;
@@ -126,11 +137,11 @@
   --sidebar-ring: rgb(137 180 250 / 40%);
 }
 
-/* ─── oklch overrides: applied when browser supports oklch natively ─── */
-/* This bypasses Tailwind's PostCSS lab() conversion entirely,           */
-/* giving identical results in dev and production.                        */
+/* ─────────────────────────────────────────────────
+   OKLCH OVERRIDES — applied when browser supports it
+   Bypasses Tailwind's PostCSS lab() conversion.
+───────────────────────────────────────────────── */
 @supports (color: oklch(0 0 0)) {
-  /* ─── Light Mode: Catppuccin Latte ─── */
   :root {
     --background: oklch(0.98 0.005 80);
     --foreground: oklch(0.2 0.02 80);
@@ -167,7 +178,6 @@
     --sidebar-ring: oklch(0.55 0.1 270);
   }
 
-  /* ─── Dark Mode: Catppuccin Mocha ─── */
   .dark {
     --background: oklch(0.19 0.02 284.29);
     --sidebar: oklch(0.24 0.005 280);
@@ -181,7 +191,7 @@
     --secondary: oklch(0.22 0.03 280);
     --secondary-foreground: oklch(0.92 0.01 280);
     --muted: oklch(0.22 0.03 280);
-    --muted-foreground: oklch(0.72 0.06 280); /* was oklch(0.6 0.04 280) */
+    --muted-foreground: oklch(0.72 0.06 280);
     --accent: oklch(0.22 0.03 280);
     --accent-foreground: oklch(0.92 0.01 280);
     --destructive: oklch(0.65 0.18 20);
@@ -194,7 +204,7 @@
     --chart-3: oklch(0.6 0.18 330);
     --chart-4: oklch(0.55 0.18 150);
     --chart-5: oklch(0.6 0.15 30);
-    --border: oklch(0.35 0.05 280 / 20%); /* was 0.3 0.05 280 / 15% */
+    --border: oklch(0.35 0.05 280 / 20%);
     --sidebar-foreground: oklch(0.78 0.05 265);
     --sidebar-primary: oklch(0.6 0.15 265);
     --sidebar-primary-foreground: oklch(0.14 0.02 280);
@@ -205,6 +215,9 @@
   }
 }
 
+/* ─────────────────────────────────────────────────
+   BASE LAYER
+───────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -212,6 +225,8 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Heading color ramp — light */
   h1 {
     @apply text-foreground;
     color: oklch(0.25 0.08 265);
@@ -228,6 +243,8 @@
     @apply text-foreground;
     color: oklch(0.35 0.05 265);
   }
+
+  /* Heading color ramp — dark */
   .dark h1 {
     color: oklch(0.75 0.1 265);
   }
@@ -242,13 +259,20 @@
   }
 }
 
+/* ─────────────────────────────────────────────────
+   COMPONENT LAYER
+───────────────────────────────────────────────── */
 @layer components {
   .container {
     @apply mx-auto w-full max-w-screen-2xl px-4 md:px-8;
   }
 }
 
-/* ─── Dot grid hero background (purple-tinted) ─── */
+/* ══════════════════════════════════════════════════
+   SECTION 1 — BACKGROUNDS & TEXTURES
+══════════════════════════════════════════════════ */
+
+/* Dot grid hero background */
 .dot-grid {
   background-image: radial-gradient(
     circle,
@@ -265,11 +289,7 @@
   );
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 1: Hero radial spotlight glow
-   Sits above dot-grid, creates a soft focal
-   point behind the headline text.
-════════════════════════════════════════════ */
+/* Hero radial spotlight glow */
 .hero-glow {
   background:
     radial-gradient(
@@ -299,10 +319,7 @@
   pointer-events: none;
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 2: Hero bottom vignette
-   Smooth fade into the next section.
-════════════════════════════════════════════ */
+/* Hero bottom vignette */
 .hero-vignette {
   background: linear-gradient(
     to bottom,
@@ -320,10 +337,125 @@
   pointer-events: none;
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 3: Gradient hero headline text
-   Replaces flat text-brand on "not boilerplate."
-════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════
+   SECTION 2 — HERO ORBS
+   Three floating light blobs. Pure CSS, zero JS.
+══════════════════════════════════════════════════ */
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  will-change: transform, opacity;
+}
+
+.hero-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 14%) 0%,
+    transparent 70%
+  );
+  animation: orb-drift-1 18s ease-in-out infinite;
+}
+.dark .hero-orb-1 {
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 20%) 0%,
+    transparent 70%
+  );
+}
+
+.hero-orb-2 {
+  width: 380px;
+  height: 380px;
+  top: 60px;
+  right: -60px;
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.58 0.2 300 / 10%) 0%,
+    transparent 70%
+  );
+  animation: orb-drift-2 14s ease-in-out infinite;
+}
+.dark .hero-orb-2 {
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.58 0.2 300 / 16%) 0%,
+    transparent 70%
+  );
+}
+
+.hero-orb-3 {
+  width: 260px;
+  height: 260px;
+  bottom: 40px;
+  left: 38%;
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.65 0.18 240 / 9%) 0%,
+    transparent 70%
+  );
+  animation: orb-drift-3 10s ease-in-out infinite;
+}
+.dark .hero-orb-3 {
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.65 0.18 240 / 14%) 0%,
+    transparent 70%
+  );
+}
+
+@keyframes orb-drift-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.9;
+  }
+  33% {
+    transform: translate(30px, 40px) scale(1.06);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+    opacity: 0.85;
+  }
+}
+@keyframes orb-drift-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  40% {
+    transform: translate(-40px, 25px) scale(1.08);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(20px, -15px) scale(0.94);
+    opacity: 0.75;
+  }
+}
+@keyframes orb-drift-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(25px, -30px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 3 — HERO TEXT
+══════════════════════════════════════════════════ */
+
 .hero-gradient-text {
   background: linear-gradient(
     135deg,
@@ -349,7 +481,186 @@
   color: transparent;
 }
 
-/* ─── Glow button effect ─── */
+/* ══════════════════════════════════════════════════
+   SECTION 4 — ANIMATIONS
+══════════════════════════════════════════════════ */
+
+/* Fade in up — hero stagger */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+.animate-fade-in-up-delay-1 {
+  animation: fade-in-up 0.5s ease-out 0.1s forwards;
+  opacity: 0;
+}
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+}
+.animate-fade-in-up-delay-3 {
+  animation: fade-in-up 0.5s ease-out 0.3s forwards;
+  opacity: 0;
+}
+.animate-fade-in-up-delay-4 {
+  animation: fade-in-up 0.5s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+/* Terminal line appear */
+@keyframes terminal-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.terminal-line-appear {
+  animation: terminal-line-in 0.15s ease-out forwards;
+}
+
+/* FeaturePreview float */
+@keyframes float-preview {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.feature-preview-float {
+  animation: float-preview 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Marquee scroll */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Stat shimmer sweep */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Border spin for category glow wrapper */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* Step connector draw */
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* FAQ accordion reveal */
+@keyframes faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Coming soon badge pulse */
+@keyframes subtle-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 5 — TERMINAL
+══════════════════════════════════════════════════ */
+
+.terminal-window {
+  background: oklch(0.13 0.02 280);
+  border-radius: 0.75rem;
+  border: 1px solid oklch(0.25 0.03 280 / 50%);
+  overflow: hidden;
+  box-shadow:
+    0 25px 50px -12px oklch(0 0 0 / 40%),
+    0 0 0 1px oklch(0.25 0.03 280 / 20%);
+}
+
+/* Glow ring wrapping the terminal */
+.terminal-glow-ring {
+  position: relative;
+}
+.terminal-glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 1.35rem;
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 50%,
+    oklch(0.6 0.15 265 / 8%) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .terminal-glow-ring::before {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 50%,
+    oklch(0.6 0.15 265 / 14%) 0%,
+    transparent 70%
+  );
+}
+.terminal-glow-ring > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 6 — BUTTONS
+══════════════════════════════════════════════════ */
+
 .glow-button {
   position: relative;
   overflow: hidden;
@@ -372,147 +683,151 @@
   opacity: 1;
 }
 
-/* ─── Subtle card hover lift ─── */
-.card-hover {
+/* ══════════════════════════════════════════════════
+   SECTION 7 — HEADER
+══════════════════════════════════════════════════ */
+
+.header-root {
+  background: transparent !important;
+  border-bottom-color: oklch(0.55 0.1 270 / 15%);
+}
+.dark .header-root {
+  background: transparent !important;
+  border-bottom-color: oklch(0.6 0.15 265 / 12%);
+  box-shadow: 0 1px 0 0 oklch(0.6 0.15 265 / 8%);
+}
+
+.logo-icon-wrap {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.card-hover:hover {
-  transform: translateY(-2px);
+a:hover .logo-icon-wrap {
+  background-color: oklch(0.55 0.1 270 / 18%);
+  border-color: oklch(0.55 0.1 270 / 50%);
+  box-shadow: 0 0 10px -2px oklch(0.55 0.1 270 / 20%);
+}
+.dark a:hover .logo-icon-wrap {
+  background-color: oklch(0.6 0.15 265 / 20%);
+  border-color: oklch(0.6 0.15 265 / 45%);
+  box-shadow: 0 0 12px -2px oklch(0.6 0.15 265 / 25%);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 8 — TECH CHIPS (Hero)
+══════════════════════════════════════════════════ */
+
+.tech-chip {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.tech-chip:hover {
+  background-color: oklch(0.55 0.1 270 / 8%);
   border-color: oklch(0.55 0.1 270 / 30%);
-  box-shadow:
-    0 8px 25px -5px oklch(0.55 0.1 270 / 6%),
-    0 4px 10px -3px oklch(0 0 0 / 4%);
+  color: oklch(0.4 0.08 270);
 }
-.dark .card-hover:hover {
-  border-color: oklch(0.6 0.15 265 / 25%);
-  box-shadow:
-    0 8px 25px -5px oklch(0.6 0.15 265 / 8%),
-    0 4px 10px -3px oklch(0 0 0 / 20%);
+.dark .tech-chip:hover {
+  background-color: oklch(0.6 0.15 265 / 12%);
+  border-color: oklch(0.6 0.15 265 / 35%);
+  color: oklch(0.72 0.1 265);
 }
 
-/* ─── Prose styles for markdown content ─── */
-.prose {
-  @apply max-w-none;
+/* ══════════════════════════════════════════════════
+   SECTION 9 — MARQUEE
+══════════════════════════════════════════════════ */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  gap: 0.625rem;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
-.prose h1 {
-  @apply scroll-m-20 text-3xl font-bold tracking-tight;
+.marquee-fade-left {
+  background: linear-gradient(to right, var(--background) 0%, transparent 100%);
+}
+.marquee-fade-right {
+  background: linear-gradient(to left, var(--background) 0%, transparent 100%);
 }
 
-.prose h2 {
-  @apply mt-10 scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight first:mt-0;
+/* ══════════════════════════════════════════════════
+   SECTION 10 — STATS STRIP
+══════════════════════════════════════════════════ */
+
+/* Stat value — static gradient */
+.stat-value {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.18 265) 0%,
+    oklch(0.6 0.2 280) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.dark .stat-value {
+  background: linear-gradient(
+    135deg,
+    oklch(0.7 0.18 265) 0%,
+    oklch(0.72 0.2 280) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-.prose h3 {
-  @apply mt-8 scroll-m-20 text-xl font-semibold tracking-tight;
+/* Stat shimmer — animated sweep (overrides stat-value) */
+.stat-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.55 0.18 265) 0%,
+    oklch(0.72 0.22 280) 35%,
+    oklch(0.9 0.05 265) 50%,
+    oklch(0.72 0.22 280) 65%,
+    oklch(0.55 0.18 265) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer-sweep 3.5s linear infinite;
+}
+.dark .stat-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.65 0.18 265) 0%,
+    oklch(0.8 0.22 280) 35%,
+    oklch(0.95 0.05 265) 50%,
+    oklch(0.8 0.22 280) 65%,
+    oklch(0.65 0.18 265) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer-sweep 3.5s linear infinite;
 }
 
-.prose h4 {
-  @apply mt-6 scroll-m-20 text-lg font-semibold tracking-tight;
+/* Dark divide line */
+.dark .sm\:divide-border\/40 > * + * {
+  border-left-color: oklch(0.35 0.05 280 / 40%);
 }
 
-.prose p {
-  @apply leading-7 [&:not(:first-child)]:mt-4;
-}
+/* ══════════════════════════════════════════════════
+   SECTION 11 — ANATOMY CARDS
+══════════════════════════════════════════════════ */
 
-.prose ul {
-  @apply my-4 ml-6 list-disc [&>li]:mt-2;
-}
-
-.prose ol {
-  @apply my-4 ml-6 list-decimal [&>li]:mt-2;
-}
-
-.prose a {
-  @apply font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80;
-}
-
-.prose blockquote {
-  @apply mt-6 border-l-2 border-emerald/40 pl-6 italic text-muted-foreground;
-}
-
-.prose table {
-  @apply my-6 w-full overflow-y-auto;
-}
-
-.prose th {
-  @apply border px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
-}
-
-.prose td {
-  @apply border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
-}
-
-.prose hr {
-  @apply my-4 md:my-8;
-}
-
-/* ─── Fade-in animation ─── */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.5s ease-out forwards;
-}
-
-.animate-fade-in-up-delay-1 {
-  animation: fade-in-up 0.5s ease-out 0.1s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay-2 {
-  animation: fade-in-up 0.5s ease-out 0.2s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay-3 {
-  animation: fade-in-up 0.5s ease-out 0.3s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay-4 {
-  animation: fade-in-up 0.5s ease-out 0.4s forwards;
-  opacity: 0;
-}
-
-/* ─── Terminal window ─── */
-.terminal-window {
-  background: oklch(0.13 0.02 280);
-  border-radius: 0.75rem;
-  border: 1px solid oklch(0.25 0.03 280 / 50%);
-  overflow: hidden;
-  box-shadow:
-    0 25px 50px -12px oklch(0 0 0 / 40%),
-    0 0 0 1px oklch(0.25 0.03 280 / 20%);
-}
-
-@keyframes terminal-line-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.terminal-line-appear {
-  animation: terminal-line-in 0.15s ease-out forwards;
-}
-
-/* ─── Anatomy layer cards ─── */
+/* v1 (legacy — kept for backward compat) */
 .anatomy-card {
   position: relative;
   transition:
@@ -530,7 +845,45 @@
   box-shadow: 0 8px 20px -4px oklch(0.6 0.15 265 / 12%);
 }
 
-/* ─── Before/After panels ─── */
+/* v2 — per-color CSS-var glow via inline style */
+.anatomy-card-v2 {
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.anatomy-card-v2:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-glow-border, oklch(0.55 0.1 270 / 36%));
+  box-shadow:
+    0 10px 28px -6px var(--card-glow-shadow, oklch(0.55 0.1 270 / 18%)),
+    0 4px 10px -3px oklch(0 0 0 / 8%);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 12 — SHIPS-WITH CARDS
+══════════════════════════════════════════════════ */
+
+.ships-with-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.ships-with-card:hover {
+  border-color: oklch(0.55 0.1 270 / 30%);
+  box-shadow: 0 4px 16px -4px oklch(0.55 0.1 270 / 8%);
+  transform: translateY(-2px);
+}
+.dark .ships-with-card:hover {
+  border-color: oklch(0.6 0.15 265 / 25%);
+  box-shadow: 0 4px 16px -4px oklch(0.6 0.15 265 / 10%);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 13 — BEFORE / AFTER PANELS
+══════════════════════════════════════════════════ */
+
 .panel-manual {
   background: oklch(0.96 0.005 80);
   border-color: oklch(0.88 0.02 80);
@@ -540,11 +893,6 @@
   border-color: oklch(0.25 0.03 280 / 30%);
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 4: feature101 panel glow beam
-   A soft radial in the top-right corner gives
-   the panel a premium, lit-from-within feel.
-════════════════════════════════════════════ */
 .panel-feature101 {
   position: relative;
   overflow: hidden;
@@ -582,7 +930,41 @@
   );
 }
 
-/* ─── Category grid cards ─── */
+/* Manual file rows — panel hover dims rows */
+.manual-rows-group:hover .manual-file-row {
+  opacity: 0.6;
+}
+.manual-rows-group .manual-file-row:hover {
+  opacity: 1 !important;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 14 — DIFFERENTIATOR CARDS
+══════════════════════════════════════════════════ */
+
+.differentiator-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.differentiator-card:hover {
+  border-color: oklch(0.55 0.1 270 / 30%);
+  box-shadow:
+    0 8px 24px -6px oklch(0.55 0.1 270 / 8%),
+    0 4px 10px -3px oklch(0 0 0 / 6%);
+}
+.dark .differentiator-card:hover {
+  border-color: oklch(0.6 0.15 265 / 28%);
+  box-shadow:
+    0 8px 24px -6px oklch(0.6 0.15 265 / 10%),
+    0 4px 10px -3px oklch(0 0 0 / 20%);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 15 — CATEGORY / ROADMAP CARDS
+══════════════════════════════════════════════════ */
+
 .category-card {
   transition:
     transform 0.2s ease,
@@ -598,11 +980,7 @@
   border-color: oklch(0.6 0.15 265 / 30%);
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 5: Coming-soon card disabled state
-   Replaces plain opacity-60 with a frosted,
-   scanline texture that reads as "locked".
-════════════════════════════════════════════ */
+/* Disabled / coming-soon frosted scanline */
 .category-card-disabled {
   position: relative;
   opacity: 0.55;
@@ -632,7 +1010,36 @@
   );
 }
 
-/* ─── Step numbers ─── */
+/* Animated gradient border for available cards */
+.category-glow-wrapper {
+  background: conic-gradient(
+    from var(--border-angle),
+    oklch(0.55 0.1 270 / 0%) 0%,
+    oklch(0.6 0.18 265 / 55%) 25%,
+    oklch(0.58 0.2 290 / 40%) 50%,
+    oklch(0.6 0.18 265 / 55%) 75%,
+    oklch(0.55 0.1 270 / 0%) 100%
+  );
+  animation: border-spin 4s linear infinite;
+  /* Static fallback */
+  border: 1px solid oklch(0.6 0.15 265 / 25%);
+}
+.category-glow-wrapper > * {
+  background: var(--card);
+}
+.category-glow-wrapper:hover {
+  animation-play-state: paused;
+}
+
+.coming-soon-badge {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 16 — HOW IT WORKS — STEPS
+══════════════════════════════════════════════════ */
+
+/* v1 (legacy — kept for backward compat) */
 .step-number {
   display: flex;
   align-items: center;
@@ -645,57 +1052,277 @@
   flex-shrink: 0;
 }
 
-/* ════════════════════════════════════════════
-   ✨ ENHANCEMENT 6: Step connector line draw animation
-   The vertical line between steps draws downward
-   when the step scrolls into view.
-════════════════════════════════════════════ */
-@keyframes draw-line {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
+/* v2 — glow ring */
+.step-number-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: oklch(0.98 0.005 80);
+  background: oklch(0.6 0.15 265);
+  box-shadow:
+    0 0 0 3px oklch(0.6 0.15 265 / 15%),
+    0 0 12px -2px oklch(0.6 0.15 265 / 30%);
+  position: relative;
+  z-index: 1;
+}
+.dark .step-number-v2 {
+  color: oklch(0.14 0.02 280);
+  box-shadow:
+    0 0 0 3px oklch(0.6 0.15 265 / 20%),
+    0 0 14px -2px oklch(0.6 0.15 265 / 35%);
 }
 
+/* v1 connector (legacy) */
 .step-connector {
   transform-origin: top;
   animation: draw-line 0.5s ease-out 0.35s forwards;
   transform: scaleY(0);
 }
 
-/* ─── Coming soon pulse ─── */
-@keyframes subtle-pulse {
+/* v2 connector — gradient fade */
+.step-connector-v2 {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    oklch(0.6 0.15 265 / 40%),
+    oklch(0.6 0.15 265 / 5%)
+  );
+  transform-origin: top;
+  animation: draw-line 0.5s ease-out 0.35s forwards;
+  transform: scaleY(0);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 17 — SHADCN CALLOUT
+══════════════════════════════════════════════════ */
+
+.shadcn-callout {
+  position: relative;
+  overflow: hidden;
+}
+.shadcn-callout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    oklch(0.6 0.15 265 / 6%) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.dark .shadcn-callout::before {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    oklch(0.6 0.15 265 / 10%) 0%,
+    transparent 70%
+  );
+}
+
+.shadcn-badge {
+  cursor: default;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+}
+.shadcn-badge:hover {
+  filter: brightness(1.25);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 18 — FAQ (shadcn Accordion overrides)
+══════════════════════════════════════════════════ */
+
+.faq-accordion-item {
+  border-color: oklch(0.55 0.1 270 / 12%);
+}
+.dark .faq-accordion-item {
+  border-color: oklch(0.6 0.15 265 / 12%);
+}
+
+/* Trigger text color on open */
+.faq-accordion-trigger:hover {
+  color: oklch(0.55 0.1 270);
+}
+.dark .faq-accordion-trigger:hover {
+  color: oklch(0.7 0.15 265);
+}
+
+/* Content animate-in */
+[data-radix-accordion-content][data-state="open"] {
+  animation: faq-reveal 0.2s ease-out;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 19 — CTA SECTION
+══════════════════════════════════════════════════ */
+
+/* Radial glow backdrop */
+.cta-glow-backdrop {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 100%,
+      oklch(0.6 0.15 265 / 10%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 50% 100%,
+      oklch(0.65 0.2 280 / 7%) 0%,
+      transparent 60%
+    );
+}
+.dark .cta-glow-backdrop {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 100%,
+      oklch(0.6 0.15 265 / 16%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 50% 100%,
+      oklch(0.65 0.2 280 / 12%) 0%,
+      transparent 60%
+    );
+}
+
+/* SVG noise grain */
+.cta-grain {
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+.dark .cta-grain {
+  opacity: 0.04;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 20 — COPY COMMAND CHIP
+══════════════════════════════════════════════════ */
+
+.copy-command-chip {
+  position: relative;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.copy-command-chip:hover {
+  box-shadow: 0 0 0 3px oklch(0.6 0.15 265 / 10%);
+}
+.copy-command-chip:active {
+  transform: scale(0.99);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 21 — FEATURE PREVIEW COMPONENT
+   Styles for the tabbed FeaturePreview widget.
+══════════════════════════════════════════════════ */
+
+/* Tab button */
+.fp-tab {
+  transition: color 0.15s ease;
+}
+
+/* File row — slides in */
+.fp-file-row {
+  animation: fade-in-up 0.12s ease-out forwards;
+}
+
+/* Blinking cursor */
+@keyframes fp-blink {
   0%,
   100% {
-    opacity: 0.6;
-  }
-  50% {
     opacity: 1;
   }
+  50% {
+    opacity: 0;
+  }
 }
-.coming-soon-badge {
-  animation: subtle-pulse 3s ease-in-out infinite;
-}
-
-/* ─── CTA section gradient ─── */
-.cta-gradient {
-  background: linear-gradient(
-    135deg,
-    oklch(0.55 0.1 270 / 5%) 0%,
-    oklch(0.55 0.1 270 / 2%) 100%
-  );
-}
-.dark .cta-gradient {
-  background: linear-gradient(
-    135deg,
-    oklch(0.6 0.15 265 / 8%) 0%,
-    oklch(0.6 0.15 265 / 3%) 100%
-  );
+.fp-cursor {
+  animation: fp-blink 0.9s ease-in-out infinite;
 }
 
-/* ─── Connector line (anatomy section) ─── */
+/* Tag badges in file tree */
+.fp-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  border-radius: 0.25rem;
+  border-width: 1px;
+  border-style: solid;
+  padding: 0 0.375rem;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Tag color variants */
+.tag-server {
+  color: oklch(0.72 0.18 150);
+  background: oklch(0.72 0.18 150 / 10%);
+  border-color: oklch(0.72 0.18 150 / 20%);
+}
+.tag-client {
+  color: oklch(0.65 0.2 240);
+  background: oklch(0.65 0.2 240 / 10%);
+  border-color: oklch(0.65 0.2 240 / 20%);
+}
+.tag-zustand {
+  color: oklch(0.72 0.18 80);
+  background: oklch(0.72 0.18 80 / 10%);
+  border-color: oklch(0.72 0.18 80 / 20%);
+}
+.tag-shadcn {
+  color: oklch(0.72 0.18 340);
+  background: oklch(0.72 0.18 340 / 10%);
+  border-color: oklch(0.72 0.18 340 / 20%);
+}
+.tag-prisma {
+  color: oklch(0.68 0.18 310);
+  background: oklch(0.68 0.18 310 / 10%);
+  border-color: oklch(0.68 0.18 310 / 20%);
+}
+.tag-merged {
+  color: oklch(0.68 0.18 310);
+  background: oklch(0.68 0.18 310 / 10%);
+  border-color: oklch(0.68 0.18 310 / 20%);
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 22 — MISC / LEGACY
+══════════════════════════════════════════════════ */
+
+/* Subtle card hover (generic utility) */
+.card-hover {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: oklch(0.55 0.1 270 / 30%);
+  box-shadow:
+    0 8px 25px -5px oklch(0.55 0.1 270 / 6%),
+    0 4px 10px -3px oklch(0 0 0 / 4%);
+}
+.dark .card-hover:hover {
+  border-color: oklch(0.6 0.15 265 / 25%);
+  box-shadow:
+    0 8px 25px -5px oklch(0.6 0.15 265 / 8%),
+    0 4px 10px -3px oklch(0 0 0 / 20%);
+}
+
+/* Anatomy section connector */
 .connector-line {
   background: linear-gradient(
     90deg,
@@ -713,7 +1340,7 @@
   );
 }
 
-/* ─── Code collapse gradient ─── */
+/* Code block collapse gradient */
 .code-collapse-gradient {
   background: linear-gradient(
     to bottom,
@@ -731,35 +1358,86 @@
   );
 }
 
-/* ════════════════════════════════════════════
-   ✨ HEADER ENHANCEMENTS
-════════════════════════════════════════════ */
+/* CTA gradient (legacy) */
+.cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.1 270 / 5%) 0%,
+    oklch(0.55 0.1 270 / 2%) 100%
+  );
+}
+.dark .cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.6 0.15 265 / 8%) 0%,
+    oklch(0.6 0.15 265 / 3%) 100%
+  );
+}
 
-/* ─── Header: fully transparent, no background of its own ─── */
-.header-root {
-  background: transparent !important;
-  border-bottom-color: oklch(0.55 0.1 270 / 15%);
-}
-.dark .header-root {
-  background: transparent !important;
-  border-bottom-color: oklch(0.6 0.15 265 / 12%);
-  box-shadow: 0 1px 0 0 oklch(0.6 0.15 265 / 8%);
+/* Stats items — vertical divider on sm+ */
+@media (min-width: 640px) {
+  .stats-item + .stats-item {
+    border-left: 1px solid oklch(0.55 0.1 270 / 12%);
+    padding-left: 1.5rem;
+  }
+  .dark .stats-item + .stats-item {
+    border-left-color: oklch(0.6 0.15 265 / 15%);
+  }
 }
 
-/* ─── Logo icon wrap: subtle glow on hover ─── */
-.logo-icon-wrap {
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+/* Hero preview col — lg breathing room */
+@media (min-width: 1024px) {
+  .hero-preview-col {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1rem;
+  }
 }
-a:hover .logo-icon-wrap {
-  background-color: oklch(0.55 0.1 270 / 18%);
-  border-color: oklch(0.55 0.1 270 / 50%);
-  box-shadow: 0 0 10px -2px oklch(0.55 0.1 270 / 20%);
+
+/* ══════════════════════════════════════════════════
+   SECTION 23 — PROSE (Docs pages)
+══════════════════════════════════════════════════ */
+
+.prose {
+  @apply max-w-none;
 }
-.dark a:hover .logo-icon-wrap {
-  background-color: oklch(0.6 0.15 265 / 20%);
-  border-color: oklch(0.6 0.15 265 / 45%);
-  box-shadow: 0 0 12px -2px oklch(0.6 0.15 265 / 25%);
+.prose h1 {
+  @apply scroll-m-20 text-3xl font-bold tracking-tight;
+}
+.prose h2 {
+  @apply mt-10 scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight first:mt-0;
+}
+.prose h3 {
+  @apply mt-8 scroll-m-20 text-xl font-semibold tracking-tight;
+}
+.prose h4 {
+  @apply mt-6 scroll-m-20 text-lg font-semibold tracking-tight;
+}
+.prose p {
+  @apply leading-7 [&:not(:first-child)]:mt-4;
+}
+.prose ul {
+  @apply my-4 ml-6 list-disc [&>li]:mt-2;
+}
+.prose ol {
+  @apply my-4 ml-6 list-decimal [&>li]:mt-2;
+}
+.prose a {
+  @apply font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80;
+}
+.prose blockquote {
+  @apply mt-6 border-l-2 border-emerald/40 pl-6 italic text-muted-foreground;
+}
+.prose table {
+  @apply my-6 w-full overflow-y-auto;
+}
+.prose th {
+  @apply border px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
+}
+.prose td {
+  @apply border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
+}
+.prose hr {
+  @apply my-4 md:my-8;
 }

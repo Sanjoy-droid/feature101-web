@@ -2,11 +2,21 @@ import Link from "next/link";
 import { DocsLayout } from "@/components/docs-layout";
 import { CodeBlock } from "@/components/code-block";
 import { Callout } from "@/components/callout";
+import {
+  CheckCircle2,
+  Terminal,
+  Database,
+  Package,
+  Layers,
+  GitMerge,
+  ArrowRight,
+  AlertCircle,
+} from "lucide-react";
 
 export default function InstallationPage() {
   return (
     <DocsLayout>
-      <div className="space-y-8">
+      <div className="space-y-12">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link
@@ -24,110 +34,206 @@ export default function InstallationPage() {
             Installation
           </h1>
           <p className="mt-2 text-lg text-muted-foreground">
-            How to install and use feature101 in your project.
+            Get feature101 set up and add your first feature in under 30
+            seconds.
           </p>
         </div>
 
+        {/* Prerequisites */}
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Prerequisites
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            Before using feature101, make sure you have:
+            feature101 works inside any existing Next.js project. Make sure you
+            have:
           </p>
-          <ul className="ml-6 list-disc space-y-2 text-muted-foreground">
-            <li>Next.js 14+ with App Router</li>
-            <li>TypeScript configured</li>
-            <li>
-              PostgreSQL (features ship with pg-compatible Prisma config —
-              adaptable to any Prisma-supported DB)
-            </li>
-          </ul>
+          <div className="space-y-2">
+            {/* Required */}
+            {[
+              "Next.js 14+ with App Router enabled",
+              "TypeScript configured in your project",
+              "A database with a connection string (PostgreSQL recommended)",
+            ].map((req) => (
+              <div
+                key={req}
+                className="flex items-center gap-3 rounded-lg border border-border/50 bg-card p-3.5"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />
+                <span className="text-sm font-medium">{req}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="space-y-4">
+        {/* Add a Feature */}
+        <div className="space-y-6">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Add a Feature
           </h2>
-          <p className="leading-relaxed">
-            Use the CLI to add features to your project. Dependencies will be
-            installed automatically:
+          <p className="leading-relaxed text-muted-foreground">
+            Run the CLI with the feature slug you want to install:
           </p>
           <CodeBlock code="npx feature101@latest add like" language="bash" />
-          <p className="leading-relaxed">
-            This will create the following structure in your project:
-          </p>
+
+          {/* What the CLI does — step breakdown */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              What happens when you run this
+            </h3>
+            <div className="relative">
+              {[
+                {
+                  icon: Layers,
+                  step: "01",
+                  title: "Copies feature files",
+                  desc: "All source files are written into features/like/ in your project. You own every file immediately.",
+                },
+                {
+                  icon: Package,
+                  step: "02",
+                  title: "Installs npm dependencies",
+                  desc: "Runtime deps (@prisma/client, zustand, etc.) and dev deps (prisma, @types/pg) are installed automatically.",
+                },
+                {
+                  icon: Terminal,
+                  step: "03",
+                  title: "Installs shadcn/ui components",
+                  desc: "If the feature uses shadcn components (e.g. Button), the CLI runs npx shadcn@latest add [component] for you.",
+                },
+                {
+                  icon: GitMerge,
+                  step: "04",
+                  title: "Merges Prisma model",
+                  desc: "The feature's model block is appended to your existing prisma/schema.prisma. Your existing models are untouched.",
+                },
+                {
+                  icon: Database,
+                  step: "05",
+                  title: "Pushes schema to database",
+                  desc: "If DATABASE_URL is set in .env, runs prisma db push to sync your schema. Skipped silently if the env var is missing.",
+                },
+              ].map((item, i, arr) => (
+                <div key={i} className="flex gap-4 pb-5 last:pb-0">
+                  <div className="flex shrink-0 flex-col items-center">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 bg-brand/8 font-mono text-xs font-bold text-brand">
+                      {item.step}
+                    </div>
+                    {i < arr.length - 1 && (
+                      <div className="mt-1 w-px flex-1 bg-gradient-to-b from-brand/20 to-transparent min-h-8" />
+                    )}
+                  </div>
+                  <div className="space-y-1 pt-1">
+                    <div className="flex items-center gap-2">
+                      <item.icon className="h-3.5 w-3.5 text-brand" />
+                      <h4 className="text-sm font-semibold">{item.title}</h4>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Generated File Structure */}
+        <div className="space-y-4">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+            Generated File Structure
+          </h2>
           <CodeBlock
             code={`features/like/
 ├── index.ts                  # Barrel export
-├── like.actions.ts           # Server actions
-├── like.hooks.tsx            # React hooks
-├── like.store.ts             # Zustand store
+├── like.actions.ts           # Server actions   ("use server")
+├── like.hooks.tsx            # React hooks      ("use client")
+├── like.store.ts             # Zustand store    ("use client")
 ├── like.types.ts             # TypeScript types
 └── components/
     └── LikeButton.tsx        # Ready-to-use component
 
 lib/
-└── prisma.ts                 # Prisma singleton (shared)
+└── prisma.ts                 # Prisma singleton (shared across features)
 
 prisma/
-└── schema.prisma             # Like model merged
+└── schema.prisma             # Like model merged into existing schema
 
-prisma.config.ts              # Prisma config`}
+prisma.config.ts              # Prisma config with dotenv/config + env()`}
             language="text"
           />
         </div>
 
+        {/* Database Connection */}
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Database Connection
           </h2>
-          <p className="leading-relaxed">
-            The CLI will create a Prisma singleton at{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              lib/prisma.ts
-            </code>{" "}
-            if it doesn&apos;t exist. Make sure to set your{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              DATABASE_URL
-            </code>{" "}
-            environment variable:
+          <p className="leading-relaxed text-muted-foreground">
+            Set your database connection string in{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              .env
+            </code>
+            :
           </p>
           <CodeBlock
             code="DATABASE_URL=postgresql://user:password@localhost:5432/mydb"
             language="bash"
           />
-          <Callout variant="info" title="PostgreSQL by default">
+          <Callout
+            variant="info"
+            title="PostgreSQL by default, any DB supported"
+          >
             Features ship with <code>@prisma/adapter-pg</code> pre-configured
-            for PostgreSQL. Since it&apos;s Prisma under the hood, you can adapt
-            the config to any supported database — MySQL, SQLite, MongoDB, and
-            more.
+            for PostgreSQL. Since it&apos;s Prisma under the hood, you can adapt{" "}
+            <code>prisma.config.ts</code> to MySQL, SQLite, MongoDB, Neon,
+            Supabase, PlanetScale, or any other Prisma-supported database.
           </Callout>
-          <Callout variant="warning" title="Database URL at install time">
-            The CLI runs{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              prisma db push
-            </code>{" "}
-            automatically — but only if{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              DATABASE_URL
-            </code>{" "}
-            is present in your{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              .env
-            </code>{" "}
-            at install time. If you add it later, you must run this manually or
-            your app will crash:
+          <Callout
+            variant="warning"
+            title="DATABASE_URL must exist before the CLI runs"
+          >
+            The CLI only runs <code>prisma db push</code> if{" "}
+            <code>DATABASE_URL</code> is present in <code>.env</code> at install
+            time. If you add it after, run manually — or your app will throw{" "}
+            <code>table does not exist</code> at runtime:
             <CodeBlock code="npx prisma db push" language="bash" />
           </Callout>
         </div>
 
+        {/* Schema Merging */}
+        <div className="space-y-4">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+            Schema Merging
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">
+            If you already have a{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
+              prisma/schema.prisma
+            </code>
+            , the CLI <strong className="text-foreground">appends</strong> the
+            new model block — it does not overwrite your file. Your existing
+            models, datasource, and generator config are preserved.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            If no schema exists yet, a new one is created with the default
+            PostgreSQL datasource config.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            Installing multiple features is safe — each model is appended
+            independently, and the CLI won&apos;t add a model that already
+            exists.
+          </p>
+        </div>
+
+        {/* Usage */}
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Usage
           </h2>
-          <p className="leading-relaxed">
-            Import and use the feature in your components:
+          <p className="leading-relaxed text-muted-foreground">
+            Import the component from the feature&apos;s barrel export and drop
+            it anywhere in your app:
           </p>
           <CodeBlock
             code={`import { LikeButton } from "@/features/like";
@@ -137,7 +243,7 @@ export default function PostPage() {
     <article>
       <h1>My Post</h1>
       <p>Post content...</p>
-      
+
       <LikeButton
         userId="user_123"
         targetId="post_789"
@@ -150,18 +256,234 @@ export default function PostPage() {
           />
         </div>
 
+        {/* Manual Installation */}
         <div className="space-y-4">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Manual Installation
           </h2>
-          <p className="leading-relaxed">
-            Prefer to copy-paste? Each feature page includes all the code files.
-            Just copy them into your project and you&apos;re ready to go.
+          <p className="leading-relaxed text-muted-foreground">
+            Prefer copy-paste? Every feature page has a Code tab with all files
+            and syntax highlighting. To manually wire a feature:
           </p>
-          <Callout variant="tip">
-            Visit any feature page to browse and copy individual files. The Code
-            tab shows every file with syntax highlighting.
-          </Callout>
+          <div className="space-y-2">
+            {[
+              <>
+                Copy all files from the Code tab into{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  features/[slug]/
+                </code>{" "}
+                in your project
+              </>,
+              <>
+                Install the npm deps listed at the top of the feature page:{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  npm install [deps]
+                </code>
+              </>,
+              <>
+                If the feature uses shadcn/ui, run{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  npx shadcn@latest add [component]
+                </code>
+              </>,
+              <>
+                Copy the Prisma model block into{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  prisma/schema.prisma
+                </code>
+              </>,
+              <>
+                Run{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  npx prisma db push
+                </code>{" "}
+                to sync your schema
+              </>,
+            ].map((step, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 rounded-lg border border-border/40 bg-card p-3.5"
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 font-mono text-[11px] font-bold text-brand">
+                  {i + 1}
+                </span>
+                <span className="text-sm leading-relaxed text-muted-foreground">
+                  {step}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Troubleshooting */}
+        <div className="space-y-4">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+            Troubleshooting
+          </h2>
+          <div className="space-y-3">
+            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
+                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+                <code className="font-mono text-sm font-medium text-destructive">
+                  Error: table does not exist
+                </code>
+              </div>
+              <div className="space-y-1.5 px-4 py-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">
+                    Cause:
+                  </span>{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                    DATABASE_URL
+                  </code>{" "}
+                  wasn&apos;t set when the CLI ran, so{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                    prisma db push
+                  </code>{" "}
+                  was skipped.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                  Add{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    DATABASE_URL
+                  </code>{" "}
+                  to{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    .env
+                  </code>
+                  , then run{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    npx prisma db push
+                  </code>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
+                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+                <code className="font-mono text-sm font-medium text-destructive">
+                  shadcn/ui component not found
+                </code>
+              </div>
+              <div className="space-y-1.5 px-4 py-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">
+                    Cause:
+                  </span>{" "}
+                  shadcn/ui hasn&apos;t been initialized in your project yet.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                  Run{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    npx shadcn@latest init
+                  </code>
+                  , then re-run the feature install command.
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
+                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+                <code className="font-mono text-sm font-medium text-destructive">
+                  prisma: command not found
+                </code>
+              </div>
+              <div className="space-y-1.5 px-4 py-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">
+                    Cause:
+                  </span>{" "}
+                  The prisma dev dependency wasn&apos;t installed correctly.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                  Run{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    npm install -D prisma
+                  </code>
+                  , then{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    npx prisma db push
+                  </code>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
+                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+                <code className="font-mono text-sm font-medium text-destructive">
+                  Cannot find module &apos;@/features/like&apos;
+                </code>
+              </div>
+              <div className="space-y-1.5 px-4 py-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">
+                    Cause:
+                  </span>{" "}
+                  Your{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                    tsconfig.json
+                  </code>{" "}
+                  doesn&apos;t have the{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                    @/*
+                  </code>{" "}
+                  path alias configured.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                  Add{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    &quot;@/*&quot;: [&quot;./*&quot;]
+                  </code>{" "}
+                  to the{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    paths
+                  </code>{" "}
+                  section of your{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    tsconfig.json
+                  </code>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Callout variant="tip" title="Ready to browse features?">
+          <Link
+            href="/docs/features"
+            className="font-medium text-brand underline underline-offset-4 transition-colors hover:text-brand/80"
+          >
+            Browse the feature registry
+          </Link>{" "}
+          — pick your next primitive and ship it in 30 seconds.
+        </Callout>
+
+        {/* Pagination */}
+        <div className="flex items-center justify-between border-t border-border/50 pt-6">
+          <Link
+            href="/docs/getting-started"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+            Introduction
+          </Link>
+          <Link
+            href="/docs/features/like"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Like
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </DocsLayout>

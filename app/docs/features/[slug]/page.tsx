@@ -10,7 +10,14 @@ import { categoryLabels, Category } from "@/lib/types";
 import { CodeBlock } from "@/components/code-block";
 import { DemoRenderer, hasDemoComponent } from "@/lib/demo-registry";
 import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
-import { Package, FileCode } from "lucide-react";
+import {
+  Package,
+  FileCode,
+  CheckCircle2,
+  Terminal,
+  ArrowRight,
+  Layers,
+} from "lucide-react";
 import { PropsTable } from "@/components/props-table";
 
 interface FeaturePageProps {
@@ -35,6 +42,10 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
   const feature = getFeature(slug);
   const config = getFeatureBySlug(slug);
 
+  if (!feature) {
+    notFound();
+  }
+
   const importLine = config?.postInstall
     ?.find((s) => s.startsWith("Import:"))
     ?.replace("Import: ", "");
@@ -43,21 +54,27 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     ?.find((s) => s.startsWith("Usage:"))
     ?.replace("Usage: ", "");
 
-  if (!feature) {
-    notFound();
-  }
-
-  console.log(config);
   const allDeps = [
     ...(config?.dependencies || []),
     ...(config?.devDependencies || []),
   ];
-  console.log(allDeps);
+
   const relatedFeatures = getRelatedFeatures(slug, feature.category as string);
+
+  // Determine if this feature has a Prisma model (needs DB setup)
+  const hasPrismaModel =
+    allDeps.includes("@prisma/client") ||
+    feature.files.some((f) =>
+      (f as { path?: string }).path?.includes("schema.prisma"),
+    );
+
+  // Determine if this feature uses shadcn/ui
+  const hasShadcn =
+    config?.shadcnComponents && config.shadcnComponents.length > 0;
 
   return (
     <DocsLayout>
-      <div className="space-y-8">
+      <div className="space-y-10">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link
@@ -78,32 +95,37 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         </nav>
 
         {/* Header */}
-        <div>
-          <div className="flex items-center gap-3">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
             <Badge
               variant="outline"
-              className="border-brand/30 bg-brand/5 text-brand text-xs font-medium"
+              className="border-brand/30 bg-brand/5 text-xs font-medium text-brand"
             >
               {categoryLabels[feature.category as Category] || feature.category}
             </Badge>
+            {config?.isNew && (
+              <Badge className="bg-brand/10 text-xs font-bold text-brand hover:bg-brand/10">
+                New
+              </Badge>
+            )}
           </div>
-          <p className="mt-2 text-lg text-muted-foreground">
+          <p className="text-lg leading-relaxed text-muted-foreground">
             {feature.description}
           </p>
 
-          {/* Meta: dependencies + file count */}
-          <div className="mt-4 flex flex-col gap-3">
+          {/* Meta */}
+          <div className="flex flex-col gap-3 pt-1">
             {/* npm deps */}
             {allDeps.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
-                <Package className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
+                <Package className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />
                 {allDeps.map((dep) => (
                   <span
                     key={dep}
-                    className="rounded-md bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground"
+                    className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                   >
                     {dep}
                   </span>
@@ -111,47 +133,50 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               </div>
             )}
 
-            {/* shadcn components */}
-            {config?.shadcnComponents && config.shadcnComponents.length > 0 && (
+            {/* shadcn/ui — prominent when present */}
+            {hasShadcn && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">
                   shadcn/ui
                 </span>
-                {config.shadcnComponents.map((comp) => (
+                {config!.shadcnComponents!.map((comp) => (
                   <span
                     key={comp}
-                    className="rounded-md border border-brand/25 bg-brand/10 px-2 py-0.5 font-mono text-[12px] text-brand"
+                    className="rounded-md border border-brand/25 bg-brand/8 px-2 py-0.5 font-mono text-[11px] font-medium text-brand"
                   >
                     {comp}
                   </span>
                 ))}
+                <span className="text-[11px] text-muted-foreground/50">
+                  — auto-installed by CLI
+                </span>
               </div>
             )}
 
-            {/* file count */}
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground/60">
+            {/* File count */}
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground/50">
               <FileCode className="h-3.5 w-3.5" />
               <span>
                 {feature.files.length} file
-                {feature.files.length !== 1 ? "s" : ""}
+                {feature.files.length !== 1 ? "s" : ""} generated
               </span>
             </div>
           </div>
         </div>
 
-        {/* Demo Section */}
-        {hasDemoComponent(slug) && (
+        {/* Demo / Preview */}
+        {hasDemoComponent(slug) ? (
           <div className="space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Preview
             </h2>
-            <div className="flex items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-40">
+            <div className="flex min-h-96 items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-14">
               <DemoRenderer slug={slug} />
             </div>
           </div>
-        )}
+        ) : null}
 
-        {/* CLI Command */}
+        {/* Install via CLI */}
         <div className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Install via CLI
@@ -161,6 +186,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             language="bash"
           />
         </div>
+
         {/* Import */}
         {importLine && (
           <div className="space-y-3">
@@ -181,21 +207,52 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           </div>
         )}
 
-        <Callout variant="warning" title="Database setup required">
-          This feature includes a Prisma model. The CLI runs{" "}
-          <code>prisma db push</code> automatically if <code>DATABASE_URL</code>{" "}
-          is set at install time. If not, add it to <code>.env</code> then run:
-          <CodeBlock code="npx prisma db push" language="bash" />
-          Skip this and your app will throw: <code>table does not exist</code>.
-        </Callout>
+        {/* DB Warning — only when feature has Prisma */}
+        {hasPrismaModel && (
+          <Callout variant="warning" title="Database setup required">
+            This feature includes a Prisma model. The CLI runs{" "}
+            <code>prisma db push</code> automatically if{" "}
+            <code>DATABASE_URL</code> is set at install time. If not, add it to{" "}
+            <code>.env</code> then run:
+            <CodeBlock code="npx prisma db push" language="bash" />
+            Skip this and your app will throw: <code>table does not exist</code>
+            .
+          </Callout>
+        )}
+
         {/* Props Table */}
         {config?.props && config.props.length > 0 && (
           <PropsTable props={config.props} />
         )}
 
-        {/* Code & README Tabs */}
+        {/* Code & README — with layer legend */}
         {feature.files.length > 0 ? (
-          <FeatureContent feature={feature} />
+          <div className="space-y-4">
+            {/* Layer legend */}
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/60">
+                <Layers className="h-3.5 w-3.5" />
+                File layers:
+              </span>
+              {(
+                [
+                  { label: "ui component", tag: "client" },
+                  { label: "hook / store", tag: "zustand" },
+                  { label: "server action", tag: "server" },
+                  { label: "prisma model", tag: "prisma" },
+                ] as { label: string; tag: string }[]
+              ).map((l) => (
+                <span
+                  key={l.label}
+                  className="flex items-center gap-1.5 text-xs text-muted-foreground/70"
+                >
+                  <span className={`fp-tag tag-${l.tag}`}>{l.tag}</span>
+                  {l.label}
+                </span>
+              ))}
+            </div>
+            <FeatureContent feature={feature} />
+          </div>
         ) : (
           <div className="rounded-xl border border-dashed p-8 text-center">
             <p className="text-muted-foreground">
@@ -228,6 +285,26 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             </div>
           </div>
         )}
+
+        {/* Bottom nav */}
+        <div className="flex items-center justify-between border-t border-border/50 pt-6">
+          <Link
+            href="/docs/features"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+            All Features
+          </Link>
+          {relatedFeatures[0] && (
+            <Link
+              href={`/docs/features/${relatedFeatures[0].slug}`}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {relatedFeatures[0].name}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
       </div>
     </DocsLayout>
   );

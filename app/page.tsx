@@ -651,43 +651,43 @@ export default function Home() {
         {/* ══════════════════════════════════════
             §5  SHIPS WITH
         ══════════════════════════════════════ */}
-        <section className="border-t border-border/50 bg-muted/20">
-          <div className="container py-12 md:py-24">
-            <AnimateIn>
-              <div className="mb-8 text-center md:mb-12">
-                <SectionLabel>What ships</SectionLabel>
-                <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
-                  Everything included. Nothing missing.
-                </h2>
-                <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3">
-                  Every feature is a complete vertical slice. No wiring
-                  required.
-                </p>
-              </div>
-            </AnimateIn>
-            <div className="mx-auto max-w-4xl grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-              {shipsWithItems.map((item, i) => (
-                <AnimateIn key={item.label} delay={60 + i * 35}>
-                  <div className="ships-with-card group flex items-start gap-3 rounded-xl border bg-card p-4">
-                    <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${item.bg} transition-transform duration-200 group-hover:scale-110`}
-                    >
-                      <item.icon className={`h-4 w-4 ${item.color}`} />
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="text-xs font-semibold tracking-tight sm:text-sm">
-                        {item.label}
-                      </h4>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                </AnimateIn>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* <section className="border-t border-border/50 bg-muted/20"> */}
+        {/*   <div className="container py-12 md:py-24"> */}
+        {/*     <AnimateIn> */}
+        {/*       <div className="mb-8 text-center md:mb-12"> */}
+        {/*         <SectionLabel>What ships</SectionLabel> */}
+        {/*         <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl"> */}
+        {/*           Everything included. Nothing missing. */}
+        {/*         </h2> */}
+        {/*         <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3"> */}
+        {/*           Every feature is a complete vertical slice. No wiring */}
+        {/*           required. */}
+        {/*         </p> */}
+        {/*       </div> */}
+        {/*     </AnimateIn> */}
+        {/*     <div className="mx-auto max-w-4xl grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4"> */}
+        {/*       {shipsWithItems.map((item, i) => ( */}
+        {/*         <AnimateIn key={item.label} delay={60 + i * 35}> */}
+        {/*           <div className="ships-with-card group flex items-start gap-3 rounded-xl border bg-card p-4"> */}
+        {/*             <div */}
+        {/*               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${item.bg} transition-transform duration-200 group-hover:scale-110`} */}
+        {/*             > */}
+        {/*               <item.icon className={`h-4 w-4 ${item.color}`} /> */}
+        {/*             </div> */}
+        {/*             <div className="min-w-0"> */}
+        {/*               <h4 className="text-xs font-semibold tracking-tight sm:text-sm"> */}
+        {/*                 {item.label} */}
+        {/*               </h4> */}
+        {/*               <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground"> */}
+        {/*                 {item.desc} */}
+        {/*               </p> */}
+        {/*             </div> */}
+        {/*           </div> */}
+        {/*         </AnimateIn> */}
+        {/*       ))} */}
+        {/*     </div> */}
+        {/*   </div> */}
+        {/* </section> */}
 
         {/* ══════════════════════════════════════
             §6  BEFORE / AFTER
@@ -744,7 +744,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6">
+                <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6 lg:w-120">
                   <div className="mb-4 flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 shrink-0">
                       <Zap className="h-4 w-4 text-brand" />

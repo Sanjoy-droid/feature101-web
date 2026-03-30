@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model LicenseKey {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  email     String
+  plan      String
+  seats     Int      @default(1)
+  valid     Boolean  @default(true)
+  paymentId String?
+  createdAt DateTime @default(now())
+}

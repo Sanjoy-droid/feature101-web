@@ -1,14 +1,20 @@
+// feature101-web/lib/registry.ts
+
 import { FeatureConfig } from "./types";
 
 /**
  * Feature Registry
  * Single source of truth for all feature metadata.
  * Each entry maps to a folder in /content/features/[slug]/
+ *
+ * premium: false → free, no key needed
+ * premium: true  → requires valid FEATURE101_KEY
  */
 export const featureRegistry: FeatureConfig[] = [
   {
     slug: "like",
     name: "Like",
+    premium: false,
     description:
       "Add like/unlike feature to any content with optimistic updates and real-time counts.",
     category: "engagement",
@@ -77,6 +83,7 @@ export const featureRegistry: FeatureConfig[] = [
   {
     slug: "follow",
     name: "Follow",
+    premium: false,
     description: "Add follow/unfollow functionality to user profiles.",
     category: "engagement",
     dependencies: [
@@ -141,18 +148,16 @@ export const featureRegistry: FeatureConfig[] = [
       'Usage: <FollowButton currentUserId="user_123" targetUserId="user_xyz" />',
     ],
   },
+  // ──────────────────────────────────────────────────────
+  // Add future premium features below with premium: true
+  // ──────────────────────────────────────────────────────
 ];
 
-/**
- * Group features by category — used by sidebar and features page.
- */
 export function groupFeaturesByCategory(): Record<string, FeatureConfig[]> {
   return featureRegistry.reduce(
     (acc, feature) => {
       const category = feature.category;
-      if (!acc[category]) {
-        acc[category] = [];
-      }
+      if (!acc[category]) acc[category] = [];
       acc[category].push(feature);
       return acc;
     },

@@ -1,9 +1,12 @@
+// feature101-web/app/api/features/[slug]/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { getFeature } from "@/lib/features";
 import { getFeatureBySlug } from "@/lib/registry";
+import { prisma } from "@/lib/prisma";
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
@@ -16,6 +19,35 @@ export async function GET(
     );
   }
 
+  // 🔒 Premium gate
+  if (config.premium) {
+    const key = req.headers.get("x-feature101-key");
+
+    if (!key) {
+      return NextResponse.json(
+        {
+          error: "🔒 This is a Pro feature. A license key is required.",
+          upgrade: "https://feature101.xyz/pricing",
+        },
+        { status: 403 },
+      );
+    }
+
+    const license = await prisma.licenseKey.findUnique({
+      where: { key },
+    });
+
+    if (!license || !license.valid) {
+      return NextResponse.json(
+        {
+          error: "🔒 Invalid or revoked license key.",
+          upgrade: "https://feature101.xyz/pricing",
+        },
+        { status: 403 },
+      );
+    }
+  }
+
   const feature = getFeature(slug);
   if (!feature) {
     return NextResponse.json(
@@ -24,7 +56,6 @@ export async function GET(
     );
   }
 
-  // Strip .txt extension from file paths (files are stored as .txt to avoid Next.js compilation)
   const files = feature.files.map((file) => ({
     path: file.path.replace(/\.txt$/, ""),
     content: file.content,

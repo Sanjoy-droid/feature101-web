@@ -1,6 +1,8 @@
 // feature101-web/app/api/webhooks/dodo/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
+import { Webhook } from "standardwebhooks";
+import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { nanoid } from "nanoid";
 import { Resend } from "resend";
@@ -8,21 +10,21 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
 export async function POST(req: NextRequest) {
-  let rawBody: string;
+  const rawBody = await req.text();
+  const headersList = await headers();
 
+  const webhookHeaders = {
+    "webhook-id": headersList.get("webhook-id") ?? "",
+    "webhook-signature": headersList.get("webhook-signature") ?? "",
+    "webhook-timestamp": headersList.get("webhook-timestamp") ?? "",
+  };
+
+  // Verify signature
   try {
-    rawBody = await req.text();
-  } catch {
-    return NextResponse.json({ error: "Could not read body" }, { status: 400 });
-  }
-
-  // Verify Dodo webhook signature
-  const signature = req.headers.get("webhook-signature") ?? "";
-  const secret = process.env.DODO_WEBHOOK_SECRET!;
-
-  const isValid = await verifyDodoSignature(rawBody, signature, secret);
-  if (!isValid) {
-    console.error("Dodo webhook: invalid signature");
+    const wh = new Webhook(process.env.DODO_WEBHOOK_SECRET!);
+    wh.verify(rawBody, webhookHeaders);
+  } catch (err) {
+    console.error("Webhook signature verification failed:", err);
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
 
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
   const paymentId = data.payment_id as string | undefined;
 
   if (!email) {
-    console.error("Dodo webhook: no email in payload");
+    console.error("Webhook: no email in payload");
     return NextResponse.json({ error: "No email" }, { status: 400 });
   }
 
@@ -82,38 +84,10 @@ export async function POST(req: NextRequest) {
       html: buildEmail(key),
     });
   } catch (emailErr) {
-    // Don't fail the webhook if email fails — key is already saved
     console.error("Resend error:", emailErr);
   }
 
   return NextResponse.json({ received: true });
-}
-
-async function verifyDodoSignature(
-  body: string,
-  signature: string,
-  secret: string,
-): Promise<boolean> {
-  try {
-    if (!signature || !secret) return false;
-    const encoder = new TextEncoder();
-    const keyData = encoder.encode(secret);
-    const bodyData = encoder.encode(body);
-
-    const cryptoKey = await crypto.subtle.importKey(
-      "raw",
-      keyData,
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["verify"],
-    );
-
-    const sigBytes = Buffer.from(signature, "hex");
-    return await crypto.subtle.verify("HMAC", cryptoKey, sigBytes, bodyData);
-  } catch (err) {
-    console.error("Signature verification error:", err);
-    return false;
-  }
 }
 
 function buildEmail(key: string): string {
@@ -130,20 +104,16 @@ function buildEmail(key: string): string {
             <td>
               <p style="font-size:24px;font-weight:bold;margin:0 0 8px;">You're a feature101 Pro ✦</p>
               <p style="color:#888;margin:0 0 24px;font-size:14px;">Ship features, not boilerplate.</p>
-
-              <p style="color:#888;font-size:13px;margin:0 0 8px;">1. Add this to your project's <code style="background:#1a1a1a;padding:2px 6px;border-radius:4px;">.env</code>:</p>
+              <p style="color:#888;font-size:13px;margin:0 0 8px;">1. Add this to your project's .env:</p>
               <div style="background:#000;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:24px;">
                 <code style="color:#4ade80;font-size:14px;">FEATURE101_KEY=${key}</code>
               </div>
-
               <p style="color:#888;font-size:13px;margin:0 0 8px;">2. Install any pro feature:</p>
               <div style="background:#000;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:24px;">
-                <code style="color:#60a5fa;font-size:14px;">npx feature101@latest add checkout</code>
+                <code style="color:#60a5fa;font-size:14px;">npx feature101@latest add bookmark</code>
               </div>
-
               <p style="color:#555;font-size:12px;margin:0;">
-                Keep this key safe. Lost it? Reply to this email or contact
-                <a href="mailto:support@feature101.xyz" style="color:#888;">support@feature101.xyz</a>
+                Lost your key? Email <a href="mailto:support@feature101.xyz" style="color:#888;">support@feature101.xyz</a>
               </p>
             </td>
           </tr>

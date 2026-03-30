@@ -1,0 +1,29 @@
+"use client";
+
+import { create } from "zustand";
+import { BookmarkStore, BookmarkState } from "./bookmark.types";
+
+const DEFAULT_STATE: BookmarkState = {
+  isBookmarked: false,
+  isLoading: false,
+};
+
+export const useBookmarkStore = create<BookmarkStore>((set, get) => ({
+  bookmarks: {},
+
+  setBookmark: (key: string, state: Partial<BookmarkState>) => {
+    set((prev) => ({
+      bookmarks: {
+        ...prev.bookmarks,
+        [key]: {
+          ...(prev.bookmarks[key] ?? DEFAULT_STATE),
+          ...state,
+        },
+      },
+    }));
+  },
+
+  getBookmark: (key: string): BookmarkState => {
+    return get().bookmarks[key] ?? DEFAULT_STATE;
+  },
+}));

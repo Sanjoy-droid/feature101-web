@@ -1,0 +1,50 @@
+"use client";
+
+import { Bookmark } from "lucide-react";
+import { useBookmark } from "../bookmark.hooks";
+import { cn } from "@/lib/utils";
+
+interface BookmarkButtonProps {
+  userId: string;
+  targetId: string;
+  targetType: "post" | "article" | "video" | "product" | "repo";
+  initialBookmarked?: boolean;
+  className?: string;
+}
+
+export function BookmarkButton({
+  userId,
+  targetId,
+  targetType,
+  initialBookmarked = false,
+  className,
+}: BookmarkButtonProps) {
+  const { isBookmarked, isLoading, toggle } = useBookmark(
+    userId,
+    targetId,
+    targetType,
+    initialBookmarked
+  );
+
+  return (
+    <button
+      onClick={toggle}
+      disabled={isLoading}
+      aria-label={isBookmarked ? "Remove bookmark" : "Bookmark"}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+        "border border-border hover:bg-muted disabled:opacity-50",
+        isBookmarked && "text-yellow-500 border-yellow-500/40 bg-yellow-500/5",
+        className
+      )}
+    >
+      <Bookmark
+        className={cn(
+          "h-4 w-4 transition-all",
+          isBookmarked && "fill-yellow-500"
+        )}
+      />
+      {isBookmarked ? "Saved" : "Save"}
+    </button>
+  );
+}

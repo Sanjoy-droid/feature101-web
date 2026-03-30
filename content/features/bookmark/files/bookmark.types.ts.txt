@@ -1,0 +1,16 @@
+export interface BookmarkState {
+  isBookmarked: boolean;
+  isLoading: boolean;
+}
+
+export interface BookmarkStore {
+  bookmarks: Record<string, BookmarkState>;
+  setBookmark: (key: string, state: Partial<BookmarkState>) => void;
+  getBookmark: (key: string) => BookmarkState;
+}
+
+export interface ToggleBookmarkResult {
+  success: boolean;
+  isBookmarked: boolean;
+  error?: string;
+}

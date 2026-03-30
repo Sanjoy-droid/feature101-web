@@ -9,41 +9,42 @@ export async function POST(req: NextRequest) {
 
     const productId = process.env.DODO_PRO_PRODUCT_ID!;
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL!;
+    const isTest = process.env.DODO_ENV !== "live_mode";
 
-    const payload: Record<string, unknown> = {
-      product_cart: [{ product_id: productId, quantity: 1 }],
-      payment_link: true,
-      success_url: `${baseUrl}/success`,
-      billing: {
-        city: "NA",
-        country: "US",
-        state: "NA",
-        street: "NA",
-        zipcode: "00000",
-      },
-    };
+    const apiUrl = isTest
+      ? "https://test.dodopayments.com/checkouts"
+      : "https://live.dodopayments.com/checkouts";
 
-    if (email) {
-      payload.customer = { email };
-    }
-
-    const response = await fetch("https://api.dodopayments.com/payments", {
+    const response = await fetch(apiUrl, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${process.env.DODO_API_KEY}`,
         "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.DODO_PAYMENTS_API_KEY}`,
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        product_cart: [{ product_id: productId, quantity: 1 }],
+        customer: {
+          email: email ?? "",
+          name: email ?? "Customer",
+        },
+        return_url: `${baseUrl}/success`,
+        feature_flags: {
+          redirect_immediately: true, // skip Dodo's success page, use ours
+        },
+      }),
     });
 
     if (!response.ok) {
       const error = await response.text();
       console.error("Dodo checkout error:", error);
-      return NextResponse.json({ error: "Checkout failed" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Checkout failed", details: error },
+        { status: 500 },
+      );
     }
 
     const data = await response.json();
-    return NextResponse.json({ url: data.payment_link });
+    return NextResponse.json({ url: data.checkout_url });
   } catch (err) {
     console.error("Checkout route error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });

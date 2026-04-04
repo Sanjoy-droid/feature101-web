@@ -1,94 +1,58 @@
-// feature101-web/app/api/webhooks/dodo/route.ts
-
-import { NextRequest, NextResponse } from "next/server";
-import { Webhook } from "standardwebhooks";
-import { headers } from "next/headers";
+// app/api/webhooks/dodo/route.ts
+import { Webhooks } from "@dodopayments/nextjs";
 import { prisma } from "@/lib/prisma";
 import { nanoid } from "nanoid";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
-export async function POST(req: NextRequest) {
-  const rawBody = await req.text();
-  const headersList = await headers();
+export const POST = Webhooks({
+  webhookKey: process.env.DODO_WEBHOOK_SECRET!,
 
-  const webhookHeaders = {
-    "webhook-id": headersList.get("webhook-id") ?? "",
-    "webhook-signature": headersList.get("webhook-signature") ?? "",
-    "webhook-timestamp": headersList.get("webhook-timestamp") ?? "",
-  };
+  onPaymentSucceeded: async (payload) => {
+    const data = payload.data as Record<string, unknown>;
+    const customer = data.customer as Record<string, string> | undefined;
+    const email = customer?.email;
+    const paymentId = data.payment_id as string | undefined;
 
-  // Verify signature
-  try {
-    const wh = new Webhook(process.env.DODO_WEBHOOK_SECRET!);
-    wh.verify(rawBody, webhookHeaders);
-  } catch (err) {
-    console.error("Webhook signature verification failed:", err);
-    return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-  }
-
-  let event: Record<string, unknown>;
-  try {
-    event = JSON.parse(rawBody);
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
-  }
-
-  // Only handle successful payments
-  if (event.type !== "payment.succeeded") {
-    return NextResponse.json({ received: true });
-  }
-
-  const data = event.data as Record<string, unknown>;
-  const customer = data.customer as Record<string, string> | undefined;
-  const email = customer?.email;
-  const paymentId = data.payment_id as string | undefined;
-
-  if (!email) {
-    console.error("Webhook: no email in payload");
-    return NextResponse.json({ error: "No email" }, { status: 400 });
-  }
-
-  // Idempotency — don't double-issue for same payment
-  if (paymentId) {
-    const existing = await prisma.licenseKey.findFirst({
-      where: { paymentId },
-    });
-    if (existing) {
-      return NextResponse.json({ received: true });
+    if (!email) {
+      console.error("Webhook: no email in payload");
+      return;
     }
-  }
 
-  // Generate key
-  const key = `feat101_${nanoid(24)}`;
+    // Idempotency — don't double-issue for same payment
+    if (paymentId) {
+      const existing = await prisma.licenseKey.findFirst({
+        where: { paymentId },
+      });
+      if (existing) return;
+    }
 
-  // Save to DB
-  await prisma.licenseKey.create({
-    data: {
-      key,
-      email,
-      plan: "pro",
-      paymentId: paymentId ?? null,
-      seats: 1,
-      valid: true,
-    },
-  });
+    const key = `feat101_${nanoid(24)}`;
 
-  // Send email
-  try {
-    await resend.emails.send({
-      from: "feature101 <keys@feature101.xyz>",
-      to: email,
-      subject: "Your feature101 Pro license key 🎉",
-      html: buildEmail(key),
+    await prisma.licenseKey.create({
+      data: {
+        key,
+        email,
+        plan: "pro",
+        paymentId: paymentId ?? null,
+        seats: 1,
+        valid: true,
+      },
     });
-  } catch (emailErr) {
-    console.error("Resend error:", emailErr);
-  }
 
-  return NextResponse.json({ received: true });
-}
+    try {
+      await resend.emails.send({
+        from: "feature101 <keys@feature101.xyz>",
+        to: email,
+        subject: "Your feature101 Pro license key 🎉",
+        html: buildEmail(key),
+      });
+    } catch (emailErr) {
+      console.error("Resend error:", emailErr);
+    }
+  },
+});
 
 function buildEmail(key: string): string {
   return `

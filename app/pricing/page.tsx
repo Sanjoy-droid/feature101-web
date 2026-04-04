@@ -25,15 +25,26 @@ export default function PricingPage() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          product_cart: [
+            {
+              product_id: process.env.NEXT_PUBLIC_DODO_PRO_PRODUCT_ID,
+              quantity: 1,
+            },
+          ],
+          customer: {
+            email,
+            name: email, // you don't collect name, so email as fallback is fine
+          },
+        }),
       });
-      const { url, error } = await res.json();
-      if (error || !url) {
+      const { checkout_url, error } = await res.json(); // adapter returns checkout_url directly
+      if (error || !checkout_url) {
         alert("Something went wrong. Please try again.");
         setLoading(false);
         return;
       }
-      window.location.href = url;
+      window.location.href = checkout_url;
     } catch {
       alert("Something went wrong. Please try again.");
       setLoading(false);

@@ -8,12 +8,14 @@ datasource db {
 }
 
 model LicenseKey {
-  id        String   @id @default(cuid())
-  key       String   @unique
-  email     String
-  plan      String
-  seats     Int      @default(1)
-  valid     Boolean  @default(true)
-  paymentId String?
-  createdAt DateTime @default(now())
+  id             String    @id @default(cuid())
+  key            String    @unique
+  email          String
+  plan           String // "pro_lifetime" | "pro_yearly"
+  seats          Int       @default(1)
+  valid          Boolean   @default(true)
+  paymentId      String?
+  subscriptionId String? // ← new: Dodo's subscription ID
+  expiresAt      DateTime? // ← new: null = lifetime, date = yearly
+  createdAt      DateTime  @default(now())
 }

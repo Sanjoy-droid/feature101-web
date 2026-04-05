@@ -12,7 +12,7 @@ function SuccessContent() {
   const email = params.get("email");
 
   // Payment failed or was cancelled
-  if (status && status !== "succeeded") {
+  if (status && status !== "succeeded" && status !== "active") {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center space-y-6">
         <div className="text-5xl">😕</div>

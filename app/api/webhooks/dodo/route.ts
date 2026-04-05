@@ -9,18 +9,20 @@ const resend = new Resend(process.env.RESEND_API_KEY!);
 export const POST = Webhooks({
   webhookKey: process.env.DODO_WEBHOOK_SECRET!,
 
+  // ─── Lifetime purchase ───────────────────────────────
   onPaymentSucceeded: async (payload) => {
     const data = payload.data as Record<string, unknown>;
+
+    // ← Skip yearly payments — onSubscriptionActive handles those
+    const subscriptionId = data.subscription_id as string | undefined;
+    if (subscriptionId) return;
+
     const customer = data.customer as Record<string, string> | undefined;
     const email = customer?.email;
     const paymentId = data.payment_id as string | undefined;
 
-    if (!email) {
-      console.error("Webhook: no email in payload");
-      return;
-    }
+    if (!email) return;
 
-    // Idempotency — don't double-issue for same payment
     if (paymentId) {
       const existing = await prisma.licenseKey.findFirst({
         where: { paymentId },
@@ -29,32 +31,129 @@ export const POST = Webhooks({
     }
 
     const key = `feat101_${nanoid(24)}`;
+    await prisma.licenseKey.create({
+      data: {
+        key,
+        email,
+        plan: "pro_lifetime",
+        paymentId: paymentId ?? null,
+        expiresAt: null, // never expires
+        valid: true,
+      },
+    });
+
+    await sendKeyEmail(email, key, "lifetime");
+  },
+
+  // ─── Yearly subscription started ────────────────────
+  onSubscriptionActive: async (payload) => {
+    const data = payload.data as Record<string, unknown>;
+    const customer = data.customer as Record<string, string> | undefined;
+    const email = customer?.email;
+    const subscriptionId = data.subscription_id as string | undefined;
+
+    if (!email || !subscriptionId) return;
+
+    // Idempotency
+    const existing = await prisma.licenseKey.findFirst({
+      where: { subscriptionId },
+    });
+    if (existing) return;
+
+    const key = `feat101_${nanoid(24)}`;
+    const expiresAt = new Date();
+    expiresAt.setFullYear(expiresAt.getFullYear() + 1);
 
     await prisma.licenseKey.create({
       data: {
         key,
         email,
-        plan: "pro",
-        paymentId: paymentId ?? null,
-        seats: 1,
+        plan: "pro_yearly",
+        subscriptionId,
+        expiresAt,
         valid: true,
       },
     });
 
-    try {
-      await resend.emails.send({
-        from: "feature101 <keys@feature101.xyz>",
-        to: email,
-        subject: "Your feature101 Pro license key 🎉",
-        html: buildEmail(key),
-      });
-    } catch (emailErr) {
-      console.error("Resend error:", emailErr);
-    }
+    await sendKeyEmail(email, key, "yearly");
+  },
+
+  // ─── Yearly renewed ─────────────────────────────────
+  onSubscriptionRenewed: async (payload) => {
+    const data = payload.data as Record<string, unknown>;
+    const subscriptionId = data.subscription_id as string | undefined;
+    if (!subscriptionId) return;
+
+    const license = await prisma.licenseKey.findFirst({
+      where: { subscriptionId },
+    });
+    if (!license) return;
+
+    // Extend from current expiresAt (handles early renewals correctly)
+    const base =
+      license.expiresAt && license.expiresAt > new Date()
+        ? license.expiresAt
+        : new Date();
+    const newExpiry = new Date(base);
+    newExpiry.setFullYear(newExpiry.getFullYear() + 1);
+
+    await prisma.licenseKey.update({
+      where: { id: license.id },
+      data: { expiresAt: newExpiry, valid: true },
+    });
+  },
+
+  // ─── Yearly cancelled / failed / expired ────────────
+  onSubscriptionCancelled: async (payload) => {
+    await invalidateSubscription(payload);
+  },
+  onSubscriptionFailed: async (payload) => {
+    await invalidateSubscription(payload);
+  },
+  onSubscriptionExpired: async (payload) => {
+    await invalidateSubscription(payload);
   },
 });
 
-function buildEmail(key: string): string {
+// ─── Helpers ──────────────────────────────────────────
+
+async function invalidateSubscription(payload: unknown) {
+  const data = (payload as Record<string, unknown>).data as Record<
+    string,
+    unknown
+  >;
+  const subscriptionId = data.subscription_id as string | undefined;
+  if (!subscriptionId) return;
+
+  await prisma.licenseKey.updateMany({
+    where: { subscriptionId },
+    data: { valid: false },
+  });
+}
+
+async function sendKeyEmail(
+  email: string,
+  key: string,
+  plan: "lifetime" | "yearly",
+) {
+  try {
+    await resend.emails.send({
+      from: "feature101 <keys@feature101.xyz>",
+      to: email,
+      subject: "Your feature101 Pro license key 🎉",
+      html: buildEmail(key, plan),
+    });
+  } catch (err) {
+    console.error("Resend error:", err);
+  }
+}
+
+function buildEmail(key: string, plan: "lifetime" | "yearly"): string {
+  const planNote =
+    plan === "yearly"
+      ? `<p style="color:#888;font-size:12px;margin:0 0 16px;">Your key is valid for 1 year and renews automatically.</p>`
+      : `<p style="color:#888;font-size:12px;margin:0 0 16px;">Lifetime access — never expires.</p>`;
+
   return `
 <!DOCTYPE html>
 <html>
@@ -67,7 +166,8 @@ function buildEmail(key: string): string {
           <tr>
             <td>
               <p style="font-size:24px;font-weight:bold;margin:0 0 8px;">You're a feature101 Pro ✦</p>
-              <p style="color:#888;margin:0 0 24px;font-size:14px;">Ship features, not boilerplate.</p>
+              <p style="color:#888;margin:0 0 8px;font-size:14px;">Ship features, not boilerplate.</p>
+              ${planNote}
               <p style="color:#888;font-size:13px;margin:0 0 8px;">1. Add this to your project's .env:</p>
               <div style="background:#000;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:24px;">
                 <code style="color:#4ade80;font-size:14px;">FEATURE101_KEY=${key}</code>
@@ -77,7 +177,7 @@ function buildEmail(key: string): string {
                 <code style="color:#60a5fa;font-size:14px;">npx feature101@latest add bookmark</code>
               </div>
               <p style="color:#555;font-size:12px;margin:0;">
-                Lost your key? Email <a href="mailto:support@feature101.xyz" style="color:#888;">support@feature101.xyz</a>
+                Questions? Email <a href="mailto:support@feature101.xyz" style="color:#888;">support@feature101.xyz</a>
               </p>
             </td>
           </tr>
@@ -86,6 +186,5 @@ function buildEmail(key: string): string {
     </tr>
   </table>
 </body>
-</html>
-  `;
+</html>`;
 }

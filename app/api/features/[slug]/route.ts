@@ -46,6 +46,16 @@ export async function GET(
         { status: 403 },
       );
     }
+    // ← new: check expiry for yearly keys
+    if (license.expiresAt && license.expiresAt < new Date()) {
+      return NextResponse.json(
+        {
+          error: "🔒 Your license has expired. Renew at feature101.xyz/pricing",
+          upgrade: "https://feature101.xyz/pricing",
+        },
+        { status: 403 },
+      );
+    }
   }
 
   const feature = getFeature(slug);

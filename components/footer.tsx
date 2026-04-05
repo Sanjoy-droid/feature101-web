@@ -6,6 +6,7 @@ const footerLinks = {
     { label: "Getting Started", href: "/docs/getting-started" },
     { label: "Installation", href: "/docs/installation" },
     { label: "Features", href: "/docs/features" },
+    { label: "Pricing", href: "/pricing" },
   ],
   resources: [
     // {
@@ -85,6 +86,20 @@ export function Footer() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold tracking-tight">Support</h4>
+          <ul className="mt-3 space-y-2.5">
+            <li>
+              <a
+                href="mailto:support@feature101.xyz"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                support@feature101.xyz
+              </a>
+            </li>
+          </ul>
         </div>
 
         {/* Bottom bar */}

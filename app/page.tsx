@@ -52,8 +52,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
 import { CodeBlock } from "@/components/code-block";
 import { TerminalDemo } from "@/components/terminal-demo";
 import { Badge } from "@/components/ui/badge";
@@ -413,7 +411,6 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
       <main id="main-content" className="flex-1">
         {/* ══════════════════════════════════════
             §1  HERO
@@ -1245,7 +1242,6 @@ export default function Post() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

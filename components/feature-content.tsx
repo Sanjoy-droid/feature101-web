@@ -6,12 +6,14 @@ import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { ProGate } from "./pro-gate";
 
 interface FeatureContentProps {
   feature: Feature;
+  premium?: boolean;
 }
 
-export function FeatureContent({ feature }: FeatureContentProps) {
+export function FeatureContent({ feature, premium }: FeatureContentProps) {
   const [activeTab, setActiveTab] = useState<"code" | "readme">("code");
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
@@ -42,40 +44,43 @@ export function FeatureContent({ feature }: FeatureContentProps) {
       </div>
 
       {/* Code panel */}
-      {activeTab === "code" && (
-        <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-          <div className="hidden lg:block">
-            <FileSelector
-              files={feature.files}
-              selectedFile={selectedFile}
-              onSelectFile={setSelectedFile}
-            />
-          </div>
-          <div className="lg:hidden">
-            <select
-              value={selectedFile}
-              onChange={(e) => setSelectedFile(e.target.value)}
-              className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/30"
-            >
-              {feature.files.map((file) => (
-                <option key={file.path} value={file.path}>
-                  {getDisplayName(file.path)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="min-w-0">
-            {selectedFileContent && (
-              <CodeBlock
-                code={selectedFileContent.content}
-                filename={getDisplayName(selectedFileContent.path)}
-                language={getLanguageFromPath(selectedFileContent.path)}
-                collapsible
+      {activeTab === "code" &&
+        (premium ? (
+          <ProGate />
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+            <div className="hidden lg:block">
+              <FileSelector
+                files={feature.files}
+                selectedFile={selectedFile}
+                onSelectFile={setSelectedFile}
               />
-            )}
+            </div>
+            <div className="lg:hidden">
+              <select
+                value={selectedFile}
+                onChange={(e) => setSelectedFile(e.target.value)}
+                className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/30"
+              >
+                {feature.files.map((file) => (
+                  <option key={file.path} value={file.path}>
+                    {getDisplayName(file.path)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="min-w-0">
+              {selectedFileContent && (
+                <CodeBlock
+                  code={selectedFileContent.content}
+                  filename={getDisplayName(selectedFileContent.path)}
+                  language={getLanguageFromPath(selectedFileContent.path)}
+                  collapsible
+                />
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        ))}
 
       {/* README panel */}
       {activeTab === "readme" && (

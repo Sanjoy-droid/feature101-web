@@ -13,7 +13,7 @@ export default async function DashboardPage() {
   const license = await prisma.licenseKey.findFirst({
     where: {
       email: session.user.email,
-      plan: "pro_yearly",
+      plan: { in: ["pro_yearly", "pro_lifetime"] },
       valid: true,
     },
   });
@@ -65,7 +65,7 @@ export default async function DashboardPage() {
             </div>
             <h2 className="font-semibold">No active subscription found</h2>
             <p className="text-sm text-muted-foreground">
-              This dashboard is for yearly subscribers. Your account{" "}
+              No active license found for{" "}
               <span className="text-foreground font-medium">
                 {session.user.email}
               </span>{" "}

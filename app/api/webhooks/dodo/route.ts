@@ -12,8 +12,6 @@ export const POST = Webhooks({
   // ─── Lifetime purchase ───────────────────────────────
   onPaymentSucceeded: async (payload) => {
     const data = payload.data as Record<string, unknown>;
-
-    // ← Skip yearly payments — onSubscriptionActive handles those
     const subscriptionId = data.subscription_id as string | undefined;
     if (subscriptionId) return;
 
@@ -37,9 +35,23 @@ export const POST = Webhooks({
         email,
         plan: "pro_lifetime",
         paymentId: paymentId ?? null,
-        expiresAt: null, // never expires
+        expiresAt: null,
         valid: true,
       },
+    });
+
+    // ✅ create Better Auth user for lifetime buyers
+    await prisma.user.upsert({
+      where: { email },
+      create: {
+        id: crypto.randomUUID(),
+        name: email.split("@")[0],
+        email,
+        emailVerified: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      update: { updatedAt: new Date() },
     });
 
     await sendKeyEmail(email, key, "lifetime");
@@ -75,6 +87,22 @@ export const POST = Webhooks({
       },
     });
 
+    // ✅ NEW — create Better Auth user so they can sign in via magic link
+    await prisma.user.upsert({
+      where: { email },
+      create: {
+        id: crypto.randomUUID(),
+        name: email.split("@")[0],
+        email,
+        emailVerified: true, // they paid = email is real
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      update: {
+        updatedAt: new Date(), // already exists, just touch it
+      },
+    });
+
     await sendKeyEmail(email, key, "yearly");
   },
 
@@ -89,7 +117,6 @@ export const POST = Webhooks({
     });
     if (!license) return;
 
-    // Extend from current expiresAt (handles early renewals correctly)
     const base =
       license.expiresAt && license.expiresAt > new Date()
         ? license.expiresAt
@@ -100,6 +127,20 @@ export const POST = Webhooks({
     await prisma.licenseKey.update({
       where: { id: license.id },
       data: { expiresAt: newExpiry, valid: true },
+    });
+
+    // ✅ NEW — ensure user still exists (handles edge cases)
+    await prisma.user.upsert({
+      where: { email: license.email },
+      create: {
+        id: crypto.randomUUID(),
+        name: license.email.split("@")[0],
+        email: license.email,
+        emailVerified: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      update: { updatedAt: new Date() },
     });
   },
 
@@ -129,6 +170,19 @@ async function invalidateSubscription(payload: unknown) {
     where: { subscriptionId },
     data: { valid: false },
   });
+
+  // ✅ NEW — delete their Better Auth sessions so they're logged out immediately
+  const license = await prisma.licenseKey.findFirst({
+    where: { subscriptionId },
+  });
+  if (license) {
+    const user = await prisma.user.findUnique({
+      where: { email: license.email },
+    });
+    if (user) {
+      await prisma.session.deleteMany({ where: { userId: user.id } });
+    }
+  }
 }
 
 async function sendKeyEmail(

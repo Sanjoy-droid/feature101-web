@@ -14,6 +14,10 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
+// add at top with other imports
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { LogIn, LayoutDashboard, LogOut } from "lucide-react";
 import { groupFeaturesByCategory } from "@/lib/registry";
 import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -82,6 +86,7 @@ export function Header() {
 
           <div className="flex flex-1 items-center justify-end space-x-2">
             <nav className="flex items-center gap-2">
+              <AuthNav />
               <Link
                 href="/pricing"
                 className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 transition-colors"
@@ -219,6 +224,45 @@ export function Header() {
           </div>
         </div>
       </header>
+    </>
+  );
+}
+function AuthNav() {
+  const { data: session } = authClient.useSession();
+  const router = useRouter();
+
+  if (!session) {
+    return (
+      <Link
+        href="/login"
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
+      >
+        <LogIn className="h-3.5 w-3.5" />
+        Sign in
+      </Link>
+    );
+  }
+
+  return (
+    <>
+      <Link
+        href="/dashboard"
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
+      >
+        <LayoutDashboard className="h-3.5 w-3.5" />
+        Dashboard
+      </Link>
+      <button
+        onClick={async () => {
+          await authClient.signOut();
+          router.push("/");
+          router.refresh();
+        }}
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-destructive border border-border/40 hover:border-destructive/30 transition-colors"
+      >
+        <LogOut className="h-3.5 w-3.5" />
+        Sign out
+      </button>
     </>
   );
 }

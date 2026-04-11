@@ -7,30 +7,20 @@ export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
 
-  const license = await prisma.licenseKey.findFirst({
-    where: {
-      email: session.user.email,
-      plan: "pro_yearly",
-      valid: true,
-    },
-  });
-
-  if (!license) redirect("/login?error=no_license");
+  // const license = await prisma.licenseKey.findFirst({
+  //   where: {
+  //     email: session.user.email,
+  //     plan: "pro_yearly",
+  //     valid: true,
+  //   },
+  // });
+  //
+  // if (!license) redirect("/login?error=no_license");
 
   return (
     <div>
-      <h1>Your Dashboard</h1>
-      <p>
-        License key: <code>{license.key}</code>
-      </p>
-      {license.subscriptionId && (
-        <a
-          href={`https://dodopayments.com/customer-portal/${license.subscriptionId}`}
-          target="_blank"
-        >
-          Manage subscription →
-        </a>
-      )}
+      <h1>Welcome {session.user.email}</h1>
+      <p>You are logged in.</p>
     </div>
   );
 }

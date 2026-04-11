@@ -25,7 +25,7 @@ export const auth = betterAuth({
           `,
         });
       },
-      disableSignUp: true, // only existing yearly subscribers can sign in
+      //disableSignUp: true, // only existing yearly subscribers can sign in
       expiresIn: 300,
     }),
     nextCookies(), // must be last

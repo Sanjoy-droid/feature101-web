@@ -126,10 +126,14 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            {/* Yearly button */}
             <button
               onClick={() => handleUpgrade("yearly")}
               disabled={!!loading || !email}
-              className="w-full border border-border font-semibold py-2 rounded-lg hover:bg-muted transition disabled:opacity-40 text-sm"
+              className={`w-full border border-border font-semibold py-2 rounded-lg hover:bg-muted transition text-sm
+    ${loading && loading !== "yearly" ? "opacity-40 cursor-not-allowed" : ""}
+    ${!email ? "opacity-40 cursor-not-allowed" : ""}
+  `}
             >
               {loading === "yearly" ? "Redirecting..." : "Get Yearly — $19/yr"}
             </button>
@@ -155,10 +159,14 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            {/* Lifetime button */}
             <button
               onClick={() => handleUpgrade("lifetime")}
               disabled={!!loading || !email}
-              className="w-full bg-black text-white font-semibold py-2 rounded-lg hover:bg-black/80 transition disabled:opacity-40 text-sm"
+              className={`w-full bg-black text-white font-semibold py-2 rounded-lg hover:bg-black/80 transition text-sm
+    ${loading && loading !== "lifetime" ? "opacity-40 cursor-not-allowed" : ""}
+    ${!email ? "opacity-40 cursor-not-allowed" : ""}
+  `}
             >
               {loading === "lifetime" ? "Redirecting..." : "Get Lifetime — $49"}
             </button>

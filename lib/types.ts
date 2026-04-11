@@ -30,6 +30,7 @@ export interface FeatureConfig {
   name: string;
   description: string;
   category: Category | string;
+  premium?: boolean;
   dependencies?: string[];
   devDependencies?: string[];
   shadcnComponents?: string[];

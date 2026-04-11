@@ -1,0 +1,9 @@
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  targetId   String
+  targetType String
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, targetId, targetType])
+}

@@ -1,0 +1,42 @@
+"use client";
+
+import { useCallback, useEffect } from "react";
+import { useBookmarkStore } from "./bookmark.store";
+import { toggleBookmark, getBookmarkStatus } from "./bookmark.actions";
+
+export function useBookmark(
+  userId: string,
+  targetId: string,
+  targetType: string,
+  initialBookmarked = false
+) {
+  const key = `${userId}:${targetId}:${targetType}`;
+  const { getBookmark, setBookmark } = useBookmarkStore();
+  const state = getBookmark(key);
+
+  useEffect(() => {
+    setBookmark(key, { isBookmarked: initialBookmarked });
+  }, [key, initialBookmarked]);
+
+  const handleToggle = useCallback(async () => {
+    if (state.isLoading) return;
+
+    const optimistic = !state.isBookmarked;
+    setBookmark(key, { isBookmarked: optimistic, isLoading: true });
+
+    const result = await toggleBookmark(userId, targetId, targetType);
+
+    if (result.success) {
+      setBookmark(key, { isBookmarked: result.isBookmarked, isLoading: false });
+    } else {
+      // Revert on failure
+      setBookmark(key, { isBookmarked: !optimistic, isLoading: false });
+    }
+  }, [key, state.isBookmarked, state.isLoading, userId, targetId, targetType]);
+
+  return {
+    isBookmarked: state.isBookmarked,
+    isLoading: state.isLoading,
+    toggle: handleToggle,
+  };
+}

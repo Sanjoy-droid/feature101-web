@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GitPullRequestCreateArrow, Menu } from "lucide-react";
+import { Crown, GitPullRequestCreateArrow, Menu } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,10 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
+// add at top with other imports
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { LogIn, LayoutDashboard, LogOut } from "lucide-react";
 import { groupFeaturesByCategory } from "@/lib/registry";
 import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -82,19 +86,17 @@ export function Header() {
 
           <div className="flex flex-1 items-center justify-end space-x-2">
             <nav className="flex items-center gap-2">
-              {/* ✨ ENHANCEMENT: subtle Get Started CTA in header */}
-              {/* <Button */}
-              {/*   asChild */}
-              {/*   size="sm" */}
-              {/*   className="hidden md:inline-flex h-8 px-3 text-xs font-medium bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 shadow-none" */}
-              {/* > */}
-              {/*   <Link href="/docs/getting-started">Get Started</Link> */}
-              {/* </Button> */}
-
+              <AuthNav />
+              <Link
+                href="/pricing"
+                className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 transition-colors"
+              >
+                <Crown className="h-3.5 w-3.5" />
+                Get Pro
+              </Link>
               <ModeToggle />
             </nav>
 
-            {/* Mobile hamburger */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -117,6 +119,13 @@ export function Header() {
                         <span className="font-semibold tracking-tight">
                           feature101
                         </span>
+                      </Link>
+                      <Link
+                        href="/pricing"
+                        className="flex items-center gap-2 w-full rounded-lg bg-brand/10 text-brand border border-brand/20 px-3 py-2 text-sm font-medium hover:bg-brand/20 transition-colors"
+                      >
+                        <Crown className="h-4 w-4" />
+                        Get Pro
                       </Link>
                     </SheetClose>
                   </SheetTitle>
@@ -215,6 +224,45 @@ export function Header() {
           </div>
         </div>
       </header>
+    </>
+  );
+}
+function AuthNav() {
+  const { data: session } = authClient.useSession();
+  const router = useRouter();
+
+  if (!session) {
+    return (
+      <Link
+        href="/login"
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
+      >
+        <LogIn className="h-3.5 w-3.5" />
+        Sign in
+      </Link>
+    );
+  }
+
+  return (
+    <>
+      <Link
+        href="/dashboard"
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
+      >
+        <LayoutDashboard className="h-3.5 w-3.5" />
+        Dashboard
+      </Link>
+      <button
+        onClick={async () => {
+          await authClient.signOut();
+          router.push("/");
+          router.refresh();
+        }}
+        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-destructive border border-border/40 hover:border-destructive/30 transition-colors"
+      >
+        <LogOut className="h-3.5 w-3.5" />
+        Sign out
+      </button>
     </>
   );
 }

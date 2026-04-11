@@ -19,6 +19,7 @@ import {
   Layers,
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
+import { ProGate } from "@/components/pro-gate";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -251,7 +252,8 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                 </span>
               ))}
             </div>
-            <FeatureContent feature={feature} />
+
+            <FeatureContent feature={feature} premium={feature?.premium} />
           </div>
         ) : (
           <div className="rounded-xl border border-dashed p-8 text-center">

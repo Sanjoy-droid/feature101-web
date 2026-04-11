@@ -1,0 +1,52 @@
+"use server";
+
+import { prisma } from "@/lib/prisma";
+import { ToggleBookmarkResult } from "./bookmark.types";
+
+export async function toggleBookmark(
+  userId: string,
+  targetId: string,
+  targetType: string
+): Promise<ToggleBookmarkResult> {
+  try {
+    const existing = await prisma.bookmark.findUnique({
+      where: {
+        userId_targetId_targetType: { userId, targetId, targetType },
+      },
+    });
+
+    if (existing) {
+      await prisma.bookmark.delete({
+        where: {
+          userId_targetId_targetType: { userId, targetId, targetType },
+        },
+      });
+      return { success: true, isBookmarked: false };
+    } else {
+      await prisma.bookmark.create({
+        data: { userId, targetId, targetType },
+      });
+      return { success: true, isBookmarked: true };
+    }
+  } catch (error) {
+    console.error("toggleBookmark error:", error);
+    return { success: false, isBookmarked: false, error: "Server error" };
+  }
+}
+
+export async function getBookmarkStatus(
+  userId: string,
+  targetId: string,
+  targetType: string
+): Promise<boolean> {
+  try {
+    const existing = await prisma.bookmark.findUnique({
+      where: {
+        userId_targetId_targetType: { userId, targetId, targetType },
+      },
+    });
+    return !!existing;
+  } catch {
+    return false;
+  }
+}

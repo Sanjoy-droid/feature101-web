@@ -1,0 +1,135 @@
+"use client";
+
+import { useCallback } from "react";
+import {
+  getTasks,
+  createTask,
+  updateTask,
+  toggleTaskComplete,
+  deleteTask,
+} from "./tasks.actions";
+import useTasksStore from "./tasks.store";
+import type { Task } from "./tasks.types";
+
+export function useTasks(userId: string) {
+  const {
+    tasks,
+    isLoading,
+    error,
+    setTasks,
+    addTask,
+    replaceTask,
+    removeTask,
+    patchTask,
+    setLoading,
+    setError,
+  } = useTasksStore();
+
+  // ✅ explicit fetch (replaces useEffect)
+  const fetchTasks = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await getTasks(userId);
+      setTasks(data);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to fetch tasks");
+    } finally {
+      setLoading(false);
+    }
+  }, [userId, setTasks, setError, setLoading]);
+
+  // ✅ CREATE (fixed normalization)
+  const create = useCallback(
+    async (title: string, description?: string): Promise<Task | null> => {
+      const optimisticId = `optimistic-${Date.now()}`;
+
+      const optimistic: Task = {
+        id: optimisticId,
+        title: title.trim(),
+        description: description?.trim() || null,
+        userId,
+        isCompleted: false,
+        order: Date.now(),
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+
+      addTask(optimistic);
+
+      try {
+        const real = await createTask(userId, title, description);
+        replaceTask(optimisticId, real);
+        return real;
+      } catch (e) {
+        removeTask(optimisticId);
+        setError(e instanceof Error ? e.message : "Failed to create task");
+        return null;
+      }
+    },
+    [userId, addTask, replaceTask, removeTask, setError],
+  );
+
+  // ✅ UPDATE (fixed description support)
+  const update = useCallback(
+    async (taskId: string, title: string, description?: string) => {
+      const prev = useTasksStore.getState().tasks.find((t) => t.id === taskId);
+
+      patchTask(taskId, {
+        title,
+        description: description?.trim() || null,
+      });
+
+      try {
+        const real = await updateTask(taskId, title, description);
+        replaceTask(taskId, real);
+      } catch (e) {
+        if (prev) replaceTask(taskId, prev);
+        setError(e instanceof Error ? e.message : "Failed to update task");
+      }
+    },
+    [patchTask, replaceTask, setError],
+  );
+
+  // ✅ TOGGLE
+  const toggle = useCallback(
+    async (taskId: string, isCompleted: boolean) => {
+      patchTask(taskId, { isCompleted });
+
+      try {
+        await toggleTaskComplete(taskId, isCompleted);
+      } catch (e) {
+        patchTask(taskId, { isCompleted: !isCompleted });
+        setError(e instanceof Error ? e.message : "Failed to update task");
+      }
+    },
+    [patchTask, setError],
+  );
+
+  // ✅ DELETE
+  const remove = useCallback(
+    async (taskId: string) => {
+      const prev = useTasksStore.getState().tasks.find((t) => t.id === taskId);
+
+      removeTask(taskId);
+
+      try {
+        await deleteTask(taskId);
+      } catch (e) {
+        if (prev) addTask(prev);
+        setError(e instanceof Error ? e.message : "Failed to delete task");
+      }
+    },
+    [removeTask, addTask, setError],
+  );
+
+  return {
+    tasks,
+    isLoading,
+    error,
+    fetchTasks,
+    create,
+    update,
+    toggle,
+    remove,
+  };
+}

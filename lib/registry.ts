@@ -149,6 +149,50 @@ export const featureRegistry: FeatureConfig[] = [
     ],
   },
   {
+    slug: "tasks",
+    name: "Tasks",
+    premium: false,
+    description:
+      "Full task management with create, edit, complete, and delete — optimistic updates included.",
+    category: "productivity",
+    dependencies: [
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+      "lucide-react",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["button", "input", "textarea", "skeleton"],
+    props: [
+      {
+        name: "currentUserId",
+        type: "string",
+        required: true,
+        description: "ID of the user whose tasks are loaded and managed.",
+      },
+      {
+        name: "className",
+        type: "string",
+        required: false,
+        description: "Custom CSS classes for the task list container.",
+      },
+      {
+        name: "emptyMessage",
+        type: "string",
+        required: false,
+        default: "No tasks yet. Add one below.",
+        description: "Message shown when the user has no tasks.",
+      },
+    ],
+    postInstall: [
+      "Ensure DATABASE_URL is set in your .env file",
+      "Import: import { TaskList } from '@/features/tasks'",
+      'Usage: <TaskList currentUserId="user_123" />',
+    ],
+  },
+  {
     slug: "bookmark",
     name: "Bookmark",
     premium: true,

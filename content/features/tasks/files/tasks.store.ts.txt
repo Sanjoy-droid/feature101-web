@@ -1,0 +1,44 @@
+"use client";
+
+import { create } from "zustand";
+import type { Task, TasksState } from "./tasks.types";
+
+interface TasksStore extends TasksState {
+  setTasks: (tasks: Task[]) => void;
+  addTask: (task: Task) => void;
+  replaceTask: (id: string, task: Task) => void;
+  removeTask: (id: string) => void;
+  patchTask: (id: string, patch: Partial<Task>) => void;
+  setLoading: (v: boolean) => void;
+  setError: (e: string | null) => void;
+}
+
+const useTasksStore = create<TasksStore>((set) => ({
+  isLoading: false,
+  error: null,
+  tasks: [],
+
+  setTasks: (tasks) => set({ tasks }),
+
+  addTask: (task) => set((s) => ({ tasks: [...s.tasks, task] })),
+
+  replaceTask: (id, task) =>
+    set((s) => ({
+      tasks: s.tasks.map((t) => (t.id === id ? task : t)),
+    })),
+
+  removeTask: (id) =>
+    set((s) => ({
+      tasks: s.tasks.filter((t) => t.id !== id),
+    })),
+
+  patchTask: (id, patch) =>
+    set((s) => ({
+      tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)),
+    })),
+
+  setLoading: (v) => set({ isLoading: v }),
+  setError: (e) => set({ error: e }),
+}));
+
+export default useTasksStore;

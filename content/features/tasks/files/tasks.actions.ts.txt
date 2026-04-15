@@ -1,0 +1,73 @@
+"use server";
+
+import { prisma } from "@/lib/prisma";
+import type { Task } from "./tasks.types";
+
+export async function getTasks(userId: string): Promise<Task[]> {
+  const tasks = await prisma.task.findMany({
+    where: { userId },
+    orderBy: { order: "asc" },
+  });
+
+  return tasks as Task[];
+}
+
+export async function createTask(
+  userId: string,
+  title: string,
+  description?: string,
+): Promise<Task> {
+  if (!title.trim()) throw new Error("Task title cannot be empty");
+
+  const last = await prisma.task.findFirst({
+    where: { userId },
+    orderBy: { order: "desc" },
+    select: { order: true },
+  });
+
+  const task = await prisma.task.create({
+    data: {
+      title: title.trim(),
+      description: description?.trim() || null,
+      userId,
+      order: (last?.order ?? 0) + 1,
+    },
+  });
+
+  return task as Task;
+}
+
+export async function updateTask(
+  taskId: string,
+  title: string,
+  description?: string,
+): Promise<Task> {
+  if (!title.trim()) throw new Error("Task title cannot be empty");
+
+  const task = await prisma.task.update({
+    where: { id: taskId },
+    data: {
+      title: title.trim(),
+      description: description?.trim() || null,
+    },
+  });
+
+  return task as Task;
+}
+
+export async function toggleTaskComplete(
+  taskId: string,
+  isCompleted: boolean,
+): Promise<Task> {
+  const task = await prisma.task.update({
+    where: { id: taskId },
+    data: { isCompleted },
+  });
+
+  return task as Task;
+}
+
+export async function deleteTask(taskId: string): Promise<{ id: string }> {
+  await prisma.task.delete({ where: { id: taskId } });
+  return { id: taskId };
+}

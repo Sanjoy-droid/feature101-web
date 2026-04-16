@@ -347,7 +347,7 @@ export default function SudoTasks() {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto flex flex-col">
+    <div className="w-full max-w-2xl mb-20 mx-auto flex flex-col">
       {/* Active tasks */}
       {activeTasks.length === 0 && completedTasks.length === 0 ? (
         <p className="text-base text-muted-foreground py-6 px-3">

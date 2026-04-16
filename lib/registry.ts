@@ -95,6 +95,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: ["button"],
+    previewType: "inline",
     props: [
       {
         name: "currentUserId",
@@ -165,6 +166,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: ["button", "input", "textarea", "skeleton"],
+    previewType: "live",
     props: [
       {
         name: "currentUserId",

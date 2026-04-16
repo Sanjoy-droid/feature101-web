@@ -166,7 +166,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         </div>
 
         {/* Demo / Preview */}
-        {hasDemoComponent(slug) ? (
+        {config?.previewType === "inline" && hasDemoComponent(slug) && (
           <div className="space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Preview
@@ -175,8 +175,24 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               <DemoRenderer slug={slug} />
             </div>
           </div>
-        ) : null}
+        )}
 
+        {config?.previewType === "live" && (
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Preview
+            </h2>
+            <div className="flex min-h-40 items-center justify-center rounded-xl border border-brand/10 bg-card/95">
+              <Link
+                href={`/preview/${slug}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-brand/30 bg-brand/5 px-5 py-2.5 text-sm font-medium text-brand transition-colors hover:bg-brand/10"
+              >
+                Live Preview
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
         {/* Install via CLI */}
         <div className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">

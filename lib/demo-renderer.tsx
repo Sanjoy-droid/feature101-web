@@ -1,38 +1,40 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
-// Lazy load demo components
 const SudoLike = dynamic(() => import("@/demos/sudoLike"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
-
 const SudoFollow = dynamic(() => import("@/demos/sudoFollow"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
-
 const SudoCounter = dynamic(() => import("@/demos/sudoCounter"), {
   loading: () => <div className="text-muted-foreground">Loading demo...</div>,
 });
+const SudoTasks = dynamic(() => import("@/demos/sudoTasks"), {
+  loading: () => (
+    <div className="text-muted-foreground">Loading preview...</div>
+  ),
+});
 
-// Component registry
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
   follow: SudoFollow,
-
   counter: SudoCounter,
-  // Add more feature slugs here
 };
 
-// Wrapper component to render demos
+const livePreviewComponents: Record<string, React.ComponentType> = {
+  tasks: SudoTasks,
+};
+
 export function DemoRenderer({ slug }: { slug: string }) {
   const Component = demoComponents[slug];
-
-  if (!Component) {
-    return null;
-  }
-
+  if (!Component) return null;
   return <Component />;
 }
 
-export function hasDemoComponent(slug: string): boolean {
-  return slug in demoComponents;
+export function LivePreviewRenderer({ slug }: { slug: string }) {
+  const Component = livePreviewComponents[slug];
+  if (!Component) return null;
+  return <Component />;
 }

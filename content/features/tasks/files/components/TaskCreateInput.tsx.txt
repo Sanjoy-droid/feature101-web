@@ -1,0 +1,109 @@
+"use client";
+import { memo, useState, useRef } from "react";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import type { Task, TaskCreateInputProps } from "../tasks.types";
+
+interface InternalProps extends TaskCreateInputProps {
+  onCreate: (title: string, description?: string) => Promise<Task | null>;
+}
+
+const TaskCreateInput = memo(
+  ({
+    onCreate,
+    placeholder = "Add a task",
+    className,
+    onTaskCreated,
+  }: InternalProps) => {
+    const [expanded, setExpanded] = useState(false);
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const titleRef = useRef<HTMLInputElement>(null);
+
+    function handleOpen() {
+      setExpanded(true);
+      setTimeout(() => titleRef.current?.focus(), 0);
+    }
+
+    function handleCancel() {
+      setExpanded(false);
+      setTitle("");
+      setDescription("");
+    }
+
+    async function handleCreate() {
+      const trimmed = title.trim();
+      if (!trimmed) return;
+      setExpanded(false);
+      setTitle("");
+      setDescription("");
+      const task = await onCreate(trimmed, description.trim() || undefined);
+      if (task) onTaskCreated?.(task);
+    }
+
+    function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+      if (e.key === "Enter") handleCreate();
+      if (e.key === "Escape") handleCancel();
+    }
+
+    if (!expanded) {
+      return (
+        <button
+          onClick={handleOpen}
+          className={cn(
+            "flex items-center justify-center gap-2 w-full px-2 py-2 text-sm text-muted-foreground",
+            "hover:text-foreground transition-colors rounded-lg hover:bg-muted/50",
+            className,
+          )}
+        >
+          <Plus className="h-4 w-4 text-primary shrink-0" />
+          <span>{placeholder}</span>
+        </button>
+      );
+    }
+
+    return (
+      <div className={cn("flex flex-col gap-1.5 px-2 py-1.5", className)}>
+        <Input
+          ref={titleRef}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Task name"
+          className="border-none shadow-none focus-visible:ring-0 bg-transparent font-medium !text-base h-auto p-3"
+        />
+        <Textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Description"
+          rows={2}
+          className="border-none shadow-none px-0 focus-visible:ring-0 bg-transparent resize-none text-muted-foreground p-3"
+        />
+        <div className="flex items-center justify-end gap-2 pt-0.5">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleCancel}
+            className="h-7 text-sm"
+          >
+            Cancel
+          </Button>
+          <Button
+            size="sm"
+            onClick={handleCreate}
+            disabled={!title.trim()}
+            className="h-7 text-sm"
+          >
+            Add task
+          </Button>
+        </div>
+      </div>
+    );
+  },
+);
+
+TaskCreateInput.displayName = "TaskCreateInput";
+export { TaskCreateInput };

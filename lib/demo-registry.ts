@@ -1,0 +1,7 @@
+export function hasDemoComponent(slug: string): boolean {
+  return new Set(["like", "follow", "counter"]).has(slug);
+}
+
+export function hasLivePreview(slug: string): boolean {
+  return new Set(["tasks"]).has(slug);
+}

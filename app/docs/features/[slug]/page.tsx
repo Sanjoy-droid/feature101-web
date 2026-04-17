@@ -8,7 +8,8 @@ import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
 import { categoryLabels, Category } from "@/lib/types";
 import { CodeBlock } from "@/components/code-block";
-import { DemoRenderer, hasDemoComponent } from "@/lib/demo-registry";
+import { hasDemoComponent, hasLivePreview } from "@/lib/demo-registry";
+import { DemoRenderer } from "@/lib/demo-renderer";
 import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
 import {
   Package,
@@ -17,6 +18,7 @@ import {
   Terminal,
   ArrowRight,
   Layers,
+  ExternalLink,
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
 import { ProGate } from "@/components/pro-gate";
@@ -175,8 +177,25 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               <DemoRenderer slug={slug} />
             </div>
           </div>
+        ) : hasLivePreview(slug) ? (
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Preview
+            </h2>
+            <div className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-xl border border-brand/10 bg-card/95">
+              <p className="text-sm text-muted-foreground">
+                This feature includes an interactive live preview.
+              </p>
+              <Link
+                href={`/preview/${slug}`}
+                className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              >
+                Live Preview
+                <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         ) : null}
-
         {/* Install via CLI */}
         <div className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">

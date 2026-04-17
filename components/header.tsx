@@ -13,6 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetClose,
+  SheetDescription, // 👈 add SheetDescription
 } from "@/components/ui/sheet";
 // add at top with other imports
 import { authClient } from "@/lib/auth-client";
@@ -108,7 +109,10 @@ export function Header() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-72 p-0">
+              <SheetContent
+                side="left"
+                className="w-72 p-0 top-14 h-[calc(100vh-3.5rem)]"
+              >
                 <SheetHeader className="border-b border-border/50 px-4 py-3">
                   <SheetTitle>
                     <SheetClose asChild>
@@ -120,6 +124,8 @@ export function Header() {
                           feature101
                         </span>
                       </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
                       <Link
                         href="/pricing"
                         className="flex items-center gap-2 w-full rounded-lg bg-brand/10 text-brand border border-brand/20 px-3 py-2 text-sm font-medium hover:bg-brand/20 transition-colors"
@@ -129,12 +135,25 @@ export function Header() {
                       </Link>
                     </SheetClose>
                   </SheetTitle>
+                  {/* Fixes Radix aria warning */}
+                  <SheetDescription className="sr-only">
+                    Navigation menu
+                  </SheetDescription>
                 </SheetHeader>
-                <ScrollArea className="h-[calc(100vh-57px)]">
-                  <div className="px-4 py-4">
+
+                <ScrollArea className="h-[calc(100vh-3.5rem-57px)]">
+                  <div className="px-4 py-4 space-y-6">
+                    {/* Account */}
+                    <div>
+                      <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                        Account
+                      </h4>
+                      <MobileAuthNav />
+                    </div>
+
                     {/* Docs Navigation */}
                     {docsNav.map((section) => (
-                      <div key={section.title} className="pb-4">
+                      <div key={section.title}>
                         <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                           {section.title}
                         </h4>
@@ -168,7 +187,7 @@ export function Header() {
                     ))}
 
                     {/* Features Navigation */}
-                    <div className="pb-4">
+                    <div>
                       <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                         Features
                       </h4>
@@ -264,5 +283,48 @@ function AuthNav() {
         Sign out
       </button>
     </>
+  );
+}
+function MobileAuthNav() {
+  const { data: session } = authClient.useSession();
+  const router = useRouter();
+
+  if (!session) {
+    return (
+      <SheetClose asChild>
+        <Link
+          href="/login"
+          className="flex items-center gap-2 w-full rounded-md px-2 py-2 text-sm text-muted-foreground hover:text-brand transition-colors"
+        >
+          <LogIn className="h-4 w-4" />
+          Sign in
+        </Link>
+      </SheetClose>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <SheetClose asChild>
+        <Link
+          href="/dashboard"
+          className="flex items-center gap-2 w-full rounded-md px-2 py-2 text-sm text-muted-foreground hover:text-brand transition-colors"
+        >
+          <LayoutDashboard className="h-4 w-4" />
+          Dashboard
+        </Link>
+      </SheetClose>
+      <button
+        onClick={async () => {
+          await authClient.signOut();
+          router.push("/");
+          router.refresh();
+        }}
+        className="flex items-center gap-2 w-full rounded-md px-2 py-2 text-sm text-muted-foreground hover:text-destructive transition-colors"
+      >
+        <LogOut className="h-4 w-4" />
+        Sign out
+      </button>
+    </div>
   );
 }

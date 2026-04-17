@@ -1,0 +1,36 @@
+export interface Task {
+  id: string;
+  title: string;
+  description: string | null;
+  userId: string;
+  isCompleted: boolean;
+  order: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface TasksState {
+  isLoading: boolean;
+  error: string | null;
+  tasks: Task[];
+}
+
+export interface TaskListProps {
+  currentUserId: string;
+  className?: string;
+  emptyMessage?: string;
+}
+
+export interface TaskItemProps {
+  task: Task;
+  onToggle: (taskId: string, isCompleted: boolean) => void;
+  onUpdate: (taskId: string, title: string, description?: string) => void;
+  onDelete: (taskId: string) => void;
+}
+
+export interface TaskCreateInputProps {
+  currentUserId: string;
+  placeholder?: string;
+  className?: string;
+  onTaskCreated?: (task: Task) => void;
+}

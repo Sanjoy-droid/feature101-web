@@ -37,6 +37,7 @@ export interface FeatureConfig {
   postInstall?: string[];
   isNew?: boolean;
   props?: PropDefinition[];
+  previewType?: "inline" | "live" | "none"; // default: 'none'
 }
 
 export interface FeatureFile {

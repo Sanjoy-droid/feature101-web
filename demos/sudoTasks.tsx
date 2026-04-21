@@ -19,18 +19,34 @@ interface Task {
 // ─── Seed data ────────────────────────────────────────────────────────────────
 
 const SEED_TASKS: Task[] = [
-  { id: "1", title: "Buy Milk", description: "awesome", isCompleted: false },
   {
-    id: "2",
-    title: "I Love Claude",
-    description: "Claude is Awesome",
+    id: "1",
+    title: "Grocery shopping",
+    description: "Buy milk, bread, eggs, and vegetables from the market",
     isCompleted: false,
   },
-  { id: "3", title: "all working", description: "nice", isCompleted: true },
+  {
+    id: "2",
+    title: "Pay electricity bill",
+    description: "Submit monthly payment before the 15th",
+    isCompleted: false,
+  },
+  {
+    id: "3",
+    title: "Meal prep for the week",
+    description: "Cook and portion Sunday meals for weekday lunches",
+    isCompleted: true,
+  },
   {
     id: "4",
-    title: "Get some chocolate",
-    description: "it's tasty",
+    title: "Doctor's appointment",
+    description: "Annual checkup at 2:30 PM on Thursday",
+    isCompleted: false,
+  },
+  {
+    id: "5",
+    title: "Clean the house",
+    description: "Vacuum, dust, and organize living room and bedroom",
     isCompleted: true,
   },
 ];
@@ -103,7 +119,7 @@ const TaskItem = memo(
               onChange={(e) => setEditTitle(e.target.value)}
               onKeyDown={handleTitleKeyDown}
               placeholder="Task name"
-              className="h-auto border-none shadow-none p-3 focus-visible:ring-0 bg-transparent !text-base font-medium"
+              className="h-auto shadow-none p-3 focus-visible:ring-0 bg-transparent !text-base font-medium"
             />
             <Textarea
               value={editDescription}
@@ -111,7 +127,7 @@ const TaskItem = memo(
               onKeyDown={handleDescKeyDown}
               placeholder="Description"
               rows={2}
-              className="border-none shadow-none p-3 focus-visible:ring-0 bg-transparent text-muted-foreground resize-none"
+              className="shadow-none p-3 focus-visible:ring-0 bg-transparent text-muted-foreground resize-none"
             />
             <div className="flex items-center justify-end gap-2 pt-0.5">
               <Button
@@ -273,14 +289,14 @@ const TaskCreateInput = memo(
           onChange={(e) => setTitle(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Task name"
-          className="border-none shadow-none focus-visible:ring-0 bg-transparent font-medium !text-base h-auto p-3"
+          className="shadow-none focus-visible:ring-0 bg-transparent font-medium !text-base h-auto p-3"
         />
         <Textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Description"
           rows={2}
-          className="border-none shadow-none px-0 focus-visible:ring-0 bg-transparent resize-none text-muted-foreground p-3"
+          className="shadow-none px-0 focus-visible:ring-0 bg-transparent resize-none text-muted-foreground p-3"
         />
         <div className="flex items-center justify-end gap-2 pt-0.5">
           <Button

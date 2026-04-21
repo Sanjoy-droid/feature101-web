@@ -73,14 +73,14 @@ const TaskCreateInput = memo(
           onChange={(e) => setTitle(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Task name"
-          className="border-none shadow-none focus-visible:ring-0 bg-transparent font-medium !text-base h-auto p-3"
+          className="shadow-none focus-visible:ring-0 bg-transparent font-medium !text-base h-auto p-3"
         />
         <Textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Description"
           rows={2}
-          className="border-none shadow-none px-0 focus-visible:ring-0 bg-transparent resize-none text-muted-foreground p-3"
+          className="shadow-none px-0 focus-visible:ring-0 bg-transparent resize-none text-muted-foreground p-3"
         />
         <div className="flex items-center justify-end gap-2 pt-0.5">
           <Button

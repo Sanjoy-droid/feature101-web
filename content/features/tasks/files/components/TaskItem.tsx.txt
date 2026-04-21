@@ -67,7 +67,7 @@ const TaskItem = memo(
               onChange={(e) => setEditTitle(e.target.value)}
               onKeyDown={handleTitleKeyDown}
               placeholder="Task name"
-              className="h-auto border-none shadow-none p-3 focus-visible:ring-0 bg-transparent !text-base font-medium"
+              className="h-auto shadow-none p-3 focus-visible:ring-0 bg-transparent !text-base font-medium"
             />
 
             <Textarea
@@ -76,7 +76,7 @@ const TaskItem = memo(
               onKeyDown={handleDescKeyDown}
               placeholder="Description"
               rows={2}
-              className="border-none shadow-none p-3 focus-visible:ring-0 bg-transparent text-muted-foreground resize-none"
+              className="shadow-none p-3 focus-visible:ring-0 bg-transparent text-muted-foreground resize-none"
             />
 
             <div className="flex items-center justify-end gap-2 pt-0.5">

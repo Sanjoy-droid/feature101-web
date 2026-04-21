@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "feature101 - Ship features, not boilerplate",
+    title: "feature101 - Full-stack features. Copy. Paste. Ship.",
     description: "Production-ready full-stack primitives.",
   },
   icons: {
-    icon: "/icon.svg",
+    icon: "./icon.svg",
   },
 };
 

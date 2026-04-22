@@ -1,7 +1,14 @@
+// ─── Components ───────────────────────────────────────────────────────────────
+// TaskList is the main drop-in component for most use cases.
 export { TaskList } from "./components/TaskList";
 export { TaskItem } from "./components/TaskItem";
 export { TaskCreateInput } from "./components/TaskCreateInput";
+
+// ─── Hook ─────────────────────────────────────────────────────────────────────
+// Returns: { tasks, isLoading, error, refetch, create, update, toggle, remove }
 export { useTasks } from "./tasks.hooks";
+
+// ─── Server Actions ───────────────────────────────────────────────────────────
 export {
   getTasks,
   createTask,
@@ -9,7 +16,11 @@ export {
   toggleTaskComplete,
   deleteTask,
 } from "./tasks.actions";
+
+// ─── Store ────────────────────────────────────────────────────────────────────
 export { default as useTasksStore } from "./tasks.store";
+
+// ─── Types ────────────────────────────────────────────────────────────────────
 export type {
   Task,
   TasksState,

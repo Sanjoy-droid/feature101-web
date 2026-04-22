@@ -1,5 +1,4 @@
 "use client";
-
 import { create } from "zustand";
 import type { Task, TasksState } from "./tasks.types";
 
@@ -14,29 +13,19 @@ interface TasksStore extends TasksState {
 }
 
 const useTasksStore = create<TasksStore>((set) => ({
-  isLoading: false,
+  isLoading: true,
   error: null,
   tasks: [],
-
   setTasks: (tasks) => set({ tasks }),
-
   addTask: (task) => set((s) => ({ tasks: [...s.tasks, task] })),
-
   replaceTask: (id, task) =>
-    set((s) => ({
-      tasks: s.tasks.map((t) => (t.id === id ? task : t)),
-    })),
-
+    set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? task : t)) })),
   removeTask: (id) =>
-    set((s) => ({
-      tasks: s.tasks.filter((t) => t.id !== id),
-    })),
-
+    set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) })),
   patchTask: (id, patch) =>
     set((s) => ({
       tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)),
     })),
-
   setLoading: (v) => set({ isLoading: v }),
   setError: (e) => set({ error: e }),
 }));

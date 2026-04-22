@@ -37,8 +37,8 @@ export function Footer() {
               <span className="font-semibold tracking-tight">feature101</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Production-ready, full-stack primitives for Next.js. Ship
-              features, not boilerplate.
+              Production-ready, full-stack primitives for Next.js. Copy. Paste.
+              Ship.
             </p>
             {/* <a */}
             {/*   href="https://github.com/feature101" */}

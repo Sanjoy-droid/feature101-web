@@ -220,7 +220,7 @@ function buildEmail(key: string, plan: "lifetime" | "yearly"): string {
           <tr>
             <td>
               <p style="font-size:24px;font-weight:bold;margin:0 0 8px;">You're a feature101 Pro ✦</p>
-              <p style="color:#888;margin:0 0 8px;font-size:14px;">Ship features, not boilerplate.</p>
+              <p style="color:#888;margin:0 0 8px;font-size:14px;">Full-stack features. Copy. Paste. Ship.</p>
               ${planNote}
               <p style="color:#888;font-size:13px;margin:0 0 8px;">1. Add this to your project's .env:</p>
               <div style="background:#000;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:24px;">

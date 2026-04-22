@@ -4,7 +4,7 @@
 
 A **shadcn/ui-inspired CLI tool for full-stack features** — not UI components. Developers run one command and get a complete, production-ready vertical slice dropped into their Next.js project. They own every line of code — nothing is a black-box runtime dependency.
 
-**Tagline:** "Ship features, not boilerplate."
+**Tagline:** "Full-stack features. Copy. Paste. Ship.
 
 ---
 

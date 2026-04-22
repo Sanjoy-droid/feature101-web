@@ -195,7 +195,7 @@ Tagline: "Full-stack features. Copy. Paste. Ship."
 
 ## Key Phrases / Copy
 
-- "Ship features, not boilerplate."
+- "Full-stack features. Copy. Paste. Ship."
 
 - "One command. You own the code."
 

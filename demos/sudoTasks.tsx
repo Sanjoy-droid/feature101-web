@@ -178,7 +178,7 @@ const TaskItem = memo(
         <div className="flex-1 min-w-0 flex flex-col">
           <p
             className={cn(
-              "text-base leading-snug wrap-break-words",
+              "text-base leading-snug wrap-break-words line-clamp-2",
               task.isCompleted
                 ? "line-through text-muted-foreground"
                 : "text-foreground",

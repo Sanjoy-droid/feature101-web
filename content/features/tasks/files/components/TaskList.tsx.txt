@@ -1,12 +1,11 @@
 "use client";
-
-import { useMemo, useState, memo, useEffect } from "react";
+import { memo, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { TaskItem } from "./TaskItem";
-import { TaskCreateInput } from "./TaskCreateInput";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useTasks } from "../tasks.hooks";
+import { TaskItem } from "./TaskItem";
+import { TaskCreateInput } from "./TaskCreateInput";
 import type { TaskListProps } from "../tasks.types";
 
 const TaskList = memo(
@@ -15,25 +14,24 @@ const TaskList = memo(
     className,
     emptyMessage = "No tasks yet. Add one below.",
   }: TaskListProps) => {
-    const { tasks, isLoading, fetchTasks, create, update, toggle, remove } =
+    const { tasks, isLoading, error, create, update, toggle, remove } =
       useTasks(currentUserId);
-
-    useEffect(() => {
-      if (tasks.length === 0) {
-        fetchTasks();
-      }
-    }, [fetchTasks]);
 
     const [completedOpen, setCompletedOpen] = useState(false);
 
     const { activeTasks, completedTasks } = useMemo(
       () => ({
-        activeTasks: tasks.filter((t) => !t.isCompleted),
-        completedTasks: tasks.filter((t) => t.isCompleted),
+        activeTasks: tasks
+          .filter((t) => !t.isCompleted)
+          .sort((a, b) => a.order - b.order),
+        completedTasks: tasks
+          .filter((t) => t.isCompleted)
+          .sort((a, b) => a.order - b.order),
       }),
       [tasks],
     );
 
+    // ── Loading ──────────────────────────────────────────────────────────────
     if (isLoading) {
       return (
         <div
@@ -55,14 +53,27 @@ const TaskList = memo(
       );
     }
 
+    // ── Error ────────────────────────────────────────────────────────────────
+    if (error) {
+      return (
+        <div className={cn("w-full max-w-2xl mx-auto px-3 py-6", className)}>
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      );
+    }
+
+    // ── Content ──────────────────────────────────────────────────────────────
     return (
       <div className={cn("w-full max-w-2xl mx-auto flex flex-col", className)}>
-        {/* Active tasks */}
-        {activeTasks.length === 0 && completedTasks.length === 0 ? (
+        {/* Empty state */}
+        {activeTasks.length === 0 && completedTasks.length === 0 && (
           <p className="text-base text-muted-foreground py-6 px-3">
             {emptyMessage}
           </p>
-        ) : (
+        )}
+
+        {/* Active tasks */}
+        {activeTasks.length > 0 && (
           <div className="flex flex-col">
             {activeTasks.map((task) => (
               <TaskItem
@@ -76,16 +87,16 @@ const TaskList = memo(
           </div>
         )}
 
-        {/* Completed section */}
+        {/* Completed section — collapsed by default */}
         {completedTasks.length > 0 && (
           <div className="mt-1">
             <button
               onClick={() => setCompletedOpen((o) => !o)}
-              className="flex items-center gap-1.5 px-3 py-2 w-full text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
+              className="flex items-center gap-1.5 px-3 py-2 w-full text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               <ChevronRight
                 className={cn(
-                  "h-4.5 w-4.5 transition-transform duration-200",
+                  "h-4 w-4 transition-transform duration-200",
                   completedOpen && "rotate-90",
                 )}
               />
@@ -94,6 +105,7 @@ const TaskList = memo(
                 {completedTasks.length}
               </span>
             </button>
+
             <div
               className={cn(
                 "grid transition-all duration-200 ease-in-out",
@@ -127,7 +139,7 @@ const TaskList = memo(
               "border-t border-border pt-1",
           )}
         >
-          <TaskCreateInput currentUserId={currentUserId} onCreate={create} />
+          <TaskCreateInput onCreate={create} />
         </div>
       </div>
     );

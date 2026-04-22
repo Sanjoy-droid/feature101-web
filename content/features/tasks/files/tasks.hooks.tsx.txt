@@ -1,6 +1,5 @@
 "use client";
-
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import {
   getTasks,
   createTask,
@@ -25,8 +24,50 @@ export function useTasks(userId: string) {
     setError,
   } = useTasksStore();
 
-  // ✅ explicit fetch (replaces useEffect)
-  const fetchTasks = useCallback(async () => {
+  // ─── Fetch ────────────────────────────────────────────────────────────────
+  // Fires on mount and whenever userId changes (account switching).
+  // `cancelled` prevents a slow response from a previous userId overwriting state, and handles React StrictMode's double-invoke in development.
+  useEffect(() => {
+    let cancelled = false;
+
+    // If we have data — show it immediately, no skeleton
+    if (tasks.length > 0) {
+      // Silent background refresh
+      getTasks(userId)
+        .then((data) => {
+          if (!cancelled) setTasks(data);
+        })
+        .catch(() => {}); // silent fail — don't error if background refresh fails
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // No data — full loading flow
+    setError(null);
+    setLoading(true);
+    getTasks(userId)
+      .then((data) => {
+        if (!cancelled) setTasks(data);
+      })
+      .catch((e) => {
+        if (!cancelled)
+          setError(e instanceof Error ? e.message : "Failed to fetch tasks");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // setTasks/setError/setLoading are stable Zustand setters — safe to omit.
+
+  // ─── Refetch ──────────────────────────────────────────────────────────────
+  // Exposed for manual refresh (e.g. a pull-to-refresh button).
+  const refetch = useCallback(async () => {
+    setError(null);
     setLoading(true);
     try {
       const data = await getTasks(userId);
@@ -38,18 +79,19 @@ export function useTasks(userId: string) {
     }
   }, [userId, setTasks, setError, setLoading]);
 
-  // ✅ CREATE (fixed normalization)
+  // ─── Create ───────────────────────────────────────────────────────────────
+  // Optimistic: immediately adds the task to the store so the UI responds
+  // instantly. Rolls back if the server call fails.
   const create = useCallback(
     async (title: string, description?: string): Promise<Task | null> => {
-      const optimisticId = `optimistic-${Date.now()}`;
-
+      const tempId = `optimistic-${Date.now()}`;
       const optimistic: Task = {
-        id: optimisticId,
+        id: tempId,
         title: title.trim(),
         description: description?.trim() || null,
         userId,
         isCompleted: false,
-        order: Date.now(),
+        order: Number.MAX_SAFE_INTEGER, // sorts to end while pending
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -58,10 +100,10 @@ export function useTasks(userId: string) {
 
       try {
         const real = await createTask(userId, title, description);
-        replaceTask(optimisticId, real);
+        replaceTask(tempId, real);
         return real;
       } catch (e) {
-        removeTask(optimisticId);
+        removeTask(tempId);
         setError(e instanceof Error ? e.message : "Failed to create task");
         return null;
       }
@@ -69,67 +111,53 @@ export function useTasks(userId: string) {
     [userId, addTask, replaceTask, removeTask, setError],
   );
 
-  // ✅ UPDATE (fixed description support)
+  // ─── Update ───────────────────────────────────────────────────────────────
   const update = useCallback(
     async (taskId: string, title: string, description?: string) => {
       const prev = useTasksStore.getState().tasks.find((t) => t.id === taskId);
-
       patchTask(taskId, {
-        title,
+        title: title.trim(),
         description: description?.trim() || null,
       });
-
       try {
-        const real = await updateTask(taskId, title, description);
+        const real = await updateTask(taskId, userId, title, description);
         replaceTask(taskId, real);
       } catch (e) {
         if (prev) replaceTask(taskId, prev);
         setError(e instanceof Error ? e.message : "Failed to update task");
       }
     },
-    [patchTask, replaceTask, setError],
+    [userId, patchTask, replaceTask, setError],
   );
 
-  // ✅ TOGGLE
+  // ─── Toggle ───────────────────────────────────────────────────────────────
   const toggle = useCallback(
     async (taskId: string, isCompleted: boolean) => {
       patchTask(taskId, { isCompleted });
-
       try {
-        await toggleTaskComplete(taskId, isCompleted);
+        await toggleTaskComplete(taskId, userId, isCompleted);
       } catch (e) {
         patchTask(taskId, { isCompleted: !isCompleted });
-        setError(e instanceof Error ? e.message : "Failed to update task");
+        setError(e instanceof Error ? e.message : "Failed to toggle task");
       }
     },
-    [patchTask, setError],
+    [userId, patchTask, setError],
   );
 
-  // ✅ DELETE
+  // ─── Delete ───────────────────────────────────────────────────────────────
   const remove = useCallback(
     async (taskId: string) => {
       const prev = useTasksStore.getState().tasks.find((t) => t.id === taskId);
-
       removeTask(taskId);
-
       try {
-        await deleteTask(taskId);
+        await deleteTask(taskId, userId);
       } catch (e) {
         if (prev) addTask(prev);
         setError(e instanceof Error ? e.message : "Failed to delete task");
       }
     },
-    [removeTask, addTask, setError],
+    [userId, removeTask, addTask, setError],
   );
 
-  return {
-    tasks,
-    isLoading,
-    error,
-    fetchTasks,
-    create,
-    update,
-    toggle,
-    remove,
-  };
+  return { tasks, isLoading, error, refetch, create, update, toggle, remove };
 }

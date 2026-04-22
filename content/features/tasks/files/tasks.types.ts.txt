@@ -29,7 +29,7 @@ export interface TaskItemProps {
 }
 
 export interface TaskCreateInputProps {
-  currentUserId: string;
+  onCreate: (title: string, description?: string) => Promise<Task | null>;
   placeholder?: string;
   className?: string;
   onTaskCreated?: (task: Task) => void;

@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+import type { SignInCredentials, SignUpCredentials } from "./auth.types";
+
+export function useAuth() {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Reactive session state from Better Auth — re-renders on change
+  const { data: session, isPending: isSessionPending } =
+    authClient.useSession();
+
+  const signIn = async (credentials: SignInCredentials) => {
+    setIsLoading(true);
+    setError(null);
+
+    const { error } = await authClient.signIn.email(credentials);
+    if (error) {
+      setError(error.message ?? "Something went wrong");
+      setIsLoading(false);
+      return;
+    }
+
+    router.refresh();
+    router.push("/dashboard");
+  };
+
+  const signUp = async (credentials: SignUpCredentials) => {
+    setIsLoading(true);
+    setError(null);
+
+    const { error } = await authClient.signUp.email(credentials);
+    if (error) {
+      setError(error.message ?? "Something went wrong");
+      setIsLoading(false);
+      return;
+    }
+
+    router.refresh();
+    router.push("/dashboard");
+  };
+
+  const signOut = async () => {
+    setIsLoading(true);
+    setError(null);
+
+    await authClient.signOut();
+
+    router.refresh();
+    router.push("/sign-in");
+  };
+
+  const clearError = () => setError(null);
+
+  return {
+    // Actions
+    signIn,
+    signUp,
+    signOut,
+    clearError,
+    // State
+    session,
+    user: session?.user ?? null,
+    isAuthenticated: !!session,
+    isLoading,
+    isSessionPending,
+    error,
+  };
+}

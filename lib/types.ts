@@ -33,6 +33,7 @@ export interface FeatureConfig {
   premium?: boolean;
   dependencies?: string[];
   devDependencies?: string[];
+  installCommands?: string[];
   shadcnComponents?: string[];
   postInstall?: string[];
   isNew?: boolean;

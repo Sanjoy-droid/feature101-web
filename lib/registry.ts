@@ -255,9 +255,16 @@ export const featureRegistry: FeatureConfig[] = [
     description:
       "Full authentication with sign-in, sign-up, session management, and route protection. Powered by Better Auth.",
     category: "universal",
-    dependencies: ["better-auth", "@prisma/client", "@prisma/adapter-pg", "pg"],
+    dependencies: [
+      "better-auth",
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+    ],
     devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: ["button", "card", "input"],
+    installCommands: ["npx auth@latest generate"],
+    shadcnComponents: ["button", "card", "input", "field"],
     postInstall: [
       "Add BETTER_AUTH_SECRET to .env — generate with: openssl rand -base64 32",
       "Add BETTER_AUTH_URL to .env — e.g. http://localhost:3000",

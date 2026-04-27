@@ -249,8 +249,28 @@ export const featureRegistry: FeatureConfig[] = [
       'Usage: <BookmarkButton userId="user_123" targetId="post_456" targetType="post" />',
     ],
   },
+  {
+    slug: "auth",
+    name: "Auth",
+    description:
+      "Full authentication with sign-in, sign-up, session management, and route protection. Powered by Better Auth.",
+    category: "universal",
+    dependencies: ["better-auth", "@prisma/client", "@prisma/adapter-pg", "pg"],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["button", "card", "input"],
+    postInstall: [
+      "Add BETTER_AUTH_SECRET to .env — generate with: openssl rand -base64 32",
+      "Add BETTER_AUTH_URL to .env — e.g. http://localhost:3000",
+      "Run: npx @better-auth/cli generate && npx prisma db push",
+      "Pages are ready at /sign-in and /sign-up",
+      "Protect server actions: import { requireSession } from '@/features/auth'",
+      "Access session in client components: const { user, signOut } = useAuth()",
+      "Optional social providers: uncomment socialProviders in lib/auth.ts and add env vars",
+    ],
+    isNew: true,
+  },
   // ──────────────────────────────────────────────────────
-  // Add future premium features below with premium: true
+  // Add more futures below
   // ──────────────────────────────────────────────────────
 ];
 

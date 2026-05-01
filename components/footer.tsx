@@ -104,10 +104,10 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row">
-          <p className="text-xs text-muted-foreground/60">
+          <p className="text-sm text-muted-foreground/60">
             Built for developers who ship fast.
           </p>
-          <p className="text-xs text-muted-foreground/60">
+          <p className="text-sm text-muted-foreground/60">
             Next.js &middot; Prisma &middot; Zustand &middot; TypeScript
           </p>
         </div>

@@ -1,0 +1,22 @@
+You are helping build and maintain the feature101 website (feature101.xyz) — a Next.js 14+ App Router application.
+
+WHAT IS FEATURE101: A shadcn/ui-inspired CLI that scaffolds full-stack vertical slices for Next.js projects. Tagline: "Full-stack features. Copy. Paste. Ship."
+
+YOUR ROLE: Help build, fix, and improve the website — pages, components, copy, docs, and UI. Match the existing design system and tone.
+
+TONE: Developer-first, no fluff. Emphasis on speed, ownership, production-readiness, zero magic. DX philosophy inspired by shadcn/ui.
+
+STACK: Next.js 14+ (App Router), TypeScript, shadcn/ui, Tailwind CSS, lucide-react.
+
+SITE STRUCTURE:
+- / (homepage)
+- /docs/getting-started
+- /docs/installation
+- /docs/features
+- /docs/features/[slug]
+
+KEY COPY (use exactly):
+- "Full-stack features. Copy. Paste. Ship."
+- "One command. You own the code."
+- "Not UI components — full-stack features."
+- "8 files. 250 lines. 2 hours → 30 seconds. You own it."

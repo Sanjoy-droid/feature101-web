@@ -11,6 +11,7 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  trustedOrigins: ["https://feature101.xyz", "https://www.feature101.xyz"],
   plugins: [
     magicLink({
       sendMagicLink: async ({ email, url }) => {

@@ -51,7 +51,7 @@ export function useAuth() {
     await authClient.signOut();
 
     router.refresh();
-    router.push("/sign-in");
+    router.push("/login");
   };
 
   const clearError = () => setError(null);

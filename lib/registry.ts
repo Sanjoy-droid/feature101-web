@@ -264,7 +264,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     installCommands: ["npx auth@latest generate"],
-    shadcnComponents: ["button", "card", "input", "field"],
+    shadcnComponents: ["button", "card", "input", "field", "badge"],
     postInstall: [
       "Add BETTER_AUTH_SECRET to .env — generate with: openssl rand -base64 32",
       "Add BETTER_AUTH_URL to .env — e.g. http://localhost:3000",

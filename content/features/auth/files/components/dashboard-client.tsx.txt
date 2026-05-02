@@ -1,0 +1,74 @@
+"use client";
+
+// CLIENT PATTERN — useAuth()
+//
+// Use useAuth() in any client component that needs:
+// - current user / session data
+// - signIn / signUp / signOut actions
+// - reactive loading + error state
+//
+// Never call requireSession() or getOptionalSession() from a client component
+// — those are server-only. useAuth() is the client equivalent.
+import { useAuth } from "@/features/auth";
+import { LogoutButton } from "@/features/auth";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export function DashboardClient() {
+  // useAuth() — reactive session state, updates automatically on log in/out
+  const { user, isAuthenticated, isSessionPending } = useAuth();
+
+  // Session is still resolving on the client
+  if (isSessionPending) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Client session</CardTitle>
+          <CardDescription className="text-sm">
+            Resolving session...
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">Client pattern — useAuth()</CardTitle>
+        <CardDescription className="text-sm">
+          This card is a client component. Session data comes from{" "}
+          <code className="text-sm bg-muted px-1 py-0.5 rounded">
+            useAuth()
+          </code>{" "}
+          — reactive, no server round-trip.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {isAuthenticated ? (
+          <>
+            <div className="text-base space-y-1">
+              <p>
+                <span className="text-muted-foreground">Name: </span>
+                {user?.name}
+              </p>
+              <p>
+                <span className="text-muted-foreground">Email: </span>
+                {user?.email}
+              </p>
+            </div>
+            {/* LogoutButton — drop this anywhere you need a sign-out trigger */}
+            <LogoutButton />
+          </>
+        ) : (
+          <p className="text-base text-muted-foreground">Not signed in.</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

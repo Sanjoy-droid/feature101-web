@@ -1,5 +1,4 @@
 "use client";
-
 // CLIENT PATTERN — useAuth()
 //
 // Use useAuth() in any client component that needs:
@@ -36,6 +35,17 @@ export function DashboardClient() {
       </Card>
     );
   }
+
+  // NOTE: No useEffect redirect guard here — this demo component lives inside a
+  // server page that already calls requireSession(), so unauthenticated users
+  // never reach this point.
+  // If you're building a purely client-side page with
+  // no server guard, you can add this pattern at the top of your component:
+  // useEffect(() => {
+  //   if (!isSessionPending && !isAuthenticated) router.push("/login");
+  // }, [isSessionPending, isAuthenticated, router]);
+  // if (isSessionPending) return null;  // still checking
+  // if (!isAuthenticated) return null;  // redirect in flight
 
   return (
     <Card>

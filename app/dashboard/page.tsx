@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CopyCommandButton } from "@/components/copy-command-button";
+import Link from "next/link";
 
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -73,7 +74,7 @@ export default async function DashboardPage() {
             </p>
             <div className="flex gap-2 justify-center pt-2">
               <Button asChild size="sm">
-                <a href="/pricing">View plans</a>
+                <Link href="/pricing">View plans</Link>
               </Button>
               <Button asChild variant="outline" size="sm">
                 <a href="mailto:support@feature101.xyz">Contact support</a>

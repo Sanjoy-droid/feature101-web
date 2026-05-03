@@ -2,29 +2,30 @@
 
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { SignInSchema, SignUpSchema } from "./auth.schemas";
+import type { SignInCredentials, SignUpCredentials } from "./auth.types";
 
 /**
  * Use this in any server action that requires authentication.
  * Throws if the user is not authenticated.
  *
  * @example
- * // In your server action:
  * import { requireSession } from "@/features/auth";
  *
  * export async function createPost(data: PostData) {
- *   const session = await requireSession();
- *   // session.user.id is now available and verified
+ *    const session = await requireSession();
+ *    // if we reach here, user is guaranteed logged in
+ *    console.log(session.user.id); // safe to use
  * }
- */
+ **/
+
 export async function requireSession() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-
   if (!session) {
     throw new Error("Unauthorized");
   }
-
   return session;
 }
 
@@ -36,4 +37,42 @@ export async function getOptionalSession() {
   return auth.api.getSession({
     headers: await headers(),
   });
+}
+
+/**
+ * Server-side sign in with Zod validation.
+ * The same SignInSchema is used client-side in useAuth() — validation is consistent.
+ */
+export async function signInAction(credentials: SignInCredentials) {
+  const result = SignInSchema.safeParse(credentials);
+  if (!result.success) {
+    return {
+      error: "Invalid input",
+      fieldErrors: Object.fromEntries(
+        result.error.issues.map((i) => [i.path[0], i.message]),
+      ),
+    };
+  }
+  // Delegate to Better Auth after validation passes
+  return { success: true };
+}
+
+/**
+ * Server-side sign up with Zod validation.
+ * The same SignUpSchema is used client-side in useAuth() — validation is consistent.
+ */
+export async function signUpAction(
+  credentials: SignUpCredentials & { confirmPassword: string },
+) {
+  const result = SignUpSchema.safeParse(credentials);
+  if (!result.success) {
+    return {
+      error: "Invalid input",
+      fieldErrors: Object.fromEntries(
+        result.error.issues.map((i) => [i.path[0], i.message]),
+      ),
+    };
+  }
+  // Delegate to Better Auth after validation passes
+  return { success: true };
 }

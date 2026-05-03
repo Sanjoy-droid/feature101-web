@@ -3,21 +3,48 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import type { SignInCredentials, SignUpCredentials } from "./auth.types";
+import { SignInSchema, SignUpSchema } from "./auth.schemas";
+import type {
+  SignInCredentials,
+  SignUpCredentials,
+  SignInFieldErrors,
+  SignUpFieldErrors,
+} from "./auth.types";
 
 export function useAuth() {
   const router = useRouter();
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [signInFieldErrors, setSignInFieldErrors] = useState<SignInFieldErrors>(
+    {},
+  );
+  const [signUpFieldErrors, setSignUpFieldErrors] = useState<SignUpFieldErrors>(
+    {},
+  );
 
   // Reactive session state from Better Auth — re-renders on change
   const { data: session, isPending: isSessionPending } =
     authClient.useSession();
 
   const signIn = async (credentials: SignInCredentials) => {
-    setIsLoading(true);
+    // Reset all errors
     setError(null);
+    setSignInFieldErrors({});
 
+    // Client-side validation — same schema used on the server
+    const result = SignInSchema.safeParse(credentials);
+    if (!result.success) {
+      const fieldErrors: SignInFieldErrors = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof SignInFieldErrors;
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+      }
+      setSignInFieldErrors(fieldErrors);
+      return;
+    }
+
+    setIsLoading(true);
     const { error } = await authClient.signIn.email(credentials);
     if (error) {
       setError(error.message ?? "Something went wrong");
@@ -29,10 +56,26 @@ export function useAuth() {
     router.push("/dashboard");
   };
 
-  const signUp = async (credentials: SignUpCredentials) => {
-    setIsLoading(true);
+  const signUp = async (
+    credentials: SignUpCredentials & { confirmPassword: string },
+  ) => {
+    // Reset all errors
     setError(null);
+    setSignUpFieldErrors({});
 
+    // Client-side validation — same schema used on the server
+    const result = SignUpSchema.safeParse(credentials);
+    if (!result.success) {
+      const fieldErrors: SignUpFieldErrors = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof SignUpFieldErrors;
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+      }
+      setSignUpFieldErrors(fieldErrors);
+      return;
+    }
+
+    setIsLoading(true);
     const { error } = await authClient.signUp.email(credentials);
     if (error) {
       setError(error.message ?? "Something went wrong");
@@ -47,27 +90,32 @@ export function useAuth() {
   const signOut = async () => {
     setIsLoading(true);
     setError(null);
-
     await authClient.signOut();
-
     router.refresh();
     router.push("/login");
   };
 
-  const clearError = () => setError(null);
+  const clearErrors = () => {
+    setError(null);
+    setSignInFieldErrors({});
+    setSignUpFieldErrors({});
+  };
 
   return {
     // Actions
     signIn,
     signUp,
     signOut,
-    clearError,
+    clearErrors,
     // State
     session,
     user: session?.user ?? null,
     isAuthenticated: !!session,
     isLoading,
     isSessionPending,
-    error,
+    // Errors
+    error, // general / server-level error
+    signInFieldErrors, // per-field errors for sign in form
+    signUpFieldErrors, // per-field errors for sign up form
   };
 }

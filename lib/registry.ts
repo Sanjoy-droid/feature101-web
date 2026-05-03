@@ -257,6 +257,7 @@ export const featureRegistry: FeatureConfig[] = [
     category: "universal",
     dependencies: [
       "better-auth",
+      "zod",
       "@prisma/client",
       "@prisma/adapter-pg",
       "pg",

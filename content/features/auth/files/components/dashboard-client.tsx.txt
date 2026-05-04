@@ -1,0 +1,102 @@
+"use client";
+// CLIENT PATTERN — useAuth()
+//
+// Use useAuth() in any "use client" component that needs:
+// - current user / session data       → user, session, isAuthenticated
+// - sign in / sign up / sign out      → signIn(), signUp(), signOut()
+// - loading + error state             → isLoading, error, fieldErrors
+//
+// IMPORTANT: Never call requireSession() or getOptionalSession() from a client
+// component — those are server-only. useAuth() is the client equivalent.
+import { useAuth } from "@/features/auth";
+import { LogoutButton } from "@/features/auth";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export function DashboardClient() {
+  const { user, isAuthenticated, isSessionPending } = useAuth();
+
+  // isSessionPending — true on first render while Better Auth resolves
+  // the session from the cookie. Always handle this to avoid flicker.
+  if (isSessionPending) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Client session</CardTitle>
+          <CardDescription className="text-sm">
+            Resolving session...
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
+
+  // NOTE: No useEffect redirect guard here — this demo component lives inside
+  // a server page that already calls requireSession(), so unauthenticated users
+  // never reach this point.
+  //
+  // If you're building a purely client-side protected page with no server guard,
+  // add this at the top of your component:
+  //
+  //   const router = useRouter();
+  //   useEffect(() => {
+  //     if (!isSessionPending && !isAuthenticated) router.push("/login");
+  //   }, [isSessionPending, isAuthenticated, router]);
+  //   if (isSessionPending) return null; // still resolving
+  //   if (!isAuthenticated) return null; // redirect in-flight, prevent flash
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Client pattern — useAuth()</CardTitle>
+        <CardDescription className="text-sm">
+          This card is a{" "}
+          <code className="bg-muted px-1 py-0.5 rounded text-xs">
+            &quot;use client&quot;
+          </code>{" "}
+          component. Session comes from{" "}
+          <code className="bg-muted px-1 py-0.5 rounded text-xs">
+            useAuth()
+          </code>{" "}
+          — reactive, re-renders automatically when session changes. No server
+          round-trip.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {isAuthenticated ? (
+          <>
+            <div className="flex flex-col gap-1 text-sm">
+              <p className="text-muted-foreground text-xs">Live output ↓</p>
+              <p>
+                <span className="text-muted-foreground">Name: </span>
+                {user?.name}
+              </p>
+              <p>
+                <span className="text-muted-foreground">Email: </span>
+                {user?.email}
+              </p>
+            </div>
+            {/* LogoutButton uses useAuth().signOut() internally.
+                After signOut, useSession() re-renders this card automatically
+                — no manual state update needed. */}
+            <div className="flex flex-col gap-1">
+              <p className="text-xs text-muted-foreground">
+                LogoutButton — clears session and redirects to /login:
+              </p>
+              <LogoutButton />
+            </div>
+          </>
+        ) : (
+          // This state shows briefly if session expiry slips past the server
+          // guard. The useEffect pattern above is the correct fix for this.
+          <p className="text-sm text-muted-foreground">Not signed in.</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

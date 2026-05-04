@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "../auth.hooks";
 import { cn } from "@/lib/utils";
@@ -24,31 +23,19 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { signUp, isLoading, error } = useAuth();
-  const [confirmError, setConfirmError] = useState<string | null>(null);
+  const { signUp, isLoading, error, signUpFieldErrors, clearErrors } =
+    useAuth();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setConfirmError(null);
-
-    const form = e.currentTarget;
-    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
-    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
-    const password = (form.elements.namedItem("password") as HTMLInputElement)
-      .value;
-    const confirmPassword = (
-      form.elements.namedItem("confirmPassword") as HTMLInputElement
-    ).value;
-
-    if (password !== confirmPassword) {
-      setConfirmError("Passwords do not match");
-      return;
-    }
-
-    await signUp({ name, email, password });
+    const formData = new FormData(e.currentTarget);
+    await signUp({
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      password: formData.get("password") as string,
+      confirmPassword: formData.get("confirmPassword") as string,
+    });
   }
-
-  const displayError = confirmError ?? error;
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -60,13 +47,14 @@ export function SignupForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit}>
+          {/* onSubmit used intentionally — React 19's action prop auto-resets the form after submission, which clears valid fields when only one field fails validation */}
+          <form onSubmit={handleSubmit} noValidate>
             <FieldGroup>
-              {displayError && (
-                <p className="text-sm text-destructive text-center">
-                  {displayError}
-                </p>
+              {/* General server error */}
+              {error && (
+                <p className="text-sm text-destructive text-center">{error}</p>
               )}
+
               <Field>
                 <FieldLabel htmlFor="name">Full Name</FieldLabel>
                 <Input
@@ -74,9 +62,15 @@ export function SignupForm({
                   name="name"
                   type="text"
                   placeholder="John Doe"
-                  required
+                  onChange={() => clearErrors()}
                 />
+                {signUpFieldErrors.name && (
+                  <p className="text-xs text-destructive">
+                    {signUpFieldErrors.name}
+                  </p>
+                )}
               </Field>
+
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
@@ -84,9 +78,15 @@ export function SignupForm({
                   name="email"
                   type="email"
                   placeholder="m@example.com"
-                  required
+                  onChange={() => clearErrors()}
                 />
+                {signUpFieldErrors.email && (
+                  <p className="text-xs text-destructive">
+                    {signUpFieldErrors.email}
+                  </p>
+                )}
               </Field>
+
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
                   <Field>
@@ -95,8 +95,13 @@ export function SignupForm({
                       id="password"
                       name="password"
                       type="password"
-                      required
+                      onChange={() => clearErrors()}
                     />
+                    {signUpFieldErrors.password && (
+                      <p className="text-xs text-destructive">
+                        {signUpFieldErrors.password}
+                      </p>
+                    )}
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="confirmPassword">
@@ -106,14 +111,20 @@ export function SignupForm({
                       id="confirmPassword"
                       name="confirmPassword"
                       type="password"
-                      required
+                      onChange={() => clearErrors()}
                     />
+                    {signUpFieldErrors.confirmPassword && (
+                      <p className="text-xs text-destructive">
+                        {signUpFieldErrors.confirmPassword}
+                      </p>
+                    )}
                   </Field>
                 </Field>
                 <FieldDescription>
                   Must be at least 8 characters long.
                 </FieldDescription>
               </Field>
+
               <Field>
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? "Creating account..." : "Create Account"}

@@ -268,6 +268,7 @@ export const featureRegistry: FeatureConfig[] = [
       "dotenv",
     ],
     devDependencies: ["prisma", "@types/pg"],
+    installCommands: ["npx auth@latest generate"],
     shadcnComponents: ["button", "card", "input", "field", "badge"],
     postInstall: [
       "Ensure BETTER_AUTH_SECRET (openssl rand -base64 32), BETTER_AUTH_URL, and DATABASE_URL is set in .env",

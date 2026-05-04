@@ -2,7 +2,10 @@ import * as z from "zod";
 
 export const SignInSchema = z.object({
   email: z
-    .email({ error: "Invalid email address" })
+    .email({
+      error: (issue) =>
+        issue.input === "" ? "Email is required" : "Invalid email address",
+    })
     .max(255, { error: "Email is too long" }),
   password: z.string().min(1, { error: "Password is required" }),
 });

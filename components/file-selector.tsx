@@ -93,7 +93,7 @@ function FileTreeNode({
   selectedFile: string;
   onSelectFile: (path: string) => void;
 }) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const isSelected = selectedFile === node.path;
 
   if (node.isDirectory) {
@@ -109,7 +109,7 @@ function FileTreeNode({
           ) : (
             <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/50" />
           )}
-          <span className="text-xs text-muted-foreground font-medium tracking-wide">
+          <span className="text-sm text-muted-foreground font-medium tracking-wide">
             {node.name}
           </span>
         </button>

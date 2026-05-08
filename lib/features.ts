@@ -51,16 +51,10 @@ export function getFeature(slug: string): Feature | null {
     ? fs.readFileSync(readmePath, "utf-8")
     : "";
 
-  const demoGifPath = path.join(featureDir, "demo.gif");
-  const demoGif = fs.existsSync(demoGifPath)
-    ? `/api/content/features/${slug}/demo.gif`
-    : undefined;
-
   return {
     ...config,
     files,
     readme,
-    demoGif,
   };
 }
 

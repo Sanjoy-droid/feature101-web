@@ -1,9 +1,16 @@
-// feature101-web/app/api/features/[slug]/route.ts
-
 import { NextRequest, NextResponse } from "next/server";
 import { getFeature } from "@/lib/features";
 import { getFeatureBySlug } from "@/lib/registry";
 import { prisma } from "@/lib/prisma";
+import { Feature } from "@/lib/types";
+
+/* ─────────────────────────────────────────────────
+   Module-level cache — persists across requests
+   for the lifetime of the server process.
+   First request reads disk, every request after
+   is pure memory.
+───────────────────────────────────────────────── */
+const featureCache = new Map<string, Feature | null>();
 
 export async function GET(
   req: NextRequest,
@@ -19,10 +26,9 @@ export async function GET(
     );
   }
 
-  // 🔒 Premium gate
+  // Premium gate — DB check cannot be cached (key could be revoked)
   if (config.premium) {
     const key = req.headers.get("x-feature101-key");
-
     if (!key) {
       return NextResponse.json(
         {
@@ -33,9 +39,7 @@ export async function GET(
       );
     }
 
-    const license = await prisma.licenseKey.findUnique({
-      where: { key },
-    });
+    const license = await prisma.licenseKey.findUnique({ where: { key } });
 
     if (!license || !license.valid) {
       return NextResponse.json(
@@ -46,7 +50,7 @@ export async function GET(
         { status: 403 },
       );
     }
-    // ← new: check expiry for yearly keys
+
     if (license.expiresAt && license.expiresAt < new Date()) {
       return NextResponse.json(
         {
@@ -58,7 +62,12 @@ export async function GET(
     }
   }
 
-  const feature = getFeature(slug);
+  // Cache check — only file reads are cached, not the license check above
+  if (!featureCache.has(slug)) {
+    featureCache.set(slug, getFeature(slug));
+  }
+
+  const feature = featureCache.get(slug);
   if (!feature) {
     return NextResponse.json(
       { error: `Feature "${slug}" has no files` },
@@ -71,15 +80,26 @@ export async function GET(
     content: file.content,
   }));
 
-  return NextResponse.json({
-    slug: config.slug,
-    name: config.name,
-    description: config.description,
-    dependencies: config.dependencies ?? [],
-    devDependencies: config.devDependencies ?? [],
-    shadcnComponents: config.shadcnComponents ?? [],
-    installCommands: config.installCommands ?? [], // ← add this
-    postInstall: config.postInstall ?? [],
-    files,
-  });
+  return NextResponse.json(
+    {
+      slug: config.slug,
+      name: config.name,
+      description: config.description,
+      dependencies: config.dependencies ?? [],
+      devDependencies: config.devDependencies ?? [],
+      shadcnComponents: config.shadcnComponents ?? [],
+      installCommands: config.installCommands ?? [],
+      postInstall: config.postInstall ?? [],
+      files,
+    },
+    {
+      headers: {
+        // Free features: cache at CDN edge for 5 min
+        // Premium: no CDN cache (key is per-request auth)
+        "Cache-Control": config.premium
+          ? "no-store"
+          : "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    },
+  );
 }

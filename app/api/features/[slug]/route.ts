@@ -26,43 +26,50 @@ export async function GET(
     );
   }
 
-  // Premium gate — DB check cannot be cached (key could be revoked)
-  if (config.premium) {
-    const key = req.headers.get("x-feature101-key");
-    if (!key) {
-      return NextResponse.json(
-        {
-          error: "🔒 This is a Pro feature. A license key is required.",
-          upgrade: "https://feature101.xyz/pricing",
-        },
-        { status: 403 },
-      );
-    }
-
-    const license = await prisma.licenseKey.findUnique({ where: { key } });
-
-    if (!license || !license.valid) {
-      return NextResponse.json(
-        {
-          error: "🔒 Invalid or revoked license key.",
-          upgrade: "https://feature101.xyz/pricing",
-        },
-        { status: 403 },
-      );
-    }
-
-    if (license.expiresAt && license.expiresAt < new Date()) {
-      return NextResponse.json(
-        {
-          error: "🔒 Your license has expired. Renew at feature101.xyz/pricing",
-          upgrade: "https://feature101.xyz/pricing",
-        },
-        { status: 403 },
-      );
-    }
+  // Free features → redirect to pre-generated static JSON
+  // Static file is served by Vercel CDN directly, no function needed
+  if (!config.premium) {
+    return NextResponse.redirect(
+      new URL(`/registry/${slug}.json`, req.url),
+      { status: 301 }, // permanent — CDN and clients can cache this redirect
+    );
   }
 
-  // Cache check — only file reads are cached, not the license check above
+  // Premium gate — stays dynamic (needs per-request license check)
+  const key = req.headers.get("x-feature101-key");
+  if (!key) {
+    return NextResponse.json(
+      {
+        error: "🔒 This is a Pro feature. A license key is required.",
+        upgrade: "https://feature101.xyz/pricing",
+      },
+      { status: 403 },
+    );
+  }
+
+  const license = await prisma.licenseKey.findUnique({ where: { key } });
+
+  if (!license || !license.valid) {
+    return NextResponse.json(
+      {
+        error: "🔒 Invalid or revoked license key.",
+        upgrade: "https://feature101.xyz/pricing",
+      },
+      { status: 403 },
+    );
+  }
+
+  if (license.expiresAt && license.expiresAt < new Date()) {
+    return NextResponse.json(
+      {
+        error: "🔒 Your license has expired. Renew at feature101.xyz/pricing",
+        upgrade: "https://feature101.xyz/pricing",
+      },
+      { status: 403 },
+    );
+  }
+
+  // Premium: still uses in-memory cache for file reads
   if (!featureCache.has(slug)) {
     featureCache.set(slug, getFeature(slug));
   }
@@ -75,11 +82,6 @@ export async function GET(
     );
   }
 
-  const files = feature.files.map((file) => ({
-    path: file.path.replace(/\.txt$/, ""),
-    content: file.content,
-  }));
-
   return NextResponse.json(
     {
       slug: config.slug,
@@ -90,15 +92,14 @@ export async function GET(
       shadcnComponents: config.shadcnComponents ?? [],
       installCommands: config.installCommands ?? [],
       postInstall: config.postInstall ?? [],
-      files,
+      files: feature.files.map((f) => ({
+        path: f.path.replace(/\.txt$/, ""),
+        content: f.content,
+      })),
     },
     {
       headers: {
-        // Free features: cache at CDN edge for 5 min
-        // Premium: no CDN cache (key is per-request auth)
-        "Cache-Control": config.premium
-          ? "no-store"
-          : "public, s-maxage=300, stale-while-revalidate=600",
+        "Cache-Control": "no-store", // premium — never cache
       },
     },
   );

@@ -1,7 +1,7 @@
 "use server";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ⚠️  AUTH NOTE — feature101
+// AUTH NOTE — feature101
 //
 // userId is passed as a parameter, trusting the value from your component
 // props. Before shipping to production, replace it with a server-side session

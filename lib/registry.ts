@@ -27,6 +27,7 @@ export const featureRegistry: FeatureConfig[] = [
       "lucide-react",
     ],
     devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["skeleton"],
     props: [
       {
         name: "userId",
@@ -45,20 +46,6 @@ export const featureRegistry: FeatureConfig[] = [
         type: '"post" | "comment" | "video" | "photo" | "product" | "review"',
         required: true,
         description: "Type of content being liked.",
-      },
-      {
-        name: "initialLiked",
-        type: "boolean",
-        required: false,
-        default: "false",
-        description: "Start as already liked.",
-      },
-      {
-        name: "initialCount",
-        type: "number",
-        required: false,
-        default: "0",
-        description: "Starting like count.",
       },
       {
         name: "showCount",

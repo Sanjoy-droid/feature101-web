@@ -96,7 +96,7 @@ export function CodeBlock({
     >
       {filename && (
         <div className="flex items-center justify-between border-b border-border/50 bg-muted/30 px-4 py-2.5">
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="font-mono text-sm text-muted-foreground">
             {filename}
           </span>
           <button

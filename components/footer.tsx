@@ -108,7 +108,8 @@ export function Footer() {
             Built for developers who ship fast.
           </p>
           <p className="text-sm text-muted-foreground/60">
-            Next.js &middot; Prisma &middot; Zustand &middot; TypeScript
+            Next.js &middot; Prisma &middot; PostgreSQL &middot; Zustand
+            &middot; TypeScript
           </p>
         </div>
       </div>

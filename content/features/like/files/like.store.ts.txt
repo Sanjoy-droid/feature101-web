@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { LikeState, TargetType } from "./like.types";
 
 interface LikeStore {
-  // State for each target (keyed by targetId-targetType)
+  // State for each target (keyed by userId-targetId-targetType)
   likes: Record<string, LikeState>;
 
   // Actions

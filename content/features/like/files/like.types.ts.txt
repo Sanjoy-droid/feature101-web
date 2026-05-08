@@ -12,6 +12,16 @@ export interface LikeState {
   isLoading: boolean;
 }
 
+export interface LikeButtonProps {
+  targetId: string;
+  targetType: TargetType;
+  userId: string;
+  showCount?: boolean;
+  className?: string;
+  onSuccess?: (isLiked: boolean, count: number) => void;
+  onError?: (error: string) => void;
+}
+
 export interface LikeResponse {
   success: boolean;
   isLiked: boolean;

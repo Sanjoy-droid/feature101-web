@@ -1,48 +1,37 @@
 "use client";
-
-import { memo, useEffect } from "react";
-
-import { useLike } from "../like.hooks";
+import { memo } from "react";
 import { Heart } from "lucide-react";
-
-interface LikeButtonProps {
-  targetId: string; // "post_123" - what we're liking
-  targetType: "post" | "comment" | "video" | "photo" | "product" | "review"; // Type of thing
-  userId: string; // "user_xyz" - who's liking
-  initialLiked?: boolean; // Start as liked? (optional, default: false)
-  initialCount?: number; // Start count (optional, default: 0)
-  showCount?: boolean; // Show the number? (optional, default: true)
-  className?: string; // Custom CSS classes (optional)
-}
+import { Skeleton } from "@/components/ui/skeleton";
+import { useLike } from "../like.hooks";
+import type { LikeButtonProps } from "../like.types";
 
 const LikeButton = memo(
   ({
     targetId,
     targetType,
     userId,
-    initialLiked = false,
-    initialCount = 0,
     showCount = true,
     className = "",
+    onSuccess,
+    onError,
   }: LikeButtonProps) => {
-    const { isLiked, likeCount, isLoading, toggleLike, refresh } = useLike({
+    const { isLiked, likeCount, isLoading, isFetching, toggleLike } = useLike({
       targetId,
       targetType,
       userId,
-      initialLiked,
-      initialCount,
-      onSuccess: (liked, count) => {
-        console.log(`Like ${liked ? "added" : "removed"}. New count: ${count}`); // User can add their own logic
-      },
-      onError: (error) => {
-        console.error("Like error:", error); // User handles errors
-      },
+      onSuccess,
+      onError,
     });
 
-    //  Fetch real data from DB on mount
-    useEffect(() => {
-      refresh();
-    }, [refresh]);
+    // Initial fetch in flight — show skeleton matching button + count dimensions
+    if (isFetching) {
+      return (
+        <div className="inline-flex items-center gap-2">
+          <Skeleton className="h-5 w-5 rounded-full" />
+          {showCount && <Skeleton className="h-4 w-6 rounded-md" />}
+        </div>
+      );
+    }
 
     return (
       <button
@@ -73,5 +62,5 @@ const LikeButton = memo(
 );
 
 LikeButton.displayName = "LikeButton";
-
 export { LikeButton };
+

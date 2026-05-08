@@ -93,7 +93,7 @@ function FileTreeNode({
   selectedFile: string;
   onSelectFile: (path: string) => void;
 }) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const isSelected = selectedFile === node.path;
 
   if (node.isDirectory) {
@@ -105,11 +105,11 @@ function FileTreeNode({
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
           {isOpen ? (
-            <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground/50" />
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           ) : (
-            <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/50" />
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           )}
-          <span className="text-xs text-muted-foreground font-medium tracking-wide">
+          <span className="text-sm text-muted-foreground font-medium tracking-wide">
             {node.name}
           </span>
         </button>
@@ -148,7 +148,7 @@ function FileTreeNode({
 
       <span
         className={cn(
-          "truncate text-[13px] font-mono",
+          "truncate text-sm font-mono",
           isSelected ? "font-medium" : "font-normal",
         )}
       >

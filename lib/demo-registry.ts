@@ -3,5 +3,5 @@ export function hasDemoComponent(slug: string): boolean {
 }
 
 export function hasLivePreview(slug: string): boolean {
-  return new Set(["tasks"]).has(slug);
+  return new Set(["tasks", "auth"]).has(slug);
 }

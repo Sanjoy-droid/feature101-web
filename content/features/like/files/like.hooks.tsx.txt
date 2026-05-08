@@ -1,81 +1,95 @@
 "use client";
-
-import { useEffect, useCallback } from "react";
-
+import { useEffect, useCallback, useRef, useState } from "react";
 import { useLikeStore } from "./like.store";
 import { toggleLike, getLikeStats } from "./like.actions";
-import { TargetType } from "./like.types";
+import type { TargetType } from "./like.types";
 
 interface UseLikeOptions {
-  targetId: string; // What are we liking? "post_123"
-  targetType: TargetType; // What kind? "post", "comment", etc.
-  userId: string; // Who's doing the liking? "user_xyz"
-  initialLiked?: boolean; // Starting state: already liked? (optional)
-  initialCount?: number; // Starting count: how many likes? (optional)
-  onSuccess?: (isLiked: boolean, count: number) => void; // Callback when it works
-  onError?: (error: string) => void; // Callback when it fails
-  revalidatePath?: string; // Next.js path to refresh (optional)
+  targetId: string;
+  targetType: TargetType;
+  userId: string;
+  onSuccess?: (isLiked: boolean, count: number) => void;
+  onError?: (error: string) => void;
+  revalidatePath?: string;
+}
+
+interface UseLikeReturn {
+  isLiked: boolean;
+  likeCount: number;
+  isLoading: boolean;
+  isFetching: boolean;
+  toggleLike: () => Promise<void>;
 }
 
 const useLike = ({
   targetId,
   targetType,
   userId,
-  initialLiked = false,
-  initialCount = 0,
   onSuccess,
   onError,
   revalidatePath,
-}: UseLikeOptions) => {
-  const { likes, setLikeState, optimisticToggle, updateFromServer } =
-    useLikeStore();
+}: UseLikeOptions): UseLikeReturn => {
+  const { likes, optimisticToggle, updateFromServer } = useLikeStore();
 
-  const key = `${targetId}-${targetType}`;
-  const likeState = likes[key] || {
-    isLiked: initialLiked,
-    likeCount: initialCount,
-    isLoading: false,
-  };
+  const key = `${userId}-${targetId}-${targetType}`;
+  const cachedState = likes[key];
 
-  // Initialize state on mount
+  // inflightRef blocks double-clicks without blocking UI
+  const inflightRef = useRef(false);
+  const [isFetching, setIsFetching] = useState(!cachedState);
+
+  const isLiked = cachedState?.isLiked ?? false;
+  const likeCount = cachedState?.likeCount ?? 0;
+  const isLoading = cachedState?.isLoading ?? false;
+
+  // Fetch from server only if not already cached
   useEffect(() => {
-    setLikeState(targetId, targetType, {
-      isLiked: initialLiked,
-      likeCount: initialCount,
-      isLoading: false,
-    });
-  }, [targetId, targetType, initialLiked, initialCount, setLikeState]);
+    if (cachedState) return;
+    let cancelled = false;
 
-  // Fetch current state from server
-  const refresh = useCallback(async () => {
-    try {
-      const result = await getLikeStats(targetId, targetType, userId);
-      if (result.success) {
-        updateFromServer(
-          targetId,
-          targetType,
-          result.isLikedByUser,
-          result.likeCount,
-        );
+    const fetchInitialState = async () => {
+      try {
+        const result = await getLikeStats(targetId, targetType, userId);
+        if (!cancelled && result.success) {
+          updateFromServer(
+            userId,
+            targetId,
+            targetType,
+            result.isLikedByUser,
+            result.likeCount,
+          );
+        }
+      } catch (err) {
+        if (!cancelled) {
+          onError?.(
+            err instanceof Error ? err.message : "Failed to fetch like state",
+          );
+        }
+      } finally {
+        if (!cancelled) setIsFetching(false);
       }
-    } catch (error) {
-      console.error("Error refreshing like stats:", error);
-    }
-  }, [targetId, targetType, userId, updateFromServer]);
+    };
 
-  // Toggle like with optimistic update
+    fetchInitialState();
+    return () => {
+      cancelled = true;
+    };
+  }, [targetId, targetType, userId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleToggle = useCallback(async () => {
     if (!userId) {
       onError?.("User must be logged in to like");
       return;
     }
+    // Race condition guard — ignore clicks while request is in-flight
+    if (inflightRef.current) return;
+    inflightRef.current = true;
 
-    if (likeState.isLoading) {
-      return; // Prevent double clicks
-    }
+    // Snapshot before optimistic update for rollback
+    const prevIsLiked = isLiked;
+    const prevCount = likeCount;
 
-    // Optimistic update
-    optimisticToggle(targetId, targetType);
+    optimisticToggle(userId, targetId, targetType);
 
     try {
       const result = await toggleLike(
@@ -86,8 +100,8 @@ const useLike = ({
       );
 
       if (result.success) {
-        // Update with server response
         updateFromServer(
+          userId,
           targetId,
           targetType,
           result.isLiked,
@@ -95,21 +109,23 @@ const useLike = ({
         );
         onSuccess?.(result.isLiked, result.likeCount);
       } else {
-        // Revert optimistic update on failure
-        optimisticToggle(targetId, targetType);
-        onError?.(result.message || "Failed to toggle like");
+        // Rollback
+        updateFromServer(userId, targetId, targetType, prevIsLiked, prevCount);
+        onError?.(result.message ?? "Failed to toggle like");
       }
-    } catch (error) {
-      // Revert optimistic update on error
-      optimisticToggle(targetId, targetType);
-      onError?.("An error occurred");
-      console.error("Error toggling like:", error);
+    } catch (err) {
+      // Rollback
+      updateFromServer(userId, targetId, targetType, prevIsLiked, prevCount);
+      onError?.(err instanceof Error ? err.message : "An error occurred");
+    } finally {
+      inflightRef.current = false;
     }
   }, [
     userId,
     targetId,
     targetType,
-    likeState.isLoading,
+    isLiked,
+    likeCount,
     optimisticToggle,
     updateFromServer,
     onSuccess,
@@ -118,11 +134,11 @@ const useLike = ({
   ]);
 
   return {
-    isLiked: likeState.isLiked,
-    likeCount: likeState.likeCount,
-    isLoading: likeState.isLoading,
+    isLiked,
+    likeCount,
+    isLoading,
+    isFetching,
     toggleLike: handleToggle,
-    refresh,
   };
 };
 

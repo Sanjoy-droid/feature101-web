@@ -94,7 +94,7 @@ export const featureRegistry: FeatureConfig[] = [
       "zustand",
     ],
     devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: ["button"],
+    shadcnComponents: ["button", "skeleton"],
     previewType: "inline",
     props: [
       {
@@ -108,20 +108,6 @@ export const featureRegistry: FeatureConfig[] = [
         type: "string",
         required: true,
         description: "ID of the user being followed.",
-      },
-      {
-        name: "initialIsFollowing",
-        type: "boolean",
-        required: false,
-        default: "false",
-        description: "Start as already following.",
-      },
-      {
-        name: "initialFollowerCount",
-        type: "number",
-        required: false,
-        default: "0",
-        description: "Starting follower count.",
       },
       {
         name: "showCount",

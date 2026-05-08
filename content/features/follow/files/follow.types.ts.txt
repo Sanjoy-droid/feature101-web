@@ -10,8 +10,6 @@ export interface Follow {
 export interface FollowButtonProps {
   currentUserId: string; // Who's clicking
   targetUserId: string; // Who's being followed
-  initialIsFollowing?: boolean; // Start state (optional)
-  initialFollowerCount?: number;
   showCount?: boolean; // Show "120 followers"?
   className?: string;
   onFollowChange?: (isFollowing: boolean) => void;
@@ -28,3 +26,4 @@ export interface FollowState {
   isFollowing: boolean;
   followerCount: number;
 }
+

@@ -1,7 +1,7 @@
 "use client";
-
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useFollow } from "../follow.hooks";
 import type { FollowButtonProps } from "../follow.types";
 
@@ -9,19 +9,18 @@ const FollowButton = memo(
   ({
     currentUserId,
     targetUserId,
-    initialIsFollowing,
-    initialFollowerCount,
     showCount = true,
     className = "",
     onFollowChange,
   }: FollowButtonProps) => {
-    const { isFollowing, followerCount, isLoading, error, toggleFollow } =
-      useFollow({
-        currentUserId,
-        targetUserId,
-        initialIsFollowing,
-        initialFollowerCount,
-      });
+    const {
+      isFollowing,
+      followerCount,
+      isLoading,
+      isFetching,
+      error,
+      toggleFollow,
+    } = useFollow({ currentUserId, targetUserId });
 
     const handleClick = async () => {
       await toggleFollow();
@@ -29,6 +28,16 @@ const FollowButton = memo(
     };
 
     if (currentUserId === targetUserId) return null;
+
+    // Initial fetch in flight — show skeleton matching button + count dimensions
+    if (isFetching) {
+      return (
+        <div className="inline-flex items-center gap-2">
+          <Skeleton className="h-9 w-24 rounded-md" />
+          {showCount && <Skeleton className="h-4 w-20 rounded-md" />}
+        </div>
+      );
+    }
 
     return (
       <div className={`inline-flex items-center gap-2 ${className}`}>
@@ -47,9 +56,7 @@ const FollowButton = memo(
           </span>
         )}
 
-        {error && (
-          <span className="text-xs text-destructive">{error}</span>
-        )}
+        {error && <span className="text-xs text-destructive">{error}</span>}
       </div>
     );
   },
@@ -57,3 +64,4 @@ const FollowButton = memo(
 
 FollowButton.displayName = "FollowButton";
 export default FollowButton;
+xport default FollowButton;

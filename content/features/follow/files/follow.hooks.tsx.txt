@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import useFollowStore from "./follow.store";
 import { getFollowStatus, getFollowStats } from "./follow.actions";
@@ -7,14 +6,13 @@ import { getFollowStatus, getFollowStats } from "./follow.actions";
 interface UseFollowOptions {
   currentUserId: string;
   targetUserId: string;
-  initialIsFollowing?: boolean;
-  initialFollowerCount?: number;
 }
 
 interface UseFollowReturn {
   isFollowing: boolean;
   followerCount: number;
   isLoading: boolean;
+  isFetching: boolean;
   error: string | null;
   toggleFollow: () => Promise<void>;
 }
@@ -22,8 +20,6 @@ interface UseFollowReturn {
 export function useFollow({
   currentUserId,
   targetUserId,
-  initialIsFollowing,
-  initialFollowerCount,
 }: UseFollowOptions): UseFollowReturn {
   const {
     getFollowState,
@@ -31,33 +27,21 @@ export function useFollow({
     toggleFollow: toggleFollowStore,
   } = useFollowStore();
 
+  const cachedState = getFollowState(currentUserId, targetUserId);
+
   // Tracks in-flight request — blocks double-clicks, does NOT block UI
   const inflightRef = useRef(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isFetching, setIsFetching] = useState(!cachedState); // true only on first mount if no cache
   const [error, setError] = useState<string | null>(null);
 
-  const cachedState = getFollowState(currentUserId, targetUserId);
-  const hasInitialData =
-    initialIsFollowing !== undefined && initialFollowerCount !== undefined;
-  const hasData = cachedState || hasInitialData;
-
   // Optimistic values from store — update instantly
-  const isFollowing = cachedState?.isFollowing ?? initialIsFollowing ?? false;
-  const followerCount = cachedState?.followerCount ?? initialFollowerCount ?? 0;
+  const isFollowing = cachedState?.isFollowing ?? false;
+  const followerCount = cachedState?.followerCount ?? 0;
 
-  // Seed the store with initial props so optimistic logic has a base to work from
+  // Fetch from server if not already cached
   useEffect(() => {
-    if (hasInitialData && !cachedState) {
-      setFollowState(currentUserId, targetUserId, {
-        isFollowing: initialIsFollowing!,
-        followerCount: initialFollowerCount!,
-      });
-    }
-  }, [currentUserId, targetUserId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Fetch from server only if no initial data was passed
-  useEffect(() => {
-    if (hasData) return;
+    if (cachedState) return;
 
     let cancelled = false;
 
@@ -67,7 +51,6 @@ export function useFollow({
           getFollowStatus(currentUserId, targetUserId),
           getFollowStats(targetUserId),
         ]);
-
         if (!cancelled) {
           setFollowState(currentUserId, targetUserId, {
             isFollowing: status,
@@ -80,17 +63,20 @@ export function useFollow({
             err instanceof Error ? err.message : "Failed to fetch follow state",
           );
         }
+      } finally {
+        if (!cancelled) setIsFetching(false);
       }
     };
 
     fetchInitialState();
-    return () => { cancelled = true; };
-  }, [currentUserId, targetUserId, hasData, setFollowState]);
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId, targetUserId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleToggle = async () => {
     // Race condition guard — ignore clicks while request is in-flight
     if (inflightRef.current) return;
-
     inflightRef.current = true;
     setIsLoading(true);
     setError(null);
@@ -111,7 +97,9 @@ export function useFollow({
     isFollowing,
     followerCount,
     isLoading,
+    isFetching,
     error,
     toggleFollow: handleToggle,
   };
 }
+

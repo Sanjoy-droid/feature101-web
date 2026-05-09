@@ -4,12 +4,8 @@ import { getFeatureBySlug } from "@/lib/registry";
 import { prisma } from "@/lib/prisma";
 import { Feature } from "@/lib/types";
 
-/* ─────────────────────────────────────────────────
-   Module-level cache — persists across requests
-   for the lifetime of the server process.
-   First request reads disk, every request after
-   is pure memory.
-───────────────────────────────────────────────── */
+// Premium features only — persists for the lifetime of the server process.
+// First premium request reads disk, every request after is pure memory.
 const featureCache = new Map<string, Feature | null>();
 
 export async function GET(

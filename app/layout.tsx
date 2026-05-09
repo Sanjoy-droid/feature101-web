@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "feature101",
     description:
       "Production-ready full-stack features, not just UI components.",
-    url: "https://feature101.com",
+    url: "https://www.feature101.xyz",
     siteName: "feature101",
     locale: "en_US",
     type: "website",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description: "Production-ready full-stack primitives.",
   },
   icons: {
-    icon: "./icon.svg",
+    icon: "/icon.svg",
   },
 };
 

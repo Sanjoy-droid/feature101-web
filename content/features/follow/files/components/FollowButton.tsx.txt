@@ -64,4 +64,3 @@ const FollowButton = memo(
 
 FollowButton.displayName = "FollowButton";
 export default FollowButton;
-xport default FollowButton;

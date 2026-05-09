@@ -31,11 +31,16 @@ export interface FeatureConfig {
   description: string;
   category: Category | string;
   premium?: boolean;
-  dependencies?: string[];
+  dependencies: string[];
   devDependencies?: string[];
-  installCommands?: string[];
+  installCommands?: {
+    npm: string[];
+    pnpm: string[];
+    yarn: string[];
+    bun: string[];
+  };
   shadcnComponents?: string[];
-  postInstall?: string[];
+  postInstall: string[];
   isNew?: boolean;
   props?: PropDefinition[];
   previewType?: "inline" | "live" | "none"; // default: 'none'

@@ -44,6 +44,7 @@ export interface FeatureConfig {
   isNew?: boolean;
   props?: PropDefinition[];
   previewType?: "inline" | "live" | "none"; // default: 'none'
+  envVars?: EnvVar[];
 }
 
 export interface FeatureFile {
@@ -57,3 +58,16 @@ export interface Feature extends FeatureConfig {
   readme: string;
   demoGif?: string;
 }
+
+// Add this to lib/types.ts alongside your existing types
+
+export interface EnvVar {
+  key: string; // "DATABASE_URL"
+  description: string; // "PostgreSQL connection string"
+  example?: string; // shown as greyed hint: postgresql://user:pass@localhost/db
+  howTo?: string; // inline runnable: "openssl rand -base64 32"
+  required?: boolean; // defaults to true
+}
+
+// Then add to FeatureConfig:
+// envVars?: EnvVar[];

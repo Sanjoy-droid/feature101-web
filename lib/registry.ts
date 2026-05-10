@@ -121,6 +121,14 @@ export const featureRegistry: FeatureConfig[] = [
       "Import: import { FollowButton } from '@/features/follow'",
       'Usage: <FollowButton currentUserId="user_123" targetUserId="user_xyz" />',
     ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+    ],
   },
   {
     slug: "tasks",
@@ -253,6 +261,27 @@ export const featureRegistry: FeatureConfig[] = [
       "Visit /dashboard to see all auth patterns live — delete app/dashboard/page.tsx when done",
       "/login and /signup are ready. /dashboard is protected by requireSession() and proxy.ts by default",
       "Optional: uncomment socialProviders in lib/auth.ts and add GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET",
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+      {
+        key: "BETTER_AUTH_SECRET",
+        description:
+          "Random secret for signing sessions. Generate one with the command below.",
+        howTo: "openssl rand -base64 32",
+        required: true,
+      },
+      {
+        key: "BETTER_AUTH_URL",
+        description: "Your app's public URL.",
+        example: "http://localhost:3000",
+        required: true,
+      },
     ],
   },
   // ──────────────────────────────────────────────────────

@@ -23,6 +23,7 @@ import {
 import { PropsTable } from "@/components/props-table";
 import { ProGate } from "@/components/pro-gate";
 import { PackageManagerCommand } from "@/components/package-manager";
+import { EnvRequirements } from "@/components/env-requirements";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -197,6 +198,10 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             </div>
           </div>
         ) : null}
+
+        {feature.envVars?.length && (
+          <EnvRequirements envVars={feature.envVars} />
+        )}
         {/* Install via CLI */}
         <div className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -251,8 +256,8 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {feature.files.length > 0 ? (
           <div className="space-y-4">
             {/* Layer legend */}
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/60">
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-base">
+              <span className="flex items-center gap-1.5 font-medium text-muted-foreground/60">
                 <Layers className="h-3.5 w-3.5" />
                 File layers:
               </span>
@@ -266,7 +271,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               ).map((l) => (
                 <span
                   key={l.label}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground/70"
+                  className="flex items-center gap-1.5 text-muted-foreground/70"
                 >
                   <span className={`fp-tag tag-${l.tag}`}>{l.tag}</span>
                   {l.label}

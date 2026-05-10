@@ -1,0 +1,83 @@
+"use client";
+
+import { Check, Copy, Terminal } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+
+type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
+
+const PM_COMMANDS: Record<PackageManager, (slug: string) => string> = {
+  pnpm: (slug) => `pnpm dlx feature101@latest add ${slug}`,
+  npm: (slug) => `npx feature101@latest add ${slug}`,
+  yarn: (slug) => `yarn dlx feature101@latest add ${slug}`,
+  bun: (slug) => `bunx --bun feature101@latest add ${slug}`,
+};
+
+const PACKAGE_MANAGERS: PackageManager[] = ["pnpm", "npm", "yarn", "bun"];
+
+interface PackageManagerCommandProps {
+  slug: string;
+  className?: string;
+}
+
+export function PackageManagerCommand({
+  slug,
+  className,
+}: PackageManagerCommandProps) {
+  const [active, setActive] = useState<PackageManager>("npm");
+  const [copied, setCopied] = useState(false);
+
+  const command = PM_COMMANDS[active](slug);
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(command);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 800);
+  };
+
+  return (
+    <div className={cn("overflow-hidden rounded-xl border bg-card", className)}>
+      {/* Tab bar */}
+      <div className="flex items-center gap-1 border-b border-border/50 bg-muted/30 px-3 py-2">
+        <Terminal
+          className="mr-1 h-3.5 w-3.5 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
+        {PACKAGE_MANAGERS.map((pm) => (
+          <button
+            key={pm}
+            onClick={() => setActive(pm)}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-sm font-medium transition-colors",
+              active === pm
+                ? "bg-primary text-foreground shadow-sm ring-1 ring-border/50"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {pm}
+          </button>
+        ))}
+
+        {/* copy button pushed to the right */}
+        <button
+          onClick={copy}
+          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          aria-label="Copy command"
+        >
+          {copied ? (
+            <Check className="h-3.5 w-3.5 text-brand" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
+        </button>
+      </div>
+
+      {/* Command */}
+      <pre className="overflow-x-auto px-4 py-3.5">
+        <code className="font-mono text-sm text-muted-foreground">
+          {command}
+        </code>
+      </pre>
+    </div>
+  );
+}

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
 import { ProGate } from "@/components/pro-gate";
+import { PackageManagerCommand } from "@/components/package-manager";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -201,10 +202,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Install via CLI
           </h2>
-          <CodeBlock
-            code={`npx feature101@latest add ${feature.slug}`}
-            language="bash"
-          />
+          {/* <CodeBlock */}
+          {/*   code={`npx feature101@latest add ${feature.slug}`} */}
+          {/*   language="bash" */}
+          {/* /> */}
+          <PackageManagerCommand slug={feature.slug} />
         </div>
 
         {/* Import */}

@@ -271,8 +271,11 @@ export const featureRegistry: FeatureConfig[] = [
       },
       {
         key: "BETTER_AUTH_SECRET",
-        description:
-          "Random secret for signing sessions. Generate one with the command below.",
+        description: "Random secret for signing sessions. ",
+        link: {
+          label: "Generate one here  →",
+          href: "https://better-auth.com/docs/installation#set-environment-variables",
+        },
         howTo: "openssl rand -base64 32",
         required: true,
       },

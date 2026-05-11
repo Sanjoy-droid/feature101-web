@@ -22,13 +22,15 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
         <div className="mb-1 flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0 text-blue-400" aria-hidden />
           <span className="text-base font-medium text-blue-400">
-            Before you run the command
+            Before running the command, ensure these are in your
+            <code className="font-mono text-foreground">.env </code>
           </span>
         </div>
         <p className="pl-6 text-sm text-muted-foreground">
-          The CLI runs Prisma migrations during install. If these aren&apos;t in
-          your <code className="font-mono text-foreground">.env</code> file
-          first, the install will fail halfway through.
+          Without these in your
+          <code className="font-mono text-foreground">.env </code>
+          your database won&apos;t be set up — the feature will break at
+          runtime.
         </p>
       </div>
 

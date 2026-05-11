@@ -66,6 +66,14 @@ export const featureRegistry: FeatureConfig[] = [
       "Import: import { LikeButton } from '@/features/like'",
       'Usage: <LikeButton userId="user_123" targetId="post_789" targetType="post" />',
     ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+    ],
   },
   {
     slug: "follow",
@@ -173,6 +181,14 @@ export const featureRegistry: FeatureConfig[] = [
       "Ensure DATABASE_URL is set in your .env file",
       "Import: import { TaskList } from '@/features/tasks'",
       'Usage: <TaskList currentUserId="user_123" />',
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
     ],
   },
   {

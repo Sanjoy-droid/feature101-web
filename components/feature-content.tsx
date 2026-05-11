@@ -34,7 +34,7 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
             className={[
               "h-10 min-w-[100px] rounded-lg px-6 py-2 text-sm font-medium capitalize transition-all duration-200",
               activeTab === tab
-                ? "text-foreground shadow-sm border border-border/60 bg-primary"
+                ? "text-foreground shadow-sm bg-primary ring-1  ring-border/50"
                 : "text-muted-foreground hover:text-foreground",
             ].join(" ")}
           >

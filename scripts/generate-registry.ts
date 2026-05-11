@@ -1,16 +1,15 @@
 import fs from "fs";
 import path from "path";
-// import { getLiveFeatures } from "../lib/registry";
 import { getAllFeatures as getLiveFeatures } from "../lib/features";
 import { getFeature } from "../lib/features";
 
 const OUT_DIR = path.join(process.cwd(), "public/registry");
+const FILES_OUT_DIR = path.join(process.cwd(), "public/registry/files");
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   const freeFeatures = getLiveFeatures().filter((f) => !f.premium);
-
   console.log(
     `\n🔨 Generating static registry for ${freeFeatures.length} free features...\n`,
   );
@@ -22,6 +21,30 @@ async function main() {
       continue;
     }
 
+    const slugFilesDir = path.join(FILES_OUT_DIR, config.slug);
+
+    const mappedFiles = feature.files.map((f) => {
+      const cleanPath = f.path.replace(/\.txt$/, "");
+
+      if (f.encoding === "base64") {
+        // write binary file to public/registry/files/<slug>/<filename>
+        fs.mkdirSync(slugFilesDir, { recursive: true });
+        const outPath = path.join(slugFilesDir, f.name);
+        fs.writeFileSync(outPath, Buffer.from(f.content, "base64"));
+
+        return {
+          path: cleanPath,
+          encoding: "binary" as const,
+          url: `https://feature101.xyz/registry/files/${config.slug}/${f.name}`,
+        };
+      }
+
+      return {
+        path: cleanPath,
+        content: f.content,
+      };
+    });
+
     const payload = {
       slug: config.slug,
       name: config.name,
@@ -31,10 +54,7 @@ async function main() {
       shadcnComponents: config.shadcnComponents ?? [],
       installCommands: config.installCommands ?? [],
       postInstall: config.postInstall ?? [],
-      files: feature.files.map((f) => ({
-        path: f.path.replace(/\.txt$/, ""),
-        content: f.content,
-      })),
+      files: mappedFiles,
     };
 
     const outPath = path.join(OUT_DIR, `${config.slug}.json`);

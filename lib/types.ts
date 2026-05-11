@@ -65,7 +65,6 @@ export interface EnvVar {
   key: string; // "DATABASE_URL"
   description: string; // "PostgreSQL connection string"
   example?: string; // shown as greyed hint: postgresql://user:pass@localhost/db
-  howTo?: string; // inline runnable: "openssl rand -base64 32"
   required?: boolean; // defaults to true
   link?: {
     label: string;

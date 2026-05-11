@@ -1,37 +1,6 @@
-"use client";
-
-import { Check, Copy, Info } from "lucide-react";
-import { useState } from "react";
+import { Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { EnvVar } from "@/lib/types";
-
-interface CopyButtonProps {
-  text: string;
-}
-
-function InlineCopyButton({ text }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 800);
-  };
-
-  return (
-    <button
-      onClick={copy}
-      className="ml-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
-      aria-label={`Copy ${text}`}
-    >
-      {copied ? (
-        <Check className="h-3 w-3 text-brand" />
-      ) : (
-        <Copy className="h-3 w-3" />
-      )}
-    </button>
-  );
-}
 
 interface EnvRequirementsProps {
   envVars: EnvVar[];
@@ -75,7 +44,7 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
             <li key={v.key} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
                 {/* Key */}
-                <code className="rounded bg-muted/60 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground">
+                <code className="rounded bg-muted/60 px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
                   {v.key}
                 </code>
 
@@ -113,24 +82,6 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
                   e.g. {v.example}
                 </code>
               )}
-
-              {/* howTo — runnable command with copy */}
-              {/* {v.howTo && ( */}
-              {/*   <> */}
-              {/*     <p className="text-xs text-muted-foreground/70"> */}
-              {/*       Don&apos;t have one? Generate it */}
-              {/*     </p> */}
-              {/*     <div className="flex items-center rounded-md border border-border/40 bg-muted/40 px-2.5 py-1.5"> */}
-              {/*       <span className="mr-2 select-none font-mono text-xs text-muted-foreground/50"> */}
-              {/*         $ */}
-              {/*       </span> */}
-              {/*       <code className="flex-1 font-mono text-xs text-foreground"> */}
-              {/*         {v.howTo} */}
-              {/*       </code> */}
-              {/*       <InlineCopyButton text={v.howTo} /> */}
-              {/*     </div> */}
-              {/*   </> */}
-              {/* )} */}
             </li>
           );
         })}

@@ -276,7 +276,6 @@ export const featureRegistry: FeatureConfig[] = [
           label: "Generate one here  →",
           href: "https://better-auth.com/docs/installation#set-environment-variables",
         },
-        howTo: "openssl rand -base64 32",
         required: true,
       },
       {

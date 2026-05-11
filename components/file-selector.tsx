@@ -134,8 +134,10 @@ function FileTreeNode({
     <button
       onClick={() => node.path && onSelectFile(node.path)}
       className={cn(
-        "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-all hover:bg-muted hover:text-foreground",
-        isSelected ? "bg-muted text-foreground" : "text-muted-foreground",
+        "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-all  hover:text-foreground",
+        isSelected
+          ? "bg-primary/40 text-foreground"
+          : "hover:bg-muted text-muted-foreground",
       )}
       style={{ paddingLeft: `${depth * 12 + 24}px` }}
     >

@@ -445,8 +445,16 @@ export default function Home() {
                     </span>
                   </h1>
                   <p className="max-w-[500px] text-base text-muted-foreground sm:text-lg">
-                    Drop complete features into your Next.js app with one
-                    command. You own every line.
+                    Drop complete features into your{" "}
+                    <a
+                      href="https://nextjs.org/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-400 underline-offset-2 hover:underline"
+                    >
+                      Next.js
+                    </a>{" "}
+                    app with one command. You own every line.
                   </p>
                 </div>
 

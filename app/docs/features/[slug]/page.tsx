@@ -66,13 +66,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
   const relatedFeatures = getRelatedFeatures(slug, feature.category as string);
 
-  // Determine if this feature has a Prisma model (needs DB setup)
-  const hasPrismaModel =
-    allDeps.includes("@prisma/client") ||
-    feature.files.some((f) =>
-      (f as { path?: string }).path?.includes("schema.prisma"),
-    );
-
   // Determine if this feature uses shadcn/ui
   const hasShadcn =
     config?.shadcnComponents && config.shadcnComponents.length > 0;
@@ -234,19 +227,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           </div>
         )}
 
-        {/* DB Warning — only when feature has Prisma */}
-        {hasPrismaModel && (
-          <Callout variant="warning" title="Database setup required">
-            This feature includes a Prisma model. The CLI runs{" "}
-            <code>prisma db push</code> automatically if{" "}
-            <code>DATABASE_URL</code> is set at install time. If not, add it to{" "}
-            <code>.env</code> then run:
-            <CodeBlock code="npx prisma db push" language="bash" />
-            Skip this and your app will throw: <code>table does not exist</code>
-            .
-          </Callout>
-        )}
-
         {/* Props Table */}
         {config?.props && config.props.length > 0 && (
           <PropsTable props={config.props} />
@@ -256,7 +236,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {feature.files.length > 0 ? (
           <div className="space-y-4">
             {/* Layer legend */}
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-base">
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-sm">
               <span className="flex items-center gap-1.5 font-medium text-muted-foreground/60">
                 <Layers className="h-3.5 w-3.5" />
                 File layers:

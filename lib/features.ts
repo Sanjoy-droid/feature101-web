@@ -5,6 +5,8 @@ import { getFeatureBySlug, featureRegistry } from "./registry";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/features");
 
+const BINARY_EXTENSIONS = [".avif", ".webp", ".jpg", ".png", ".svg"];
+
 function getFilesRecursively(
   dir: string,
   basePath: string = "",
@@ -24,11 +26,17 @@ function getFilesRecursively(
     if (entry.isDirectory()) {
       files.push(...getFilesRecursively(fullPath, relativePath));
     } else {
-      const content = fs.readFileSync(fullPath, "utf-8");
+      const isBinary = BINARY_EXTENSIONS.some((ext) =>
+        entry.name.endsWith(ext),
+      );
+      const content = isBinary
+        ? fs.readFileSync(fullPath).toString("base64")
+        : fs.readFileSync(fullPath, "utf-8");
       files.push({
         name: entry.name,
         path: relativePath,
         content,
+        encoding: isBinary ? "base64" : "utf-8",
       });
     }
   }

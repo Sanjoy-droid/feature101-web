@@ -23,7 +23,7 @@ export default function SignupPage() {
       </div>
       <div className="relative hidden bg-muted lg:block">
         <Image
-          src="/auth-bg.avif"
+          src="/jonatan-pie-unsplash.jpg"
           alt="Off-road car silhouette"
           fill
           priority

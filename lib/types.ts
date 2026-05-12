@@ -51,7 +51,7 @@ export interface FeatureFile {
   name: string;
   path: string;
   content: string;
-  encoding?: "utf-8" | "base64";
+  encoding: "utf-8" | "base64" | "binary" | undefined;
 }
 
 export interface Feature extends FeatureConfig {

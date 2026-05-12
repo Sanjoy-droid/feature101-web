@@ -165,7 +165,9 @@ export function FileSelector({
   selectedFile,
   onSelectFile,
 }: FileSelectorProps) {
-  const tree = buildFileTree(files);
+  const tree = buildFileTree(
+    files.filter((f) => !f.path.startsWith("public/")),
+  );
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
       <div className="border-b border-border/50 bg-muted/30 px-4 py-3">

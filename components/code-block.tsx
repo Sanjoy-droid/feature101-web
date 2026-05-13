@@ -173,7 +173,9 @@ export function CodeBlock({
         ) : shouldCollapse ? (
           // ── EXPANDED (was collapsible): scrollable with max height ──
           <div
-            className="code-scrollbar overflow-auto" // overflow-auto handles both x and y
+            className="overflow-auto scrollbar-thin scrollbar-track-transparent 
+  scrollbar-thumb-rounded-full scrollbar-thumb-zinc-400        
+  dark:scrollbar-thumb-zinc-700"
             style={{ maxHeight: EXPANDED_MAX_HEIGHT }}
           >
             {codeContent}

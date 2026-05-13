@@ -7,6 +7,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "tailwind-scrollbar" {
+  nocompatible: true;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -1440,32 +1443,4 @@ a:hover .logo-icon-wrap {
 }
 .prose hr {
   @apply my-4 md:my-8;
-}
-
-.code-scrollbar,
-.code-scrollbar pre {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--border)) transparent;
-}
-
-.code-scrollbar::-webkit-scrollbar,
-.code-scrollbar pre::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.code-scrollbar::-webkit-scrollbar-track,
-.code-scrollbar pre::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.code-scrollbar::-webkit-scrollbar-thumb,
-.code-scrollbar pre::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--border));
-  border-radius: 9999px;
-}
-
-.code-scrollbar::-webkit-scrollbar-corner,
-.code-scrollbar pre::-webkit-scrollbar-corner {
-  background: transparent;
 }

@@ -190,6 +190,8 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                   width={1200}
                   height={675}
                   className="w-full object-cover"
+                  loading="eager" // 👈 add this
+                  priority // 👈 add this too (Next.js way, also preloads the image)
                 />
                 {/* hover overlay with Live Preview button */}
                 <div className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">

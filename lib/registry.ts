@@ -305,7 +305,7 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/auth.png",
+    previewImage: "/previews/auth1.png",
   },
   // ──────────────────────────────────────────────────────
   // Add more futures below

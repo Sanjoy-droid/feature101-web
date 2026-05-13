@@ -5,3 +5,7 @@ export function hasDemoComponent(slug: string): boolean {
 export function hasLivePreview(slug: string): boolean {
   return new Set(["tasks", "auth"]).has(slug);
 }
+
+export function isFullPagePreview(slug: string): boolean {
+  return new Set(["auth"]).has(slug);
+}

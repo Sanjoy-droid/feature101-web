@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { hasLivePreview } from "@/lib/demo-registry";
+import { hasLivePreview, isFullPagePreview } from "@/lib/demo-registry";
 import { LivePreviewRenderer } from "@/lib/demo-renderer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -15,6 +15,8 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
     notFound();
   }
 
+  const fullPage = isFullPagePreview(slug);
+
   return (
     <div className="relative min-h-screen bg-background">
       <div className="fixed left-0 right-0 top-0 z-50 flex h-10 items-center border-b border-border/40 bg-background/80 px-4 backdrop-blur-sm">
@@ -29,9 +31,15 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
           feature101 / {slug} — live preview
         </span>
       </div>
-      <div className="flex min-h-screen items-center justify-center pt-10">
-        <LivePreviewRenderer slug={slug} />
-      </div>
+      {fullPage ? (
+        <div className="pt-10">
+          <LivePreviewRenderer slug={slug} />
+        </div>
+      ) : (
+        <div className="flex min-h-screen items-center justify-center pt-10">
+          <LivePreviewRenderer slug={slug} />
+        </div>
+      )}
     </div>
   );
 }

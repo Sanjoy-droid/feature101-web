@@ -26,7 +26,7 @@ export function renderDescriptionWithLinks(
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors"
+                className="font-medium text-primary underline underline-offset-4 decoration-primary/40 transition-colors duration-150 hover:decoration-primary"
               >
                 {text}
               </a>,
@@ -37,4 +37,29 @@ export function renderDescriptionWithLinks(
   }
 
   return <>{parts}</>;
+}
+
+{
+  /* <Link */
+}
+{
+  /*   href="https://ui.shadcn.com" */
+}
+{
+  /*   target="_blank" */
+}
+{
+  /*   rel="noopener noreferrer" */
+}
+{
+  /*   className="font-medium text-primary underline underline-offset-4 decoration-primary/40 transition-colors duration-150 hover:decoration-primary" */
+}
+{
+  /* > */
+}
+{
+  /*   shadcn/ui */
+}
+{
+  /* </Link>{" "} */
 }

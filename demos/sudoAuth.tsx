@@ -1,289 +1,258 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import { GalleryVerticalEnd } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
-  Mail,
-  ArrowRight,
-  CheckCircle2,
-  Loader2,
-  Lock,
-  Sparkles,
-  UserPlus,
-  LogIn,
-} from "lucide-react";
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
-type Tab = "signin" | "signup";
-type Phase = "idle" | "loading" | "sent";
+type View = "login" | "signup";
 
-export default function SudoAuth() {
-  const [tab, setTab] = useState<Tab>("signin");
-  const [email, setEmail] = useState("");
-  const [phase, setPhase] = useState<Phase>("idle");
+// ── Fake login form — structure mirrors LoginForm exactly, logic stripped ──
 
-  const handleSubmit = async (e: React.FormEvent) => {
+function SudoLoginForm({
+  className,
+  onSwitch,
+}: {
+  className?: string;
+  onSwitch: () => void;
+}) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email || phase === "loading") return;
-    setPhase("loading");
-    await new Promise((r) => setTimeout(r, 1200));
-    setPhase("sent");
-  };
-
-  const reset = () => {
-    setPhase("idle");
-    setEmail("");
-  };
-
-  const switchTab = (t: Tab) => {
-    setTab(t);
-    reset();
-  };
+    setIsLoading(true);
+    await new Promise((r) => setTimeout(r, 1000));
+    setIsLoading(false);
+  }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background p-4">
-      {/* Ambient glow */}
-      <div
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.6 0.15 265 / 12%), transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-      <div className="relative w-full max-w-sm">
-        {/* Logo / brand */}
-        <div className="mb-8 text-center">
-          <div
-            className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border"
-            style={{
-              background: "oklch(0.6 0.15 265 / 12%)",
-              borderColor: "oklch(0.6 0.15 265 / 28%)",
-              boxShadow: "0 0 20px -4px oklch(0.6 0.15 265 / 25%)",
-            }}
-          >
-            <Lock
-              className="h-5 w-5"
-              style={{ color: "oklch(0.6 0.15 265)" }}
-            />
-          </div>
-          <h1 className="text-xl font-bold tracking-tight">
-            {tab === "signin" ? "Welcome back" : "Create an account"}
-          </h1>
-          <p
-            className="mt-1 text-sm"
-            style={{ color: "var(--muted-foreground)" }}
-          >
-            {tab === "signin"
-              ? "Sign in with a magic link — no password needed"
-              : "Get started with a magic link"}
+    <form
+      className={cn("flex flex-col gap-6", className)}
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <FieldGroup>
+        <div className="flex flex-col items-center gap-1 text-center">
+          <h1 className="text-2xl font-bold">Login to your account</h1>
+          <p className="text-sm text-balance text-muted-foreground">
+            Enter your email below to login to your account
           </p>
         </div>
 
-        {/* Card */}
-        <div
-          className="overflow-hidden rounded-2xl border"
-          style={{
-            background: "var(--card)",
-            borderColor: "oklch(0.6 0.15 265 / 18%)",
-            boxShadow:
-              "0 0 0 1px oklch(0.6 0.15 265 / 6%), 0 24px 48px -12px oklch(0 0 0 / 30%)",
-          }}
-        >
-          {/* Tabs */}
-          <div
-            className="flex border-b"
-            style={{ borderColor: "oklch(0.6 0.15 265 / 12%)" }}
-          >
-            {(
-              [
-                { id: "signin" as Tab, label: "Sign in", Icon: LogIn },
-                { id: "signup" as Tab, label: "Sign up", Icon: UserPlus },
-              ] as const
-            ).map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                onClick={() => switchTab(id)}
-                className="relative flex flex-1 items-center justify-center gap-2 py-3.5 text-sm font-medium transition-colors duration-150"
-                style={{
-                  color:
-                    tab === id
-                      ? "oklch(0.6 0.15 265)"
-                      : "var(--muted-foreground)",
-                  background:
-                    tab === id ? "oklch(0.6 0.15 265 / 5%)" : "transparent",
-                }}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {label}
-                {tab === id && (
-                  <span
-                    className="absolute bottom-0 left-0 right-0 h-px"
-                    style={{ background: "oklch(0.6 0.15 265)" }}
-                  />
-                )}
-              </button>
-            ))}
+        <Field>
+          <FieldLabel htmlFor="login-email">Email</FieldLabel>
+          <Input
+            id="login-email"
+            name="email"
+            type="email"
+            placeholder="m@example.com"
+          />
+        </Field>
+
+        <Field>
+          <div className="flex items-center">
+            <FieldLabel htmlFor="login-password">Password</FieldLabel>
+            <span className="ml-auto cursor-default text-sm underline-offset-4 text-muted-foreground">
+              Forgot your password?
+            </span>
           </div>
+          <Input id="login-password" name="password" type="password" />
+        </Field>
 
-          {/* Body */}
-          <div className="p-6">
-            {phase === "sent" ? (
-              /* ── Success state ── */
-              <div className="flex flex-col items-center gap-4 py-4 text-center">
-                <div
-                  className="flex h-14 w-14 items-center justify-center rounded-full"
-                  style={{
-                    background: "oklch(0.65 0.18 150 / 12%)",
-                    border: "1px solid oklch(0.65 0.18 150 / 25%)",
-                  }}
-                >
-                  <CheckCircle2
-                    className="h-6 w-6"
-                    style={{ color: "oklch(0.65 0.18 150)" }}
-                  />
-                </div>
-                <div>
-                  <p className="font-semibold tracking-tight">
-                    Check your inbox
-                  </p>
-                  <p
-                    className="mt-1 text-sm"
-                    style={{ color: "var(--muted-foreground)" }}
-                  >
-                    We sent a magic link to{" "}
-                    <span
-                      className="font-medium"
-                      style={{ color: "var(--foreground)" }}
-                    >
-                      {email}
-                    </span>
-                  </p>
-                </div>
-                <div
-                  className="w-full rounded-xl border px-4 py-3 text-left font-mono text-xs leading-relaxed"
-                  style={{
-                    background: "oklch(0.13 0.02 280)",
-                    borderColor: "oklch(0.25 0.03 280 / 50%)",
-                    color: "oklch(0.55 0.05 280)",
-                  }}
-                >
-                  <span style={{ color: "oklch(0.6 0.15 265)" }}>from</span>
-                  {': "feature101 <noreply@feature101.xyz>"'}
-                  <br />
-                  <span style={{ color: "oklch(0.6 0.15 265)" }}>to</span>
-                  {`: "${email}"`}
-                  <br />
-                  <span style={{ color: "oklch(0.72 0.18 150)" }}>
-                    ✓ magic link sent · expires in 5m
-                  </span>
-                </div>
-                <button
-                  onClick={reset}
-                  className="text-xs transition-colors"
-                  style={{ color: "var(--muted-foreground)" }}
-                >
-                  Use a different email
-                </button>
-              </div>
+        <Field>
+          <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? "Signing in..." : "Login"}
+          </Button>
+        </Field>
+
+        <FieldSeparator>Or continue with</FieldSeparator>
+
+        <Field>
+          <Button variant="outline" type="button" className="w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                fill="currentColor"
+              />
+            </svg>
+            Login with GitHub
+          </Button>
+          <FieldDescription className="text-center">
+            Don&apos;t have an account?{" "}
+            <button
+              type="button"
+              onClick={onSwitch}
+              className="underline underline-offset-4"
+            >
+              Sign up
+            </button>
+          </FieldDescription>
+        </Field>
+      </FieldGroup>
+
+      <FieldDescription className="px-6 text-center">
+        By clicking continue, you agree to our Terms of Service and Privacy
+        Policy.
+      </FieldDescription>
+    </form>
+  );
+}
+
+// ── Fake signup form — structure mirrors SignupForm exactly, logic stripped ──
+
+function SudoSignupForm({
+  className,
+  onSwitch,
+}: {
+  className?: string;
+  onSwitch: () => void;
+}) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setIsLoading(true);
+    await new Promise((r) => setTimeout(r, 1000));
+    setIsLoading(false);
+  }
+
+  return (
+    <form
+      className={cn("flex flex-col gap-6", className)}
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <FieldGroup>
+        <div className="flex flex-col items-center gap-1 text-center">
+          <h1 className="text-2xl font-bold">Create your account</h1>
+          <p className="text-sm text-balance text-muted-foreground">
+            Enter your details below to create your account
+          </p>
+        </div>
+
+        <Field>
+          <FieldLabel htmlFor="signup-name">Full Name</FieldLabel>
+          <Input
+            id="signup-name"
+            name="name"
+            type="text"
+            placeholder="John Doe"
+          />
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="signup-email">Email</FieldLabel>
+          <Input
+            id="signup-email"
+            name="email"
+            type="email"
+            placeholder="m@example.com"
+          />
+        </Field>
+
+        <Field>
+          <Field className="grid grid-cols-2 gap-4">
+            <Field>
+              <FieldLabel htmlFor="signup-password">Password</FieldLabel>
+              <Input id="signup-password" name="password" type="password" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="signup-confirm">Confirm Password</FieldLabel>
+              <Input
+                id="signup-confirm"
+                name="confirmPassword"
+                type="password"
+              />
+            </Field>
+          </Field>
+          <FieldDescription>
+            Must be at least 8 characters long.
+          </FieldDescription>
+        </Field>
+
+        <Field>
+          <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? "Creating account..." : "Create Account"}
+          </Button>
+        </Field>
+
+        <FieldSeparator>Or continue with</FieldSeparator>
+
+        <Field>
+          <Button variant="outline" type="button" className="w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                fill="currentColor"
+              />
+            </svg>
+            Sign up with GitHub
+          </Button>
+          <FieldDescription className="text-center">
+            Already have an account?{" "}
+            <button
+              type="button"
+              onClick={onSwitch}
+              className="underline underline-offset-4"
+            >
+              Sign in
+            </button>
+          </FieldDescription>
+        </Field>
+      </FieldGroup>
+
+      <FieldDescription className="px-6 text-center">
+        By clicking continue, you agree to our Terms of Service and Privacy
+        Policy.
+      </FieldDescription>
+    </form>
+  );
+}
+
+// ── SudoAuth — preview shell, no real auth logic ──
+
+export default function SudoAuth() {
+  const [view, setView] = useState<View>("login");
+
+  return (
+    <div className="grid min-h-svh lg:grid-cols-2">
+      <div className="flex flex-col gap-4 p-6 md:p-10">
+        <div className="flex justify-center gap-2 md:justify-start">
+          <span className="flex items-center gap-2 font-medium">
+            <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <GalleryVerticalEnd className="size-4" />
+            </div>
+            Acme Inc.
+          </span>
+        </div>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="w-full max-w-xs">
+            {view === "login" ? (
+              <SudoLoginForm onSwitch={() => setView("signup")} />
             ) : (
-              /* ── Form ── */
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="email"
-                    className="text-xs font-medium"
-                    style={{ color: "var(--muted-foreground)" }}
-                  >
-                    Email address
-                  </label>
-                  <div className="relative">
-                    <Mail
-                      className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                      style={{ color: "var(--muted-foreground)", opacity: 0.5 }}
-                    />
-                    <input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@yourproject.dev"
-                      required
-                      disabled={phase === "loading"}
-                      className="w-full rounded-xl py-2.5 pl-9 pr-3 text-sm outline-none transition-all disabled:opacity-50"
-                      style={{
-                        background: "var(--background)",
-                        border: `1px solid ${email ? "oklch(0.6 0.15 265 / 35%)" : "var(--border)"}`,
-                        color: "var(--foreground)",
-                        boxShadow: email
-                          ? "0 0 0 3px oklch(0.6 0.15 265 / 8%)"
-                          : "none",
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={!email || phase === "loading"}
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-px active:translate-y-0"
-                  style={{
-                    background: "oklch(0.6 0.15 265)",
-                    color: "oklch(0.14 0.02 280)",
-                    boxShadow:
-                      "0 0 14px -3px oklch(0.6 0.15 265 / 40%), 0 1px 3px oklch(0 0 0 / 15%)",
-                  }}
-                >
-                  {phase === "loading" ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <>
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {tab === "signin" ? "Send magic link" : "Create account"}
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
-                </button>
-
-                <p
-                  className="text-center text-[11px] leading-relaxed"
-                  style={{ color: "var(--muted-foreground)", opacity: 0.6 }}
-                >
-                  No password required. Click the link in your email to{" "}
-                  {tab === "signin" ? "sign in" : "verify your account"}.
-                </p>
-              </form>
+              <SudoSignupForm onSwitch={() => setView("login")} />
             )}
           </div>
         </div>
-
-        {/* Code snippet below card */}
-        <div
-          className="mt-4 rounded-xl border px-4 py-3 font-mono text-[10px] leading-relaxed"
-          style={{
-            background: "oklch(0.13 0.02 280)",
-            borderColor: "oklch(0.25 0.03 280 / 40%)",
-            color: "oklch(0.55 0.05 280)",
-          }}
-        >
-          <span style={{ color: "oklch(0.62 0.15 200)" }}>import</span>
-          <span style={{ color: "oklch(0.68 0.05 280)" }}>
-            {" { useAuth } "}
-          </span>
-          <span style={{ color: "oklch(0.62 0.15 200)" }}>from</span>
-          <span style={{ color: "oklch(0.75 0.18 150)" }}>
-            {' "@/features/auth"'}
-          </span>
-          <br />
-          <span style={{ color: "oklch(0.45 0.05 280)" }}>
-            {"// magic link · session management · route protection"}
-          </span>
-        </div>
-
-        <p
-          className="mt-3 text-center text-[10px]"
-          style={{ color: "oklch(0.6 0.15 265 / 45%)" }}
-        >
-          ↑ interactive — try entering an email
-        </p>
+      </div>
+      <div className="relative hidden bg-muted lg:block">
+        <Image
+          src="/jonatan-pie-unsplash.jpg"
+          alt="Off-road car silhouette"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
       </div>
     </div>
   );

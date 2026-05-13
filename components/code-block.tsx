@@ -107,6 +107,7 @@ export function CodeBlock({
           borderRadius: 0,
           background: "transparent",
           padding: "1rem",
+          overflow: "visible", // 👈 this is the key — stops pre from making its own scrollbar
         }}
         codeTagProps={{
           style: {
@@ -172,7 +173,7 @@ export function CodeBlock({
         ) : shouldCollapse ? (
           // ── EXPANDED (was collapsible): scrollable with max height ──
           <div
-            className="overflow-y-auto scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent"
+            className="code-scrollbar overflow-auto" // overflow-auto handles both x and y
             style={{ maxHeight: EXPANDED_MAX_HEIGHT }}
           >
             {codeContent}

@@ -11,7 +11,6 @@
 import { LogoutButton, useAuth } from "@/features/auth";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -19,11 +18,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { LogOut } from "lucide-react";
 
 export function DashboardClient() {
-  const { user, isAuthenticated, isSessionPending, signOut, isLoading } =
-    useAuth();
+  const { user, isAuthenticated, isSessionPending } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -52,8 +49,8 @@ export function DashboardClient() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1 text-sm">
-          <p className="text-muted-foreground text-xs">Live output ↓</p>
+        <div className="flex flex-col gap-1 text-base">
+          <p className="text-muted-foreground text-sm">Live output ↓</p>
           <p>
             <span className="text-muted-foreground">Name: </span>
             {user.name}
@@ -67,16 +64,16 @@ export function DashboardClient() {
         <LogoutButton />
 
         <div className="flex flex-col gap-3 border-t pt-4 mt-1">
-          <p className="text-muted-foreground text-xs">useAuth() exposes ↓</p>
+          <p className="text-muted-foreground text-sm">useAuth() exposes ↓</p>
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
-              <p className="text-xs font-medium">Actions</p>
+              <p className="text-sm font-semibold">Actions</p>
               <div className="flex flex-col gap-1">
                 {["signIn()", "signUp()", "signOut()", "clearErrors()"].map(
                   (fn) => (
                     <code
                       key={fn}
-                      className="text-xs bg-muted px-1.5 py-0.5 rounded w-fit"
+                      className="text-sm bg-muted px-1.5 py-0.5 rounded w-fit"
                     >
                       {fn}
                     </code>
@@ -85,7 +82,7 @@ export function DashboardClient() {
               </div>
             </div>
             <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
-              <p className="text-xs font-medium">State</p>
+              <p className="text-sm font-semibold">State</p>
               <div className="flex flex-col gap-1">
                 {[
                   "user",
@@ -99,7 +96,7 @@ export function DashboardClient() {
                 ].map((s) => (
                   <code
                     key={s}
-                    className="text-xs bg-muted px-1.5 py-0.5 rounded w-fit"
+                    className="text-sm bg-muted px-1.5 py-0.5 rounded w-fit"
                   >
                     {s}
                   </code>

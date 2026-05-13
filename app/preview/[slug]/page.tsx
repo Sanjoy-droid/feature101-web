@@ -22,12 +22,12 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
       <div className="fixed left-0 right-0 top-0 z-50 flex h-10 items-center border-b border-border/40 bg-background/80 px-4 backdrop-blur-sm">
         <Link
           href={`/docs/features/${slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3 w-3" />
           Back to {slug}
         </Link>
-        <span className="ml-auto font-mono text-xs text-muted-foreground/50">
+        <span className="ml-auto font-mono text-xs text-foreground/80">
           feature101 / {slug} — live preview
         </span>
       </div>

@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { TriangleAlert } from "lucide-react";
 
 export default async function DashboardPage() {
   // requireSession — hard guard.
@@ -146,6 +147,13 @@ export default async function DashboardPage() {
         </div>
 
         <LogoutButton />
+
+        <p className="text-sm font-semibold text-muted-foreground/60">
+          * The client card below will unmounts briefly on sign out because
+          it&apos;s a reactive client component Expected behaviour, not a bug.
+          On a full client-side protected page it&apos;s less noticeable since
+          the whole page transitions at once.
+        </p>
       </section>
 
       {/* ── CLIENT PATTERN ─────────────────────────────────────────────── */}
@@ -164,15 +172,22 @@ export default async function DashboardPage() {
             &quot;use client&quot;
           </code>{" "}
           component. It gives you reactive session state — re-renders
-          automatically when the user signs in or out. Never call{" "}
-          <code className="text-sm bg-muted px-1 py-0.5 rounded">
-            requireSession
-          </code>{" "}
-          or{" "}
-          <code className="text-sm bg-muted px-1 py-0.5 rounded">
-            getOptionalSession
-          </code>{" "}
-          from a client component.
+          automatically when the user signs in or out.
+        </p>
+
+        <p className="flex items-start gap-1.5 bg-amber-500/10 border-l-2 border-amber-500 rounded-r pl-2 pr-2.5 py-1.5">
+          <TriangleAlert className="size-3.5 text-amber-500 mt-0.5 shrink-0" />
+          <span className="text-amber-900 dark:text-amber-200 text-sm font-medium">
+            Never call{" "}
+            <code className="text-xs bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded">
+              requireSession
+            </code>{" "}
+            or{" "}
+            <code className="text-xs bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded">
+              getOptionalSession
+            </code>{" "}
+            from a client component.
+          </span>
         </p>
 
         {/* DashboardClient renders a card showing useAuth() live */}

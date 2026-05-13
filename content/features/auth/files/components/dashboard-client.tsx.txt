@@ -6,10 +6,12 @@
 // - sign in / sign up / sign out      → signIn(), signUp(), signOut()
 // - loading + error state             → isLoading, error, fieldErrors
 //
-// IMPORTANT: Never call requireSession() or getOptionalSession() from a client
-// component — those are server-only. useAuth() is the client equivalent.
-import { useAuth } from "@/features/auth";
-import { LogoutButton } from "@/features/auth";
+// NOTE: Never call requireSession() or getOptionalSession() from a client component — those are server-only. useAuth() is the client equivalent.
+
+import { LogoutButton, useAuth } from "@/features/auth";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -17,38 +19,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { LogOut } from "lucide-react";
 
 export function DashboardClient() {
-  const { user, isAuthenticated, isSessionPending } = useAuth();
+  const { user, isAuthenticated, isSessionPending, signOut, isLoading } =
+    useAuth();
+  const router = useRouter();
 
-  // isSessionPending — true on first render while Better Auth resolves
-  // the session from the cookie. Always handle this to avoid flicker.
-  if (isSessionPending) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Client session</CardTitle>
-          <CardDescription className="text-sm">
-            Resolving session...
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    );
-  }
+  useEffect(() => {
+    if (!isSessionPending && !isAuthenticated) router.push("/login");
+  }, [isSessionPending, isAuthenticated, router]);
 
-  // NOTE: No useEffect redirect guard here — this demo component lives inside
-  // a server page that already calls requireSession(), so unauthenticated users
-  // never reach this point.
-  //
-  // If you're building a purely client-side protected page with no server guard,
-  // add this at the top of your component:
-  //
-  //   const router = useRouter();
-  //   useEffect(() => {
-  //     if (!isSessionPending && !isAuthenticated) router.push("/login");
-  //   }, [isSessionPending, isAuthenticated, router]);
-  //   if (isSessionPending) return null; // still resolving
-  //   if (!isAuthenticated) return null; // redirect in-flight, prevent flash
+  if (isSessionPending) return null;
+  if (!isAuthenticated) return null;
+  if (!user) return null;
 
   return (
     <Card>
@@ -68,34 +52,62 @@ export function DashboardClient() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {isAuthenticated ? (
-          <>
-            <div className="flex flex-col gap-1 text-sm">
-              <p className="text-muted-foreground text-xs">Live output ↓</p>
-              <p>
-                <span className="text-muted-foreground">Name: </span>
-                {user?.name}
-              </p>
-              <p>
-                <span className="text-muted-foreground">Email: </span>
-                {user?.email}
-              </p>
+        <div className="flex flex-col gap-1 text-sm">
+          <p className="text-muted-foreground text-xs">Live output ↓</p>
+          <p>
+            <span className="text-muted-foreground">Name: </span>
+            {user.name}
+          </p>
+          <p>
+            <span className="text-muted-foreground">Email: </span>
+            {user.email}
+          </p>
+        </div>
+
+        <LogoutButton />
+
+        <div className="flex flex-col gap-3 border-t pt-4 mt-1">
+          <p className="text-muted-foreground text-xs">useAuth() exposes ↓</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
+              <p className="text-xs font-medium">Actions</p>
+              <div className="flex flex-col gap-1">
+                {["signIn()", "signUp()", "signOut()", "clearErrors()"].map(
+                  (fn) => (
+                    <code
+                      key={fn}
+                      className="text-xs bg-muted px-1.5 py-0.5 rounded w-fit"
+                    >
+                      {fn}
+                    </code>
+                  ),
+                )}
+              </div>
             </div>
-            {/* LogoutButton uses useAuth().signOut() internally.
-                After signOut, useSession() re-renders this card automatically
-                — no manual state update needed. */}
-            <div className="flex flex-col gap-1">
-              <p className="text-xs text-muted-foreground">
-                LogoutButton — clears session and redirects to /login:
-              </p>
-              <LogoutButton />
+            <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
+              <p className="text-xs font-medium">State</p>
+              <div className="flex flex-col gap-1">
+                {[
+                  "user",
+                  "session",
+                  "isAuthenticated",
+                  "isLoading",
+                  "isSessionPending",
+                  "error",
+                  "signInFieldErrors",
+                  "signUpFieldErrors",
+                ].map((s) => (
+                  <code
+                    key={s}
+                    className="text-xs bg-muted px-1.5 py-0.5 rounded w-fit"
+                  >
+                    {s}
+                  </code>
+                ))}
+              </div>
             </div>
-          </>
-        ) : (
-          // This state shows briefly if session expiry slips past the server
-          // guard. The useEffect pattern above is the correct fix for this.
-          <p className="text-sm text-muted-foreground">Not signed in.</p>
-        )}
+          </div>
+        </div>
       </CardContent>
     </Card>
   );

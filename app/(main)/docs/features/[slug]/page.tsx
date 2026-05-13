@@ -24,6 +24,7 @@ import { PropsTable } from "@/components/props-table";
 import { ProGate } from "@/components/pro-gate";
 import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
+import { renderDescriptionWithLinks } from "@/lib/render/description";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -111,7 +112,10 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             )}
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            {feature.description}
+            {renderDescriptionWithLinks(
+              feature.description,
+              feature.descriptionLinks,
+            )}
           </p>
 
           {/* Meta */}
@@ -200,10 +204,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Install via CLI
           </h2>
-          {/* <CodeBlock */}
-          {/*   code={`npx feature101@latest add ${feature.slug}`} */}
-          {/*   language="bash" */}
-          {/* /> */}
           <PackageManagerCommand slug={feature.slug} />
         </div>
 

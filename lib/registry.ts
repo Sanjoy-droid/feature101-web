@@ -253,6 +253,10 @@ export const featureRegistry: FeatureConfig[] = [
     isNew: true,
     description:
       "Production-ready email/password auth. Login, signup, session management, and route protection — server and client — powered by Better Auth and Zod.",
+    descriptionLinks: {
+      "Better Auth": "https://www.better-auth.com",
+      Zod: "https://zod.dev",
+    },
     category: "universal",
     previewType: "live",
     dependencies: [

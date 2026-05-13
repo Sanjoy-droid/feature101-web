@@ -118,7 +118,7 @@
   --accent-foreground: #cdd6f4;
   --destructive: #f38ba8;
   --border: rgb(137 180 250 / 40%);
-  --input: rgb(137 180 250 / 55%);
+  --input: rgb(137 180 250 / 95%);
   --ring: rgb(137 180 250 / 40%);
   --emerald: #89b4fa;
   --emerald-foreground: #1e1e2e;
@@ -196,7 +196,7 @@
     --accent-foreground: oklch(0.92 0.01 280);
     --destructive: oklch(0.65 0.18 20);
     --input: oklch(0.35 0.05 280 / 95%);
-    --border: oklch(0.35 0.05 280 / 80%);
+    --border: oklch(0.35 0.05 280 / 40%);
     --ring: oklch(0.6 0.15 265 / 40%);
     --emerald: oklch(0.6 0.15 265);
     --emerald-foreground: oklch(0.14 0.02 280);

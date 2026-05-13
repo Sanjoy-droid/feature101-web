@@ -1,4 +1,3 @@
-// lib/utils.ts (or inline in your feature page)
 export function renderDescriptionWithLinks(
   description: string,
   links?: Record<string, string>,
@@ -10,7 +9,7 @@ export function renderDescriptionWithLinks(
     (a, b) => b[0].length - a[0].length,
   );
 
-  let parts: (string | React.ReactNode)[] = [description];
+  let parts: (string | React.ReactElement)[] = [description];
 
   for (const [text, href] of entries) {
     parts = parts.flatMap((part, partIdx) => {
@@ -37,29 +36,4 @@ export function renderDescriptionWithLinks(
   }
 
   return <>{parts}</>;
-}
-
-{
-  /* <Link */
-}
-{
-  /*   href="https://ui.shadcn.com" */
-}
-{
-  /*   target="_blank" */
-}
-{
-  /*   rel="noopener noreferrer" */
-}
-{
-  /*   className="font-medium text-primary underline underline-offset-4 decoration-primary/40 transition-colors duration-150 hover:decoration-primary" */
-}
-{
-  /* > */
-}
-{
-  /*   shadcn/ui */
-}
-{
-  /* </Link>{" "} */
 }

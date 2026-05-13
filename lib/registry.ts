@@ -273,10 +273,10 @@ export const featureRegistry: FeatureConfig[] = [
     },
     shadcnComponents: ["button", "card", "input", "field", "badge"],
     postInstall: [
-      "Ensure BETTER_AUTH_SECRET (openssl rand -base64 32), BETTER_AUTH_URL, and DATABASE_URL is set in .env",
-      "Visit /dashboard to see all auth patterns live — delete app/dashboard/page.tsx when done",
-      "/login and /signup are ready. /dashboard is protected by requireSession() and proxy.ts by default",
-      "Optional: uncomment socialProviders in lib/auth.ts and add GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET",
+      "/login and /signup are ready to use",
+      "/dashboard is protected by requireSession() and proxy.ts — try visiting it while logged out",
+      "Delete app/dashboard/page.tsx when done — it's a live demo of all auth patterns",
+      "Optional: uncomment socialProviders in lib/auth.ts and add GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET for OAuth",
     ],
     envVars: [
       {

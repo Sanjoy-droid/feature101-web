@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 
 const COLLAPSE_THRESHOLD = 16;
 const COLLAPSED_HEIGHT = "380px";
-const EXPANDED_MAX_HEIGHT = "680px"; // scrollable cap — tweak to taste
+const EXPANDED_MAX_HEIGHT = "500px"; // scrollable cap — tweak to taste
 
 interface CodeBlockProps {
   code: string;

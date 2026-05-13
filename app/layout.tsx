@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Ubuntu, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "react-hot-toast";
 
 const ubuntu = Ubuntu({
   variable: "--font-ubuntu",
@@ -9,7 +10,6 @@ const ubuntu = Ubuntu({
   weight: ["300", "400", "500", "700"],
   display: "swap",
 });
-
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -54,6 +54,17 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: "var(--card)",
+                color: "var(--card-foreground)",
+                border: "1px solid var(--border)",
+                fontSize: "0.875rem",
+              },
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

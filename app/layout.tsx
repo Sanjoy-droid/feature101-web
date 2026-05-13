@@ -55,7 +55,7 @@ export default function RootLayout({
         >
           {children}
           <Toaster
-            position="bottom-right"
+            position="top-center"
             toastOptions={{
               style: {
                 background: "var(--card)",

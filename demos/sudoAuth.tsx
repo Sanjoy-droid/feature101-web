@@ -101,7 +101,9 @@ function SudoLoginForm({
     setIsLoading(true);
     await new Promise((r) => setTimeout(r, 1000));
     setIsLoading(false);
-    toast.success("Preview only — no real sign-in happened.");
+    toast.success(
+      "Auth would succeed here. No session created — this is a preview.",
+    );
   }
 
   return (
@@ -151,7 +153,7 @@ function SudoLoginForm({
 
         <Field>
           <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Signing in..." : "Login"}
+            {isLoading ? "Verifying..." : "Login"}
           </Button>
         </Field>
 
@@ -210,7 +212,9 @@ function SudoSignupForm({
     setIsLoading(true);
     await new Promise((r) => setTimeout(r, 1000));
     setIsLoading(false);
-    toast.success("Preview only — no account was created.");
+    toast.success(
+      "✓ Validation passed. No account created — this is a preview.",
+    );
   }
   return (
     <form
@@ -299,7 +303,7 @@ function SudoSignupForm({
 
         <Field>
           <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Creating account..." : "Create Account"}
+            {isLoading ? "Getting you set up..." : "Create Account"}
           </Button>
         </Field>
 

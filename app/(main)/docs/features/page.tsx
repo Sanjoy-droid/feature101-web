@@ -217,24 +217,6 @@ export default function FeaturesPage() {
             ))}
           </div>
         </div>
-
-        {/* Request CTA */}
-        <div className="rounded-xl border border-border/50 bg-muted/20 p-6 text-center">
-          <h3 className="text-sm font-semibold">
-            Don&apos;t see what you need?
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            The registry is actively growing. Check back soon or view on npm.
-          </p>
-          <a
-            href="https://www.npmjs.com/package/feature101"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand/80"
-          >
-            View on npm <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
       </div>
     </DocsLayout>
   );

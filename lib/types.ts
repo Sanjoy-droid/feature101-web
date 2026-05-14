@@ -45,6 +45,8 @@ export interface FeatureConfig {
   props?: PropDefinition[];
   previewType?: "inline" | "live" | "none"; // default: 'none'
   envVars?: EnvVar[];
+  descriptionLinks?: Record<string, string>; // { "Better Auth": "https://better-auth.com", "Zod": "https://zod.dev" }
+  previewImage?: string; // path under /public, e.g. "/previews/auth.png"
 }
 
 export interface FeatureFile {

@@ -88,10 +88,17 @@ export async function GET(
       shadcnComponents: config.shadcnComponents ?? [],
       installCommands: config.installCommands ?? [],
       postInstall: config.postInstall ?? [],
-      files: feature.files.map((f) => ({
-        path: f.path.replace(/\.txt$/, ""),
-        content: f.content,
-      })),
+      files: feature.files.map((f) => {
+        const cleanPath = f.path.replace(/\.txt$/, "");
+        if (f.encoding === "base64") {
+          return {
+            path: cleanPath,
+            encoding: "binary" as const,
+            url: `https://feature101.xyz/registry/files/${config.slug}/${f.name}`,
+          };
+        }
+        return { path: cleanPath, content: f.content };
+      }),
     },
     {
       headers: {

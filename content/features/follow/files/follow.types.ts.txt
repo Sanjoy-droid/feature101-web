@@ -1,29 +1,25 @@
-export interface Follow {
-  _id: string;
-  followerId: string; // user_123 (who clicked follow)
-  followingId: string; // user_456 (who got followed)
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-// Component props
+// Props accepted by the FollowButton component
 export interface FollowButtonProps {
-  currentUserId: string; // Who's clicking
   targetUserId: string; // Who's being followed
-  showCount?: boolean; // Show "120 followers"?
+  showCount?: boolean;
   className?: string;
   onFollowChange?: (isFollowing: boolean) => void;
 }
 
-// Stats returned from actions
-export interface FollowStats {
-  followerCount: number; // How many follow this user
-  followingCount: number; // How many this user follows
+// Options passed into useFollow hook
+export interface UseFollowOptions {
+  targetUserId: string;
+  onFollowChange?: (isFollowing: boolean) => void;
 }
 
-// Single follow state (for cache/store)
+// Stats returned from getFollowStats action
+export interface FollowStats {
+  followerCount: number;
+  followingCount: number;
+}
+
+// Single follow state — stored in Zustand cache keyed as currentUserId:targetUserId
 export interface FollowState {
   isFollowing: boolean;
   followerCount: number;
 }
-

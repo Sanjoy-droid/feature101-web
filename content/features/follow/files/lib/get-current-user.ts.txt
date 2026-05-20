@@ -1,0 +1,18 @@
+export async function getCurrentUserId(): Promise<string> {
+  // SECURITY: Every server action in feature101 calls this function.
+
+  // Server actions are publicly exposed POST endpoints — any authenticated
+  // user can invoke them directly (e.g. via curl, Postman, ApiArk).
+  // This function is the ONLY trust boundary between the network and your DB.
+  //
+  // Before going to production:
+  // 1. Replace this with your real auth provider
+  // 2. Throw if no valid session — never return a fallback user ID
+
+  // Example (Better Auth):
+  // const session = await auth.api.getSession({ headers: await headers() });
+  // if (!session) throw new Error("Unauthorized");
+  // return session.user.id;
+
+  return "user_123";
+}

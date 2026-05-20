@@ -14,6 +14,13 @@ model Follow {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  // ---------------------------------------------------------------------------
+  // Add relations once your User model exists:
+  // follower  User @relation("follower",  fields: [followerId],  references: [id], onDelete: Cascade)
+  // following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+  // Also uncomment the targetUser guard in follow.actions.ts toggleFollow()
+  // ---------------------------------------------------------------------------
+
   @@unique([followerId, followingId])
   @@index([followerId])
   @@index([followingId])

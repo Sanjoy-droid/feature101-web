@@ -1,72 +1,126 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/get-current-user";
 import type { FollowStats, FollowState } from "./follow.types";
 
-// Toggle follow/unfollow
-export async function toggleFollow(
-  currentUserId: string,
-  targetUserId: string,
-): Promise<FollowState> {
+export async function toggleFollow(targetUserId: string): Promise<FollowState> {
+  if (
+    !targetUserId ||
+    typeof targetUserId !== "string" ||
+    !targetUserId.trim()
+  ) {
+    throw new Error("Invalid targetUserId");
+  }
+
+  const currentUserId = await getCurrentUserId();
+
   if (currentUserId === targetUserId) {
     throw new Error("Cannot follow yourself");
   }
+  // ---------------------------------------------------------------------------
+  // Uncomment targetUser block once your User model is connected to Follow via @relation. Without this, Follow rows can reference non-existent user IDs. The @@unique constraint prevents duplicate follows but not orphaned rows.
 
-  const existingFollow = await prisma.follow.findUnique({
-    where: {
-      followerId_followingId: {
-        followerId: currentUserId,
-        followingId: targetUserId,
-      },
-    },
-  });
+  // This feature ships standalone — it has no @relation to your User model and cannot assume prisma.user exists
 
-  if (existingFollow) {
-    await prisma.follow.delete({
-      where: { id: existingFollow.id },
+  // const targetUser = await prisma.user.findUnique({
+  //   where: { id: targetUserId },
+  // });
+  // if (!targetUser) throw new Error("User not found");
+  // ---------------------------------------------------------------------------
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const existingFollow = await tx.follow.findUnique({
+        where: {
+          followerId_followingId: {
+            followerId: currentUserId,
+            followingId: targetUserId,
+          },
+        },
+      });
+
+      if (existingFollow) {
+        await tx.follow.delete({ where: { id: existingFollow.id } });
+      } else {
+        await tx.follow.create({
+          data: {
+            followerId: currentUserId,
+            followingId: targetUserId,
+          },
+        });
+      }
+
+      const followerCount = await tx.follow.count({
+        where: { followingId: targetUserId },
+      });
+
+      return { isFollowing: !existingFollow, followerCount };
     });
-  } else {
-    await prisma.follow.create({
-      data: {
-        followerId: currentUserId,
-        followingId: targetUserId,
-      },
-    });
+
+    return result;
+  } catch (error) {
+    console.error("[toggleFollow]", error);
+    throw new Error("Failed to toggle follow. Please try again.");
+  }
+}
+
+/**
+ * Returns follow status + follower count for the current authenticated user → targetUserId.
+ */
+export async function getFollowStatus(
+  targetUserId: string,
+): Promise<FollowState> {
+  if (
+    !targetUserId ||
+    typeof targetUserId !== "string" ||
+    !targetUserId.trim()
+  ) {
+    throw new Error("Invalid targetUserId");
   }
 
-  const followerCount = await prisma.follow.count({
-    where: { followingId: targetUserId },
-  });
+  const currentUserId = await getCurrentUserId();
 
-  return {
-    isFollowing: !existingFollow,
-    followerCount,
-  };
+  try {
+    const [follow, followerCount] = await Promise.all([
+      prisma.follow.findUnique({
+        where: {
+          followerId_followingId: {
+            followerId: currentUserId,
+            followingId: targetUserId,
+          },
+        },
+      }),
+      prisma.follow.count({
+        where: { followingId: targetUserId },
+      }),
+    ]);
+
+    return { isFollowing: !!follow, followerCount };
+  } catch (error) {
+    console.error("[getFollowStatus]", error);
+    throw new Error("Failed to get follow status. Please try again.");
+  }
 }
 
-// Check if currentUser follows targetUser
-export async function getFollowStatus(
-  currentUserId: string,
-  targetUserId: string,
-): Promise<boolean> {
-  const follow = await prisma.follow.findUnique({
-    where: {
-      followerId_followingId: {
-        followerId: currentUserId,
-        followingId: targetUserId,
-      },
-    },
-  });
-
-  return !!follow;
-}
-
-// Get follower/following stats
+/**
+ * Returns follower + following counts for any userId.
+ * Does not require authentication — purely public stats.
+ */
 export async function getFollowStats(userId: string): Promise<FollowStats> {
-  const [followerCount, followingCount] = await Promise.all([
-    prisma.follow.count({ where: { followingId: userId } }),
-    prisma.follow.count({ where: { followerId: userId } }),
-  ]);
+  if (!userId || typeof userId !== "string" || !userId.trim()) {
+    throw new Error("Invalid userId");
+  }
 
-  return { followerCount, followingCount };
+  try {
+    const [followerCount, followingCount] = await Promise.all([
+      prisma.follow.count({ where: { followingId: userId } }),
+      prisma.follow.count({ where: { followerId: userId } }),
+    ]);
+
+    return { followerCount, followingCount };
+  } catch (error) {
+    console.error("[getFollowStats]", error);
+    throw new Error("Failed to get follow stats. Please try again.");
+  }
 }

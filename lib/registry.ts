@@ -93,12 +93,6 @@ export const featureRegistry: FeatureConfig[] = [
     previewType: "inline",
     props: [
       {
-        name: "currentUserId",
-        type: "string",
-        required: true,
-        description: "ID of the user clicking follow.",
-      },
-      {
         name: "targetUserId",
         type: "string",
         required: true,
@@ -121,13 +115,15 @@ export const featureRegistry: FeatureConfig[] = [
         name: "onFollowChange",
         type: "(isFollowing: boolean) => void",
         required: false,
-        description: "Callback fired when follow state changes.",
+        description:
+          "Callback fired with real server result on confirm only. Never fires on optimistic update or rollback.",
       },
     ],
     postInstall: [
       "Ensure DATABASE_URL is set in your .env file",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Import: import { FollowButton } from '@/features/follow'",
-      'Usage: <FollowButton currentUserId="user_123" targetUserId="user_xyz" />',
+      'Usage: <FollowButton targetUserId="user_xyz" />',
     ],
     envVars: [
       {

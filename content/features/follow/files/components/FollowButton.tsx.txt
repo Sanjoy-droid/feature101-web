@@ -1,4 +1,5 @@
 "use client";
+
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -7,34 +8,19 @@ import type { FollowButtonProps } from "../follow.types";
 
 const FollowButton = memo(
   ({
-    currentUserId,
     targetUserId,
     showCount = true,
     className = "",
     onFollowChange,
   }: FollowButtonProps) => {
-    const {
-      isFollowing,
-      followerCount,
-      isLoading,
-      isFetching,
-      error,
-      toggleFollow,
-    } = useFollow({ currentUserId, targetUserId });
+    const { isFollowing, followerCount, isFetching, error, toggleFollow } =
+      useFollow({ targetUserId, onFollowChange });
 
-    const handleClick = async () => {
-      await toggleFollow();
-      onFollowChange?.(!isFollowing);
-    };
-
-    if (currentUserId === targetUserId) return null;
-
-    // Initial fetch in flight — show skeleton matching button + count dimensions
     if (isFetching) {
       return (
-        <div className="inline-flex items-center gap-2">
-          <Skeleton className="h-9 w-24 rounded-md" />
-          {showCount && <Skeleton className="h-4 w-20 rounded-md" />}
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-9 w-20 rounded-md" />
+          {showCount && <Skeleton className="h-4 w-16 rounded" />}
         </div>
       );
     }
@@ -42,8 +28,7 @@ const FollowButton = memo(
     return (
       <div className={`inline-flex items-center gap-2 ${className}`}>
         <Button
-          onClick={handleClick}
-          disabled={isLoading}
+          onClick={toggleFollow}
           variant={isFollowing ? "outline" : "default"}
           aria-label={isFollowing ? "Unfollow" : "Follow"}
         >

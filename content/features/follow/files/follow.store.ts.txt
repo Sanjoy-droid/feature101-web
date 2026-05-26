@@ -1,55 +1,42 @@
+"use client";
 import { create } from "zustand";
-import { toggleFollow as toggleFollowAction } from "./follow.actions";
 import type { FollowState } from "./follow.types";
 
 interface FollowStoreState {
-  // Cache: "user_123:user_456" → { isFollowing: true, followerCount: 42 }
   followStates: Record<string, FollowState>;
+  setFollowState: (targetUserId: string, state: FollowState) => void;
+  getFollowState: (targetUserId: string) => FollowState | undefined;
 
-  // Set state for a user pair
-  setFollowState: (
-    currentUserId: string,
+  // optimistic state methods — pure, synchronous, called by hook
+  optimisticToggle: (
     targetUserId: string,
-    state: FollowState,
+    current: FollowState | undefined,
   ) => void;
-
-  // Get cached state
-  getFollowState: (
-    currentUserId: string,
+  confirmToggle: (targetUserId: string, result: FollowState) => void;
+  rollbackToggle: (
     targetUserId: string,
-  ) => FollowState | undefined;
-
-  // Optimistic toggle
-  toggleFollow: (currentUserId: string, targetUserId: string) => Promise<void>;
+    previous: FollowState | undefined,
+  ) => void;
 }
 
 const useFollowStore = create<FollowStoreState>((set, get) => ({
   followStates: {},
 
-  setFollowState: (currentUserId, targetUserId, state) => {
-    const key = `${currentUserId}:${targetUserId}`;
+  setFollowState: (targetUserId, state) => {
     set((prev) => ({
-      followStates: {
-        ...prev.followStates,
-        [key]: state,
-      },
+      followStates: { ...prev.followStates, [targetUserId]: state },
     }));
   },
 
-  getFollowState: (currentUserId, targetUserId) => {
-    const key = `${currentUserId}:${targetUserId}`;
-    return get().followStates[key];
+  getFollowState: (targetUserId) => {
+    return get().followStates[targetUserId];
   },
 
-  toggleFollow: async (currentUserId, targetUserId) => {
-    const key = `${currentUserId}:${targetUserId}`;
-    const current = get().followStates[key];
-
-    // Optimistic update (instant UI feedback)
+  optimisticToggle: (targetUserId, current) => {
     set((prev) => ({
       followStates: {
         ...prev.followStates,
-        [key]: {
+        [targetUserId]: {
           isFollowing: !current?.isFollowing,
           followerCount: current
             ? current.followerCount + (current.isFollowing ? -1 : 1)
@@ -57,28 +44,21 @@ const useFollowStore = create<FollowStoreState>((set, get) => ({
         },
       },
     }));
+  },
 
-    try {
-      // Sync with server
-      const result = await toggleFollowAction(currentUserId, targetUserId);
+  confirmToggle: (targetUserId, result) => {
+    set((prev) => ({
+      followStates: { ...prev.followStates, [targetUserId]: result },
+    }));
+  },
 
-      // Update with real data
-      set((prev) => ({
-        followStates: {
-          ...prev.followStates,
-          [key]: result,
-        },
-      }));
-    } catch (error) {
-      // Rollback on error
-      set((prev) => ({
-        followStates: {
-          ...prev.followStates,
-          [key]: current || { isFollowing: false, followerCount: 0 },
-        },
-      }));
-      throw error;
-    }
+  rollbackToggle: (targetUserId, previous) => {
+    set((prev) => ({
+      followStates: {
+        ...prev.followStates,
+        [targetUserId]: previous ?? { isFollowing: false, followerCount: 0 },
+      },
+    }));
   },
 }));
 

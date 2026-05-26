@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://feature101.xyz/schema/features.json",
+  "title": "feature101 project config",
+  "description": "Tracks features installed by the feature101 CLI",
+  "type": "object",
+  "required": ["version", "installedFeatures"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "installedFeatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "installedAt"],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Feature identifier, e.g. better-auth"
+          },
+          "installedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Human-readable timestamp of when the feature was installed"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

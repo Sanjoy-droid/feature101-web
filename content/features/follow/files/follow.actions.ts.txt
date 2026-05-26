@@ -5,6 +5,12 @@ import { getCurrentUserId } from "@/lib/get-current-user";
 import type { FollowStats, FollowState } from "./follow.types";
 
 export async function toggleFollow(targetUserId: string): Promise<FollowState> {
+  const currentUserId = await getCurrentUserId();
+
+  if (currentUserId === targetUserId) {
+    throw new Error("Cannot follow yourself");
+  }
+
   if (
     !targetUserId ||
     typeof targetUserId !== "string" ||
@@ -13,11 +19,6 @@ export async function toggleFollow(targetUserId: string): Promise<FollowState> {
     throw new Error("Invalid targetUserId");
   }
 
-  const currentUserId = await getCurrentUserId();
-
-  if (currentUserId === targetUserId) {
-    throw new Error("Cannot follow yourself");
-  }
   // ---------------------------------------------------------------------------
   // Uncomment targetUser block once your User model is connected to Follow via @relation. Without this, Follow rows can reference non-existent user IDs. The @@unique constraint prevents duplicate follows but not orphaned rows.
 
@@ -71,6 +72,8 @@ export async function toggleFollow(targetUserId: string): Promise<FollowState> {
 export async function getFollowStatus(
   targetUserId: string,
 ): Promise<FollowState> {
+  const currentUserId = await getCurrentUserId();
+
   if (
     !targetUserId ||
     typeof targetUserId !== "string" ||
@@ -78,8 +81,6 @@ export async function getFollowStatus(
   ) {
     throw new Error("Invalid targetUserId");
   }
-
-  const currentUserId = await getCurrentUserId();
 
   try {
     const [follow, followerCount] = await Promise.all([

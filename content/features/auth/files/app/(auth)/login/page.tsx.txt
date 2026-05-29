@@ -21,14 +21,14 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block">
+      <div className="relative hidden lg:block overflow-hidden">
         <Image
           src="/jonatan-pie-unsplash.jpg"
           alt="Off-road car silhouette"
           fill
           priority
           sizes="50vw"
-          className="object-cover "
+          className="object-cover object-[55%_70%]"
         />
       </div>
     </div>

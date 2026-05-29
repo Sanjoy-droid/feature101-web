@@ -266,10 +266,10 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     installCommands: {
-      npm: ["npx auth@latest generate"],
-      pnpm: ["pnpm dlx auth@latest generate"],
-      yarn: ["yarn dlx auth@latest generate"],
-      bun: ["bun x auth@latest generate"],
+      npm: ["npx auth@latest generate -y"],
+      pnpm: ["pnpm dlx auth@latest generate -y"],
+      yarn: ["yarn dlx auth@latest generate -y"],
+      bun: ["bun x auth@latest generate -y"],
     },
     shadcnComponents: ["button", "card", "input", "field", "badge"],
     postInstall: [

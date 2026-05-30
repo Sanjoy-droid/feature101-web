@@ -183,40 +183,39 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               Preview
             </h2>
             {feature.previewImage ? (
-              <div className="group relative overflow-hidden rounded-xl border border-brand/10 bg-card/95">
+              <Link
+                href={`/preview/${slug}`}
+                className="group relative block overflow-hidden rounded-xl border border-brand/10 bg-card/95"
+              >
                 <Image
                   src={feature.previewImage}
                   alt={`${feature.name} preview`}
                   width={1200}
                   height={675}
                   className="w-full object-cover"
-                  loading="eager" // 👈 add this
-                  priority // 👈 add this too (Next.js way, also preloads the image)
+                  loading="eager"
+                  priority
                 />
-                {/* hover overlay with Live Preview button */}
                 <div className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <Link
-                    href={`/preview/${slug}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                  >
+                  <span className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">
                     Live Preview
                     <ExternalLink className="h-3.5 w-3.5" />
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ) : (
-              <div className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-xl border border-brand/10 bg-card/95">
+              <Link
+                href={`/preview/${slug}`}
+                className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-xl border border-brand/10 bg-card/95"
+              >
                 <p className="text-sm text-muted-foreground">
                   This feature includes an interactive live preview.
                 </p>
-                <Link
-                  href={`/preview/${slug}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                >
+                <span className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">
                   Live Preview
                   <ExternalLink className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+                </span>
+              </Link>
             )}
           </div>
         ) : null}

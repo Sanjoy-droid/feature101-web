@@ -1,37 +1,29 @@
-export type TargetType =
-  | "post"
-  | "comment"
-  | "video"
-  | "photo"
-  | "product"
-  | "review";
+export const VALID_TARGET_TYPES = [
+  "post",
+  "comment",
+  "video",
+  "photo",
+  "product",
+  "review",
+] as const;
+
+export type TargetType = (typeof VALID_TARGET_TYPES)[number];
 
 export interface LikeState {
   isLiked: boolean;
   likeCount: number;
-  isLoading: boolean;
 }
 
 export interface LikeButtonProps {
   targetId: string;
   targetType: TargetType;
-  userId: string;
   showCount?: boolean;
   className?: string;
-  onSuccess?: (isLiked: boolean, count: number) => void;
-  onError?: (error: string) => void;
+  onLikeChange?: (isLiked: boolean, count: number) => void;
 }
 
-export interface LikeResponse {
-  success: boolean;
-  isLiked: boolean;
-  likeCount: number;
-  message?: string;
-}
-
-export interface LikeStats {
+export interface UseLikeOptions {
   targetId: string;
   targetType: TargetType;
-  likeCount: number;
-  isLikedByUser: boolean;
+  onLikeChange?: (isLiked: boolean, count: number) => void;
 }

@@ -1,111 +1,71 @@
+"use client";
 import { create } from "zustand";
+import type { LikeState, TargetType } from "./like.types";
 
-import { LikeState, TargetType } from "./like.types";
-
-interface LikeStore {
-  // State for each target (keyed by userId-targetId-targetType)
-  likes: Record<string, LikeState>;
-
-  // Actions
-  setLikeState: (
-    userId: string,
-    targetId: string,
-    targetType: TargetType,
-    state: LikeState,
-  ) => void;
-  optimisticToggle: (
-    userId: string,
-    targetId: string,
-    targetType: TargetType,
-  ) => void;
-  setLoading: (
-    userId: string,
-    targetId: string,
-    targetType: TargetType,
-    isLoading: boolean,
-  ) => void;
-  updateFromServer: (
-    userId: string,
-    targetId: string,
-    targetType: TargetType,
-    isLiked: boolean,
-    likeCount: number,
-  ) => void;
-  reset: (userId: string, targetId: string, targetType: TargetType) => void;
-}
-
-const getKey = (userId: string, targetId: string, targetType: TargetType) =>
-  `${userId}-${targetId}-${targetType}`;
+// Key helper — exported so the hook constructs keys consistently
+export const getLikeKey = (targetId: string, targetType: TargetType): string =>
+  `${targetId}:${targetType}`;
 
 const getDefaultState = (): LikeState => ({
   isLiked: false,
   likeCount: 0,
-  isLoading: false,
 });
 
-export const useLikeStore = create<LikeStore>((set) => ({
+// Store interface
+interface LikeStore {
+  likes: Record<string, LikeState>;
+
+  setLikeState: (key: string, state: LikeState) => void;
+  getLikeState: (key: string) => LikeState | undefined;
+
+  optimisticToggle: (key: string, snapshot: LikeState | undefined) => void;
+  confirmToggle: (key: string, result: LikeState) => void;
+  rollbackToggle: (key: string, snapshot: LikeState | undefined) => void;
+}
+
+// Implementation
+const useLikeStore = create<LikeStore>((set, get) => ({
   likes: {},
 
-  setLikeState: (userId, targetId, targetType, state) =>
+  setLikeState: (key, state) =>
     set((prev) => ({
-      likes: {
-        ...prev.likes,
-        [getKey(userId, targetId, targetType)]: state,
-      },
+      likes: { ...prev.likes, [key]: state },
     })),
 
-  optimisticToggle: (userId, targetId, targetType) =>
-    set((prev) => {
-      const key = getKey(userId, targetId, targetType);
-      const current = prev.likes[key] || getDefaultState();
+  getLikeState: (key) => get().likes[key],
 
+  optimisticToggle: (key, snapshot) =>
+    set((prev) => {
+      const current = snapshot ?? getDefaultState();
       return {
         likes: {
           ...prev.likes,
           [key]: {
-            ...current,
             isLiked: !current.isLiked,
             likeCount: current.isLiked
               ? Math.max(0, current.likeCount - 1)
               : current.likeCount + 1,
-            isLoading: true,
           },
         },
       };
     }),
 
-  setLoading: (userId, targetId, targetType, isLoading) =>
-    set((prev) => {
-      const key = getKey(userId, targetId, targetType);
-      const current = prev.likes[key] || getDefaultState();
-
-      return {
-        likes: {
-          ...prev.likes,
-          [key]: {
-            ...current,
-            isLoading,
-          },
-        },
-      };
-    }),
-
-  updateFromServer: (userId, targetId, targetType, isLiked, likeCount) =>
+  confirmToggle: (key, result) =>
     set((prev) => ({
-      likes: {
-        ...prev.likes,
-        [getKey(userId, targetId, targetType)]: {
-          isLiked,
-          likeCount,
-          isLoading: false,
-        },
-      },
+      likes: { ...prev.likes, [key]: result },
     })),
 
-  reset: (userId, targetId, targetType) =>
+  rollbackToggle: (key, snapshot) =>
     set((prev) => {
-      const newLikes = { ...prev.likes };
-      delete newLikes[getKey(userId, targetId, targetType)];
-      return { likes: newLikes };
+      if (snapshot === undefined) {
+        const newLikes = { ...prev.likes };
+        delete newLikes[key];
+        return { likes: newLikes };
+      }
+      return {
+        likes: { ...prev.likes, [key]: snapshot },
+      };
     }),
 }));
+
+export default useLikeStore;

@@ -9,19 +9,16 @@ const LikeButton = memo(
   ({
     targetId,
     targetType,
-    userId,
     showCount = true,
     className = "",
-    onSuccess,
-    onError,
+    onLikeChange,
   }: LikeButtonProps) => {
-    const { isLiked, likeCount, isLoading, isFetching, toggleLike } = useLike({
-      targetId,
-      targetType,
-      userId,
-      onSuccess,
-      onError,
-    });
+    const { isLiked, likeCount, isLoading, isFetching, error, toggleLike } =
+      useLike({
+        targetId,
+        targetType,
+        onLikeChange,
+      });
 
     // Initial fetch in flight — show skeleton matching button + count dimensions
     if (isFetching) {
@@ -34,33 +31,36 @@ const LikeButton = memo(
     }
 
     return (
-      <button
-        onClick={toggleLike}
-        disabled={isLoading}
-        className={`flex items-center gap-2 transition-all cursor-pointer ${className}`}
-        aria-label={isLiked ? "Unlike" : "Like"}
-      >
-        <Heart
-          className={`w-5 h-5 transition-all ${
-            isLiked
-              ? "fill-red-500 text-red-500"
-              : "text-gray-400 hover:text-red-500"
-          }`}
-        />
-        {showCount && (
-          <span
-            className={`text-sm font-medium tabular-nums ${
-              isLiked ? "text-red-500" : "text-gray-600"
+      <div className="inline-flex flex-col gap-1">
+        <button
+          onClick={toggleLike}
+          disabled={isLoading}
+          className={`flex items-center gap-2 transition-all cursor-pointer ${className}`}
+          aria-label={isLiked ? "Unlike" : "Like"}
+        >
+          <Heart
+            className={`w-5 h-5 transition-all ${
+              isLiked
+                ? "fill-red-500 text-red-500"
+                : "text-gray-400 hover:text-red-500"
             }`}
-          >
-            {likeCount}
-          </span>
-        )}
-      </button>
+          />
+          {showCount && (
+            <span
+              className={`text-sm font-medium tabular-nums ${
+                isLiked ? "text-red-500" : "text-gray-600"
+              }`}
+            >
+              {likeCount}
+            </span>
+          )}
+        </button>
+        {error && <span className="text-xs text-red-500">{error}</span>}
+      </div>
     );
   },
 );
 
 LikeButton.displayName = "LikeButton";
-export { LikeButton };
 
+export { LikeButton };

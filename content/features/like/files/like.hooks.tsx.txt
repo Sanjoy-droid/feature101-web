@@ -1,67 +1,54 @@
 "use client";
 import { useEffect, useCallback, useRef, useState } from "react";
-import { useLikeStore } from "./like.store";
-import { toggleLike, getLikeStats } from "./like.actions";
-import type { TargetType } from "./like.types";
-
-interface UseLikeOptions {
-  targetId: string;
-  targetType: TargetType;
-  userId: string;
-  onSuccess?: (isLiked: boolean, count: number) => void;
-  onError?: (error: string) => void;
-  revalidatePath?: string;
-}
+import useLikeStore, { getLikeKey } from "./like.store";
+import { toggleLike as toggleLikeAction, getLikeStats } from "./like.actions";
+import type { UseLikeOptions } from "./like.types";
 
 interface UseLikeReturn {
   isLiked: boolean;
   likeCount: number;
   isLoading: boolean;
   isFetching: boolean;
+  error: string | null;
   toggleLike: () => Promise<void>;
 }
 
 const useLike = ({
   targetId,
   targetType,
-  userId,
-  onSuccess,
-  onError,
-  revalidatePath,
+  onLikeChange,
 }: UseLikeOptions): UseLikeReturn => {
-  const { likes, optimisticToggle, updateFromServer } = useLikeStore();
+  const {
+    likes,
+    setLikeState,
+    optimisticToggle,
+    confirmToggle,
+    rollbackToggle,
+  } = useLikeStore();
 
-  const key = `${userId}-${targetId}-${targetType}`;
+  const key = getLikeKey(targetId, targetType);
   const cachedState = likes[key];
 
   // inflightRef blocks double-clicks without blocking UI
   const inflightRef = useRef(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [isFetching, setIsFetching] = useState(!cachedState);
-
+  const [error, setError] = useState<string | null>(null);
   const isLiked = cachedState?.isLiked ?? false;
   const likeCount = cachedState?.likeCount ?? 0;
-  const isLoading = cachedState?.isLoading ?? false;
 
-  // Fetch from server only if not already cached
   useEffect(() => {
     if (cachedState) return;
     let cancelled = false;
-
     const fetchInitialState = async () => {
       try {
-        const result = await getLikeStats(targetId, targetType, userId);
-        if (!cancelled && result.success) {
-          updateFromServer(
-            userId,
-            targetId,
-            targetType,
-            result.isLikedByUser,
-            result.likeCount,
-          );
+        const result = await getLikeStats(targetId, targetType);
+        if (!cancelled) {
+          setLikeState(key, result);
         }
       } catch (err) {
         if (!cancelled) {
-          onError?.(
+          setError(
             err instanceof Error ? err.message : "Failed to fetch like state",
           );
         }
@@ -69,68 +56,41 @@ const useLike = ({
         if (!cancelled) setIsFetching(false);
       }
     };
-
     fetchInitialState();
     return () => {
       cancelled = true;
     };
-  }, [targetId, targetType, userId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleToggle = useCallback(async () => {
-    if (!userId) {
-      onError?.("User must be logged in to like");
-      return;
-    }
-    // Race condition guard — ignore clicks while request is in-flight
     if (inflightRef.current) return;
     inflightRef.current = true;
+    setIsLoading(true);
 
-    // Snapshot before optimistic update for rollback
-    const prevIsLiked = isLiked;
-    const prevCount = likeCount;
-
-    optimisticToggle(userId, targetId, targetType);
+    const snapshot = cachedState;
+    optimisticToggle(key, snapshot);
+    setError(null);
 
     try {
-      const result = await toggleLike(
-        userId,
-        targetId,
-        targetType,
-        revalidatePath,
-      );
-
-      if (result.success) {
-        updateFromServer(
-          userId,
-          targetId,
-          targetType,
-          result.isLiked,
-          result.likeCount,
-        );
-        onSuccess?.(result.isLiked, result.likeCount);
-      } else {
-        // Rollback
-        updateFromServer(userId, targetId, targetType, prevIsLiked, prevCount);
-        onError?.(result.message ?? "Failed to toggle like");
-      }
+      const result = await toggleLikeAction(targetId, targetType);
+      confirmToggle(key, result);
+      onLikeChange?.(result.isLiked, result.likeCount);
     } catch (err) {
-      // Rollback
-      updateFromServer(userId, targetId, targetType, prevIsLiked, prevCount);
-      onError?.(err instanceof Error ? err.message : "An error occurred");
+      rollbackToggle(key, snapshot);
+      setError(err instanceof Error ? err.message : "Failed to toggle like");
     } finally {
       inflightRef.current = false;
+      setIsLoading(false);
     }
   }, [
-    userId,
+    key,
     targetId,
     targetType,
-    isLiked,
-    likeCount,
+    cachedState,
     optimisticToggle,
-    updateFromServer,
-    onSuccess,
-    onError,
-    revalidatePath,
+    confirmToggle,
+    rollbackToggle,
+    onLikeChange,
   ]);
 
   return {
@@ -138,6 +98,7 @@ const useLike = ({
     likeCount,
     isLoading,
     isFetching,
+    error,
     toggleLike: handleToggle,
   };
 };

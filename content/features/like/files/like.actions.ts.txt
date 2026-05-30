@@ -1,69 +1,61 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { LikeResponse, LikeStats, TargetType } from "./like.types";
+import { getCurrentUserId } from "@/lib/get-current-user";
+import {
+  VALID_TARGET_TYPES,
+  type LikeState,
+  type TargetType,
+} from "./like.types";
 
 /**
  * Toggle like on a target (post, comment, video, etc.)
- * @param userId - ID of the user performing the action
  * @param targetId - ID of the target being liked
  * @param targetType - Type of target (post, comment, etc.)
- * @param revalidate - Optional path to revalidate
  */
 export async function toggleLike(
-  userId: string,
   targetId: string,
   targetType: TargetType,
-  revalidate?: string,
-): Promise<LikeResponse> {
+): Promise<LikeState> {
+  // current user ID to check if they liked it
+  const currentUserId = await getCurrentUserId();
+
+  if (!targetId || typeof targetId !== "string" || !targetId.trim()) {
+    throw new Error("Invalid targetId");
+  }
+  if (!(VALID_TARGET_TYPES as readonly string[]).includes(targetType)) {
+    throw new Error(`Invalid targetType: ${targetType}`);
+  }
+
   try {
-    if (!userId) {
-      return {
-        success: false,
-        isLiked: false,
-        likeCount: 0,
-        message: "User not authenticated",
-      };
-    }
-
-    const existingLike = await prisma.like.findUnique({
-      where: {
-        userId_targetId_targetType: { userId, targetId, targetType },
-      },
-    });
-
-    let isLiked: boolean;
-
-    if (existingLike) {
-      await prisma.like.delete({
-        where: { id: existingLike.id },
+    return await prisma.$transaction(async (tx) => {
+      const existingLike = await tx.like.findUnique({
+        where: {
+          userId_targetId_targetType: {
+            userId: currentUserId,
+            targetId,
+            targetType,
+          },
+        },
       });
-      isLiked = false;
-    } else {
-      await prisma.like.create({
-        data: { userId, targetId, targetType },
+
+      if (existingLike) {
+        await tx.like.delete({ where: { id: existingLike.id } });
+      } else {
+        await tx.like.create({
+          data: { userId: currentUserId, targetId, targetType },
+        });
+      }
+
+      const likeCount = await tx.like.count({
+        where: { targetId, targetType },
       });
-      isLiked = true;
-    }
 
-    const likeCount = await prisma.like.count({
-      where: { targetId, targetType },
+      return { isLiked: !existingLike, likeCount };
     });
-
-    if (revalidate) {
-      revalidatePath(revalidate);
-    }
-
-    return { success: true, isLiked, likeCount };
   } catch (error) {
-    console.error("Error toggling like:", error);
-    return {
-      success: false,
-      isLiked: false,
-      likeCount: 0,
-      message: "Failed to toggle like",
-    };
+    console.error("[toggleLike]", error);
+    throw new Error("Failed to toggle like. Please try again.");
   }
 }
 
@@ -71,40 +63,38 @@ export async function toggleLike(
  * Get like stats for a target
  * @param targetId - ID of the target
  * @param targetType - Type of target
- * @param userId - Optional user ID to check if they liked it
  */
 export async function getLikeStats(
   targetId: string,
   targetType: TargetType,
-  userId?: string,
-): Promise<LikeStats & { success: boolean }> {
+): Promise<LikeState> {
+  // current user ID to check if they liked it
+  const currentUserId = await getCurrentUserId();
+
+  if (!targetId || typeof targetId !== "string" || !targetId.trim()) {
+    throw new Error("Invalid targetId");
+  }
+  if (!(VALID_TARGET_TYPES as readonly string[]).includes(targetType)) {
+    throw new Error(`Invalid targetType: ${targetType}`);
+  }
+
   try {
     const [likeCount, userLike] = await prisma.$transaction([
       prisma.like.count({ where: { targetId, targetType } }),
-      userId
-        ? prisma.like.findUnique({
-            where: {
-              userId_targetId_targetType: { userId, targetId, targetType },
-            },
-          })
-        : prisma.like.findFirst({ where: { id: "noop" } }), // no-op placeholder
+      prisma.like.findUnique({
+        where: {
+          userId_targetId_targetType: {
+            userId: currentUserId,
+            targetId,
+            targetType,
+          },
+        },
+      }),
     ]);
 
-    return {
-      success: true,
-      targetId,
-      targetType,
-      likeCount,
-      isLikedByUser: !!userLike,
-    };
+    return { isLiked: !!userLike, likeCount };
   } catch (error) {
-    console.error("Error getting like stats:", error);
-    return {
-      success: false,
-      targetId,
-      targetType,
-      likeCount: 0,
-      isLikedByUser: false,
-    };
+    console.error("[getLikeStats]", error);
+    throw new Error("Failed to get like stats. Please try again.");
   }
 }

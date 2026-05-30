@@ -8,12 +8,12 @@ export { useLike } from "./like.hooks";
 export { toggleLike, getLikeStats } from "./like.actions";
 
 // Store
-export { useLikeStore } from "./like.store";
+export { default as useLikeStore } from "./like.store";
 
 // Types
 export type {
   TargetType,
   LikeState,
-  LikeResponse,
-  LikeStats,
+  LikeButtonProps,
+  UseLikeOptions,
 } from "./like.types";

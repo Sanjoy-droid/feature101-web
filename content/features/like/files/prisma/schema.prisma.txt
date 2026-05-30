@@ -8,15 +8,20 @@ datasource db {
 }
 
 model Like {
-  id         String @id @default(cuid())
+  id         String   @id @default(cuid())
   userId     String
   targetId   String
-  targetType String
+  targetType String // validated in like.actions.ts — must match allowed types
+  createdAt  DateTime @default(now())
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  // ---------------------------------------------------------------------------
+  // Add relation once your User model exists:
+  // user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Note: targetId is polymorphic — no Prisma relation possible on that field.
+  // Referential integrity for targetId is enforced at the application layer.
+  // ---------------------------------------------------------------------------
 
   @@unique([userId, targetId, targetType])
   @@index([targetId, targetType])
-  @@index([userId])
+  @@index([userId, targetType])
 }

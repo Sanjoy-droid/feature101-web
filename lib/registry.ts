@@ -30,12 +30,6 @@ export const featureRegistry: FeatureConfig[] = [
     shadcnComponents: ["skeleton"],
     props: [
       {
-        name: "userId",
-        type: "string",
-        required: true,
-        description: "User ID performing the like action.",
-      },
-      {
         name: "targetId",
         type: "string",
         required: true,
@@ -60,11 +54,19 @@ export const featureRegistry: FeatureConfig[] = [
         required: false,
         description: "Custom CSS classes for styling.",
       },
+      {
+        name: "onLikeChange",
+        type: "(isLiked: boolean, count: number) => void",
+        required: false,
+        description:
+          "Callback fired with real server result after a successful toggle. Never fires on optimistic update or rollback.",
+      },
     ],
     postInstall: [
       "Ensure DATABASE_URL is set in your .env file",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Import: import { LikeButton } from '@/features/like'",
-      'Usage: <LikeButton userId="user_123" targetId="post_789" targetType="post" />',
+      'Usage: <LikeButton targetId="post_789" targetType="post" />',
     ],
     envVars: [
       {
@@ -256,7 +258,7 @@ export const featureRegistry: FeatureConfig[] = [
     category: "universal",
     previewType: "live",
     dependencies: [
-      "better-auth",
+      "better-auth@1.6.11",
       "zod",
       "lucide-react",
       "@prisma/client",

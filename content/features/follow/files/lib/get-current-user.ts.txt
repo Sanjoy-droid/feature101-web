@@ -1,18 +1,27 @@
 export async function getCurrentUserId(): Promise<string> {
-  // SECURITY: Every server action in feature101 calls this function.
-
-  // Server actions are publicly exposed POST endpoints — any authenticated
-  // user can invoke them directly (e.g. via curl, Postman, ApiArk).
-  // This function is the ONLY trust boundary between the network and your DB.
+  // ============================================================
+  // SECURITY — READ BEFORE DEPLOYING TO PRODUCTION
+  // ============================================================
+  // This function is the ONLY trust boundary between the network
+  // and your database. Every server action in feature101 calls it
+  // as its first operation — nothing reaches the DB without passing
+  // through here.
+  
+  // Server actions are publicly exposed POST endpoints. Any request
+  // — authenticated or not — can invoke them directly via curl,
+  // Postman, or any HTTP client. There is no framework-level guard.
+  // This function is your only line of defense — there is nothing beneath it.
+  
+  // RULES — non-negotiable:
+  //   1. Always throw on missing or invalid session. Never return a
+  //      fallback, a default, or a hardcoded ID in production.
+  //   2. Replace this stub before your app handles real user data.
   //
-  // Before going to production:
-  // 1. Replace this with your real auth provider
-  // 2. Throw if no valid session — never return a fallback user ID
-
   // Example (Better Auth):
-  // const session = await auth.api.getSession({ headers: await headers() });
-  // if (!session) throw new Error("Unauthorized");
-  // return session.user.id;
+  //   const session = await auth.api.getSession({ headers: await headers() });
+  //   if (!session) throw new Error("Unauthorized");
+  //   return session.user.id;
+  // ============================================================
 
-  return "user_123";
+  return "user_123"; // STUB — replace before going to production
 }

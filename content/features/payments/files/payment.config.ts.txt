@@ -1,0 +1,57 @@
+import type { PlanConfig } from "./payment.types";
+
+// POST-INSTALL: fill in your Dodo product IDs.
+
+export const YEARLY_DISCOUNT_PERCENT = 17;
+
+export const FREE_PLAN = {
+  name: "Free",
+  description: "For personal projects and exploration.",
+  features: [
+    "Up to 3 projects",
+    "Basic analytics",
+    "Community support",
+    "1GB storage",
+  ],
+  cta: "Get started free",
+  ctaHref: "/signup",
+} as const;
+
+export const PLANS: Record<string, PlanConfig> = {
+  pro: {
+    name: "Pro",
+    description: "For individuals who need more.",
+    price: { monthly: 9, yearly: 90 },
+    productId: {
+      monthly: "pdt_FILL_IN_PRO_MONTHLY", // replace
+      yearly: "pdt_FILL_IN_PRO_YEARLY", // replace
+    },
+    features: [
+      "Everything in Free",
+      "Unlimited projects",
+      "Priority support",
+      "Advanced analytics",
+      "API access",
+      "10GB storage",
+    ],
+  },
+  max: {
+    name: "Max",
+    description: "For teams that need everything.",
+    price: { monthly: 29, yearly: 290 },
+    productId: {
+      monthly: "pdt_FILL_IN_MAX_MONTHLY", // replace
+      yearly: "pdt_FILL_IN_MAX_YEARLY", // replace
+    },
+    features: [
+      "Everything in Pro",
+      "Unlimited team members",
+      "Custom integrations",
+      "Dedicated support",
+      "SLA guarantee",
+      "Unlimited storage",
+    ],
+    badge: "Most popular",
+    highlighted: true,
+  },
+};

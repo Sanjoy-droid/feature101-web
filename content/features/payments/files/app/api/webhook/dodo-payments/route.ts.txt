@@ -1,0 +1,67 @@
+import { Webhooks } from "@dodopayments/nextjs";
+import { prisma } from "@/lib/prisma";
+
+export const POST = Webhooks({
+  webhookKey: process.env.DODO_PAYMENTS_WEBHOOK_KEY!,
+
+  onSubscriptionActive: async (payload) => {
+    const data = payload.data as unknown as {
+      subscription_id: string;
+      product_id: string;
+      next_billing_date: string;
+      metadata?: Record<string, string>;
+    };
+
+    const userId = data.metadata?.userId;
+    if (!userId) return;
+
+    await prisma.subscription.upsert({
+      where: { userId_productId: { userId, productId: data.product_id } },
+      create: {
+        userId,
+        dodoSubscriptionId: data.subscription_id,
+        productId: data.product_id,
+        status: "ACTIVE",
+        currentPeriodEnd: new Date(data.next_billing_date),
+      },
+      update: {
+        dodoSubscriptionId: data.subscription_id,
+        status: "ACTIVE",
+        currentPeriodEnd: new Date(data.next_billing_date),
+      },
+    });
+  },
+
+  onSubscriptionRenewed: async (payload) => {
+    const data = payload.data as unknown as {
+      subscription_id: string;
+      next_billing_date: string;
+    };
+
+    await prisma.subscription.update({
+      where: { dodoSubscriptionId: data.subscription_id },
+      data: {
+        status: "ACTIVE",
+        currentPeriodEnd: new Date(data.next_billing_date),
+      },
+    });
+  },
+
+  onSubscriptionCancelled: async (payload) => {
+    const data = payload.data as { subscription_id: string };
+
+    await prisma.subscription.update({
+      where: { dodoSubscriptionId: data.subscription_id },
+      data: { status: "CANCELLED" },
+    });
+  },
+
+  onSubscriptionExpired: async (payload) => {
+    const data = payload.data as { subscription_id: string };
+
+    await prisma.subscription.update({
+      where: { dodoSubscriptionId: data.subscription_id },
+      data: { status: "EXPIRED" },
+    });
+  },
+});

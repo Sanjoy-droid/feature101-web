@@ -1,0 +1,49 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// TIP: After install, relate Subscription to your User model:
+//
+//   model User {
+//     ...
+//     subscriptions Subscription[]
+//   }
+//
+//   model Subscription {
+//     ...
+//     userId String
+//     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   }
+//
+// The primitive leaves userId as a plain String by default so it
+// works before you add a User model. Wire the relation when ready.
+// ============================================================
+
+enum SubscriptionStatus {
+  ACTIVE
+  ON_HOLD
+  CANCELLED
+  EXPIRED
+  FAILED
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String
+  dodoSubscriptionId String             @unique
+  productId          String
+  status             SubscriptionStatus @default(ACTIVE)
+  currentPeriodEnd   DateTime
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([userId, productId])
+  @@map("subscriptions")
+}

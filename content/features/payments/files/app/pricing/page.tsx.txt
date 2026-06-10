@@ -1,0 +1,15 @@
+import { PricingContent } from "@/features/payments/components/PricingContent";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description: "Simple, transparent pricing for every team. Start free.",
+};
+
+export default function PricingPage() {
+  return (
+    <main className="min-h-screen bg-background py-20 px-4">
+      <PricingContent />
+    </main>
+  );
+}

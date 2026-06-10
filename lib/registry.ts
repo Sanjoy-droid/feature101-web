@@ -305,6 +305,59 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     previewImage: "/previews/auth1.png",
   },
+  {
+    slug: "payments",
+    name: "Payments",
+    description:
+      "Dodo Payments checkout, subscriptions, and customer portal with a ready-made pricing page.",
+    category: "payments",
+    dependencies: [
+      "@dodopayments/nextjs",
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["button", "badge", "skeleton"],
+    previewType: "none",
+    postInstall: [
+      "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL, and DODO_PAYMENTS_ENVIRONMENT in your .env",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Fill in your Dodo product IDs in features/payments/payment.config.ts",
+      "Run: npx prisma migrate dev",
+      "Register your webhook in the Dodo dashboard: POST /api/webhook/dodo-payments",
+      'Usage: <CheckoutButton productId="pdt_xxx" /> or visit /pricing',
+    ],
+    envVars: [
+      {
+        key: "DODO_PAYMENTS_API_KEY",
+        description: "Dodo API key",
+        example: "sk_test_xxx",
+        required: true,
+      },
+      {
+        key: "DODO_PAYMENTS_WEBHOOK_KEY",
+        description: "Webhook signing secret",
+        example: "whsec_xxx",
+        required: true,
+      },
+      {
+        key: "DODO_PAYMENTS_RETURN_URL",
+        description: "Post-checkout redirect URL",
+        example: "https://yourapp.com/checkout/success",
+        required: true,
+      },
+      {
+        key: "DODO_PAYMENTS_ENVIRONMENT",
+        description: "test_mode or live_mode",
+        example: "test_mode",
+        required: true,
+      },
+    ],
+    descriptionLinks: { "Dodo Payments": "https://dodopayments.com" },
+  },
   // ──────────────────────────────────────────────────────
   // Add more futures below
   // ──────────────────────────────────────────────────────

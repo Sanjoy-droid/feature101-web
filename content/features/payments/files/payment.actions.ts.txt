@@ -1,0 +1,97 @@
+"use server";
+
+import { z } from "zod";
+import { getCurrentUserId } from "@/lib/get-current-user";
+import { prisma } from "@/lib/prisma";
+import type { SubscriptionStatus } from "./payment.types";
+
+// ─── Schemas ─────────────────────────────────────────────────────────────────
+
+const productIdSchema = z.string().min(1, "Product ID is required.");
+
+const productIdsSchema = z.array(z.string().min(1)).min(1).max(2);
+
+// ─── Actions ─────────────────────────────────────────────────────────────────
+
+/**
+ * Resolves the current user server-side, then POSTs to the checkout route
+ * handler with metadata.userId attached.
+ *
+ * metadata.userId is the webhook's only way to map a Dodo subscription back
+ * to a user in your DB. It must be set server-side — never from the client.
+ */
+export async function createCheckoutSessionAction(
+  productId: string,
+): Promise<{ checkoutUrl: string }> {
+  const currentUserId = await getCurrentUserId();
+
+  const parsed = productIdSchema.safeParse(productId);
+  if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_APP_URL}/api/checkout`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product_cart: [{ product_id: parsed.data, quantity: 1 }],
+        metadata: { userId: currentUserId },
+        return_url: process.env.DODO_PAYMENTS_RETURN_URL,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(
+      (body as { message?: string }).message ??
+        "Failed to create checkout session.",
+    );
+  }
+
+  const data = (await response.json()) as { checkout_url: string };
+  return { checkoutUrl: data.checkout_url };
+}
+
+/**
+ * Returns subscription status for a plan by checking against all of its
+ * product IDs (monthly + yearly). Accepts an array so the pricing page can
+ * check plan-level status without caring which billing period the user chose.
+ *
+ * Catches Unauthorized so anonymous users on the pricing page get
+ * { isSubscribed: false } instead of an error.
+ */
+export async function getSubscriptionStatusAction(
+  productIds: string[],
+): Promise<{
+  isSubscribed: boolean;
+  status?: SubscriptionStatus;
+  currentPeriodEnd?: Date;
+}> {
+  let currentUserId: string;
+  try {
+    currentUserId = await getCurrentUserId();
+  } catch {
+    return { isSubscribed: false };
+  }
+
+  const parsed = productIdsSchema.safeParse(productIds);
+  if (!parsed.success) throw new Error("Invalid product IDs.");
+
+  const subscription = await prisma.subscription.findFirst({
+    where: {
+      userId: currentUserId,
+      productId: { in: parsed.data },
+      status: { in: ["ACTIVE", "ON_HOLD"] },
+    },
+    select: { status: true, currentPeriodEnd: true },
+  });
+
+  if (!subscription) return { isSubscribed: false };
+
+  return {
+    isSubscribed: true,
+    status: subscription.status as SubscriptionStatus,
+    currentPeriodEnd: subscription.currentPeriodEnd,
+  };
+}

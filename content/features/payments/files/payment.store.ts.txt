@@ -1,0 +1,28 @@
+"use client";
+
+/* Payments have no optimistic toggle cycle — checkout is a redirect to Dodo's
+ *  hosted page, and subscription state arrives async via webhook. This store is
+ *  a pure read-cache keyed by productId, populated on mount by the hook.
+ */
+
+import { create } from "zustand";
+import type { SubscriptionState } from "./payment.types";
+
+interface PaymentStoreState {
+  subscriptions: Record<string, SubscriptionState>;
+  setSubscription: (productId: string, state: SubscriptionState) => void;
+  clearAll: () => void;
+}
+
+const usePaymentStore = create<PaymentStoreState>((set) => ({
+  subscriptions: {},
+
+  setSubscription: (productId, state) =>
+    set((store) => ({
+      subscriptions: { ...store.subscriptions, [productId]: state },
+    })),
+
+  clearAll: () => set({ subscriptions: {} }),
+}));
+
+export default usePaymentStore;

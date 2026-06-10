@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+// isFetching in useSubscriptionStatus is derived, not state.
+// If there's no cached result and no error, a fetch is in progress by definition.
+// This avoids calling setState synchronously inside a useEffect body.
+import {
+  createCheckoutSessionAction,
+  getSubscriptionStatusAction,
+} from "./payment.actions";
+import usePaymentStore from "./payment.store";
+import type {
+  SubscriptionStatus,
+  UseCheckoutOptions,
+  UseCheckoutResult,
+  UseSubscriptionStatusResult,
+} from "./payment.types";
+
+export function useCheckout(
+  productId: string,
+  options?: UseCheckoutOptions,
+): UseCheckoutResult {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const inflightRef = useRef(false);
+
+  const checkout = async () => {
+    if (inflightRef.current) return;
+    inflightRef.current = true;
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      options?.onCheckoutStart?.();
+      const { checkoutUrl } = await createCheckoutSessionAction(productId);
+      window.location.href = checkoutUrl;
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Checkout failed. Please try again.";
+      setError(message);
+      options?.onError?.(message);
+    } finally {
+      setIsLoading(false);
+      inflightRef.current = false;
+    }
+  };
+
+  return { checkout, isLoading, error };
+}
+
+/**
+ * Accepts all productIds for a plan (monthly + yearly) so subscription status
+ * is checked at plan level, not billing-period level.
+ *
+ * Cache key is the sorted, joined productIds — stable regardless of which
+ * billing period is currently selected in the UI. This prevents the skeleton
+ * flash when toggling between monthly and yearly on the pricing page.
+ */
+export function useSubscriptionStatus(
+  productIds: string[],
+): UseSubscriptionStatusResult {
+  const [error, setError] = useState<string | null>(null);
+  const { subscriptions, setSubscription } = usePaymentStore();
+
+  // Stable key: same regardless of array order or billing toggle
+  const cacheKey = [...productIds].sort().join("|");
+  const cached = subscriptions[cacheKey];
+
+  useEffect(() => {
+    if (cached) return;
+
+    getSubscriptionStatusAction(productIds)
+      .then((result) => {
+        setSubscription(cacheKey, {
+          productId: cacheKey,
+          isSubscribed: result.isSubscribed,
+          status: result.status as SubscriptionStatus | undefined,
+          currentPeriodEnd: result.currentPeriodEnd,
+        });
+      })
+      .catch((err) => {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Failed to load subscription status.",
+        );
+      });
+  }, [cacheKey]);
+
+  return {
+    isSubscribed: cached?.isSubscribed ?? false,
+    status: cached?.status,
+    currentPeriodEnd: cached?.currentPeriodEnd,
+    // No cache + no error = fetch is in progress.
+    isFetching: !cached && error === null,
+    error,
+  };
+}

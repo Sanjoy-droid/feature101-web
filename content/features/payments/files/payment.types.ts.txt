@@ -1,0 +1,70 @@
+import type { ReactNode } from "react";
+
+// ─── Domain ──────────────────────────────────────────────────────────────────
+// Mirrors the Prisma enum — client-side code never imports from @prisma/client.
+
+export type SubscriptionStatus =
+  | "ACTIVE"
+  | "ON_HOLD"
+  | "CANCELLED"
+  | "EXPIRED"
+  | "FAILED";
+
+export type BillingPeriod = "monthly" | "yearly";
+
+// ─── Store ───────────────────────────────────────────────────────────────────
+
+export interface SubscriptionState {
+  productId: string;
+  isSubscribed: boolean;
+  status?: SubscriptionStatus;
+  currentPeriodEnd?: Date;
+}
+
+// ─── Hooks ───────────────────────────────────────────────────────────────────
+
+export interface UseCheckoutOptions {
+  onCheckoutStart?: () => void;
+  onError?: (error: string) => void;
+}
+
+export interface UseCheckoutResult {
+  checkout: () => Promise<void>;
+  isLoading: boolean;
+  error: string | null;
+}
+
+export interface UseSubscriptionStatusResult {
+  isSubscribed: boolean;
+  status?: SubscriptionStatus;
+  currentPeriodEnd?: Date;
+  isFetching: boolean;
+  error: string | null;
+}
+
+// ─── Components ──────────────────────────────────────────────────────────────
+
+export interface CheckoutButtonProps {
+  productId: string;
+  className?: string;
+  onCheckoutStart?: () => void;
+  children?: ReactNode;
+}
+
+// ─── Config ──────────────────────────────────────────────────────────────────
+
+export interface PlanConfig {
+  name: string;
+  description: string;
+  price: {
+    monthly: number;
+    yearly: number;
+  };
+  productId: {
+    monthly: string;
+    yearly: string;
+  };
+  features: string[];
+  badge?: string;
+  highlighted?: boolean;
+}

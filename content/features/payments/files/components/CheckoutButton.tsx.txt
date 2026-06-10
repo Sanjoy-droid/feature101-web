@@ -1,0 +1,25 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { useCheckout } from "../payment.hooks";
+import type { CheckoutButtonProps } from "../payment.types";
+
+export function CheckoutButton({
+  productId,
+  className,
+  onCheckoutStart,
+  children = "Get started",
+}: CheckoutButtonProps) {
+  const { checkout, isLoading, error } = useCheckout(productId, {
+    onCheckoutStart,
+  });
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <Button onClick={checkout} disabled={isLoading} className={className}>
+        {isLoading ? "Redirecting..." : children}
+      </Button>
+      {error && <p className="text-sm text-destructive">{error}</p>}
+    </div>
+  );
+}

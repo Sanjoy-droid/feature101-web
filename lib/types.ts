@@ -47,6 +47,7 @@ export interface FeatureConfig {
   envVars?: EnvVar[];
   descriptionLinks?: Record<string, string>; // { "Better Auth": "https://better-auth.com", "Zod": "https://zod.dev" }
   previewImage?: string; // path under /public, e.g. "/previews/auth.png"
+  notes?: string[];
 }
 
 export interface FeatureFile {

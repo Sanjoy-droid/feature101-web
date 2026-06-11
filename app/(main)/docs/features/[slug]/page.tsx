@@ -26,6 +26,7 @@ import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
 import { renderDescriptionWithLinks } from "@/lib/render/description";
 import Image from "next/image";
+import { FeatureNotes } from "@/components/feature-notes";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -249,6 +250,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             </h2>
             <CodeBlock code={usageLine} language="tsx" />
           </div>
+        )}
+
+        {/* FeatureNotes */}
+        {config?.notes && config.notes.length > 0 && (
+          <FeatureNotes notes={config.notes} />
         )}
 
         {/* Props Table */}

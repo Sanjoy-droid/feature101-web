@@ -275,8 +275,8 @@ export const featureRegistry: FeatureConfig[] = [
     },
     shadcnComponents: ["button", "card", "input", "field", "badge"],
     postInstall: [
-      "/login and /signup are ready to use",
-      "/dashboard is protected by requireSession() and proxy.ts — try visiting it while logged out",
+      "/dashboard is protected via proxy & requireSession() — visit it logged out to see the redirect",
+      "/login and /signup pages are ready to use out of the box",
       "Delete app/dashboard/page.tsx when done — it's a live demo of all auth patterns",
       "Optional: uncomment socialProviders in lib/auth.ts and add GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET for OAuth",
     ],
@@ -304,6 +304,10 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
     previewImage: "/previews/auth2.png",
+    notes: [
+      "/dashboard is protected via proxy & requireSession() — visit it logged out to see the redirect",
+      "/login and /signup pages are ready to use out of the box",
+    ],
   },
   {
     slug: "payments",
@@ -331,7 +335,7 @@ export const featureRegistry: FeatureConfig[] = [
       "Fill in your Dodo product IDs in features/payments/payment.config.ts",
       "Run: npx prisma migrate dev",
       "Register your webhook in the Dodo dashboard: POST /api/webhook/dodo-payments",
-      'Usage: <CheckoutButton productId="pdt_xxx" /> or visit /pricing',
+      // 'Usage: <CheckoutButton productId="pdt_xxx" /> or visit /pricing',
     ],
     envVars: [
       {
@@ -360,6 +364,11 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
     previewImage: "/previews/payments3.png",
+    notes: [
+      "Visit /pricing to see the checkout flow, pricing page, and webhook handler in action",
+      "Fill in your product IDs in features/payments/payment.config.ts",
+      "Register your products & webhook in the Dodo dashboard pointing to POST /api/webhook/dodo-payments",
+    ],
   },
   // ──────────────────────────────────────────────────────
   // Add more futures below

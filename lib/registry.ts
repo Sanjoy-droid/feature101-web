@@ -311,6 +311,7 @@ export const featureRegistry: FeatureConfig[] = [
     description:
       "Dodo Payments checkout, subscriptions, and customer portal with a ready-made pricing page.",
     category: "payments",
+    isNew: true,
     descriptionLinks: { "Dodo Payments": "https://dodopayments.com" },
     dependencies: [
       "@dodopayments/nextjs",

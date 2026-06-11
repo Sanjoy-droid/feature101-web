@@ -4,22 +4,30 @@ import { z } from "zod";
 import { getCurrentUserId } from "@/lib/get-current-user";
 import { prisma } from "@/lib/prisma";
 import type { SubscriptionStatus } from "./payment.types";
+import DodoPayments from "dodopayments";
 
 // ─── Schemas ─────────────────────────────────────────────────────────────────
 
 const productIdSchema = z.string().min(1, "Product ID is required.");
-
 const productIdsSchema = z.array(z.string().min(1)).min(1).max(2);
 
 // ─── Actions ─────────────────────────────────────────────────────────────────
 
 /**
- * Resolves the current user server-side, then POSTs to the checkout route
- * handler with metadata.userId attached.
+ * Resolves the current user server-side and calls the Dodo SDK directly
+ * to create a checkout session with metadata.userId attached.
  *
  * metadata.userId is the webhook's only way to map a Dodo subscription back
  * to a user in your DB. It must be set server-side — never from the client.
  */
+
+const dodo = new DodoPayments({
+  bearerToken: process.env.DODO_PAYMENTS_API_KEY!,
+  environment:
+    (process.env.DODO_PAYMENTS_ENVIRONMENT as "live_mode" | "test_mode") ??
+    "live_mode",
+});
+
 export async function createCheckoutSessionAction(
   productId: string,
 ): Promise<{ checkoutUrl: string }> {
@@ -28,31 +36,16 @@ export async function createCheckoutSessionAction(
   const parsed = productIdSchema.safeParse(productId);
   if (!parsed.success) throw new Error(parsed.error.issues[0].message);
 
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/api/checkout`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        product_cart: [{ product_id: parsed.data, quantity: 1 }],
-        metadata: { userId: currentUserId },
-        return_url: process.env.DODO_PAYMENTS_RETURN_URL,
-      }),
-    },
-  );
+  const session = await dodo.checkoutSessions.create({
+    product_cart: [{ product_id: parsed.data, quantity: 1 }],
+    metadata: { userId: currentUserId },
+    return_url: process.env.DODO_PAYMENTS_RETURN_URL!,
+  });
 
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(
-      (body as { message?: string }).message ??
-        "Failed to create checkout session.",
-    );
-  }
-
-  const data = (await response.json()) as { checkout_url: string };
-  return { checkoutUrl: data.checkout_url };
+  const url = session.checkout_url;
+  if (!url) throw new Error("Dodo did not return a checkout URL.");
+  return { checkoutUrl: url };
 }
-
 /**
  * Returns subscription status for a plan by checking against all of its
  * product IDs (monthly + yearly). Accepts an array so the pricing page can

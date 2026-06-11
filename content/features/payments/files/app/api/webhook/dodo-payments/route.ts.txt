@@ -13,7 +13,7 @@ export const POST = Webhooks({
     };
 
     const userId = data.metadata?.userId;
-    if (!userId) return;
+    if (!userId) throw new Error("Webhook received with no userId in metadata");
 
     await prisma.subscription.upsert({
       where: { userId_productId: { userId, productId: data.product_id } },

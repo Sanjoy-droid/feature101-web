@@ -333,7 +333,7 @@ export const featureRegistry: FeatureConfig[] = [
     shadcnComponents: ["button", "badge", "skeleton"],
     previewType: "live",
     postInstall: [
-      "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL, and DODO_PAYMENTS_ENVIRONMENT in your .env",
+      "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL, DODO_PAYMENTS_ENVIRONMENT and NEXT_PUBLIC_APP_URL in your .env",
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Fill in your Dodo product IDs in features/payments/payment.config.ts",
       "Register your webhook in the Dodo dashboard: POST /api/webhook/dodo-payments",

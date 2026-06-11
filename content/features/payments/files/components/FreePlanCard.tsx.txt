@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FREE_PLAN } from "@/features/payments/payment.config";
+
+export function FreePlanCard() {
+  return (
+    <div className="relative flex flex-col rounded-2xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md">
+      <div className="mb-6 space-y-1.5">
+        <h2 className="text-xl font-semibold tracking-tight">
+          {FREE_PLAN.name}
+        </h2>
+        <p className="text-[15px] text-muted-foreground">
+          {FREE_PLAN.description}
+        </p>
+      </div>
+      <div className="mb-1 flex items-end gap-1">
+        <span className="text-5xl font-bold tracking-tighter tabular-nums">
+          $0
+        </span>
+        <span className="mb-2 text-sm text-muted-foreground">/ mo</span>
+      </div>
+      <p className="invisible mb-8 text-[13px] text-muted-foreground">
+        placeholder
+      </p>
+      <div className="mb-6 h-px w-full bg-border/60" />
+      <ul className="mb-8 flex-1 space-y-3.5">
+        {FREE_PLAN.features.map((f) => (
+          <li key={f} className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-muted">
+              <Check className="h-2.5 w-2.5 text-muted-foreground" />
+            </span>
+            <span className="text-[15px] leading-snug text-muted-foreground">
+              {f}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Button
+        asChild
+        variant="outline"
+        className="h-11 w-full rounded-xl text-[15px]"
+      >
+        <Link href={FREE_PLAN.ctaHref}>{FREE_PLAN.cta}</Link>
+      </Button>
+    </div>
+  );
+}

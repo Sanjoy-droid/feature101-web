@@ -1,0 +1,81 @@
+"use client";
+
+import { YEARLY_DISCOUNT_PERCENT } from "@/features/payments/payment.config";
+import type { BillingPeriod } from "@/features/payments/payment.types";
+
+interface PricingHeaderProps {
+  billing: BillingPeriod;
+  onBillingChange: (billing: BillingPeriod) => void;
+}
+
+export function PricingHeader({
+  billing,
+  onBillingChange,
+}: PricingHeaderProps) {
+  return (
+    <div className="relative space-y-6 text-center">
+      <div className="flex justify-center">
+        <div className="inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" />
+          <span className="text-sm font-medium text-primary-foreground">
+            Plans & Pricing
+          </span>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <h1 className="text-5xl font-bold tracking-tighter sm:text-6xl">
+          Simple, transparent pricing
+        </h1>
+        <p className="mx-auto max-w-sm text-base text-muted-foreground">
+          Start free. Upgrade when you need more.
+          <br />
+          No hidden fees, no surprise bills.
+        </p>
+      </div>
+
+      <div className="flex justify-center">
+        <div className="inline-flex items-center gap-1 rounded-xl border border-border bg-muted/30 p-1">
+          {(["monthly", "yearly"] as BillingPeriod[]).map((period) => (
+            <button
+              key={period}
+              onClick={() => onBillingChange(period)}
+              className="relative rounded-lg px-5 py-2.5 text-sm font-medium"
+            >
+              <span
+                aria-hidden
+                className={`absolute inset-0 rounded-lg bg-primary shadow-sm transition-opacity duration-200 ${
+                  billing === period ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <span
+                className={`relative flex items-center gap-2 transition-colors duration-200 ${
+                  billing === period
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {period === "monthly" ? (
+                  "Monthly"
+                ) : (
+                  <>
+                    Yearly
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[12px] font-semibold transition-colors duration-200 ${
+                        billing === "yearly"
+                          ? "bg-primary-foreground/25 text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      -{YEARLY_DISCOUNT_PERCENT}%
+                    </span>
+                  </>
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

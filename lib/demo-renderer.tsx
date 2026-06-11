@@ -21,6 +21,11 @@ const SudoAuth = dynamic(() => import("@/demos/sudoAuth"), {
     <div className="text-muted-foreground">Loading preview...</div>
   ),
 });
+const SudoPayments = dynamic(() => import("@/demos/sudoPayments"), {
+  loading: () => (
+    <div className="text-muted-foreground">Loading preview...</div>
+  ),
+});
 
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
@@ -31,6 +36,7 @@ const demoComponents: Record<string, React.ComponentType> = {
 const livePreviewComponents: Record<string, React.ComponentType> = {
   tasks: SudoTasks,
   auth: SudoAuth,
+  payments: SudoPayments,
 };
 
 export function DemoRenderer({ slug }: { slug: string }) {

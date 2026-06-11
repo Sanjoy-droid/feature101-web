@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Payment Successful",
+  description: "Your payment was processed successfully.",
+};
+
+interface CheckoutSuccessPageProps {
+  searchParams: Promise<{
+    payment_id?: string;
+    subscription_id?: string;
+    status?: string;
+    email?: string;
+  }>;
+}
+
+// Dodo redirects here after a successful checkout with the following params:
+//   payment_id      — present for one-time payments
+//   subscription_id — present for subscription checkouts
+//   email           — customer email (if collected by Dodo)
+//   status          — "succeeded" | "active" etc.
+export default async function CheckoutSuccessPage({
+  searchParams,
+}: CheckoutSuccessPageProps) {
+  const params = await searchParams;
+  const isSubscription = !!params.subscription_id;
+  const referenceId = params.payment_id ?? params.subscription_id;
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md">
+        <div className="rounded-2xl border border-border bg-card p-10 shadow-sm">
+          <div className="flex flex-col items-center space-y-8 text-center">
+            {/* Icon */}
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 ring-8 ring-green-500/5">
+              <CheckCircle2 className="h-8 w-8 text-green-500" />
+            </div>
+
+            {/* Text */}
+            <div className="space-y-2">
+              <h1 className="text-2xl font-bold tracking-tight">
+                {isSubscription ? "You're all set!" : "Payment successful!"}
+              </h1>
+              <p className="text-muted-foreground">
+                {isSubscription
+                  ? "Your subscription is now active. Welcome aboard."
+                  : "Your payment has been processed successfully."}
+              </p>
+            </div>
+
+            {/* Meta */}
+            {(params.email || referenceId) && (
+              <div className="w-full space-y-2 rounded-xl border border-border bg-muted/40 px-4 py-3">
+                {params.email && (
+                  <p className="text-sm text-muted-foreground">
+                    Receipt sent to{" "}
+                    <span className="font-medium text-foreground">
+                      {params.email}
+                    </span>
+                  </p>
+                )}
+                {referenceId && (
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {referenceId}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex w-full flex-col gap-3">
+              <Button asChild size="lg" className="w-full">
+                <Link href="/dashboard">Go to dashboard</Link>
+              </Button>
+              <Button asChild variant="ghost" size="lg" className="w-full">
+                <Link href="/pricing">View plans</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

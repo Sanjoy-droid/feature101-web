@@ -258,7 +258,7 @@ export const featureRegistry: FeatureConfig[] = [
     category: "universal",
     previewType: "live",
     dependencies: [
-      "better-auth@1.6.11",
+      "better-auth",
       "zod",
       "lucide-react",
       "@prisma/client",
@@ -303,7 +303,7 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/auth1.png",
+    previewImage: "/previews/auth2.png",
   },
   {
     slug: "payments",
@@ -311,6 +311,7 @@ export const featureRegistry: FeatureConfig[] = [
     description:
       "Dodo Payments checkout, subscriptions, and customer portal with a ready-made pricing page.",
     category: "payments",
+    descriptionLinks: { "Dodo Payments": "https://dodopayments.com" },
     dependencies: [
       "@dodopayments/nextjs",
       "@prisma/client",
@@ -318,10 +319,11 @@ export const featureRegistry: FeatureConfig[] = [
       "pg",
       "dotenv",
       "zustand",
+      "zod",
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: ["button", "badge", "skeleton"],
-    previewType: "none",
+    previewType: "live",
     postInstall: [
       "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL, and DODO_PAYMENTS_ENVIRONMENT in your .env",
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
@@ -356,7 +358,7 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    descriptionLinks: { "Dodo Payments": "https://dodopayments.com" },
+    previewImage: "/previews/payments3.png",
   },
   // ──────────────────────────────────────────────────────
   // Add more futures below

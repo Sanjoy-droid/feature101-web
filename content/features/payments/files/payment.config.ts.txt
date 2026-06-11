@@ -14,7 +14,7 @@ export const FREE_PLAN = {
     "1GB storage",
   ],
   cta: "Get started free",
-  ctaHref: "/signup",
+  ctaHref: "#",
 } as const;
 
 export const PLANS: Record<string, PlanConfig> = {

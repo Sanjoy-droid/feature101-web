@@ -41,7 +41,7 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
 
       {/* preview area */}
       <div
-        className={`fixed inset-0 top-11 z-10 overflow-hidden ${
+        className={`fixed inset-0 top-11 z-10 overflow-y-auto ${
           fullPage ? "" : "flex items-center justify-center"
         }`}
       >

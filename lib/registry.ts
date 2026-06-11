@@ -313,10 +313,13 @@ export const featureRegistry: FeatureConfig[] = [
     slug: "payments",
     name: "Payments",
     description:
-      "Dodo Payments checkout, subscriptions, and customer portal with a ready-made pricing page.",
+      "Production-ready checkout, subscriptions, and webhook handling with a ready-made pricing page — powered by Dodo Payments and Zod.",
+    descriptionLinks: {
+      "Dodo Payments": "https://dodopayments.com",
+      Zod: "https://zod.dev",
+    },
     category: "payments",
     isNew: true,
-    descriptionLinks: { "Dodo Payments": "https://dodopayments.com" },
     dependencies: [
       "@dodopayments/nextjs",
       "@prisma/client",
@@ -333,32 +336,42 @@ export const featureRegistry: FeatureConfig[] = [
       "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL, and DODO_PAYMENTS_ENVIRONMENT in your .env",
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Fill in your Dodo product IDs in features/payments/payment.config.ts",
-      "Run: npx prisma migrate dev",
       "Register your webhook in the Dodo dashboard: POST /api/webhook/dodo-payments",
-      // 'Usage: <CheckoutButton productId="pdt_xxx" /> or visit /pricing',
     ],
     envVars: [
       {
+        key: "NEXT_PUBLIC_APP_URL",
+        description: "Your app's public URL.",
+        example: "http://localhost:3000",
+        required: true,
+      },
+      {
         key: "DODO_PAYMENTS_API_KEY",
-        description: "Dodo API key",
-        example: "sk_test_xxx",
+        description: "Dodo API key.",
+        link: {
+          label: "Get it from your Dodo dashboard →",
+          href: "https://app.dodopayments.com/developer/api-keys",
+        },
         required: true,
       },
       {
         key: "DODO_PAYMENTS_WEBHOOK_KEY",
-        description: "Webhook signing secret",
-        example: "whsec_xxx",
+        description: "Webhook signing secret.",
+        link: {
+          label: "Set up your webhook →",
+          href: "https://app.dodopayments.com/developer/webhooks",
+        },
         required: true,
       },
       {
         key: "DODO_PAYMENTS_RETURN_URL",
-        description: "Post-checkout redirect URL",
-        example: "https://yourapp.com/checkout/success",
+        description: "Post-checkout redirect URL.",
+        example: "http://localhost:3000/checkout/success",
         required: true,
       },
       {
         key: "DODO_PAYMENTS_ENVIRONMENT",
-        description: "test_mode or live_mode",
+        description: "test_mode or live_mode.",
         example: "test_mode",
         required: true,
       },

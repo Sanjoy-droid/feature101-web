@@ -313,7 +313,7 @@ export const featureRegistry: FeatureConfig[] = [
     slug: "payments",
     name: "Payments",
     description:
-      "Production-ready checkout, subscriptions, and webhook handling with a ready-made pricing page — powered by Dodo Payments and Zod.",
+      "Drop-in pricing page with checkout, subscription management and webhook-synced state — powered by Dodo Payments and Zod. Configure your plans and ship.",
     descriptionLinks: {
       "Dodo Payments": "https://dodopayments.com",
       Zod: "https://zod.dev",

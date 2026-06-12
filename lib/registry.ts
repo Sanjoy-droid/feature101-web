@@ -338,6 +338,8 @@ export const featureRegistry: FeatureConfig[] = [
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Fill in your Dodo product IDs in features/payments/payment.config.ts",
       "Register your webhook in the Dodo dashboard: POST /api/webhook/dodo-payments",
+      "For local testing: run ngrok http 3000 and register https://<ngrok-id>.ngrok-free.app/api/webhook/dodo-payments as your webhook URL in the Dodo dashboard",
+      "Visit /pricing to see your plans and test a checkout flow end to end",
     ],
     envVars: [
       {

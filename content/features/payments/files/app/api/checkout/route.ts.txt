@@ -1,5 +1,10 @@
 import { Checkout } from "@dodopayments/nextjs";
 
+// This route handler exists for direct and external integrations
+// (e.g. mobile clients, third-party tools, or future use cases that
+// can't use server actions). The payments primitive itself calls the
+// Dodo SDK directly via createCheckoutSessionAction — this file is
+// not in that path.
 export const POST = Checkout({
   bearerToken: process.env.DODO_PAYMENTS_API_KEY!,
   returnUrl: process.env.DODO_PAYMENTS_RETURN_URL,

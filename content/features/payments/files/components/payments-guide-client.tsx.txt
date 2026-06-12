@@ -1,0 +1,147 @@
+"use client";
+// CLIENT PATTERN — useSubscriptionStatus() + useCheckout()
+//
+// Use useSubscriptionStatus() in any "use client" component that needs:
+// - reactive subscription state  → isSubscribed, status, currentPeriodEnd
+// - loading + error state        → isFetching, error
+//
+// Use useCheckout() to trigger a checkout session from any button or action:
+// - trigger redirect to Dodo     → checkout()
+// - loading + error state        → isLoading, error
+//
+// NOTE: Never call getSubscriptionStatusAction() directly from a client
+// component — it's a server action. useSubscriptionStatus() is the
+// client equivalent, with Zustand caching built in.
+
+import { useSubscriptionStatus, useCheckout } from "@/features/payments";
+import { PLANS } from "@/features/payments/payment.config";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export function PaymentsGuideClient() {
+  const {
+    isSubscribed,
+    status,
+    isFetching,
+    error: statusError,
+  } = useSubscriptionStatus([
+    PLANS.pro.productId.monthly,
+    PLANS.pro.productId.yearly,
+  ]);
+
+  const {
+    checkout,
+    isLoading,
+    error: checkoutError,
+  } = useCheckout(PLANS.pro.productId.monthly);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">
+          Client pattern — useSubscriptionStatus() + useCheckout()
+        </CardTitle>
+        <CardDescription className="text-sm">
+          This card is a{" "}
+          <code className="bg-muted px-1 py-0.5 rounded text-xs">
+            &quot;use client&quot;
+          </code>{" "}
+          component. Subscription state comes from{" "}
+          <code className="bg-muted px-1 py-0.5 rounded text-xs">
+            useSubscriptionStatus()
+          </code>{" "}
+          — reactive, cached in Zustand after first fetch. No extra DB hits on
+          re-render.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {/* useSubscriptionStatus live output */}
+        <div className="flex flex-col gap-1">
+          <p className="text-muted-foreground text-sm">
+            Live output — useSubscriptionStatus() ↓
+          </p>
+          {isFetching ? (
+            <p className="text-muted-foreground text-sm">Fetching...</p>
+          ) : (
+            <>
+              <p>
+                <span className="text-muted-foreground">Subscribed: </span>
+                {isSubscribed ? "Yes" : "No"}
+              </p>
+              <p>
+                <span className="text-muted-foreground">Status: </span>
+                {status ?? "—"}
+              </p>
+            </>
+          )}
+          {statusError && (
+            <p className="text-sm text-destructive">{statusError}</p>
+          )}
+        </div>
+
+        {/* useCheckout live output */}
+        <div className="flex flex-col gap-2 border-t pt-4">
+          <p className="text-muted-foreground text-sm">
+            Live output — useCheckout() ↓
+          </p>
+          <Button
+            onClick={checkout}
+            disabled={isLoading}
+            variant="outline"
+            className="w-fit"
+          >
+            {isLoading ? "Redirecting..." : "Trigger checkout — Pro monthly"}
+          </Button>
+          {checkoutError && (
+            <p className="text-sm text-destructive">{checkoutError}</p>
+          )}
+        </div>
+
+        {/* API surface */}
+        <div className="flex flex-col gap-3 border-t pt-4">
+          <p className="text-muted-foreground text-sm">API surface ↓</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
+              <p className="text-sm font-semibold">useSubscriptionStatus</p>
+              <div className="flex flex-col gap-1">
+                {[
+                  "isSubscribed",
+                  "status",
+                  "currentPeriodEnd",
+                  "isFetching",
+                  "error",
+                ].map((s) => (
+                  <code
+                    key={s}
+                    className="text-sm bg-muted px-1.5 py-0.5 rounded w-fit"
+                  >
+                    {s}
+                  </code>
+                ))}
+              </div>
+            </div>
+            <div className="bg-muted/40 rounded-lg p-3 flex flex-col gap-2">
+              <p className="text-sm font-semibold">useCheckout</p>
+              <div className="flex flex-col gap-1">
+                {["checkout()", "isLoading", "error"].map((s) => (
+                  <code
+                    key={s}
+                    className="text-sm bg-muted px-1.5 py-0.5 rounded w-fit"
+                  >
+                    {s}
+                  </code>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

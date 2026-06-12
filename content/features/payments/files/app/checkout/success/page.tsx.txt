@@ -11,7 +11,6 @@ interface CheckoutSuccessPageProps {
     payment_id?: string;
     subscription_id?: string;
     status?: string;
-    email?: string;
   }>;
 }
 
@@ -19,19 +18,12 @@ interface CheckoutSuccessPageProps {
 const REDIRECT_AFTER_PAYMENT = "#";
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Dodo redirects here after checkout with:
-//   payment_id      — one-time payments
-//   subscription_id — subscriptions
-//   email           — customer email (if collected by Dodo)
-//   status          — "succeeded" | "active" | "failed" | "cancelled" etc.
-
 const SUCCESS_STATUSES = new Set(["succeeded", "active"]);
 
 export default async function CheckoutSuccessPage({
   searchParams,
 }: CheckoutSuccessPageProps) {
   const params = await searchParams;
-
   const isSubscription = !!params.subscription_id;
   const referenceId = params.payment_id ?? params.subscription_id;
   const succeeded = !params.status || SUCCESS_STATUSES.has(params.status);
@@ -40,7 +32,6 @@ export default async function CheckoutSuccessPage({
     return (
       <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center space-y-6">
         <div className="text-5xl">😕</div>
-
         <div className="space-y-2">
           <h1 className="text-3xl font-bold">Payment didn&apos;t go through</h1>
           <p className="text-muted-foreground max-w-sm">
@@ -53,7 +44,6 @@ export default async function CheckoutSuccessPage({
             Nothing was charged. You can try again below.
           </p>
         </div>
-
         <Link
           href="/pricing"
           className="bg-foreground text-background font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition text-sm"
@@ -67,26 +57,14 @@ export default async function CheckoutSuccessPage({
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center space-y-6">
       <div className="text-5xl">🎉</div>
-
       <div className="space-y-2">
         <h1 className="text-3xl font-bold">
           {isSubscription ? "You're in." : "Payment confirmed."}
         </h1>
         <p className="text-muted-foreground max-w-sm">
-          {params.email ? (
-            <>
-              {isSubscription
-                ? "Confirmation sent to "
-                : "Receipt on its way to "}
-              <span className="font-mono text-sm">{params.email}</span>.
-              {isSubscription &&
-                " Check spam if it doesn't arrive in 2 minutes."}
-            </>
-          ) : isSubscription ? (
-            "Your subscription is now active. Welcome aboard."
-          ) : (
-            "Your payment has been processed successfully."
-          )}
+          {isSubscription
+            ? "Your subscription is now active. Welcome aboard."
+            : "Your payment has been processed successfully."}
         </p>
       </div>
 
@@ -104,9 +82,14 @@ export default async function CheckoutSuccessPage({
       >
         Get started →
       </Link>
-
       <Link href="/pricing" className="text-sm underline text-muted-foreground">
         View plans →
+      </Link>
+      <Link
+        href="/payments-guide"
+        className="text-sm underline text-muted-foreground"
+      >
+        How to use payments in your app →
       </Link>
     </main>
   );

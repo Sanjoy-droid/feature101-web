@@ -331,7 +331,7 @@ export const featureRegistry: FeatureConfig[] = [
       "zod",
     ],
     devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: ["button", "badge", "skeleton"],
+    shadcnComponents: ["button", "badge", "skeleton", "card"],
     previewType: "live",
     postInstall: [
       "Set DODO_PAYMENTS_API_KEY, DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_RETURN_URL and DODO_PAYMENTS_ENVIRONMENT in your .env",

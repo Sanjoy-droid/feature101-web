@@ -46,7 +46,7 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
             <li key={v.key} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
                 {/* Key */}
-                <code className="rounded bg-muted/60 px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
+                <code className="rounded bg-muted  px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
                   {v.key}
                 </code>
 
@@ -56,7 +56,7 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
                     "rounded px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide",
                     isRequired
                       ? "bg-red-500/10 text-red-400"
-                      : "bg-muted/60 text-muted-foreground",
+                      : "bg-muted text-muted-foreground",
                   )}
                 >
                   {isRequired ? "required" : "optional"}

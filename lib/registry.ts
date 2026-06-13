@@ -343,6 +343,12 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     envVars: [
       {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+      {
         key: "DODO_PAYMENTS_API_KEY",
         description: "Dodo API key.",
         link: {

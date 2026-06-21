@@ -16,7 +16,6 @@ export { default as useFollowStore } from "./follow.store";
 
 // Types
 export type {
-  Follow,
   FollowButtonProps,
   FollowStats,
   FollowState,

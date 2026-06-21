@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
 
-import { Callout } from "@/components/callout";
 import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
@@ -14,14 +13,11 @@ import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
 import {
   Package,
   FileCode,
-  CheckCircle2,
-  Terminal,
   ArrowRight,
   Layers,
   ExternalLink,
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
-import { ProGate } from "@/components/pro-gate";
 import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
 import { renderDescriptionWithLinks } from "@/lib/render/description";

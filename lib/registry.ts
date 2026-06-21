@@ -427,14 +427,6 @@ export const featureRegistry: FeatureConfig[] = [
         description: "Custom CSS classes for the widget container.",
       },
     ],
-    postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Set GROQ_API_KEY in your .env — get a free key at console.groq.com",
-      "Set AI_SYSTEM_PROMPT to customize the assistant's behavior",
-      "Replace the stub in lib/get-current-user.ts with your real auth provider",
-      "Import: import { AskAI } from '@/features/ai'",
-      "Usage: <AskAI />",
-    ],
     envVars: [
       {
         key: "DATABASE_URL",
@@ -459,6 +451,15 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
     previewImage: "/previews/ai.png",
+    postInstall: [
+      "Ensure DATABASE_URL is set in your .env file",
+      "Set GROQ_API_KEY in your .env — get a free key at console.groq.com",
+      "Set AI_SYSTEM_PROMPT to customize the assistant's behavior",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Import: import { AskAI } from '@/features/ai'",
+      "Usage: <AskAI />",
+      "drop <AskAI /> anywhere — server or client component, most commonly app/layout.tsx",
+    ],
     notes: [
       "Visit /ai to see the floating widget and live store state in action",
       "Swap Groq for another provider (OpenAI, Gemini, etc.) by changing the model in app/api/ai/route.ts — one line",

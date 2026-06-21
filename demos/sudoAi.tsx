@@ -127,7 +127,7 @@ function SudoAskAI() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       <div
-        className={`w-[380px] h-[560px] rounded-2xl border bg-background shadow-2xl flex flex-col overflow-hidden transition-opacity duration-150 ${
+        className={`w-[calc(100vw-3rem)] sm:w-[380px] h-[min(70dvh,560px)] sm:h-[560px] rounded-2xl border bg-background shadow-2xl flex flex-col overflow-hidden transition-opacity duration-150 ${
           isOpen
             ? "opacity-100"
             : "opacity-0 pointer-events-none absolute invisible"
@@ -253,15 +253,16 @@ function SudoAskAI() {
 
 export default function SudoAi() {
   return (
-    <main className="min-h-screen bg-background px-4 py-20">
+    <main className="min-h-full bg-background px-4 py-20">
       <div className="mx-auto max-w-2xl space-y-3 text-center">
-        <span className="text-xs font-medium tracking-widest text-muted-foreground">
+        <span className="text-sm font-medium tracking-widest text-muted-foreground">
           feature101 — ai primitive
         </span>
         <h1 className="text-3xl font-bold tracking-tight">Ask AI</h1>
         <p className="text-muted-foreground">
-          This is what the widget looks like inside your app. Try the chat in
-          the bottom right — it&apos;s a simulated stream, no real API calls.
+          This preview page is simulated — the response below is faked so you
+          can see the widget without wiring up a backend. Once installed, it
+          streams real responses from Groq with full conversation persistence.
         </p>
       </div>
       <SudoAskAI />

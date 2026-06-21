@@ -450,7 +450,7 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/ai.png",
+    previewImage: "/previews/ai1.png",
     postInstall: [
       "Visit /ai to see the floating widget and live store state in action",
       "Ensure DATABASE_URL is set in your .env file",

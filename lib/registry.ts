@@ -452,6 +452,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     previewImage: "/previews/ai.png",
     postInstall: [
+      "Visit /ai to see the floating widget and live store state in action",
       "Ensure DATABASE_URL is set in your .env file",
       "Set GROQ_API_KEY in your .env — get a free key at console.groq.com",
       "Set AI_SYSTEM_PROMPT to customize the assistant's behavior",

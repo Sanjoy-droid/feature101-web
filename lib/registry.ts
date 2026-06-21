@@ -412,6 +412,8 @@ export const featureRegistry: FeatureConfig[] = [
       "button",
       "textarea",
       "skeleton",
+      "badge",
+      "card",
       "@ai-elements/conversation",
       "@ai-elements/message",
       "@ai-elements/shimmer",

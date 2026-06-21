@@ -1,11 +1,6 @@
 "use client";
 // Shipped by feature101 as a visual guide to using the ai primitive.
 // Replace this with your real implementation once you're comfortable with the patterns.
-//
-// Unlike the auth/payments guide pages, this one doesn't split into a
-// server page + client component — there's no server-side data fetching
-// happening in the page itself (no requireSession()/getSubscriptionStatusAction()
-// equivalent here), so one "use client" file covers the whole thing.
 
 import { AskAI, useAiStore } from "@/features/ai";
 import {

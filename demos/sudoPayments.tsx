@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import toast from "react-hot-toast";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 // ─── Hardcoded config (mirrors payment.config.ts exactly) ─────────────────────

@@ -1,5 +1,3 @@
-// feature101-web/lib/registry.ts
-
 import { FeatureConfig } from "./types";
 
 /**
@@ -384,6 +382,84 @@ export const featureRegistry: FeatureConfig[] = [
       "Visit /pricing to see the checkout flow, pricing page, and webhook handler in action",
       "Fill in your product IDs in features/payments/payment.config.ts",
       "Register your products & webhook in the Dodo dashboard pointing to POST /api/webhook/dodo-payments",
+    ],
+  },
+  {
+    slug: "ai",
+    name: "AI Assistant",
+    description:
+      "Self-hosted floating AI chat widget with streaming responses and persisted conversation history. Powered by Groq and the Vercel AI SDK — zero paid runtime dependency.",
+    descriptionLinks: {
+      "Vercel AI SDK": "https://ai-sdk.dev",
+      Groq: "https://groq.com",
+      "AI Elements": "https://elements.ai-sdk.dev",
+    },
+    category: "ai",
+    isNew: true,
+    dependencies: [
+      "ai",
+      "@ai-sdk/groq",
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+      "zod",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: [
+      "button",
+      "textarea",
+      "skeleton",
+      "@ai-elements/conversation",
+      "@ai-elements/message",
+      "@ai-elements/shimmer",
+    ],
+    previewType: "live",
+    props: [
+      {
+        name: "className",
+        type: "string",
+        required: false,
+        description: "Custom CSS classes for the widget container.",
+      },
+    ],
+    postInstall: [
+      "Ensure DATABASE_URL is set in your .env file",
+      "Set GROQ_API_KEY in your .env — get a free key at console.groq.com",
+      "Set AI_SYSTEM_PROMPT to customize the assistant's behavior",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Import: import { AskAI } from '@/features/ai'",
+      "Usage: <AskAI />",
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+      {
+        key: "GROQ_API_KEY",
+        description: "Groq API key for LLM inference.",
+        link: {
+          label: "Get a free key →",
+          href: "https://console.groq.com/keys",
+        },
+        required: true,
+      },
+      {
+        key: "AI_SYSTEM_PROMPT",
+        description: "System prompt shaping the assistant's behavior.",
+        example: "You are a helpful assistant for [AppName]...",
+        required: true,
+      },
+    ],
+    previewImage: "/previews/ai.png",
+    notes: [
+      "Visit /ai to see the floating widget and live store state in action",
+      "Swap Groq for another provider (OpenAI, Gemini, etc.) by changing the model in app/api/ai/route.ts — one line",
+      "drop <AskAI /> anywhere — most commonly app/layout.tsx",
     ],
   },
   // ──────────────────────────────────────────────────────

@@ -1,0 +1,244 @@
+"use client";
+// Shipped by feature101 as a visual guide to using the ai primitive.
+// Replace this with your real implementation once you're comfortable with the patterns.
+//
+// Unlike the auth/payments guide pages, this one doesn't split into a
+// server page + client component — there's no server-side data fetching
+// happening in the page itself (no requireSession()/getSubscriptionStatusAction()
+// equivalent here), so one "use client" file covers the whole thing.
+
+import { AskAI, useAiStore } from "@/features/ai";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { TriangleAlert } from "lucide-react";
+import { HISTORY_LIMIT } from "@/features/ai/ai.constants";
+
+function CodeBlock({ code }: { code: string }) {
+  return (
+    <pre className="text-sm bg-muted rounded-md p-3 font-mono leading-relaxed overflow-x-auto">
+      <code>{code}</code>
+    </pre>
+  );
+}
+export default function AiGuidePage() {
+  const { isOpen, messages, conversationId } = useAiStore();
+
+  return (
+    <div className="max-w-3xl mx-auto py-16 px-4 flex flex-col gap-10">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold">Ask AI — Visual Guide</h1>
+        <p className="text-base text-muted-foreground">
+          This page is shipped by feature101 to show you how to use the ai
+          primitive. Delete it once you&apos;re done.
+        </p>
+      </div>
+
+      {/* ── DROP-IN USAGE ──────────────────────────────────────────────── */}
+      <section className="flex flex-col gap-4">
+        <div className="flex items-center gap-2">
+          <h2 className="text-lg font-semibold">Drop-in usage</h2>
+        </div>
+        <p className="text-base text-muted-foreground">
+          <code className="text-sm bg-muted px-1 py-0.5 rounded">
+            &lt;AskAI /&gt;
+          </code>{" "}
+          is a self-contained client component — render it anywhere, server or
+          client component alike. No extra wiring needed.
+        </p>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base font-mono">
+              Anywhere in your app
+            </CardTitle>
+            <CardDescription className="text-sm">
+              Most commonly placed in{" "}
+              <code className="text-xs bg-muted px-1 py-0.5 rounded">
+                app/layout.tsx
+              </code>{" "}
+              for a persistent widget across every page — but it works the same
+              dropped into a single page or component too.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <CodeBlock
+              code={`import { AskAI } from "@/features/ai";
+
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        {children}
+        <AskAI />
+      </body>
+    </html>
+  );
+}`}
+            />
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* ── CUSTOM UI ───────────────────────────────────────────────────── */}
+      <section className="flex flex-col gap-4">
+        <div className="flex items-center gap-2">
+          <h2 className="text-lg font-semibold">Custom UI with useAi()</h2>
+          <Badge variant="secondary">Client</Badge>
+        </div>
+        <p className="text-base text-muted-foreground">
+          Use{" "}
+          <code className="text-sm bg-muted px-1 py-0.5 rounded">useAi()</code>{" "}
+          directly in any{" "}
+          <code className="text-sm bg-muted px-1 py-0.5 rounded">
+            &quot;use client&quot;
+          </code>{" "}
+          component if you want to build your own chat UI instead of the
+          floating widget.
+        </p>
+
+        <p className="flex items-start gap-1.5 bg-amber-500/10 border-l-2 border-amber-500 rounded-r pl-2 pr-2.5 py-1.5">
+          <TriangleAlert className="size-3.5 text-amber-500 mt-0.5 shrink-0" />
+          <span className="text-amber-900 dark:text-amber-200 text-sm font-medium">
+            Never call{" "}
+            <code className="text-xs bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded">
+              getOrCreateConversation
+            </code>{" "}
+            or{" "}
+            <code className="text-xs bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded">
+              getHistory
+            </code>{" "}
+            directly — they&apos;re internal Server Actions, already
+            orchestrated by{" "}
+            <code className="text-xs bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded">
+              useAi()
+            </code>
+            .
+          </span>
+        </p>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base font-mono">useAi()</CardTitle>
+            <CardDescription className="text-sm">
+              Returns everything you need to build a custom chat UI.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <CodeBlock
+              code={`const {
+  messages, isOpen, isFetching, isStreaming, error,
+  sendMessage, openChat, closeChat, toggleChat, clearError,
+} = useAi();`}
+            />
+          </CardContent>
+        </Card>
+
+        {/* Live store state — reads useAiStore() directly rather than
+            calling useAi() again, which would spin up a second mount-fetch
+            effect alongside the widget's own. */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">
+              Live store state — useAiStore()
+            </CardTitle>
+            <CardDescription className="text-sm">
+              Reactive, updates as you chat with the widget in the bottom right.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-1 text-base">
+            <p className="text-muted-foreground text-sm">Live output ↓</p>
+            <p>
+              <span className="text-muted-foreground">Panel open: </span>
+              {isOpen ? "Yes" : "No"}
+            </p>
+            <p>
+              <span className="text-muted-foreground">Conversation ID: </span>
+              {conversationId ?? "— not loaded yet"}
+            </p>
+            <p>
+              <span className="text-muted-foreground">Messages stored: </span>
+              {messages.length}
+            </p>
+            <p className="text-xs text-muted-foreground pt-2 border-t mt-2">
+              Only the last {HISTORY_LIMIT} messages (
+              <code className="bg-muted px-1 py-0.5 rounded">
+                HISTORY_LIMIT
+              </code>{" "}
+              in{" "}
+              <code className="bg-muted px-1 py-0.5 rounded">
+                ai.constants.ts
+              </code>
+              ) are reloaded on refresh — a long live session can show more than
+              this on screen, by design. Increase the constant if you want a
+              longer reload window.
+            </p>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* ── QUICK REFERENCE ────────────────────────────────────────────── */}
+      <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold">Quick Reference</h2>
+        <Card>
+          <CardContent className="pt-6">
+            <table className="w-full text-base">
+              <thead>
+                <tr className="text-left text-muted-foreground text-sm border-b">
+                  <th className="pb-2 font-medium">What you need</th>
+                  <th className="pb-2 font-medium">Use</th>
+                  <th className="pb-2 font-medium">Where</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                <tr>
+                  <td className="py-2">Drop-in floating widget</td>
+                  <td className="py-2 font-mono text-sm">{"<AskAI />"}</td>
+                  <td className="py-2 text-muted-foreground">
+                    Server / Client
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2">Build a custom chat UI</td>
+                  <td className="py-2 font-mono text-sm">useAi()</td>
+                  <td className="py-2 text-muted-foreground">Client</td>
+                </tr>
+                <tr>
+                  <td className="py-2">
+                    Read chat state without re-running orchestration
+                  </td>
+                  <td className="py-2 font-mono text-sm">useAiStore()</td>
+                  <td className="py-2 text-muted-foreground">Client</td>
+                </tr>
+                <tr>
+                  <td className="py-2">Find/create the active conversation</td>
+                  <td className="py-2 font-mono text-sm">
+                    getOrCreateConversation()
+                  </td>
+                  <td className="py-2 text-muted-foreground">
+                    Internal — Server Action
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2">Fetch saved message history</td>
+                  <td className="py-2 font-mono text-sm">getHistory()</td>
+                  <td className="py-2 text-muted-foreground">
+                    Internal — Server Action
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* The widget itself — this is the whole feature */}
+      <AskAI />
+    </div>
+  );
+}

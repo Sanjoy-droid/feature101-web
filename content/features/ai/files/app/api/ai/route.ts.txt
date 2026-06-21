@@ -1,0 +1,142 @@
+import { NextRequest } from "next/server";
+import { createGroq } from "@ai-sdk/groq";
+import { streamText } from "ai";
+import { z } from "zod/v4";
+import { getCurrentUserId } from "@/lib/get-current-user";
+import { prisma } from "@/lib/prisma";
+import { HISTORY_LIMIT } from "@/features/ai/ai.constants";
+
+const groq = createGroq({
+  apiKey: process.env.GROQ_API_KEY,
+});
+
+const bodySchema = z.object({
+  message: z.string().min(1).max(4000),
+  conversationId: z.string().min(1),
+});
+
+/**
+ * Trust boundary enforced here, same as every primitive: getCurrentUserId()
+ * is the FIRST operation — dead stop if it throws.
+ *
+ * Flow:
+ * 1. Auth gate — getCurrentUserId()
+ * 2. Validate body — Zod
+ * 3. Verify conversation ownership
+ * 4. Save user message to DB
+ * 5. Fetch recent history for LLM context
+ * 6. streamText — Groq / llama-3.3-70b-versatile
+ * 7. Manual stream pump — persist assistant message in `finally` (catches generation failures)
+ * 8. Return text stream response
+ */
+export async function POST(req: NextRequest) {
+  // ── 1. Trust boundary ────────────────────────────────────────────────────────
+  let userId: string;
+  try {
+    userId = await getCurrentUserId();
+  } catch {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  // ── 2. Validate body ─────────────────────────────────────────────────────────
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return new Response("Invalid JSON", { status: 400 });
+  }
+
+  const parsed = bodySchema.safeParse(body);
+  if (!parsed.success) {
+    return new Response("Invalid request body", { status: 400 });
+  }
+
+  const { message, conversationId } = parsed.data;
+
+  // ── 3. Verify ownership ──────────────────────────────────────────────────────
+  const conversation = await prisma.aiConversation.findUnique({
+    where: { id: conversationId, userId },
+    select: { id: true },
+  });
+
+  if (!conversation) {
+    return new Response("Conversation not found", { status: 404 });
+  }
+
+  // ── 4. Save user message ─────────────────────────────────────────────────────
+  await prisma.aiMessage.create({
+    data: {
+      conversationId,
+      role: "user",
+      content: message,
+    },
+  });
+
+  // ── 5. Fetch history for context ─────────────────────────────────────────────
+  // Order descending + take, THEN reverse — take + ascending grabs the OLDEST
+  // N messages, not the most recent N. This matters once a conversation grows
+  // past HISTORY_LIMIT.
+  const recent = await prisma.aiMessage.findMany({
+    where: { conversationId },
+    orderBy: { createdAt: "desc" },
+    take: HISTORY_LIMIT,
+    select: { role: true, content: true },
+  });
+  const history = recent.reverse();
+
+  // ── 6. Stream ────────────────────────────────────────────────────────────────
+  const result = streamText({
+    model: groq("llama-3.3-70b-versatile"),
+    system:
+      process.env.AI_SYSTEM_PROMPT ??
+      "You are a helpful assistant. Answer clearly and concisely.",
+    messages: history.map((m) => ({
+      role: m.role as "user" | "assistant",
+      content: m.content,
+    })),
+  });
+
+  // ── 7. Manual pump, not toTextStreamResponse() ────────────────────────────────
+  // WHY THIS MATTERS:
+  // toTextStreamResponse() returns the 200 response BEFORE generation starts —
+  // the status code is committed before Groq is even called. If the call then
+  // fails (bad API key, rate limit, model error, network blip — ANYTHING), the
+  // client just receives 200 OK with an empty body. There is no way to tell
+  // those failure modes apart from the outside, and the UI just looks "stopped."
+  //
+  // Pumping manually lets us catch that failure mid-stream and:
+  //   1. write a visible fallback into the body the client is already reading
+  //   2. always persist a paired assistant message — never leave a user
+  //      message in the DB with no reply, which corrupts history on reload
+  const encoder = new TextEncoder();
+  let fullText = "";
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        for await (const chunk of result.textStream) {
+          fullText += chunk;
+          controller.enqueue(encoder.encode(chunk));
+        }
+      } catch (err) {
+        console.error("[ai] generation failed:", err);
+        const fallback =
+          "Sorry, I couldn't generate a response. Check your AI_API_KEY and server logs, then try again.";
+        fullText = fallback;
+        controller.enqueue(encoder.encode(fallback));
+      } finally {
+        controller.close();
+        // Runs after the stream closes — Node keeps the function alive for
+        // this pending promise. Move to `after()` from "next/server" if you
+        // ever switch to edge runtime.
+        await prisma.aiMessage.create({
+          data: { conversationId, role: "assistant", content: fullText },
+        });
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

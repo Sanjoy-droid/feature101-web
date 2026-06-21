@@ -1,0 +1,174 @@
+"use client";
+
+import { useEffect, useRef, useState, useCallback } from "react";
+import useAiStore from "./ai.store";
+import { getOrCreateConversation, getHistory } from "./ai.actions";
+import type { AiChatMessage, UseAiOptions } from "./ai.types";
+
+/**
+ * Brain of the primitive. Owns all async operations and local UI state.
+ *
+ * Responsibilities:
+ * - `isFetching` — true during initial mount history load only
+ * - `isStreaming` — true during an in-flight stream only
+ * - `error` — local, never store
+ * - `inflightRef` — guards against double-fire on mount (not isLoading — it's async)
+ *
+ * Flow:
+ * - On mount:   getOrCreateConversation → getHistory → hydrate store
+ * - On send:    append user msg → POST /api/ai → read stream → updateLastMessage per chunk
+ * - On failure: remove optimistic assistant message → setError
+ */
+export function useAi(options: UseAiOptions = {}) {
+  const { onError } = options;
+
+  const {
+    isOpen,
+    messages,
+    conversationId,
+    openChat,
+    closeChat,
+    toggleChat,
+    setConversationId,
+    setMessages,
+    appendMessage,
+    updateLastMessage,
+  } = useAiStore();
+
+  const [isFetching, setIsFetching] = useState(false);
+  const [isStreaming, setIsStreaming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const inflightRef = useRef(false);
+  const streamingRef = useRef(false); // synchronous guard — isStreaming state lags by one render
+
+  // ─── Mount: load conversation + history ──────────────────────────────────────
+  useEffect(() => {
+    if (inflightRef.current) return;
+    if (conversationId) return; // already hydrated — skip
+    inflightRef.current = true;
+
+    let isMounted = true;
+
+    (async () => {
+      setIsFetching(true);
+      try {
+        const { id } = await getOrCreateConversation();
+        if (!isMounted) return;
+        setConversationId(id);
+
+        const history = await getHistory(id);
+        if (!isMounted) return;
+        setMessages(history);
+      } catch (err) {
+        if (!isMounted) return;
+        const msg =
+          err instanceof Error ? err.message : "Failed to load conversation";
+        setError(msg);
+        onError?.(msg);
+      } finally {
+        if (isMounted) setIsFetching(false);
+        inflightRef.current = false;
+      }
+    })();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ─── sendMessage ─────────────────────────────────────────────────────────────
+  const sendMessage = useCallback(
+    async (content: string) => {
+      const trimmed = content.trim();
+      if (!trimmed || !conversationId || streamingRef.current) return;
+      streamingRef.current = true;
+      setError(null);
+
+      // Append user message optimistically
+      const userMessage: AiChatMessage = {
+        id: crypto.randomUUID(),
+        role: "user",
+        content: trimmed,
+        createdAt: new Date(),
+      };
+      // Append empty assistant message — gets filled via stream chunks
+      const assistantMessage: AiChatMessage = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        content: "",
+        createdAt: new Date(),
+      };
+      appendMessage(userMessage);
+      appendMessage(assistantMessage);
+      setIsStreaming(true);
+
+      try {
+        const res = await fetch("/api/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: trimmed, conversationId }),
+        });
+
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(text || `Request failed with status ${res.status}`);
+        }
+        if (!res.body) throw new Error("No response stream");
+
+        // Read the text stream chunk by chunk
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let accumulated = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) {
+            // Flush any remaining multi-byte characters
+            const remaining = decoder.decode();
+            if (remaining) {
+              accumulated += remaining;
+              updateLastMessage(accumulated);
+            }
+            break;
+          }
+          accumulated += decoder.decode(value, { stream: true });
+          updateLastMessage(accumulated);
+        }
+      } catch (err) {
+        const msg =
+          err instanceof Error ? err.message : "Failed to send message";
+        setError(msg);
+        onError?.(msg);
+        // Roll back the empty assistant message — leave user message (it's in DB)
+        const current = useAiStore.getState().messages;
+        useAiStore
+          .getState()
+          .setMessages(current.filter((m) => m.id !== assistantMessage.id));
+      } finally {
+        setIsStreaming(false);
+        streamingRef.current = false;
+      }
+    },
+    [conversationId, appendMessage, updateLastMessage, onError],
+  );
+
+  // ─── clearError ──────────────────────────────────────────────────────────────
+  // Manual dismiss — lets the UI clear an error banner without sending a new
+  // message (sendMessage already clears error on its own at the start of a send).
+  const clearError = useCallback(() => setError(null), []);
+
+  return {
+    isOpen,
+    messages,
+    conversationId,
+    isFetching,
+    isStreaming,
+    error,
+    openChat,
+    closeChat,
+    toggleChat,
+    sendMessage,
+    clearError,
+  };
+}

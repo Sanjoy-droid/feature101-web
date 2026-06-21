@@ -1,0 +1,59 @@
+"use client";
+
+import { create } from "zustand";
+import type { AiChatMessage } from "./ai.types";
+
+interface AiStore {
+  // ─── State ──────────────────────────────────────────────────────────────────
+  isOpen: boolean;
+  messages: AiChatMessage[];
+  conversationId: string | null;
+
+  // ─── Mutators ─────────────────────────────────────────────────────────────────
+  openChat: () => void;
+  closeChat: () => void;
+  toggleChat: () => void;
+  setConversationId: (id: string) => void;
+  setMessages: (messages: AiChatMessage[]) => void;
+  appendMessage: (message: AiChatMessage) => void;
+  updateLastMessage: (content: string) => void;
+}
+
+/**
+ * Pure synchronous state cache. No async calls, no server actions — ever.
+ * The hook owns the full async flow.
+ *
+ * Responsibilities:
+ * - `isOpen` — panel open/closed
+ * - `messages[]` — append-only conversation cache (not a toggle, not a flip)
+ * - `conversationId` — the active conversation ID, set once on mount
+ */
+
+const useAiStore = create<AiStore>((set) => ({
+  isOpen: false,
+  messages: [],
+  conversationId: null,
+
+  openChat: () => set({ isOpen: true }),
+  closeChat: () => set({ isOpen: false }),
+  toggleChat: () => set((s) => ({ isOpen: !s.isOpen })),
+  setConversationId: (id) => set({ conversationId: id }),
+  setMessages: (messages) => set({ messages }),
+  appendMessage: (message) =>
+    set((s) => ({ messages: [...s.messages, message] })),
+
+  // Called on every chunk during streaming — updates the last message in place.
+  // The last message is always the in-flight assistant response.
+  updateLastMessage: (content) =>
+    set((s) => {
+      if (s.messages.length === 0) return s;
+      const messages = [...s.messages];
+      messages[messages.length - 1] = {
+        ...messages[messages.length - 1],
+        content,
+      };
+      return { messages };
+    }),
+}));
+
+export default useAiStore;

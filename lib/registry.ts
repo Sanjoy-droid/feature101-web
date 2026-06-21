@@ -398,6 +398,7 @@ export const featureRegistry: FeatureConfig[] = [
     isNew: true,
     dependencies: [
       "ai",
+      "@ai-sdk/react",
       "@ai-sdk/groq",
       "@prisma/client",
       "@prisma/adapter-pg",

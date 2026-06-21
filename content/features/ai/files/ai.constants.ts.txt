@@ -1,0 +1,4 @@
+// Keep the last N messages in context/history.
+// Increase for longer memory, decrease for faster/cheaper responses + smaller payloads.
+// Shared by ai.actions.ts (getHistory) and app/api/ai/route.ts (LLM context window).
+export const HISTORY_LIMIT = 20;

@@ -1,0 +1,22 @@
+export type MessageRole = "user" | "assistant";
+
+export interface AiChatMessage {
+  id: string;
+  role: MessageRole;
+  content: string;
+  createdAt: Date;
+}
+
+export interface AiState {
+  isOpen: boolean;
+  messages: AiChatMessage[];
+  conversationId: string | null;
+}
+
+export interface UseAiOptions {
+  onError?: (error: string) => void;
+}
+
+export interface AskAIProps {
+  className?: string;
+}

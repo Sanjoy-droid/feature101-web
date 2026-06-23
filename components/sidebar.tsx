@@ -179,30 +179,32 @@ export function Sidebar() {
             <Divider />
 
             {/* ── Footer strip ──────────────────────────────── */}
-            <div className="space-y-1 px-1">
-              <a
-                href="https://www.npmjs.com/package/feature101"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs text-foreground/55 transition-all duration-150 hover:bg-muted/60 hover:text-foreground/80"
-              >
-                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-border/50 bg-muted/80 transition-colors group-hover:border-primary/20 group-hover:bg-primary/5">
-                  <Download className="h-2.5 w-2.5" />
-                </div>
-                <span>npm · feature101</span>
-                <ExternalLink className="ml-auto h-2.5 w-2.5 opacity-0 transition-opacity group-hover:opacity-50" />
-              </a>
+            <div className="px-1">
+              <div className="space-y-px rounded-xl border border-border/40 bg-muted/25 p-1">
+                <a
+                  href="https://www.npmjs.com/package/feature101"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2.5 rounded-lg px-2 py-2 text-xs text-foreground/60 transition-all duration-150 hover:bg-background hover:text-foreground/90 hover:shadow-sm"
+                >
+                  <div className="flex h-6 w-6 items-center justify-center rounded-md border border-border/50 bg-background transition-colors group-hover:border-primary/30 group-hover:bg-primary/8">
+                    <Download className="h-3 w-3 transition-colors group-hover:text-primary" />
+                  </div>
+                  <span className="font-medium">npm · feature101</span>
+                  <ExternalLink className="ml-auto h-2.5 w-2.5 opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-60 group-hover:translate-x-0" />
+                </a>
 
-              <div className="flex items-center gap-2 rounded-lg px-3 py-1.5">
-                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-primary/15 bg-primary/6">
-                  <Zap className="h-2.5 w-2.5 text-primary/60" />
+                <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-md border border-primary/15 bg-primary/6">
+                    <Zap className="h-3 w-3 text-primary/60" />
+                  </div>
+                  <span className="text-[10px] font-mono text-foreground/40 tracking-wide">
+                    v0.1.0
+                  </span>
+                  <span className="ml-auto rounded-full border border-emerald-500/20 bg-emerald-500/8 px-1.5 py-px text-[9px] font-semibold text-emerald-500/70 leading-none">
+                    beta
+                  </span>
                 </div>
-                <span className="text-[10px] font-mono text-foreground/35 tracking-wide">
-                  v0.1.0
-                </span>
-                <span className="ml-auto rounded-full border border-emerald-500/20 bg-emerald-500/8 px-1.5 py-px text-[9px] font-semibold text-emerald-500/60 leading-none">
-                  beta
-                </span>
               </div>
             </div>
           </div>

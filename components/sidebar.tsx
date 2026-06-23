@@ -43,7 +43,7 @@ function NavLink({
         "group relative flex items-center gap-2 w-full rounded-lg px-3 py-1.5 text-sm transition-all duration-150 select-none",
         isActive
           ? "bg-primary/10 text-primary font-medium"
-          : "text-foreground/80 hover:text-foreground/95 hover:bg-muted/70",
+          : "text-muted-foreground/90  hover:text-muted-foreground/95 hover:bg-muted/70",
       )}
     >
       {/* Active glow bar */}
@@ -77,11 +77,11 @@ function SectionLabel({
 }) {
   return (
     <div className="flex items-center gap-2 px-3 mb-1.5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/45">
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/90">
         {children}
       </p>
       {count !== undefined && (
-        <span className="ml-auto inline-flex items-center rounded-full bg-primary/10 border border-primary/15 px-1.5 py-px text-[9px] font-bold leading-none text-primary/70 tabular-nums">
+        <span className="ml-auto inline-flex items-center rounded-full bg-primary/10 border border-primary/15 px-2.5 py-px text-[12px] font-bold leading-none text-primary/90 tabular-nums">
           {count}
         </span>
       )}
@@ -101,8 +101,8 @@ function CategoryLabel({ children }: { children: React.ReactNode }) {
 /* ─── Divider ─────────────────────────────────────────────── */
 function Divider() {
   return (
-    <div className="relative my-1">
-      <div className="h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
+    <div className="relative my-2">
+      <div className="h-[2px] bg-gradient-to-r from-transparent via-border to-transparent shadow-[0_0_6px_hsl(var(--border)/0.25)]" />
     </div>
   );
 }
@@ -146,9 +146,9 @@ export function Sidebar() {
                 {Object.entries(featuresByCategory).map(
                   ([category, features]) => (
                     <div key={category}>
-                      <CategoryLabel>
-                        {categoryLabels[category as Category] || category}
-                      </CategoryLabel>
+                      {/* <CategoryLabel> */}
+                      {/*   {categoryLabels[category as Category] || category} */}
+                      {/* </CategoryLabel> */}
 
                       {features.map((feature) => {
                         const isActive =

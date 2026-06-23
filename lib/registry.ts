@@ -467,6 +467,105 @@ export const featureRegistry: FeatureConfig[] = [
       "drop <AskAI /> anywhere — most commonly app/layout.tsx",
     ],
   },
+  {
+    slug: "booking",
+    name: "Booking",
+    description:
+      "Drop-in slot booking system with calendar picker, server-enforced availability, conflict detection, and cancellation — pure Prisma and Server Actions, no external scheduling service.",
+    descriptionLinks: {},
+    category: "booking",
+    isNew: true,
+    dependencies: [
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+      "zod",
+      "date-fns",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: [
+      "calendar",
+      "button",
+      "badge",
+      "card",
+      "skeleton",
+      "tabs",
+    ],
+    previewType: "live",
+    postInstall: [
+      "Ensure DATABASE_URL is set in your .env file",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Run: npx prisma migrate dev",
+      "Import: import { BookingWidget, BookingList } from '@/features/booking'",
+      'Drop <BookingWidget resourceId="..." resourceName="..." availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} /> anywhere',
+      "Drop <BookingList /> on your dashboard or account page",
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+    ],
+    props: [
+      {
+        name: "resourceId",
+        type: "string",
+        required: true,
+        description:
+          "Opaque ID for the thing being booked — a userId, roomId, serviceId, or any stable string from your app.",
+      },
+      {
+        name: "resourceName",
+        type: "string",
+        required: true,
+        description: "Display name shown in the booking card header.",
+      },
+      {
+        name: "availableFrom",
+        type: "string",
+        required: true,
+        description:
+          'Start of bookable window in "HH:mm" UTC format (e.g. "09:00"). Enforced server-side — not just a UI hint.',
+      },
+      {
+        name: "availableTo",
+        type: "string",
+        required: true,
+        description:
+          'End of bookable window in "HH:mm" UTC format (e.g. "17:00"). Enforced server-side — not just a UI hint.',
+      },
+      {
+        name: "slotDurationMinutes",
+        type: "number",
+        required: true,
+        description:
+          "Slot length in minutes (e.g. 30, 60). Server validates that booked slots match this duration exactly.",
+      },
+      {
+        name: "onBookingConfirmed",
+        type: "(booking: Booking) => void",
+        required: false,
+        description:
+          "Callback fired with real server result on confirm only. Never fires optimistically.",
+      },
+      {
+        name: "className",
+        type: "string",
+        required: false,
+        description: "Custom CSS classes for the card wrapper.",
+      },
+    ],
+    previewImage: "/previews/booking.png",
+    notes: [
+      "availableFrom / availableTo are UTC — adjust generateSlots in BookingWidget.tsx if your app needs local timezone support",
+      "resourceId is opaque — the primitive doesn't model what a resource is, pass any ID from your app",
+      "Visit any page where you've dropped <BookingWidget /> to test the full booking flow",
+    ],
+  },
   // ──────────────────────────────────────────────────────
   // Add more futures below
   // ──────────────────────────────────────────────────────

@@ -24,6 +24,15 @@ function formatHourLabel(time: string): string {
   return `${displayHour}:${String(minute).padStart(2, "0")} ${period}`;
 }
 
+// Formats a raw minute count → "30-min slots" / "1 hr slots" / "1 hr 30 min slots".
+function formatDurationLabel(minutes: number): string {
+  if (minutes < 60) return `${minutes}-min slots`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const hourLabel = `${hours} hr${hours > 1 ? "s" : ""}`;
+  return rest === 0 ? `${hourLabel} slots` : `${hourLabel} ${rest} min slots`;
+}
+
 // ─── Data model — single source of truth ─────────────────────────────────────
 // One flat list of bookings for the resource. `mine` marks which ones belong
 // to the current user. No more syncing two arrays by id.
@@ -145,6 +154,8 @@ function SudoBookingWidget({
         <p className="text-sm text-muted-foreground">
           Available {formatHourLabel(AVAILABLE_FROM)}–
           {formatHourLabel(AVAILABLE_TO)}
+          {" · "}
+          {formatDurationLabel(SLOT_DURATION_MINUTES)}
         </p>
       </CardHeader>
       <CardContent className="flex flex-col gap-6 sm:flex-row">

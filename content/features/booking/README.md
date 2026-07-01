@@ -48,23 +48,6 @@ import { BookingWidget, BookingList } from "@/features/booking";
 | `onCancelConfirmed` | `(bookingId: string) => void` | —        | Fires on server confirm only, never optimistically |
 | `className`         | `string`                      | —        | Custom classes for the card wrapper                |
 
-## What's included
-
-```
-features/booking/
-├── index.ts
-├── booking.actions.ts      # createBooking, cancelBooking, getUserBookings, getResourceBookings
-├── booking.hooks.tsx        # useBooking — mount fetch, optimistic book/cancel
-├── booking.store.ts         # userBookings + resourceSlots cache, keyed by resourceId:date
-├── booking.types.ts
-└── components/
-    ├── BookingWidget.tsx    # calendar + slot picker + book action
-    └── BookingList.tsx      # upcoming / past tabs, cancel action
-
-app/booking/page.tsx          # demo page composing both components — delete once evaluated
-prisma/schema.prisma          # Booking model + BookingStatus enum merged in
-```
-
 ## Architecture notes
 
 - `resourceSlots` and `userBookings` are separate store slices. Booking or cancelling a slot patches both in the same action, so a `BookingWidget` and `BookingList` mounted on the same page always agree — no callbacks, no prop wiring between them.

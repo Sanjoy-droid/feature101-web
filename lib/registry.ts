@@ -553,10 +553,9 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     previewImage: "/previews/booking.png",
     postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
-      "Run: npx prisma migrate dev",
       "Import: import { BookingWidget, BookingList } from '@/features/booking'",
+      "Visit /booking to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
       'Usage: <BookingWidget resourceId="room-42" resourceName="Conference Room" availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} />',
       "Usage: <BookingList onCancelConfirmed={(id) => console.log(id)} />",
     ],

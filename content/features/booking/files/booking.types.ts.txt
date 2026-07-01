@@ -1,0 +1,61 @@
+export type BookingStatus = "CONFIRMED" | "CANCELLED";
+
+export interface Booking {
+  id: string;
+  userId: string;
+  resourceId: string;
+  startTime: Date;
+  endTime: Date;
+  status: BookingStatus;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface TimeSlot {
+  startTime: Date;
+  endTime: Date;
+  taken: boolean;
+}
+
+export interface BookingWidgetProps {
+  resourceId: string;
+  resourceName: string;
+
+  availableFrom: string; /** "09:00" — interpreted as UTC. Server enforces this bound in createBooking. */
+  availableTo: string; /** "17:00" — interpreted as UTC. Server enforces this bound in createBooking. */
+  slotDurationMinutes: number; /** Server validates that booked slots match this duration exactly. */
+
+  onBookingConfirmed?: (booking: Booking) => void;
+  className?: string;
+}
+
+export interface BookingListProps {
+  className?: string;
+  onCancelConfirmed?: (bookingId: string) => void;
+}
+
+export interface UseBookingOptions {
+  onBookingConfirmed?: (booking: Booking) => void;
+  onCancelConfirmed?: (bookingId: string) => void;
+}
+
+export interface BookingState {
+  //State fields
+  userBookings: Booking[];
+  userBookingsFetched: boolean;
+  resourceSlots: Record<
+    string,
+    Booking[]
+  >; /** key: `${resourceId}:${yyyy-MM-dd}` */
+
+  //Methods
+  setUserBookings: (bookings: Booking[]) => void;
+  markUserBookingsFetched: () => void;
+  addUserBooking: (booking: Booking) => void;
+  optimisticCancel: (bookingId: string) => Booking[];
+  confirmCancel: (bookingId: string) => void;
+  rollbackCancel: (snapshot: Booking[]) => void;
+  setResourceSlots: (key: string, slots: Booking[]) => void;
+  replaceUserBooking: (tempId: string, real: Booking) => void;
+  removeUserBooking: (id: string) => void;
+}

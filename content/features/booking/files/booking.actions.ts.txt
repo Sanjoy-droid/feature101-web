@@ -1,0 +1,203 @@
+"use server";
+
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/get-current-user";
+
+// ---------------------------------------------------------------------------
+// TIMEZONE NOTE
+// All DateTime values are stored and compared as UTC in Postgres.
+// Slot generation in BookingWidget produces UTC-based Date objects to match.
+// availableFrom / availableTo ("09:00") are treated as UTC hours.
+// If your app needs local-timezone support, adjust generateSlots in
+// BookingWidget.tsx and the validation logic below.
+// ---------------------------------------------------------------------------
+
+const CreateBookingSchema = z
+  .object({
+    resourceId: z.string().min(1, "resourceId is required"),
+    startTime: z.date(),
+    endTime: z.date(),
+    availableFrom: z
+      .string()
+      .regex(/^\d{2}:\d{2}$/, "availableFrom must be HH:MM"),
+    availableTo: z.string().regex(/^\d{2}:\d{2}$/, "availableTo must be HH:MM"),
+    slotDurationMinutes: z
+      .number()
+      .int()
+      .positive("slotDurationMinutes must be a positive integer"),
+  })
+  .refine((d) => d.endTime > d.startTime, {
+    message: "endTime must be after startTime",
+  })
+  .refine(
+    (d) => {
+      // Duration must match exactly
+      const durationMs = d.endTime.getTime() - d.startTime.getTime();
+      const expectedMs = d.slotDurationMinutes * 60 * 1000;
+      return durationMs === expectedMs;
+    },
+    { message: "Slot duration does not match slotDurationMinutes" },
+  )
+  .refine(
+    (d) => {
+      // startTime must fall within availableFrom..availableTo (UTC)
+      const [fromH, fromM] = d.availableFrom.split(":").map(Number);
+      const [toH, toM] = d.availableTo.split(":").map(Number);
+
+      const startH = d.startTime.getUTCHours();
+      const startMin = d.startTime.getUTCMinutes();
+      const endH = d.endTime.getUTCHours();
+      const endMin = d.endTime.getUTCMinutes();
+
+      const startTotal = startH * 60 + startMin;
+      const endTotal = endH * 60 + endMin;
+      const fromTotal = fromH * 60 + fromM;
+      const toTotal = toH * 60 + toM;
+
+      return startTotal >= fromTotal && endTotal <= toTotal;
+    },
+    { message: "Slot falls outside allowed booking hours" },
+  );
+
+const CancelBookingSchema = z.object({
+  bookingId: z.string().min(1, "bookingId is required"),
+});
+
+const GetResourceBookingsSchema = z.object({
+  resourceId: z.string().min(1, "resourceId is required"),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD"),
+});
+
+// ---------------------------------------------------------------------------
+
+export async function createBooking(
+  resourceId: string,
+  startTime: Date,
+  endTime: Date,
+  availableFrom: string,
+  availableTo: string,
+  slotDurationMinutes: number,
+) {
+  const userId = await getCurrentUserId();
+
+  const parsed = CreateBookingSchema.safeParse({
+    resourceId,
+    startTime,
+    endTime,
+    availableFrom,
+    availableTo,
+    slotDurationMinutes,
+  });
+  if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+
+  const conflict = await prisma.booking.findFirst({
+    where: {
+      resourceId,
+      status: "CONFIRMED",
+      // Standard overlap: existing.start < newEnd AND existing.end > newStart
+      startTime: { lt: endTime },
+      endTime: { gt: startTime },
+    },
+    select: { id: true },
+  });
+
+  if (conflict) throw new Error("This slot is already booked.");
+
+  const booking = await prisma.booking.create({
+    data: { userId, resourceId, startTime, endTime, status: "CONFIRMED" },
+    select: {
+      id: true,
+      userId: true,
+      resourceId: true,
+      startTime: true,
+      endTime: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  return booking;
+}
+
+export async function cancelBooking(bookingId: string) {
+  const userId = await getCurrentUserId();
+
+  const parsed = CancelBookingSchema.safeParse({ bookingId });
+  if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+
+  const booking = await prisma.booking.findUnique({
+    where: { id: bookingId },
+    select: { userId: true, status: true },
+  });
+
+  if (!booking) throw new Error("Booking not found.");
+  if (booking.userId !== userId) throw new Error("Unauthorized.");
+  if (booking.status === "CANCELLED")
+    throw new Error("Booking is already cancelled.");
+
+  await prisma.booking.update({
+    where: { id: bookingId },
+    data: { status: "CANCELLED" },
+    select: { id: true },
+  });
+
+  return { bookingId };
+}
+
+export async function getUserBookings() {
+  const userId = await getCurrentUserId();
+
+  const bookings = await prisma.booking.findMany({
+    where: {
+      userId,
+      status: "CONFIRMED",
+    },
+    orderBy: { startTime: "asc" },
+    select: {
+      id: true,
+      userId: true,
+      resourceId: true,
+      startTime: true,
+      endTime: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  return bookings;
+}
+
+export async function getResourceBookings(resourceId: string, date: string) {
+  await getCurrentUserId();
+
+  const parsed = GetResourceBookingsSchema.safeParse({ resourceId, date });
+  if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+
+  // UTC day boundaries — matches slot generation in BookingWidget
+  const startOfDay = new Date(`${date}T00:00:00.000Z`);
+  const endOfDay = new Date(`${date}T23:59:59.999Z`);
+
+  const bookings = await prisma.booking.findMany({
+    where: {
+      resourceId,
+      status: "CONFIRMED",
+      startTime: { gte: startOfDay, lte: endOfDay },
+    },
+    orderBy: { startTime: "asc" },
+    select: {
+      id: true,
+      userId: true,
+      resourceId: true,
+      startTime: true,
+      endTime: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  return bookings;
+}

@@ -1,0 +1,58 @@
+"use client";
+
+import { create } from "zustand";
+import type { Booking, BookingState } from "./booking.types";
+
+const useBookingStore = create<BookingState>((set, get) => ({
+  userBookings: [],
+  userBookingsFetched: false,
+  resourceSlots: {},
+
+  setUserBookings: (bookings) => set({ userBookings: bookings }),
+
+  markUserBookingsFetched: () => set({ userBookingsFetched: true }),
+
+  addUserBooking: (booking) =>
+    set((state) => ({
+      userBookings: [booking, ...state.userBookings],
+    })),
+
+  replaceUserBooking: (tempId, real) =>
+    set((state) => ({
+      userBookings: state.userBookings.map((b) => (b.id === tempId ? real : b)),
+    })),
+
+  removeUserBooking: (id) =>
+    set((state) => ({
+      userBookings: state.userBookings.filter((b) => b.id !== id),
+    })),
+
+  // Returns snapshot before removal — hook holds it for rollback
+  optimisticCancel: (bookingId) => {
+    const snapshot = get().userBookings;
+    set((state) => ({
+      userBookings: state.userBookings.filter((b) => b.id !== bookingId),
+    }));
+    return snapshot;
+  },
+
+  // Also purge the cancelled booking from any resource slot cache
+  confirmCancel: (bookingId) => {
+    set((state) => {
+      const updated: Record<string, Booking[]> = {};
+      for (const [key, slots] of Object.entries(state.resourceSlots)) {
+        updated[key] = slots.filter((b) => b.id !== bookingId);
+      }
+      return { resourceSlots: updated };
+    });
+  },
+
+  rollbackCancel: (snapshot) => set({ userBookings: snapshot }),
+
+  setResourceSlots: (key, slots) =>
+    set((state) => ({
+      resourceSlots: { ...state.resourceSlots, [key]: slots },
+    })),
+}));
+
+export default useBookingStore;

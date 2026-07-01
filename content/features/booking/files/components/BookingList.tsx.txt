@@ -1,0 +1,166 @@
+"use client";
+
+import { memo } from "react";
+import { format } from "date-fns";
+import { TZDate } from "@date-fns/tz";
+import { CalendarX2, History } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+import { useBooking } from "../booking.hooks";
+import type { Booking, BookingListProps } from "../booking.types";
+
+function BookingRow({
+  booking,
+  onCancel,
+  isLoading,
+}: {
+  booking: Booking;
+  onCancel: (id: string) => void;
+  isLoading: boolean;
+}) {
+  return (
+    <div className="flex items-center justify-between rounded-md border p-3">
+      <div className="flex flex-col gap-0.5">
+        <span className="text-sm font-medium">
+          {format(new TZDate(booking.startTime, "UTC"), "MMM d, yyyy")}
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {format(new TZDate(booking.startTime, "UTC"), "h:mm a")}
+          {" – "}
+          {format(new TZDate(booking.endTime, "UTC"), "h:mm a")}
+        </span>
+      </div>
+      <Button
+        variant="ghost"
+        size="sm"
+        disabled={isLoading}
+        onClick={() => onCancel(booking.id)}
+        className="text-destructive hover:text-destructive hover:bg-destructive/10"
+      >
+        Cancel
+      </Button>
+    </div>
+  );
+}
+
+function PastRow({ booking }: { booking: Booking }) {
+  return (
+    <div className="flex items-center justify-between rounded-md border p-3 opacity-60">
+      <div className="flex flex-col gap-0.5">
+        <span className="text-sm font-medium">
+          {format(new TZDate(booking.startTime, "UTC"), "MMM d, yyyy")}
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {format(new TZDate(booking.startTime, "UTC"), "h:mm a")}
+          {" – "}
+          {format(new TZDate(booking.endTime, "UTC"), "h:mm a")}
+        </span>
+      </div>
+      <Badge variant="outline" className="text-xs">
+        Past
+      </Badge>
+    </div>
+  );
+}
+
+export const BookingList = memo(function BookingList({
+  className,
+  onCancelConfirmed,
+}: BookingListProps) {
+  const { userBookings, isFetching, isLoading, error, cancel } = useBooking({
+    onCancelConfirmed,
+  });
+
+  const now = new Date();
+  const upcoming = userBookings.filter((b) => b.startTime > now);
+  const past = userBookings.filter((b) => b.startTime <= now);
+
+  if (isFetching) {
+    return (
+      <Card className={cn("w-full max-w-lg", className)}>
+        <CardHeader>
+          <CardTitle>My Bookings</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-16 w-full" />
+          ))}
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card className={cn("w-full max-w-lg", className)}>
+      <CardHeader>
+        <CardTitle>My Bookings</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {error && <p className="text-sm text-destructive mb-4">{error}</p>}
+        <Tabs defaultValue="upcoming">
+          <TabsList className="mb-4 w-full">
+            <TabsTrigger value="upcoming" className="flex-1 gap-1.5">
+              Upcoming
+              {upcoming.length > 0 && (
+                <Badge variant="secondary" className="text-xs">
+                  {upcoming.length}
+                </Badge>
+              )}
+            </TabsTrigger>
+            <TabsTrigger value="past" className="flex-1 gap-1.5">
+              Past
+              {past.length > 0 && (
+                <Badge variant="secondary" className="text-xs">
+                  {past.length}
+                </Badge>
+              )}
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="upcoming">
+            {upcoming.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
+                <CalendarX2 className="h-8 w-8 text-muted-foreground/50" />
+                <p className="text-sm text-muted-foreground">
+                  No upcoming bookings.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {upcoming.map((b) => (
+                  <BookingRow
+                    key={b.id}
+                    booking={b}
+                    onCancel={cancel}
+                    isLoading={isLoading}
+                  />
+                ))}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="past">
+            {past.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
+                <History className="h-8 w-8 text-muted-foreground/50" />
+                <p className="text-sm text-muted-foreground">
+                  No past bookings.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {past.map((b) => (
+                  <PastRow key={b.id} booking={b} />
+                ))}
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  );
+});

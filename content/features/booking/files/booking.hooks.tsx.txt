@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { format } from "date-fns";
+import useBookingStore from "./booking.store";
+import {
+  createBooking,
+  cancelBooking,
+  getUserBookings,
+  getResourceBookings,
+} from "./booking.actions";
+import type { Booking, UseBookingOptions } from "./booking.types";
+
+export function useBooking(options: UseBookingOptions = {}) {
+  const { onBookingConfirmed, onCancelConfirmed } = options;
+
+  const store = useBookingStore();
+  const [isFetching, setIsFetching] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // Synchronous guard — prevents double-fire regardless of React render cycle
+  const inflightRef = useRef(false);
+  const fetchingKeysRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (useBookingStore.getState().userBookingsFetched) return;
+    useBookingStore.getState().markUserBookingsFetched();
+
+    // Async fetch — setState fires after await, not synchronously in the
+    // effect body. Named function keeps the effect body synchronous.
+    async function fetchBookings() {
+      setIsFetching(true);
+      try {
+        const bookings = await getUserBookings();
+        useBookingStore.getState().setUserBookings(bookings as Booking[]);
+      } catch (err: unknown) {
+        setError((err as Error).message);
+      } finally {
+        setIsFetching(false);
+      }
+    }
+
+    void fetchBookings();
+  }, []);
+
+  /**
+   * Book a slot. Returns the confirmed Booking on success, null on failure.
+   * Availability is validated server-side against availableFrom/availableTo/slotDurationMinutes.
+   * Optimistic temp booking added immediately; replaced with real booking on confirm.
+   */
+  async function book(
+    resourceId: string,
+    startTime: Date,
+    endTime: Date,
+    availableFrom: string,
+    availableTo: string,
+    slotDurationMinutes: number,
+  ): Promise<Booking | null> {
+    if (inflightRef.current) return null;
+    inflightRef.current = true;
+    setIsLoading(true);
+    setError(null);
+
+    const tempId = crypto.randomUUID();
+    const tempBooking: Booking = {
+      id: tempId,
+      userId: "",
+      resourceId,
+      startTime,
+      endTime,
+      status: "CONFIRMED",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    useBookingStore.getState().addUserBooking(tempBooking);
+
+    try {
+      const booking = await createBooking(
+        resourceId,
+        startTime,
+        endTime,
+        availableFrom,
+        availableTo,
+        slotDurationMinutes,
+      );
+      useBookingStore.getState().replaceUserBooking(tempId, booking as Booking);
+
+      const dateStr = format(startTime, "yyyy-MM-dd");
+      const slotsKey = `${resourceId}:${dateStr}`;
+      const currentSlots = useBookingStore.getState().resourceSlots[slotsKey];
+      if (currentSlots) {
+        useBookingStore
+          .getState()
+          .setResourceSlots(slotsKey, [...currentSlots, booking as Booking]);
+      }
+
+      onBookingConfirmed?.(booking as Booking);
+      return booking as Booking;
+    } catch (err: unknown) {
+      useBookingStore.getState().removeUserBooking(tempId);
+      setError((err as Error).message);
+      return null;
+    } finally {
+      setIsLoading(false);
+      inflightRef.current = false;
+    }
+  }
+
+  /**
+   * Cancel a booking. Optimistically removes from the list.
+   * On failure, rolls back to the snapshot.
+   */
+  async function cancel(bookingId: string): Promise<void> {
+    if (inflightRef.current) return;
+    inflightRef.current = true;
+    setIsLoading(true);
+    setError(null);
+
+    const snapshot = useBookingStore.getState().optimisticCancel(bookingId);
+
+    try {
+      await cancelBooking(bookingId);
+      useBookingStore.getState().confirmCancel(bookingId);
+      onCancelConfirmed?.(bookingId);
+    } catch (err: unknown) {
+      useBookingStore.getState().rollbackCancel(snapshot);
+      setError((err as Error).message);
+    } finally {
+      setIsLoading(false);
+      inflightRef.current = false;
+    }
+  }
+
+  /**
+   * Fetch taken slots for a resource on a given date.
+   * Returns cached result if already loaded for this resourceId+date key.
+   * Writes to store — reactive selectors pick up the update automatically.
+   */
+  async function fetchResourceSlots(
+    resourceId: string,
+    date: string,
+  ): Promise<Booking[]> {
+    const key = `${resourceId}:${date}`;
+
+    if (useBookingStore.getState().resourceSlots[key])
+      return useBookingStore.getState().resourceSlots[key];
+
+    if (fetchingKeysRef.current.has(key)) return [];
+
+    fetchingKeysRef.current.add(key);
+
+    try {
+      const slots = await getResourceBookings(resourceId, date);
+      useBookingStore.getState().setResourceSlots(key, slots as Booking[]);
+      return slots as Booking[];
+    } finally {
+      fetchingKeysRef.current.delete(key);
+    }
+  }
+
+  return {
+    userBookings: store.userBookings,
+    isFetching,
+    isLoading,
+    error,
+    book,
+    cancel,
+    fetchResourceSlots,
+  };
+}

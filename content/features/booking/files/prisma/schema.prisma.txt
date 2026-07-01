@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// TIP: After install, relate this model to your User model:
+//
+//   model User {
+//     ...
+//     bookings Booking[]
+//   }
+//
+//   model Booking {
+//     ...
+//     user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   }
+//
+// userId is left as a plain String by default so this works
+// before you add a User model. Wire the relation when ready.
+// ============================================================
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  userId     String
+  resourceId String
+  startTime  DateTime
+  endTime    DateTime
+  status     BookingStatus @default(CONFIRMED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([resourceId, startTime])
+  @@index([userId, status])
+}

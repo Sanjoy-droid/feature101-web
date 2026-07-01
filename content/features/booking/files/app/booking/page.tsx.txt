@@ -1,0 +1,36 @@
+import { BookingWidget, BookingList } from "@/features/booking";
+
+export default function BookingPage() {
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mb-10 space-y-1.5">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Book a Resource
+        </h1>
+        <p className="text-muted-foreground">
+          Pick a time, manage what you&apos;ve booked.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          This page is shipped by feature101 for a quick demo of the booking
+          primitive. Delete it once you&apos;re done.
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
+        <div className="lg:flex-1">
+          <BookingWidget
+            resourceId="demo-resource"
+            resourceName="Demo Resource"
+            availableFrom="09:00"
+            availableTo="17:00"
+            slotDurationMinutes={60}
+          />
+        </div>
+
+        <div className="lg:w-[380px] lg:shrink-0">
+          <BookingList />
+        </div>
+      </div>
+    </main>
+  );
+}

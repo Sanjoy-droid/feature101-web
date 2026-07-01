@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { format, addMinutes, isSameDay } from "date-fns";
-import { TZDate } from "@date-fns/tz";
 import { Ban, CalendarDays, CalendarX2, History, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
@@ -11,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-// ─── Hardcoded config (mirrors booking's real props exactly) ──────────────────
+// ─── Config ─────────────────────────────────────────────────────────────────
 
 const RESOURCE_NAME = "Demo Resource";
 const AVAILABLE_FROM = "09:00";
@@ -25,12 +24,15 @@ function formatHourLabel(time: string): string {
   return `${displayHour}:${String(minute).padStart(2, "0")} ${period}`;
 }
 
-// ─── Mock data model (stands in for Booking) ───────────────────────────────────
+// ─── Data model — single source of truth ─────────────────────────────────────
+// One flat list of bookings for the resource. `mine` marks which ones belong
+// to the current user. No more syncing two arrays by id.
 
-interface MockBooking {
+interface Booking {
   id: string;
   startTime: Date;
   endTime: Date;
+  mine: boolean;
 }
 
 interface TimeSlot {
@@ -39,7 +41,7 @@ interface TimeSlot {
   taken: boolean;
 }
 
-function generateSlots(date: Date, takenBookings: MockBooking[]): TimeSlot[] {
+function generateSlots(date: Date, bookingsOnDate: Booking[]): TimeSlot[] {
   const [fromHour, fromMin] = AVAILABLE_FROM.split(":").map(Number);
   const [toHour, toMin] = AVAILABLE_TO.split(":").map(Number);
 
@@ -55,7 +57,7 @@ function generateSlots(date: Date, takenBookings: MockBooking[]): TimeSlot[] {
     const end = addMinutes(cursor, SLOT_DURATION_MINUTES);
     if (end > slotEnd) break;
 
-    const taken = takenBookings.some(
+    const taken = bookingsOnDate.some(
       (b) => b.startTime < end && b.endTime > cursor,
     );
 
@@ -66,8 +68,9 @@ function generateSlots(date: Date, takenBookings: MockBooking[]): TimeSlot[] {
   return slots;
 }
 
-// ─── Seed data — a couple of pre-taken slots + a couple of existing bookings so
-// the preview looks alive on first render, not empty ─────────────────────────
+// ─── Seed data ────────────────────────────────────────────────────────────────
+// Clearly labeled: one taken-by-someone-else slot today, one taken-by-me slot
+// today, one upcoming booking of mine, one past booking of mine.
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -84,33 +87,45 @@ yesterday.setDate(yesterday.getDate() - 1);
 const nextWeek = new Date(today);
 nextWeek.setDate(nextWeek.getDate() + 5);
 
-const initialResourceBookings: MockBooking[] = [
-  { id: "seed-1", startTime: atHour(today, 11), endTime: atHour(today, 12) },
-  { id: "seed-2", startTime: atHour(today, 14), endTime: atHour(today, 15) },
-];
-
-const initialMyBookings: MockBooking[] = [
-  { id: "seed-1", startTime: atHour(today, 11), endTime: atHour(today, 12) },
+const initialBookings: Booking[] = [
+  // today, 11am–12pm, mine — blocks the slot AND shows in "My Bookings"
   {
-    id: "seed-3",
+    id: "seed-mine-today",
+    startTime: atHour(today, 11),
+    endTime: atHour(today, 12),
+    mine: true,
+  },
+  // today, 2pm–3pm, someone else's — blocks the slot only
+  {
+    id: "seed-other-today",
+    startTime: atHour(today, 14),
+    endTime: atHour(today, 15),
+    mine: false,
+  },
+  // next week, 10am–11am, mine — upcoming
+  {
+    id: "seed-mine-upcoming",
     startTime: atHour(nextWeek, 10),
     endTime: atHour(nextWeek, 11),
+    mine: true,
   },
+  // yesterday, 3pm–4pm, mine — past
   {
-    id: "seed-4",
+    id: "seed-mine-past",
     startTime: atHour(yesterday, 15),
     endTime: atHour(yesterday, 16),
+    mine: true,
   },
 ];
 
 // ─── Widget half ────────────────────────────────────────────────────────────
 
 function SudoBookingWidget({
-  resourceBookings,
+  bookings,
   onBook,
   bookingSlotKey,
 }: {
-  resourceBookings: MockBooking[];
+  bookings: Booking[];
   onBook: (slot: TimeSlot) => void;
   bookingSlotKey: string | null;
 }) {
@@ -119,7 +134,7 @@ function SudoBookingWidget({
   const slots = selectedDate
     ? generateSlots(
         selectedDate,
-        resourceBookings.filter((b) => isSameDay(b.startTime, selectedDate)),
+        bookings.filter((b) => isSameDay(b.startTime, selectedDate)),
       )
     : [];
 
@@ -165,14 +180,15 @@ function SudoBookingWidget({
               {slots.map((slot) => {
                 const key = slot.startTime.toISOString();
                 const isBookingThis = bookingSlotKey === key;
+                const isLoading = bookingSlotKey !== null;
 
                 return (
                   <Button
                     key={key}
                     variant={slot.taken ? "secondary" : "outline"}
-                    disabled={slot.taken || bookingSlotKey !== null}
+                    disabled={slot.taken || isLoading}
                     onClick={() => onBook(slot)}
-                    className="w-full text-sm"
+                    className="w-full text-sm disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-secondary"
                   >
                     <span className="flex items-center justify-center gap-1.5">
                       {isBookingThis && (
@@ -183,7 +199,7 @@ function SudoBookingWidget({
                       )}
                       {isBookingThis
                         ? "Booking..."
-                        : format(new TZDate(slot.startTime, "UTC"), "h:mm a")}
+                        : format(slot.startTime, "h:mm a")}
                     </span>
                   </Button>
                 );
@@ -203,7 +219,7 @@ function SudoBookingRow({
   onCancel,
   isCancelling,
 }: {
-  booking: MockBooking;
+  booking: Booking;
   onCancel: (id: string) => void;
   isCancelling: boolean;
 }) {
@@ -211,12 +227,12 @@ function SudoBookingRow({
     <div className="flex items-center justify-between rounded-md border p-3">
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-medium">
-          {format(new TZDate(booking.startTime, "UTC"), "MMM d, yyyy")}
+          {format(booking.startTime, "MMM d, yyyy")}
         </span>
         <span className="text-xs text-muted-foreground">
-          {format(new TZDate(booking.startTime, "UTC"), "h:mm a")}
+          {format(booking.startTime, "h:mm a")}
           {" – "}
-          {format(new TZDate(booking.endTime, "UTC"), "h:mm a")}
+          {format(booking.endTime, "h:mm a")}
         </span>
       </div>
       <Button
@@ -236,17 +252,17 @@ function SudoBookingRow({
   );
 }
 
-function SudoPastRow({ booking }: { booking: MockBooking }) {
+function SudoPastRow({ booking }: { booking: Booking }) {
   return (
     <div className="flex items-center justify-between rounded-md border p-3 opacity-60">
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-medium">
-          {format(new TZDate(booking.startTime, "UTC"), "MMM d, yyyy")}
+          {format(booking.startTime, "MMM d, yyyy")}
         </span>
         <span className="text-xs text-muted-foreground">
-          {format(new TZDate(booking.startTime, "UTC"), "h:mm a")}
+          {format(booking.startTime, "h:mm a")}
           {" – "}
-          {format(new TZDate(booking.endTime, "UTC"), "h:mm a")}
+          {format(booking.endTime, "h:mm a")}
         </span>
       </div>
       <Badge variant="outline" className="text-xs">
@@ -261,7 +277,7 @@ function SudoBookingList({
   onCancel,
   cancellingId,
 }: {
-  myBookings: MockBooking[];
+  myBookings: Booking[];
   onCancel: (id: string) => void;
   cancellingId: string | null;
 }) {
@@ -342,29 +358,27 @@ function SudoBookingList({
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
 export default function SudoBooking() {
-  const [resourceBookings, setResourceBookings] = useState<MockBooking[]>(
-    initialResourceBookings,
-  );
-  const [myBookings, setMyBookings] =
-    useState<MockBooking[]>(initialMyBookings);
+  const [bookings, setBookings] = useState<Booking[]>(initialBookings);
   const [bookingSlotKey, setBookingSlotKey] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+
+  const myBookings = bookings.filter((b) => b.mine);
 
   function handleBook(slot: TimeSlot) {
     const key = slot.startTime.toISOString();
     setBookingSlotKey(key);
 
     setTimeout(() => {
-      const booking: MockBooking = {
+      const booking: Booking = {
         id: `mock-${Date.now()}`,
         startTime: slot.startTime,
         endTime: slot.endTime,
+        mine: true,
       };
-      setResourceBookings((prev) => [...prev, booking]);
-      setMyBookings((prev) => [booking, ...prev]);
+      setBookings((prev) => [...prev, booking]);
       setBookingSlotKey(null);
       toast.success(
-        `Booked ${format(new TZDate(slot.startTime, "UTC"), "MMM d, h:mm a")} (preview-only)`,
+        `Booked ${format(slot.startTime, "MMM d, h:mm a")} (preview-only)`,
         { position: "top-center" },
       );
     }, 500);
@@ -374,8 +388,7 @@ export default function SudoBooking() {
     setCancellingId(id);
 
     setTimeout(() => {
-      setMyBookings((prev) => prev.filter((b) => b.id !== id));
-      setResourceBookings((prev) => prev.filter((b) => b.id !== id));
+      setBookings((prev) => prev.filter((b) => b.id !== id));
       setCancellingId(null);
       toast.success("Booking cancelled (preview-only)", {
         position: "top-center",
@@ -398,7 +411,7 @@ export default function SudoBooking() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
           <div className="lg:flex-1">
             <SudoBookingWidget
-              resourceBookings={resourceBookings}
+              bookings={bookings}
               onBook={handleBook}
               bookingSlotKey={bookingSlotKey}
             />

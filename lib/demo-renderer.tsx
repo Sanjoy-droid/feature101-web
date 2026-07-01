@@ -26,8 +26,12 @@ const SudoPayments = dynamic(() => import("@/demos/sudoPayments"), {
     <div className="text-muted-foreground">Loading preview...</div>
   ),
 });
-
 const SudoAi = dynamic(() => import("@/demos/sudoAi"), {
+  loading: () => (
+    <div className="text-muted-foreground">Loading preview...</div>
+  ),
+});
+const SudoBooking = dynamic(() => import("@/demos/sudoBooking"), {
   loading: () => (
     <div className="text-muted-foreground">Loading preview...</div>
   ),
@@ -44,6 +48,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   auth: SudoAuth,
   payments: SudoPayments,
   ai: SudoAi,
+  booking: SudoBooking,
 };
 
 export function DemoRenderer({ slug }: { slug: string }) {

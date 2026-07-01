@@ -303,8 +303,8 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     previewImage: "/previews/auth2.png",
     notes: [
-      "/dashboard is protected via proxy & requireSession() — visit it logged out to see the redirect",
       "/login and /signup pages are ready to use out of the box",
+      "/dashboard is protected via proxy & requireSession() — visit it logged out to see the redirect",
     ],
   },
   {
@@ -483,6 +483,7 @@ export const featureRegistry: FeatureConfig[] = [
       "zustand",
       "zod",
       "date-fns",
+      "@date-fns/tz",
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: [

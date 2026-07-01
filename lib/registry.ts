@@ -551,7 +551,7 @@ export const featureRegistry: FeatureConfig[] = [
         description: "Custom CSS classes for the card wrapper (BookingWidget).",
       },
     ],
-    previewImage: "/previews/booking.png",
+    previewImage: "/previews/booking1.png",
     postInstall: [
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Import: import { BookingWidget, BookingList } from '@/features/booking'",

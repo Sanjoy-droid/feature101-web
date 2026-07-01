@@ -1,4 +1,4 @@
-# `booking`
+# booking
 
 Drop-in slot booking system. Calendar picker, server-enforced availability, conflict detection, cancellation. Pure Prisma + Server Actions — no external scheduling service.
 

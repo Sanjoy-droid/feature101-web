@@ -88,36 +88,43 @@ export function CodeBlock({
         <code className="font-mono text-sm text-muted-foreground">{code}</code>
       </pre>
     ) : (
-      <SyntaxHighlighter
-        language={normalizeLanguage(language)}
-        style={resolvedTheme === "dark" ? oneDark : oneLight}
-        showLineNumbers={!!filename}
-        lineNumberStyle={{
-          minWidth: "2.5em",
-          paddingRight: "1em",
-          color:
-            resolvedTheme === "dark"
-              ? "rgba(255,255,255,0.15)"
-              : "rgba(0,0,0,0.15)",
-          fontSize: "0.75rem",
-          userSelect: "none",
-        }}
-        customStyle={{
-          margin: 0,
-          borderRadius: 0,
-          background: "transparent",
-          padding: "1rem",
-          overflow: "visible", // 👈 this is the key — stops pre from making its own scrollbar
-        }}
-        codeTagProps={{
-          style: {
-            fontFamily: "var(--font-mono)",
-            fontSize: "0.875rem",
-          },
-        }}
+      <div
+        className="overflow-x-auto scrollbar-thin scrollbar-track-transparent
+  scrollbar-thumb-rounded-full scrollbar-thumb-zinc-400
+  dark:scrollbar-thumb-zinc-700"
       >
-        {code}
-      </SyntaxHighlighter>
+        <SyntaxHighlighter
+          language={normalizeLanguage(language)}
+          style={resolvedTheme === "dark" ? oneDark : oneLight}
+          showLineNumbers={!!filename}
+          lineNumberStyle={{
+            minWidth: "2.5em",
+            paddingRight: "1em",
+            color:
+              resolvedTheme === "dark"
+                ? "rgba(255,255,255,0.15)"
+                : "rgba(0,0,0,0.15)",
+            fontSize: "0.75rem",
+            userSelect: "none",
+          }}
+          customStyle={{
+            margin: 0,
+            borderRadius: 0,
+            background: "transparent",
+            padding: "1rem",
+            overflow: "visible", // 👈 wrapper div above owns horizontal scroll now
+          }}
+          codeTagProps={{
+            style: {
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.875rem",
+              whiteSpace: "pre", // 👈 prevents wrapping so the scroll container above actually engages
+            },
+          }}
+        >
+          {code}
+        </SyntaxHighlighter>
+      </div>
     );
 
   return (

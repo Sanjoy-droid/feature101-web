@@ -54,9 +54,9 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     ?.find((s) => s.startsWith("Import:"))
     ?.replace("Import: ", "");
 
-  const usageLine = config?.postInstall
-    ?.find((s) => s.startsWith("Usage:"))
-    ?.replace("Usage: ", "");
+  const usageLines = config?.postInstall
+    ?.filter((s) => s.startsWith("Usage:"))
+    .map((s) => s.replace("Usage: ", ""));
 
   const allDeps = [
     ...(config?.dependencies || []),
@@ -239,12 +239,14 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         )}
 
         {/* Usage */}
-        {usageLine && (
+        {usageLines && usageLines.length > 0 && (
           <div className="space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Usage
             </h2>
-            <CodeBlock code={usageLine} language="tsx" />
+            {usageLines.map((line, i) => (
+              <CodeBlock key={i} code={line} language="tsx" />
+            ))}
           </div>
         )}
 

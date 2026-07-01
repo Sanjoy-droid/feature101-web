@@ -494,15 +494,6 @@ export const featureRegistry: FeatureConfig[] = [
       "skeleton",
       "tabs",
     ],
-    previewType: "live",
-    postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Replace the stub in lib/get-current-user.ts with your real auth provider",
-      "Run: npx prisma migrate dev",
-      "Import: import { BookingWidget, BookingList } from '@/features/booking'",
-      'Drop <BookingWidget resourceId="..." resourceName="..." availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} /> anywhere',
-      "Drop <BookingList /> on your dashboard or account page",
-    ],
     envVars: [
       {
         key: "DATABASE_URL",
@@ -557,14 +548,23 @@ export const featureRegistry: FeatureConfig[] = [
         name: "className",
         type: "string",
         required: false,
-        description: "Custom CSS classes for the card wrapper.",
+        description: "Custom CSS classes for the card wrapper (BookingWidget).",
       },
     ],
     previewImage: "/previews/booking.png",
+    postInstall: [
+      "Ensure DATABASE_URL is set in your .env file",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Run: npx prisma migrate dev",
+      "Import: import { BookingWidget, BookingList } from '@/features/booking'",
+      'Usage: <BookingWidget resourceId="room-42" resourceName="Conference Room" availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} />',
+      "Usage: <BookingList onCancelConfirmed={(id) => console.log(id)} />",
+    ],
     notes: [
       "availableFrom / availableTo are UTC — adjust generateSlots in BookingWidget.tsx if your app needs local timezone support",
       "resourceId is opaque — the primitive doesn't model what a resource is, pass any ID from your app",
-      "Visit any page where you've dropped <BookingWidget /> to test the full booking flow",
+      "BookingList also accepts className and onCancelConfirmed?: (bookingId: string) => void, fired on confirm only",
+      "Visit /booking after install to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
     ],
   },
   // ──────────────────────────────────────────────────────

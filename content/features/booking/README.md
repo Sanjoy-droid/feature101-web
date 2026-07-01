@@ -1,29 +1,9 @@
-# booking
+# `booking`
 
-Slot-based booking system with calendar picker, server-enforced availability, conflict detection, and cancellation — pure Prisma + Server Actions, no external scheduling service.
-
-## Install
+Drop-in slot booking system. Calendar picker, server-enforced availability, conflict detection, cancellation. Pure Prisma + Server Actions — no external scheduling service.
 
 ```bash
 npx feature101@latest add booking
-```
-
-## What you get
-
-- `<BookingWidget />` — calendar + time slot grid. Shows available/taken slots for any resource on any date. Server validates every booking against your configured hours and duration — not just the UI.
-- `<BookingList />` — the current user's upcoming and past bookings with one-click cancel and optimistic removal.
-- 4 server actions: `createBooking`, `cancelBooking`, `getUserBookings`, `getResourceBookings`
-- Zustand store with slot cache, optimistic cancel, and rollback
-- Prisma `Booking` model with conflict-check indexes
-
-## Setup
-
-```bash
-# 1. Run migrations
-npx prisma migrate dev
-
-# 2. Replace the auth stub
-# lib/get-current-user.ts → return your real session userId
 ```
 
 ## Usage
@@ -31,49 +11,66 @@ npx prisma migrate dev
 ```tsx
 import { BookingWidget, BookingList } from "@/features/booking";
 
-// Drop the widget anywhere — a service page, a profile, a modal
 <BookingWidget
-  resourceId="room_xyz"
-  resourceName="Conference Room A"
-  availableFrom="09:00"       // UTC — server enforces this
-  availableTo="17:00"         // UTC — server enforces this
+  resourceId="room-42"
+  resourceName="Conference Room"
+  availableFrom="09:00"
+  availableTo="17:00"
   slotDurationMinutes={60}
-  onBookingConfirmed={(booking) => console.log("booked", booking.id)}
+  onBookingConfirmed={(booking) => console.log(booking)}
 />
 
-// Drop the list anywhere — dashboard, account page, sidebar
-<BookingList
-  onCancelConfirmed={(bookingId) => console.log("cancelled", bookingId)}
-/>
+<BookingList onCancelConfirmed={(bookingId) => console.log(bookingId)} />
 ```
+
+`resourceId` is opaque — the primitive doesn't model what a resource _is_. Pass a room ID, a service ID, a userId being booked, anything stable from your app.
+
+`availableFrom` / `availableTo` are `"HH:mm"` strings treated as **UTC**, and enforced server-side in `createBooking` — not just a UI hint. If your app needs local-timezone support, adjust `generateSlots` in `BookingWidget.tsx`.
 
 ## Props
 
-### `<BookingWidget />`
+**`BookingWidget`**
 
-| Prop                  | Type                         | Required | Description                                              |
-| --------------------- | ---------------------------- | -------- | -------------------------------------------------------- |
-| `resourceId`          | `string`                     | ✅       | Opaque ID — a userId, roomId, serviceId, anything        |
-| `resourceName`        | `string`                     | ✅       | Display name shown in the card header                    |
-| `availableFrom`       | `string`                     | ✅       | Start of bookable window, `"HH:mm"` UTC (e.g. `"09:00"`) |
-| `availableTo`         | `string`                     | ✅       | End of bookable window, `"HH:mm"` UTC (e.g. `"17:00"`)   |
-| `slotDurationMinutes` | `number`                     | ✅       | Slot length in minutes — `30`, `60`, etc.                |
-| `onBookingConfirmed`  | `(booking: Booking) => void` | —        | Fires on server confirm only, never optimistic           |
-| `className`           | `string`                     | —        | Custom CSS classes                                       |
+| Prop                  | Type                         | Required | Description                                        |
+| --------------------- | ---------------------------- | -------- | -------------------------------------------------- |
+| `resourceId`          | `string`                     | ✅       | Opaque ID of the thing being booked                |
+| `resourceName`        | `string`                     | ✅       | Display name in the card header                    |
+| `availableFrom`       | `string`                     | ✅       | `"HH:mm"` UTC — start of bookable window           |
+| `availableTo`         | `string`                     | ✅       | `"HH:mm"` UTC — end of bookable window             |
+| `slotDurationMinutes` | `number`                     | ✅       | Slot length; server validates exact match          |
+| `onBookingConfirmed`  | `(booking: Booking) => void` | —        | Fires on server confirm only, never optimistically |
+| `className`           | `string`                     | —        | Custom classes for the card wrapper                |
 
-### `<BookingList />`
+**`BookingList`**
 
-| Prop                | Type                          | Required | Description                                    |
-| ------------------- | ----------------------------- | -------- | ---------------------------------------------- |
-| `onCancelConfirmed` | `(bookingId: string) => void` | —        | Fires on server confirm only, never optimistic |
-| `className`         | `string`                      | —        | Custom CSS classes                             |
+| Prop                | Type                          | Required | Description                                        |
+| ------------------- | ----------------------------- | -------- | -------------------------------------------------- |
+| `onCancelConfirmed` | `(bookingId: string) => void` | —        | Fires on server confirm only, never optimistically |
+| `className`         | `string`                      | —        | Custom classes for the card wrapper                |
 
-## Security
+## What's included
 
-Every server action calls `getCurrentUserId()` first — unauthenticated requests are dead-stopped before touching the DB. `createBooking` validates server-side that the slot falls within `availableFrom`/`availableTo` and matches `slotDurationMinutes` exactly. A malicious curl with an out-of-hours time is rejected — the UI is not the only gate.
+```
+features/booking/
+├── index.ts
+├── booking.actions.ts      # createBooking, cancelBooking, getUserBookings, getResourceBookings
+├── booking.hooks.tsx        # useBooking — mount fetch, optimistic book/cancel
+├── booking.store.ts         # userBookings + resourceSlots cache, keyed by resourceId:date
+├── booking.types.ts
+└── components/
+    ├── BookingWidget.tsx    # calendar + slot picker + book action
+    └── BookingList.tsx      # upcoming / past tabs, cancel action
 
-## Notes
+app/booking/page.tsx          # demo page composing both components — delete once evaluated
+prisma/schema.prisma          # Booking model + BookingStatus enum merged in
+```
 
-- `availableFrom` / `availableTo` are interpreted as UTC. If your users are in a specific timezone, adjust `generateSlots` in `BookingWidget.tsx` and the UTC boundary logic in `booking.actions.ts` — you own the code.
-- `resourceId` is opaque — the primitive doesn't model what a resource is. Pass any stable ID from your app.
-- Slot cache is keyed by `resourceId:date`. Switching dates re-fetches only uncached dates. Booking a slot marks it taken locally without re-fetching.
+## Architecture notes
+
+- `resourceSlots` and `userBookings` are separate store slices. Booking or cancelling a slot patches both in the same action, so a `BookingWidget` and `BookingList` mounted on the same page always agree — no callbacks, no prop wiring between them.
+- Overlap conflicts are checked server-side in `createBooking` with a Prisma `findFirst` against `status: "CONFIRMED"` bookings for that resource — client-side "taken" state is a UI hint, not the source of truth.
+- `userId` on `Booking` is a plain `String`, not a relation — see the tip block above the model in `schema.prisma` for wiring it to your `User` model once you have one.
+
+## Try it
+
+Visit `/booking` after install to see `BookingWidget` and `BookingList` composed together on a real page.

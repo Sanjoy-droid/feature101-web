@@ -16,6 +16,8 @@ import {
   ArrowRight,
   Layers,
   ExternalLink,
+  Component,
+  Blocks,
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
 import { PackageManagerCommand } from "@/components/package-manager";
@@ -97,17 +99,17 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            <Badge
-              variant="outline"
-              className="border-brand/30 bg-brand/5 text-xs font-medium text-brand"
-            >
-              {categoryLabels[feature.category as Category] || feature.category}
-            </Badge>
-            {config?.isNew && (
-              <Badge className="bg-brand/10 text-xs font-bold text-brand hover:bg-brand/10">
-                New
-              </Badge>
-            )}
+            {/* <Badge */}
+            {/*   variant="outline" */}
+            {/*   className="border-brand/30 bg-brand/5 text-xs font-medium text-brand" */}
+            {/* > */}
+            {/*   {categoryLabels[feature.category as Category] || feature.category} */}
+            {/* </Badge> */}
+            {/* {config?.isNew && ( */}
+            {/*   <Badge className="bg-brand/10 text-xs font-bold text-brand hover:bg-brand/10"> */}
+            {/*     New */}
+            {/*   </Badge> */}
+            {/* )} */}
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {renderDescriptionWithLinks(
@@ -135,20 +137,27 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
             {/* shadcn/ui — prominent when present */}
             {hasShadcn && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">
+                  <Blocks className="h-3 w-3" />
                   shadcn/ui
                 </span>
-                {config!.shadcnComponents!.map((comp) => (
-                  <span
-                    key={comp}
-                    className="rounded-md border border-brand/25 bg-brand/8 px-2 py-0.5 font-mono text-[11px] font-medium text-brand"
-                  >
-                    {comp}
-                  </span>
-                ))}
-                <span className="text-[11px] text-muted-foreground/50">
-                  — auto-installed by CLI
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {config!.shadcnComponents!.map((comp) => (
+                    <span
+                      key={comp}
+                      className="rounded-md border border-brand/20 bg-brand/[0.07] px-2 py-0.5 font-mono text-[11px] font-medium text-brand shadow-[0_0_0_1px_rgba(0,0,0,0)] transition-colors hover:border-brand/40 hover:bg-brand/[0.12]"
+                    >
+                      {comp}
+                    </span>
+                  ))}
+                </div>
+
+                <span className="mx-0.5 h-3 w-px bg-border" />
+
+                <span className="text-sm text-muted-foreground/50">
+                  auto-installed by CLI
                 </span>
               </div>
             )}

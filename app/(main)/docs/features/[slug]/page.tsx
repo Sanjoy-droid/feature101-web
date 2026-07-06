@@ -21,6 +21,7 @@ import { EnvRequirements } from "@/components/env-requirements";
 import { renderDescriptionWithLinks } from "@/lib/render/description";
 import Image from "next/image";
 import { FeatureGuides } from "@/components/feature-notes";
+import { SectionLabel } from "@/components/section-label";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -28,15 +29,23 @@ interface FeaturePageProps {
   }>;
 }
 
+function inferLayerTag(path: string): string | null {
+  const clean = path.replace(/\.txt$/, "");
+  if (clean.includes("prisma") || clean.endsWith(".prisma")) return "prisma";
+  if (clean.includes(".store.")) return "zustand";
+  if (clean.includes(".actions.")) return "server";
+  if (
+    clean.includes(".hooks.") ||
+    clean.endsWith(".tsx") ||
+    clean.endsWith(".jsx")
+  )
+    return "client";
+  return null;
+}
+
 export async function generateStaticParams() {
   const slugs = getAllFeatureSlugs();
   return slugs.map((slug) => ({ slug }));
-}
-
-function getRelatedFeatures(slug: string, category: string) {
-  return featureRegistry
-    .filter((f) => f.category === category && f.slug !== slug)
-    .slice(0, 3);
 }
 
 export default async function FeaturePage({ params }: FeaturePageProps) {
@@ -48,6 +57,8 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     notFound();
   }
 
+  const currentIndex = featureRegistry.findIndex((f) => f.slug === slug);
+  const nextFeature = featureRegistry[currentIndex + 1];
   const importLine = config?.postInstall
     ?.find((s) => s.startsWith("Import:"))
     ?.replace("Import: ", "");
@@ -61,7 +72,17 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     ...(config?.devDependencies || []),
   ];
 
-  const relatedFeatures = getRelatedFeatures(slug, feature.category as string);
+  const layerDefs = [
+    { label: "ui component", tag: "client" },
+    { label: "hook / store", tag: "zustand" },
+    { label: "server action", tag: "server" },
+    { label: "prisma model", tag: "prisma" },
+  ] as const;
+
+  const presentTags = new Set(
+    feature.files.map((f) => inferLayerTag(f.path)).filter(Boolean),
+  );
+  const activeLayerDefs = layerDefs.filter((l) => presentTags.has(l.tag));
 
   // Determine if this feature uses shadcn/ui
   const hasShadcn =
@@ -150,21 +171,14 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         </div>
 
         {/* Demo / Preview */}
-        {hasDemoComponent(slug) ? (
+        {(hasDemoComponent(slug) || hasLivePreview(slug)) && (
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Preview
-            </h2>
-            <div className="flex min-h-96 items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-14">
-              <DemoRenderer slug={slug} />
-            </div>
-          </div>
-        ) : hasLivePreview(slug) ? (
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Preview
-            </h2>
-            {feature.previewImage ? (
+            <SectionLabel>Preview</SectionLabel>
+            {hasDemoComponent(slug) ? (
+              <div className="flex min-h-96 items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-14">
+                <DemoRenderer slug={slug} />
+              </div>
+            ) : feature.previewImage ? (
               <Link
                 href={`/preview/${slug}`}
                 className="group relative block overflow-hidden rounded-xl border border-brand/10 bg-card/95"
@@ -200,25 +214,21 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               </Link>
             )}
           </div>
-        ) : null}
+        )}
 
-        {feature.envVars?.length && (
+        {feature.envVars && feature.envVars.length > 0 && (
           <EnvRequirements envVars={feature.envVars} />
         )}
         {/* Install via CLI */}
         <div className="space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Install via CLI
-          </h2>
+          <SectionLabel>Install via CLI</SectionLabel>
           <PackageManagerCommand slug={feature.slug} />
         </div>
 
         {/* Import */}
         {importLine && (
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Import
-            </h2>
+            <SectionLabel>Import</SectionLabel>
             <CodeBlock code={importLine} language="ts" />
           </div>
         )}
@@ -226,9 +236,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {/* Usage */}
         {usageLines && usageLines.length > 0 && (
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Usage
-            </h2>
+            <SectionLabel>Usage</SectionLabel>
             {usageLines.map((line, i) => (
               <CodeBlock key={i} code={line} language="tsx" />
             ))}
@@ -249,28 +257,23 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {feature.files.length > 0 ? (
           <div className="space-y-4">
             {/* Layer legend */}
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-sm">
-              <span className="flex items-center gap-1.5 font-medium text-muted-foreground/60">
-                <Layers className="h-3.5 w-3.5" />
-                File layers:
-              </span>
-              {(
-                [
-                  { label: "ui component", tag: "client" },
-                  { label: "hook / store", tag: "zustand" },
-                  { label: "server action", tag: "server" },
-                  { label: "prisma model", tag: "prisma" },
-                ] as { label: string; tag: string }[]
-              ).map((l) => (
-                <span
-                  key={l.label}
-                  className="flex items-center gap-1.5 text-muted-foreground/70"
-                >
-                  <span className={`fp-tag tag-${l.tag}`}>{l.tag}</span>
-                  {l.label}
+            {activeLayerDefs.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-sm">
+                <span className="flex items-center gap-1.5 font-medium text-muted-foreground/60">
+                  <Layers className="h-3.5 w-3.5" />
+                  File layers:
                 </span>
-              ))}
-            </div>
+                {activeLayerDefs.map((l) => (
+                  <span
+                    key={l.label}
+                    className="flex items-center gap-1.5 text-muted-foreground/70"
+                  >
+                    <span className={`fp-tag tag-${l.tag}`}>{l.tag}</span>
+                    {l.label}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <FeatureContent feature={feature} premium={feature?.premium} />
           </div>
@@ -279,31 +282,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <p className="text-muted-foreground">
               No code files available yet. Check back soon!
             </p>
-          </div>
-        )}
-
-        {/* Related Features */}
-        {relatedFeatures.length > 0 && (
-          <div className="border-t border-border/50 pt-8">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Pairs well with
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedFeatures.map((rf) => (
-                <Link
-                  key={rf.slug}
-                  href={`/docs/features/${rf.slug}`}
-                  className="group rounded-xl border bg-card p-4 transition-colors hover:border-brand/30"
-                >
-                  <h3 className="text-sm font-semibold tracking-tight transition-colors group-hover:text-brand">
-                    {rf.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {rf.description}
-                  </p>
-                </Link>
-              ))}
-            </div>
           </div>
         )}
 
@@ -316,12 +294,12 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <ArrowRight className="h-3.5 w-3.5 rotate-180" />
             All Features
           </Link>
-          {relatedFeatures[0] && (
+          {nextFeature && (
             <Link
-              href={`/docs/features/${relatedFeatures[0].slug}`}
+              href={`/docs/features/${nextFeature.slug}`}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              {relatedFeatures[0].name}
+              {nextFeature.name}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           )}

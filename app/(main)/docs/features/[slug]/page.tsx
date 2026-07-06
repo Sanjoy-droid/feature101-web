@@ -4,8 +4,6 @@ import { DocsLayout } from "@/components/docs-layout";
 
 import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
-import { Badge } from "@/components/ui/badge";
-import { categoryLabels, Category } from "@/lib/types";
 import { CodeBlock } from "@/components/code-block";
 import { hasDemoComponent, hasLivePreview } from "@/lib/demo-registry";
 import { DemoRenderer } from "@/lib/demo-renderer";
@@ -16,7 +14,6 @@ import {
   ArrowRight,
   Layers,
   ExternalLink,
-  Component,
   Blocks,
 } from "lucide-react";
 import { PropsTable } from "@/components/props-table";
@@ -24,7 +21,7 @@ import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
 import { renderDescriptionWithLinks } from "@/lib/render/description";
 import Image from "next/image";
-import { FeatureNotes } from "@/components/feature-notes";
+import { FeatureGuides } from "@/components/feature-notes";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -99,17 +96,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            {/* <Badge */}
-            {/*   variant="outline" */}
-            {/*   className="border-brand/30 bg-brand/5 text-xs font-medium text-brand" */}
-            {/* > */}
-            {/*   {categoryLabels[feature.category as Category] || feature.category} */}
-            {/* </Badge> */}
-            {/* {config?.isNew && ( */}
-            {/*   <Badge className="bg-brand/10 text-xs font-bold text-brand hover:bg-brand/10"> */}
-            {/*     New */}
-            {/*   </Badge> */}
-            {/* )} */}
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {renderDescriptionWithLinks(
@@ -261,7 +247,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
         {/* FeatureNotes */}
         {config?.notes && config.notes.length > 0 && (
-          <FeatureNotes notes={config.notes} />
+          <FeatureGuides notes={config.notes} />
         )}
 
         {/* Props Table */}

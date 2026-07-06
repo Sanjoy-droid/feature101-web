@@ -1,4 +1,4 @@
-interface FeatureNotesProps {
+interface FeatureGuidesProps {
   notes: string[];
 }
 
@@ -20,11 +20,11 @@ function renderNote(text: string) {
   );
 }
 
-export function FeatureNotes({ notes }: FeatureNotesProps) {
+export function FeatureGuides({ notes }: FeatureGuidesProps) {
   return (
     <div className="space-y-3">
       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        PostInstall Notes
+        PostInstall Guides
       </h2>
       <ol className="rounded-md border-l-[3px] border-blue-500/40 pl-4 py-3 space-y-2.5 bg-[oklch(0.16_0.02_289.19)]">
         {notes.map((note, i) => (

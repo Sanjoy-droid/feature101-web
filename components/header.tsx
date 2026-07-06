@@ -87,14 +87,14 @@ export function Header() {
 
           <div className="flex flex-1 items-center justify-end space-x-2">
             <nav className="flex items-center gap-2">
-              <AuthNav />
-              <Link
-                href="/pricing"
-                className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 transition-colors"
-              >
-                <Crown className="h-3.5 w-3.5" />
-                Get Pro
-              </Link>
+              {/* <AuthNav /> */}
+              {/* <Link */}
+              {/*   href="/pricing" */}
+              {/*   className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg bg-brand/10 text-brand hover:bg-brand/20 border border-brand/20 transition-colors" */}
+              {/* > */}
+              {/*   <Crown className="h-3.5 w-3.5" /> */}
+              {/*   Get Pro */}
+              {/* </Link> */}
               <ModeToggle />
             </nav>
 
@@ -148,7 +148,7 @@ export function Header() {
                       <h4 className="mb-1 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                         Account
                       </h4>
-                      <MobileAuthNav />
+                      {/* <MobileAuthNav /> */}
                     </div>
 
                     {/* Docs Navigation */}

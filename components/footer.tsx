@@ -6,7 +6,7 @@ const footerLinks = {
     { label: "Getting Started", href: "/docs/getting-started" },
     { label: "Installation", href: "/docs/installation" },
     { label: "Features", href: "/docs/features" },
-    { label: "Pricing", href: "/pricing" },
+    // { label: "Pricing", href: "/pricing" },
   ],
   resources: [
     // {
@@ -26,7 +26,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border/50">
       <div className="container py-12 md:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-2">
             <Link
@@ -86,20 +86,21 @@ export function Footer() {
               ))}
             </ul>
           </div>
-        </div>
 
-        <div>
-          <h4 className="text-sm font-semibold tracking-tight">Support</h4>
-          <ul className="mt-3 space-y-2.5">
-            <li>
-              <a
-                href="mailto:support@feature101.xyz"
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                support@feature101.xyz
-              </a>
-            </li>
-          </ul>
+          {/* Support */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-tight">Support</h4>
+            <ul className="mt-3 space-y-2.5">
+              <li>
+                <a
+                  href="mailto:support@feature101.xyz"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground break-all sm:break-normal"
+                >
+                  support@feature101.xyz
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
@@ -107,7 +108,7 @@ export function Footer() {
           <p className="text-sm text-muted-foreground/60">
             Built for developers who ship fast.
           </p>
-          <p className="text-sm text-muted-foreground/60">
+          <p className="text-center text-sm text-muted-foreground/60 sm:text-right">
             Next.js &middot; Prisma &middot; PostgreSQL &middot; Zustand
             &middot; TypeScript
           </p>

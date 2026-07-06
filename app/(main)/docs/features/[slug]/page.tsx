@@ -10,7 +10,6 @@ import { DemoRenderer } from "@/lib/demo-renderer";
 import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
 import {
   Package,
-  FileCode,
   ArrowRight,
   Layers,
   ExternalLink,
@@ -147,15 +146,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                 </span>
               </div>
             )}
-
-            {/* File count */}
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground/50">
-              <FileCode className="h-3.5 w-3.5" />
-              <span>
-                {feature.files.length} file
-                {feature.files.length !== 1 ? "s" : ""} generated
-              </span>
-            </div>
           </div>
         </div>
 

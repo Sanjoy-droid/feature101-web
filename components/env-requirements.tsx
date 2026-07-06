@@ -22,15 +22,15 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
         <div className="mb-1 flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0 text-blue-400" aria-hidden />
           <span className="text-base font-medium text-blue-400">
-            Before running the command, ensure these are in your
-            <code className="font-mono text-foreground">.env </code>
+            Add these to your{" "}
+            <code className="font-mono text-foreground">.env</code> before
+            installing
           </span>
         </div>
         <p className="pl-6 text-sm text-muted-foreground">
-          Without these in your
-          <code className="font-mono text-foreground">.env </code>
-          your database won&apos;t be set up — the feature will break at
-          runtime.
+          The CLI checks for these at install time — missing values mean the
+          database step gets skipped, and the feature won&apos;t work until
+          it&apos;s added.
         </p>
       </div>
 

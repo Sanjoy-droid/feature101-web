@@ -1,40 +1,40 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { Loader2 } from "lucide-react";
+
+function DemoLoading({ label = "Loading demo..." }: { label?: string }) {
+  return (
+    <div className="flex min-h-[240px] w-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
+      <Loader2 className="h-4 w-4 animate-spin text-brand/70" />
+      <span>{label}</span>
+    </div>
+  );
+}
 
 const SudoLike = dynamic(() => import("@/demos/sudoLike"), {
-  loading: () => <div className="text-muted-foreground">Loading demo...</div>,
+  loading: () => <DemoLoading />,
 });
 const SudoFollow = dynamic(() => import("@/demos/sudoFollow"), {
-  loading: () => <div className="text-muted-foreground">Loading demo...</div>,
+  loading: () => <DemoLoading />,
 });
 const SudoCounter = dynamic(() => import("@/demos/sudoCounter"), {
-  loading: () => <div className="text-muted-foreground">Loading demo...</div>,
+  loading: () => <DemoLoading />,
 });
 const SudoTasks = dynamic(() => import("@/demos/sudoTasks"), {
-  loading: () => (
-    <div className="text-muted-foreground">Loading preview...</div>
-  ),
+  loading: () => <DemoLoading label="Loading preview..." />,
 });
 const SudoAuth = dynamic(() => import("@/demos/sudoAuth"), {
-  loading: () => (
-    <div className="text-muted-foreground">Loading preview...</div>
-  ),
+  loading: () => <DemoLoading label="Loading preview..." />,
 });
 const SudoPayments = dynamic(() => import("@/demos/sudoPayments"), {
-  loading: () => (
-    <div className="text-muted-foreground">Loading preview...</div>
-  ),
+  loading: () => <DemoLoading label="Loading preview..." />,
 });
 const SudoAi = dynamic(() => import("@/demos/sudoAi"), {
-  loading: () => (
-    <div className="text-muted-foreground">Loading preview...</div>
-  ),
+  loading: () => <DemoLoading label="Loading preview..." />,
 });
 const SudoBooking = dynamic(() => import("@/demos/sudoBooking"), {
-  loading: () => (
-    <div className="text-muted-foreground">Loading preview...</div>
-  ),
+  loading: () => <DemoLoading label="Loading preview..." />,
 });
 
 const demoComponents: Record<string, React.ComponentType> = {

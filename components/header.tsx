@@ -67,16 +67,16 @@ export function Header() {
             </Link>
 
             {/* ✨ ENHANCEMENT: active nav link gets an underline dot indicator */}
-            <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+            <nav className="hidden items-center gap-1 text-sm font-medium md:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative transition-colors",
+                    "relative rounded-lg px-3 py-1.5 transition-all duration-150",
                     isActive(link.href)
-                      ? "text-brand after:absolute after:-bottom-[18px] after:left-1/2 after:h-px after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-['']"
-                      : "text-muted-foreground hover:text-brand",
+                      ? "text-primary font-medium"
+                      : "text-muted-foreground/90 hover:text-muted-foreground/95",
                   )}
                 >
                   {link.label}

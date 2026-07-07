@@ -46,13 +46,10 @@ export function DocsPager() {
       {prev ? (
         <Link
           href={prev.href}
-          className="group flex flex-col items-start gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="group flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <div className="flex items-center gap-1">
-            <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            <span>Previous</span>
-          </div>
-          <span className="text-brand group-hover:underline">{prev.title}</span>
+          <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+          <span className="group-hover:underline">{prev.title}</span>
         </Link>
       ) : (
         <div />
@@ -60,13 +57,10 @@ export function DocsPager() {
       {next && (
         <Link
           href={next.href}
-          className="group flex flex-col items-end gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="group flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <div className="flex items-center gap-1">
-            <span>Next</span>
-            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </div>
-          <span className="text-brand group-hover:underline">{next.title}</span>
+          <span className="group-hover:underline">{next.title}</span>
+          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </div>

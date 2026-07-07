@@ -9,72 +9,72 @@ import { FeatureConfig } from "./types";
  * premium: true  → requires valid FEATURE101_KEY
  */
 export const featureRegistry: FeatureConfig[] = [
-  {
-    slug: "like",
-    name: "Like",
-    premium: false,
-    description:
-      "Add like/unlike feature to any content with optimistic updates and real-time counts.",
-    category: "engagement",
-    dependencies: [
-      "@prisma/client",
-      "@prisma/adapter-pg",
-      "pg",
-      "dotenv",
-      "zustand",
-      "lucide-react",
-    ],
-    devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: ["skeleton"],
-    props: [
-      {
-        name: "targetId",
-        type: "string",
-        required: true,
-        description: "Unique ID of the content being liked.",
-      },
-      {
-        name: "targetType",
-        type: '"post" | "comment" | "video" | "photo" | "product" | "review"',
-        required: true,
-        description: "Type of content being liked.",
-      },
-      {
-        name: "showCount",
-        type: "boolean",
-        required: false,
-        default: "true",
-        description: "Display like count next to the button.",
-      },
-      {
-        name: "className",
-        type: "string",
-        required: false,
-        description: "Custom CSS classes for styling.",
-      },
-      {
-        name: "onLikeChange",
-        type: "(isLiked: boolean, count: number) => void",
-        required: false,
-        description:
-          "Callback fired with real server result after a successful toggle. Never fires on optimistic update or rollback.",
-      },
-    ],
-    postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Replace the stub in lib/get-current-user.ts with your real auth provider",
-      "Import: import { LikeButton } from '@/features/like'",
-      'Usage: <LikeButton targetId="post_789" targetType="post" />',
-    ],
-    envVars: [
-      {
-        key: "DATABASE_URL",
-        description: "PostgreSQL connection string.",
-        example: "postgresql://user:pass@localhost:5432/mydb",
-        required: true,
-      },
-    ],
-  },
+  // {
+  //   slug: "like",
+  //   name: "Like",
+  //   premium: false,
+  //   description:
+  //     "Add like/unlike feature to any content with optimistic updates and real-time counts.",
+  //   category: "engagement",
+  //   dependencies: [
+  //     "@prisma/client",
+  //     "@prisma/adapter-pg",
+  //     "pg",
+  //     "dotenv",
+  //     "zustand",
+  //     "lucide-react",
+  //   ],
+  //   devDependencies: ["prisma", "@types/pg"],
+  //   shadcnComponents: ["skeleton"],
+  //   props: [
+  //     {
+  //       name: "targetId",
+  //       type: "string",
+  //       required: true,
+  //       description: "Unique ID of the content being liked.",
+  //     },
+  //     {
+  //       name: "targetType",
+  //       type: '"post" | "comment" | "video" | "photo" | "product" | "review"',
+  //       required: true,
+  //       description: "Type of content being liked.",
+  //     },
+  //     {
+  //       name: "showCount",
+  //       type: "boolean",
+  //       required: false,
+  //       default: "true",
+  //       description: "Display like count next to the button.",
+  //     },
+  //     {
+  //       name: "className",
+  //       type: "string",
+  //       required: false,
+  //       description: "Custom CSS classes for styling.",
+  //     },
+  //     {
+  //       name: "onLikeChange",
+  //       type: "(isLiked: boolean, count: number) => void",
+  //       required: false,
+  //       description:
+  //         "Callback fired with real server result after a successful toggle. Never fires on optimistic update or rollback.",
+  //     },
+  //   ],
+  //   postInstall: [
+  //     "Ensure DATABASE_URL is set in your .env file",
+  //     "Replace the stub in lib/get-current-user.ts with your real auth provider",
+  //     "Import: import { LikeButton } from '@/features/like'",
+  //     'Usage: <LikeButton targetId="post_789" targetType="post" />',
+  //   ],
+  //   envVars: [
+  //     {
+  //       key: "DATABASE_URL",
+  //       description: "PostgreSQL connection string.",
+  //       example: "postgresql://user:pass@localhost:5432/mydb",
+  //       required: true,
+  //     },
+  //   ],
+  // },
   {
     slug: "follow",
     name: "Follow",
@@ -134,6 +134,7 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
   },
+
   {
     slug: "tasks",
     name: "Tasks",
@@ -187,61 +188,161 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
   },
+
   {
-    slug: "bookmark",
-    name: "Bookmark",
-    premium: true,
+    slug: "booking",
+    name: "Booking",
     description:
-      "Add bookmark/save functionality to any content. Users can save items to their personal collection.",
-    category: "engagement",
+      "Drop-in slot booking system with calendar picker, server-enforced availability, conflict detection, and cancellation — pure Prisma and Server Actions, no external scheduling service.",
+    descriptionLinks: {},
+    category: "booking",
+    isNew: false,
     dependencies: [
       "@prisma/client",
       "@prisma/adapter-pg",
       "pg",
       "dotenv",
       "zustand",
-      "lucide-react",
+      "zod",
+      "date-fns",
+      "@date-fns/tz",
     ],
     devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: [
+      "calendar",
+      "button",
+      "badge",
+      "card",
+      "skeleton",
+      "tabs",
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+    ],
     props: [
       {
-        name: "userId",
+        name: "resourceId",
         type: "string",
         required: true,
-        description: "ID of the user bookmarking the content.",
+        description:
+          "Opaque ID for the thing being booked — a userId, roomId, serviceId, or any stable string from your app.",
       },
       {
-        name: "targetId",
+        name: "resourceName",
         type: "string",
         required: true,
-        description: "Unique ID of the content being bookmarked.",
+        description: "Display name shown in the booking card header.",
       },
       {
-        name: "targetType",
-        type: '"post" | "article" | "video" | "product" | "repo"',
+        name: "availableFrom",
+        type: "string",
         required: true,
-        description: "Type of content being bookmarked.",
+        description:
+          'Start of bookable window in "HH:mm" UTC format (e.g. "09:00"). Enforced server-side — not just a UI hint.',
       },
       {
-        name: "initialBookmarked",
-        type: "boolean",
+        name: "availableTo",
+        type: "string",
+        required: true,
+        description:
+          'End of bookable window in "HH:mm" UTC format (e.g. "17:00"). Enforced server-side — not just a UI hint.',
+      },
+      {
+        name: "slotDurationMinutes",
+        type: "number",
+        required: true,
+        description:
+          "Slot length in minutes (e.g. 30, 60). Server validates that booked slots match this duration exactly.",
+      },
+      {
+        name: "onBookingConfirmed",
+        type: "(booking: Booking) => void",
         required: false,
-        default: "false",
-        description: "Start as already bookmarked.",
+        description:
+          "Callback fired with real server result on confirm only. Never fires optimistically.",
       },
       {
         name: "className",
         type: "string",
         required: false,
-        description: "Custom CSS classes for styling.",
+        description: "Custom CSS classes for the card wrapper (BookingWidget).",
       },
     ],
+    previewImage: "/previews/booking1.png",
     postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Import: import { BookmarkButton } from '@/features/bookmark'",
-      'Usage: <BookmarkButton userId="user_123" targetId="post_456" targetType="post" />',
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Import: import { BookingWidget, BookingList } from '@/features/booking'",
+      "Visit /booking to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
+      'Usage: <BookingWidget resourceId="room-42" resourceName="Conference Room" availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} />',
+      "Usage: <BookingList onCancelConfirmed={(id) => console.log(id)} />",
+    ],
+    notes: [
+      "availableFrom / availableTo are UTC — adjust generateSlots in BookingWidget.tsx if your app needs local timezone support",
+      "resourceId is opaque — the primitive doesn't model what a resource is, pass any ID from your app",
+      "BookingList also accepts className and onCancelConfirmed?: (bookingId: string) => void, fired on confirm only",
+      "Visit /booking after install to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
     ],
   },
+  // {
+  //   slug: "bookmark",
+  //   name: "Bookmark",
+  //   premium: true,
+  //   description:
+  //     "Add bookmark/save functionality to any content. Users can save items to their personal collection.",
+  //   category: "engagement",
+  //   dependencies: [
+  //     "@prisma/client",
+  //     "@prisma/adapter-pg",
+  //     "pg",
+  //     "dotenv",
+  //     "zustand",
+  //     "lucide-react",
+  //   ],
+  //   devDependencies: ["prisma", "@types/pg"],
+  //   props: [
+  //     {
+  //       name: "userId",
+  //       type: "string",
+  //       required: true,
+  //       description: "ID of the user bookmarking the content.",
+  //     },
+  //     {
+  //       name: "targetId",
+  //       type: "string",
+  //       required: true,
+  //       description: "Unique ID of the content being bookmarked.",
+  //     },
+  //     {
+  //       name: "targetType",
+  //       type: '"post" | "article" | "video" | "product" | "repo"',
+  //       required: true,
+  //       description: "Type of content being bookmarked.",
+  //     },
+  //     {
+  //       name: "initialBookmarked",
+  //       type: "boolean",
+  //       required: false,
+  //       default: "false",
+  //       description: "Start as already bookmarked.",
+  //     },
+  //     {
+  //       name: "className",
+  //       type: "string",
+  //       required: false,
+  //       description: "Custom CSS classes for styling.",
+  //     },
+  //   ],
+  //   postInstall: [
+  //     "Ensure DATABASE_URL is set in your .env file",
+  //     "Import: import { BookmarkButton } from '@/features/bookmark'",
+  //     'Usage: <BookmarkButton userId="user_123" targetId="post_456" targetType="post" />',
+  //   ],
+  // },
   {
     slug: "auth",
     name: "Auth",
@@ -465,105 +566,6 @@ export const featureRegistry: FeatureConfig[] = [
       "Visit /ai to see the floating widget and live store state in action",
       "Swap Groq for another provider (OpenAI, Gemini, etc.) by changing the model in app/api/ai/route.ts — one line",
       "drop <AskAI /> anywhere — most commonly app/layout.tsx",
-    ],
-  },
-  {
-    slug: "booking",
-    name: "Booking",
-    description:
-      "Drop-in slot booking system with calendar picker, server-enforced availability, conflict detection, and cancellation — pure Prisma and Server Actions, no external scheduling service.",
-    descriptionLinks: {},
-    category: "booking",
-    isNew: true,
-    dependencies: [
-      "@prisma/client",
-      "@prisma/adapter-pg",
-      "pg",
-      "dotenv",
-      "zustand",
-      "zod",
-      "date-fns",
-      "@date-fns/tz",
-    ],
-    devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: [
-      "calendar",
-      "button",
-      "badge",
-      "card",
-      "skeleton",
-      "tabs",
-    ],
-    envVars: [
-      {
-        key: "DATABASE_URL",
-        description: "PostgreSQL connection string.",
-        example: "postgresql://user:pass@localhost:5432/mydb",
-        required: true,
-      },
-    ],
-    props: [
-      {
-        name: "resourceId",
-        type: "string",
-        required: true,
-        description:
-          "Opaque ID for the thing being booked — a userId, roomId, serviceId, or any stable string from your app.",
-      },
-      {
-        name: "resourceName",
-        type: "string",
-        required: true,
-        description: "Display name shown in the booking card header.",
-      },
-      {
-        name: "availableFrom",
-        type: "string",
-        required: true,
-        description:
-          'Start of bookable window in "HH:mm" UTC format (e.g. "09:00"). Enforced server-side — not just a UI hint.',
-      },
-      {
-        name: "availableTo",
-        type: "string",
-        required: true,
-        description:
-          'End of bookable window in "HH:mm" UTC format (e.g. "17:00"). Enforced server-side — not just a UI hint.',
-      },
-      {
-        name: "slotDurationMinutes",
-        type: "number",
-        required: true,
-        description:
-          "Slot length in minutes (e.g. 30, 60). Server validates that booked slots match this duration exactly.",
-      },
-      {
-        name: "onBookingConfirmed",
-        type: "(booking: Booking) => void",
-        required: false,
-        description:
-          "Callback fired with real server result on confirm only. Never fires optimistically.",
-      },
-      {
-        name: "className",
-        type: "string",
-        required: false,
-        description: "Custom CSS classes for the card wrapper (BookingWidget).",
-      },
-    ],
-    previewImage: "/previews/booking1.png",
-    postInstall: [
-      "Replace the stub in lib/get-current-user.ts with your real auth provider",
-      "Import: import { BookingWidget, BookingList } from '@/features/booking'",
-      "Visit /booking to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
-      'Usage: <BookingWidget resourceId="room-42" resourceName="Conference Room" availableFrom="09:00" availableTo="17:00" slotDurationMinutes={60} />',
-      "Usage: <BookingList onCancelConfirmed={(id) => console.log(id)} />",
-    ],
-    notes: [
-      "availableFrom / availableTo are UTC — adjust generateSlots in BookingWidget.tsx if your app needs local timezone support",
-      "resourceId is opaque — the primitive doesn't model what a resource is, pass any ID from your app",
-      "BookingList also accepts className and onCancelConfirmed?: (bookingId: string) => void, fired on confirm only",
-      "Visit /booking after install to see both components composed on a real page — delete app/booking/page.tsx once you're done evaluating",
     ],
   },
   // ──────────────────────────────────────────────────────

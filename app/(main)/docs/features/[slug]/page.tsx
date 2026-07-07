@@ -14,7 +14,12 @@ import {
   Layers,
   ExternalLink,
   Blocks,
+  MonitorSmartphone,
+  Boxes,
+  ServerCog,
+  Database,
 } from "lucide-react";
+
 import { PropsTable } from "@/components/props-table";
 import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
@@ -73,10 +78,10 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
   ];
 
   const layerDefs = [
-    { label: "ui component", tag: "client" },
-    { label: "hook / store", tag: "zustand" },
-    { label: "server action", tag: "server" },
-    { label: "prisma model", tag: "prisma" },
+    { label: "UI Component", tag: "client", icon: MonitorSmartphone },
+    { label: "Hook / Store", tag: "zustand", icon: Boxes },
+    { label: "Server Action", tag: "server", icon: ServerCog },
+    { label: "Prisma Model", tag: "prisma", icon: Database },
   ] as const;
 
   const presentTags = new Set(
@@ -258,23 +263,32 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <div className="space-y-4">
             {/* Layer legend */}
             {activeLayerDefs.length > 0 && (
-              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/40 bg-muted/20 p-3.5 text-sm">
-                <span className="flex items-center gap-1.5 font-medium text-muted-foreground/60">
+              <div className="flex flex-wrap items-center gap-y-2 gap-x-1 rounded-lg border border-border/40 bg-gradient-to-r from-muted/25 via-muted/15 to-transparent p-3.5 text-sm">
+                <span className="flex shrink-0 items-center gap-1.5 font-medium text-muted-foreground/60 mr-1">
                   <Layers className="h-3.5 w-3.5" />
-                  File layers:
+                  Data flow:
                 </span>
-                {activeLayerDefs.map((l) => (
-                  <span
-                    key={l.label}
-                    className="flex items-center gap-1.5 text-muted-foreground/70"
-                  >
-                    <span className={`fp-tag tag-${l.tag}`}>{l.tag}</span>
-                    {l.label}
-                  </span>
-                ))}
+                {activeLayerDefs.map((l, i) => {
+                  const Icon = l.icon;
+                  return (
+                    <div key={l.tag} className="flex items-center gap-1.5">
+                      {i > 0 && (
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/30" />
+                      )}
+                      <span
+                        className={`fp-tag tag-${l.tag} inline-flex items-center gap-1.5 whitespace-nowrap transition-colors`}
+                      >
+                        <Icon className="h-3 w-3" />
+                        {l.tag}
+                      </span>
+                      <span className="hidden whitespace-nowrap text-xs text-muted-foreground/60 lg:inline">
+                        {l.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )}
-
             <FeatureContent feature={feature} premium={feature?.premium} />
           </div>
         ) : (
@@ -284,26 +298,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             </p>
           </div>
         )}
-
-        {/* Bottom nav */}
-        <div className="flex items-center justify-between border-t border-border/50 pt-6">
-          <Link
-            href="/docs/features"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-            All Features
-          </Link>
-          {nextFeature && (
-            <Link
-              href={`/docs/features/${nextFeature.slug}`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {nextFeature.name}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
-        </div>
       </div>
     </DocsLayout>
   );

@@ -98,12 +98,12 @@ export default function FeaturesPage() {
                     {feature.fileCount} file
                     {feature.fileCount !== 1 ? "s" : ""}
                   </span>
-                  {feature.shadcnComponents &&
-                    feature.shadcnComponents.length > 0 && (
+                  {feature.descriptionLinks &&
+                    Object.keys(feature.descriptionLinks).length > 0 && (
                       <>
                         <span>·</span>
                         <span className="font-medium text-brand/60">
-                          shadcn/ui
+                          {Object.keys(feature.descriptionLinks)[0]}
                         </span>
                       </>
                     )}

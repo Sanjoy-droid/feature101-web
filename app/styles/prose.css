@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════════════════════════
+   prose.css — typography for markdown-rendered docs pages.
+   ═══════════════════════════════════════════════════════════════ */
+
+.prose {
+  @apply max-w-none;
+}
+.prose h1 {
+  @apply scroll-m-20 text-3xl font-bold tracking-tight;
+}
+.prose h2 {
+  @apply mt-10 scroll-m-20 border-b border-emerald/15 pb-2 text-2xl font-semibold tracking-tight first:mt-0;
+}
+.prose h3 {
+  @apply mt-8 scroll-m-20 text-xl font-semibold tracking-tight;
+}
+.prose h4 {
+  @apply mt-6 scroll-m-20 text-lg font-semibold tracking-tight;
+}
+.prose p {
+  @apply leading-7 [&:not(:first-child)]:mt-4;
+}
+.prose ul {
+  @apply my-4 ml-6 list-disc [&>li]:mt-2;
+}
+.prose ol {
+  @apply my-4 ml-6 list-decimal [&>li]:mt-2;
+}
+.prose a {
+  @apply font-medium text-emerald underline underline-offset-4 transition-colors hover:text-emerald/80;
+}
+.prose blockquote {
+  @apply mt-6 border-l-2 border-emerald/40 pl-6 italic text-muted-foreground;
+}
+.prose table {
+  @apply my-6 w-full overflow-y-auto;
+}
+.prose th {
+  @apply border px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
+}
+.prose td {
+  @apply border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
+}
+.prose hr {
+  @apply my-4 md:my-8;
+}

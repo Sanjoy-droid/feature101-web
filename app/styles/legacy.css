@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════════════════════════
+   legacy.css — code the original globals.css explicitly labeled
+   "legacy" / "v1" / "kept for backward compat". None of it was
+   deleted, because I can't see your .tsx files from here to
+   confirm nothing still references these class names.
+
+   HOW TO CLEAR THIS FILE OUT FOR REAL:
+   Run this from your repo root and check each result:
+
+     grep -rn "anatomy-card\b" app components
+     grep -rn "step-number\b" app components
+     grep -rn "step-connector\b" app components
+     grep -rn "cta-gradient\b" app components
+
+   (Use \b / word-boundary matching, or your editor's "find in
+   files," so you don't false-match anatomy-card-v2 etc.)
+
+   If a grep comes back empty, delete that block below and drop
+   the @import for this file from globals.css.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* .anatomy-card — v1, superseded by .anatomy-card-v2 in cards.css */
+.anatomy-card {
+  position: relative;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.anatomy-card:hover {
+  transform: translateY(-3px);
+  border-color: oklch(0.55 0.1 270 / 40%);
+  box-shadow: 0 8px 20px -4px oklch(0.55 0.1 270 / 10%);
+}
+.dark .anatomy-card:hover {
+  border-color: oklch(0.6 0.15 265 / 35%);
+  box-shadow: 0 8px 20px -4px oklch(0.6 0.15 265 / 12%);
+}
+
+/* .step-number — v1, superseded by .step-number-v2 in ui-sections.css */
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* .step-connector — v1, superseded by .step-connector-v2 in ui-sections.css.
+   Depends on keyframes.css (draw-line). */
+.step-connector {
+  transform-origin: top;
+  animation: draw-line 0.5s ease-out 0.35s forwards;
+  transform: scaleY(0);
+}
+
+/* .cta-gradient — explicitly marked legacy in the original file,
+   superseded by .cta-glow-backdrop + .cta-grain in ui-sections.css */
+.cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.1 270 / 5%) 0%,
+    oklch(0.55 0.1 270 / 2%) 100%
+  );
+}
+.dark .cta-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.6 0.15 265 / 8%) 0%,
+    oklch(0.6 0.15 265 / 3%) 100%
+  );
+}

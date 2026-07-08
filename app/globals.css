@@ -27,6 +27,3 @@
 @import "./styles/cards.css";
 @import "./styles/ui-sections.css";
 @import "./styles/prose.css";
-
-/* Flagged dead-code candidates — see file header before deleting */
-@import "./styles/legacy.css";

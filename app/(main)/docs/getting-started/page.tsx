@@ -9,6 +9,7 @@ import {
   Package,
   Code2,
   Shield,
+  Terminal,
 } from "lucide-react";
 
 export default function GettingStartedPage() {
@@ -29,7 +30,7 @@ export default function GettingStartedPage() {
 
         {/* Hero Header */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-3 py-1 text-xs font-semibold text-brand">
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand shadow-sm">
             <Zap className="h-3 w-3" />
             Ship your first feature in 30 seconds
           </div>
@@ -37,16 +38,16 @@ export default function GettingStartedPage() {
             Introduction
           </h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            feature101 is a collection of production-ready, full-stack
-            primitives for Next.js. One command drops a complete feature into
-            your project. You own every line.
+            A registry of production-ready, full-stack primitives for Next.js —
+            not just components, but complete vertical slices: UI, hook, store,
+            server action, and database model. Copy them in. You own every line.
           </p>
         </div>
 
         {/* Quick Start Banner */}
-        <div className="rounded-xl border border-brand/20 bg-brand/5 p-6 space-y-4">
+        <div className="rounded-xl border border-brand/30 bg-brand/8 p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2">
-            <Zap className="h-4 w-4 text-brand" />
+            <Terminal className="h-4 w-4 text-brand" />
             <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">
               Quick Start
             </h3>

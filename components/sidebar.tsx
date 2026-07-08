@@ -111,7 +111,9 @@ function Divider() {
 export function Sidebar() {
   const pathname = usePathname();
   const featuresByCategory = groupFeaturesByCategory();
-  const totalFeatures = featureRegistry.length;
+  const totalFeatures = featureRegistry.filter(
+    (f) => f.category !== "core",
+  ).length;
 
   return (
     <aside className="fixed top-14 z-30 hidden h-[calc(100vh-3.5rem)] w-full shrink-0 md:sticky md:block">

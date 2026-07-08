@@ -7,22 +7,20 @@ import { Badge } from "@/components/ui/badge";
 import { CopyCommandButton } from "@/components/copy-command-button";
 
 export default function FeaturesPage() {
-  const totalFeatures = featureRegistry.length;
+  const visibleFeatures = featureRegistry.filter((f) => f.category !== "core");
+  const totalFeatures = visibleFeatures.length;
 
-  // Real per-feature file counts, pulled from disk via getFeature
-  const featuresWithFileCount = featureRegistry.map((feature) => {
+  const featuresWithFileCount = visibleFeatures.map((feature) => {
     const full = getFeature(feature.slug);
     return {
       ...feature,
       fileCount: full?.files.length ?? 0,
     };
   });
-
   const totalFiles = featuresWithFileCount.reduce(
     (acc, f) => acc + f.fileCount,
     0,
   );
-
   return (
     <DocsLayout>
       <div className="space-y-10">

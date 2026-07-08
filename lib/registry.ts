@@ -608,15 +608,17 @@ export const featureRegistry: FeatureConfig[] = [
 ];
 
 export function groupFeaturesByCategory(): Record<string, FeatureConfig[]> {
-  return featureRegistry.reduce(
-    (acc, feature) => {
-      const category = feature.category;
-      if (!acc[category]) acc[category] = [];
-      acc[category].push(feature);
-      return acc;
-    },
-    {} as Record<string, FeatureConfig[]>,
-  );
+  return featureRegistry
+    .filter((feature) => feature.category !== "core")
+    .reduce(
+      (acc, feature) => {
+        const category = feature.category;
+        if (!acc[category]) acc[category] = [];
+        acc[category].push(feature);
+        return acc;
+      },
+      {} as Record<string, FeatureConfig[]>,
+    );
 }
 
 export function getFeatureBySlug(slug: string): FeatureConfig | undefined {

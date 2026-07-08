@@ -260,7 +260,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
         {/* Code & README — with layer legend */}
         {feature.files.length > 0 ? (
-          <div className="space-y-4">
+          <div className="space-y-8">
             {/* Layer legend */}
             {activeLayerDefs.length > 0 && (
               <div className="flex flex-wrap items-center gap-y-2 gap-x-1 rounded-lg border border-border/40 bg-gradient-to-r from-muted/25 via-muted/15 to-transparent p-3.5 text-sm">

@@ -52,7 +52,12 @@ async function main() {
       dependencies: config.dependencies ?? [],
       devDependencies: config.devDependencies ?? [],
       shadcnComponents: config.shadcnComponents ?? [],
-      installCommands: config.installCommands ?? [],
+      installCommands: config.installCommands ?? {
+        npm: [],
+        pnpm: [],
+        yarn: [],
+        bun: [],
+      },
       postInstall: config.postInstall ?? [],
       files: mappedFiles,
     };

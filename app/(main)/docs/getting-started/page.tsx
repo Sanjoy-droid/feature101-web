@@ -92,10 +92,10 @@ export default function GettingStartedPage() {
                 <thead>
                   <tr className="border-b border-border/50 bg-muted/30">
                     <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground" />
-                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <th className="px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-muted-foreground">
                       shadcn/ui
                     </th>
-                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-brand">
+                    <th className="px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-brand">
                       feature101
                     </th>
                   </tr>

@@ -52,6 +52,8 @@
   --color-card: var(--card);
   --color-emerald: var(--emerald);
   --color-emerald-foreground: var(--emerald-foreground);
+  --color-brand: var(--emerald);
+  --color-brand-foreground: var(--emerald-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

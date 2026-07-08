@@ -8,8 +8,6 @@ import {
   Zap,
   Package,
   Code2,
-  Database,
-  Layers,
   Shield,
 } from "lucide-react";
 
@@ -53,9 +51,9 @@ export default function GettingStartedPage() {
               Quick Start
             </h3>
           </div>
-          <CodeBlock code="npx feature101@latest add like" language="bash" />
+          <CodeBlock code="npx feature101@latest add follow" language="bash" />
           <p className="text-sm text-muted-foreground">
-            That&apos;s it. 9 files, a Prisma model, optimistic updates, and a
+            That&apos;s it. 10 files, a Prisma model, optimistic updates, and a
             ready-to-import component — installed in ~30 seconds.
           </p>
           <Link

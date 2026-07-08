@@ -9,7 +9,6 @@ import {
   Package,
   Layers,
   GitMerge,
-  ArrowRight,
   AlertCircle,
 } from "lucide-react";
 
@@ -66,6 +65,25 @@ export default function InstallationPage() {
           </div>
         </div>
 
+        {/* Initialize Your Project */}
+        <div className="space-y-4">
+          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+            Initialize Your Project
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">
+            Optional, but recommended before your first feature. This scaffolds
+            the shared Prisma client, auth stub, and shadcn/ui setup every
+            primitive depends on:
+          </p>
+          <CodeBlock code="npx feature101@latest init" language="bash" />
+          <p className="text-sm text-muted-foreground">
+            Sets up shadcn/ui (Base UI + the Vega preset), your Prisma client,
+            and <code>.env.example</code> in one step. Skipping this is fine too
+            — <code>add</code> bootstraps the same shared layer automatically
+            the first time it&apos;s needed.
+          </p>
+        </div>
+
         {/* Add a Feature */}
         <div className="space-y-6">
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
@@ -74,7 +92,7 @@ export default function InstallationPage() {
           <p className="leading-relaxed text-muted-foreground">
             Run the CLI with the feature slug you want to install:
           </p>
-          <CodeBlock code="npx feature101@latest add like" language="bash" />
+          <CodeBlock code="npx feature101@latest add follow" language="bash" />
 
           {/* What the CLI does — step breakdown */}
           <div className="space-y-3">
@@ -87,7 +105,7 @@ export default function InstallationPage() {
                   icon: Layers,
                   step: "01",
                   title: "Copies feature files",
-                  desc: "All source files are written into features/like/ in your project. You own every file immediately.",
+                  desc: "All source files are written into features/follow/ in your project. You own every file immediately.",
                 },
                 {
                   icon: Package,
@@ -99,7 +117,7 @@ export default function InstallationPage() {
                   icon: Terminal,
                   step: "03",
                   title: "Installs shadcn/ui components",
-                  desc: "If the feature uses shadcn components (e.g. Button), the CLI runs npx shadcn@latest add [component] for you.",
+                  desc: "If shadcn/ui isn't set up yet, the CLI bootstraps it with Base UI + the Vega preset first. Then it runs npx shadcn@latest add [component] for whatever the feature needs.",
                 },
                 {
                   icon: GitMerge,
@@ -110,8 +128,8 @@ export default function InstallationPage() {
                 {
                   icon: Database,
                   step: "05",
-                  title: "Pushes schema to database",
-                  desc: "If DATABASE_URL is set in .env, runs prisma db push to sync your schema. Skipped silently if the env var is missing.",
+                  title: "Generates client and syncs the database",
+                  desc: "Runs prisma generate, then prisma migrate dev if DATABASE_URL is set in .env. Skipped silently if the env var is missing.",
                 },
               ].map((item, i, arr) => (
                 <div key={i} className="flex gap-4 pb-5 last:pb-0">
@@ -147,7 +165,7 @@ export default function InstallationPage() {
           <p className="leading-relaxed text-muted-foreground">
             Running{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
-              npx feature101@latest add like
+              npx feature101@latest add follow
             </code>{" "}
             creates this complete file structure in your project:
           </p>
@@ -162,7 +180,7 @@ export default function InstallationPage() {
                 [
                   {
                     indent: 0,
-                    name: "features/like/",
+                    name: "features/follow/",
                     type: "dir",
                     label: null,
                     tag: null,
@@ -176,28 +194,28 @@ export default function InstallationPage() {
                   },
                   {
                     indent: 1,
-                    name: "like.types.ts",
+                    name: "follow.types.ts",
                     type: "file",
                     label: "TypeScript interfaces",
                     tag: "client",
                   },
                   {
                     indent: 1,
-                    name: "like.store.ts",
+                    name: "follow.store.ts",
                     type: "file",
                     label: "Zustand store",
                     tag: "zustand",
                   },
                   {
                     indent: 1,
-                    name: "like.hooks.tsx",
+                    name: "follow.hooks.tsx",
                     type: "file",
                     label: "optimistic updates",
                     tag: "client",
                   },
                   {
                     indent: 1,
-                    name: "like.actions.ts",
+                    name: "follow.actions.ts",
                     type: "file",
                     label: "DB mutations",
                     tag: "server",
@@ -211,7 +229,7 @@ export default function InstallationPage() {
                   },
                   {
                     indent: 2,
-                    name: "LikeButton.tsx",
+                    name: "FollowButton.tsx",
                     type: "file",
                     label: "ready-to-use component",
                     tag: "client",
@@ -227,7 +245,7 @@ export default function InstallationPage() {
                     indent: 1,
                     name: "prisma.ts",
                     type: "file",
-                    label: "singleton (shared)",
+                    label: "shared singleton — skipped if init already ran",
                     tag: null,
                   },
                   {
@@ -241,14 +259,14 @@ export default function InstallationPage() {
                     indent: 1,
                     name: "schema.prisma",
                     type: "file",
-                    label: "Like model merged in",
+                    label: "Follow model merged in",
                     tag: "prisma",
                   },
                   {
                     indent: 0,
                     name: "prisma.config.ts",
                     type: "file",
-                    label: "Prisma + dotenv config",
+                    label: "shared — skipped if init already ran",
                     tag: null,
                   },
                 ] as {
@@ -319,11 +337,11 @@ export default function InstallationPage() {
             variant="warning"
             title="DATABASE_URL must exist before the CLI runs"
           >
-            The CLI only runs <code>prisma db push</code> if{" "}
+            The CLI only runs <code>prisma migrate dev</code> if{" "}
             <code>DATABASE_URL</code> is present in <code>.env</code> at install
             time. If you add it after, run manually — or your app will throw{" "}
             <code>table does not exist</code> at runtime:
-            <CodeBlock code="npx prisma db push" language="bash" />
+            <CodeBlock code="npx prisma migrate dev" language="bash" />
           </Callout>
         </div>
 
@@ -362,19 +380,16 @@ export default function InstallationPage() {
             it anywhere in your app:
           </p>
           <CodeBlock
-            code={`import { LikeButton } from "@/features/like";
+            code={`import { FollowButton } from "@/features/follow";
 
-export default function PostPage() {
+export default function ProfilePage() {
   return (
     <article>
-      <h1>My Post</h1>
-      <p>Post content...</p>
+      <h1>Jane Doe</h1>
+      <p>Profile content...</p>
 
-      <LikeButton
-        userId="user_123"
-        targetId="post_789"
-        targetType="post"
-      />
+      <FollowButton targetUserId="user_xyz" showCount={true} />
+
     </article>
   );
 }`}
@@ -411,6 +426,11 @@ export default function PostPage() {
                 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
                   npx shadcn@latest add [component]
                 </code>
+                . If shadcn/ui isn&apos;t initialized yet, run{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  npx shadcn@latest init -b base -p vega
+                </code>{" "}
+                first
               </>,
               <>
                 Copy the Prisma model block into{" "}
@@ -421,7 +441,11 @@ export default function PostPage() {
               <>
                 Run{" "}
                 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npx prisma db push
+                  npx prisma generate
+                </code>{" "}
+                then{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                  npx prisma migrate dev
                 </code>{" "}
                 to sync your schema
               </>,
@@ -464,7 +488,7 @@ export default function PostPage() {
                   </code>{" "}
                   wasn&apos;t set when the CLI ran, so{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    prisma db push
+                    prisma migrate dev
                   </code>{" "}
                   was skipped.
                 </p>
@@ -480,7 +504,7 @@ export default function PostPage() {
                   </code>
                   , then run{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx prisma db push
+                    npx prisma migrate dev
                   </code>
                   .
                 </p>
@@ -491,7 +515,7 @@ export default function PostPage() {
               <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
                 <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                 <code className="font-mono text-sm font-medium text-destructive">
-                  shadcn/ui component not found
+                  shadcn components look unstyled or use the wrong primitives
                 </code>
               </div>
               <div className="space-y-1.5 px-4 py-3">
@@ -499,15 +523,23 @@ export default function PostPage() {
                   <span className="font-semibold text-foreground/70">
                     Cause:
                   </span>{" "}
-                  shadcn/ui hasn&apos;t been initialized in your project yet.
+                  shadcn/ui was already initialized in this project before you
+                  started using feature101 — with Radix instead of Base UI, or
+                  without the Vega preset — so newly added components don&apos;t
+                  match.
                 </p>
                 <p className="text-xs text-muted-foreground">
                   <span className="font-semibold text-foreground/70">Fix:</span>{" "}
-                  Run{" "}
+                  The CLI only bootstraps shadcn/ui automatically when{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                    components.json
+                  </code>{" "}
+                  doesn&apos;t exist yet. To switch an existing setup to Base UI
+                  + Vega, re-run{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx shadcn@latest init
-                  </code>
-                  , then re-run the feature install command.
+                    npx shadcn@latest init -y -b base -p vega
+                  </code>{" "}
+                  manually.
                 </p>
               </div>
             </div>
@@ -534,7 +566,11 @@ export default function PostPage() {
                   </code>
                   , then{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx prisma db push
+                    npx prisma generate
+                  </code>{" "}
+                  and{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+                    npx prisma migrate dev
                   </code>
                   .
                 </p>
@@ -545,7 +581,7 @@ export default function PostPage() {
               <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
                 <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                 <code className="font-mono text-sm font-medium text-destructive">
-                  Cannot find module &apos;@/features/like&apos;
+                  Cannot find module &apos;@/features/follow&apos;
                 </code>
               </div>
               <div className="space-y-1.5 px-4 py-3">
@@ -593,24 +629,6 @@ export default function PostPage() {
           </Link>{" "}
           — pick your next primitive and ship it in 30 seconds.
         </Callout>
-
-        {/* Pagination */}
-        <div className="flex items-center justify-between border-t border-border/50 pt-6">
-          <Link
-            href="/docs/getting-started"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-            Introduction
-          </Link>
-          <Link
-            href="/docs/features/like"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Like
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
       </div>
     </DocsLayout>
   );

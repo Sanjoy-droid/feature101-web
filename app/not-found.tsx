@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { Binary, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
       <div className="flex items-center gap-2">
-        <Binary className="h-8 w-8 text-brand" />
-        <span className="text-xl font-semibold tracking-tight">feature101</span>
+        <span className="text-lg font-semibold tracking-tight">
+          feature
+          <span className="font-mono text-brand tracking-normal">101</span>
+        </span>
       </div>
+
       <div className="text-center">
         <h1 className="text-7xl font-bold tracking-tighter text-brand">404</h1>
         <p className="mt-3 text-lg text-muted-foreground">

@@ -56,15 +56,13 @@ export function Header() {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex">
             {/* ✨ ENHANCEMENT: logo gets a glowing icon wrapper */}
-            <Link
-              href="/"
-              className="mr-6 flex items-center gap-2 transition-opacity hover:opacity-80"
-            >
-              <span className="logo-icon-wrap flex h-8 w-8 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
-                {/* <GitPullRequestCreateArrow className="h-5 w-5 text-brand" /> */}
-                <Binary className="h-5 w-5 text-brand" />
+            <Link href="/" className="mr-6 flex items-center">
+              <span className="text-lg font-semibold tracking-tight">
+                feature
+                <span className="font-mono text-brand tracking-normal">
+                  101
+                </span>
               </span>
-              <span className="font-semibold tracking-tight">feature101</span>
             </Link>
 
             {/* ✨ ENHANCEMENT: active nav link gets an underline dot indicator */}

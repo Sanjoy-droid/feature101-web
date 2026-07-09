@@ -29,26 +29,18 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
-            >
-              <Binary className="h-5 w-5 text-brand" />
-              <span className="font-semibold tracking-tight">feature101</span>
+            <Link href="/" className="inline-flex items-center">
+              <span className="text-sm font-semibold tracking-tight">
+                feature
+                <span className="font-mono text-brand tracking-normal">
+                  101
+                </span>
+              </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Production-ready, full-stack primitives for Next.js. Copy. Paste.
               Ship.
             </p>
-            {/* <a */}
-            {/*   href="https://github.com/feature101" */}
-            {/*   target="_blank" */}
-            {/*   rel="noopener noreferrer" */}
-            {/*   className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground" */}
-            {/* > */}
-            {/*   <Github className="h-4 w-4" /> */}
-            {/*   <span>Star on GitHub</span> */}
-            {/* </a> */}
           </div>
 
           {/* Product */}

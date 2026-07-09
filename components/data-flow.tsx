@@ -18,7 +18,7 @@ export function DataFlow({ layers }: DataFlowProps) {
   return (
     <div className="rounded-xl border border-brand/10 bg-card/60 p-6">
       <div
-        className="hidden items-start md:grid"
+        className="hidden items-start px-6 md:grid"
         style={{ gridTemplateColumns }}
       >
         {layers.map((l, i) => {

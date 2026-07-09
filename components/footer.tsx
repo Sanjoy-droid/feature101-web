@@ -79,7 +79,6 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          {/* Contact */}
           <div>
             <h4 className="text-sm font-semibold tracking-tight">
               Get in Touch
@@ -102,10 +101,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row">
-          <p className="text-sm text-muted-foreground/60">
-            Built for developers who ship fast.
+          <p className="text-sm text-muted-foreground/85">
+            &copy; {new Date().getFullYear()} feature101. Built for developers
+            who ship fast.
           </p>
-          <p className="text-center text-sm text-muted-foreground/60 sm:text-right">
+          <p className="text-center text-sm text-muted-foreground/85 sm:text-right">
             Next.js &middot; Prisma &middot; PostgreSQL &middot; Zustand
             &middot; TypeScript
           </p>

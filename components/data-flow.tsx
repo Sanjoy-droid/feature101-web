@@ -45,9 +45,9 @@ export function DataFlow({ layers }: DataFlowProps) {
               </div>
               {!isLast && (
                 <div className="flex items-center gap-1 pt-6">
-                  <div className="h-0 flex-1 border-t border-dashed border-brand/25" />
-                  <ArrowRight className="h-4 w-4 shrink-0 text-brand/40" />
-                  <div className="h-0 flex-1 border-t border-dashed border-brand/25" />
+                  <div className="h-0 flex-1 border-t-2 border-dashed border-brand/50" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-brand/70" />
+                  <div className="h-0 flex-1 border-t-2 border-dashed border-brand/50" />
                 </div>
               )}
             </Fragment>
@@ -69,7 +69,7 @@ export function DataFlow({ layers }: DataFlowProps) {
                   <Icon className="h-4 w-4" />
                 </div>
                 {!isLast && (
-                  <div className="mt-1 w-px flex-1 border-l border-dashed border-brand/25" />
+                  <div className="mt-1 w-px flex-1 border-l-2 border-dashed border-brand/50" />
                 )}
               </div>
               <div className="pb-2">

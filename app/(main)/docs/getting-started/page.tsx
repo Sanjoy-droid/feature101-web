@@ -207,7 +207,7 @@ export default function GettingStartedPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="card-hover space-y-3 rounded-xl border border-border/60 bg-card p-5"
+                className="space-y-3 rounded-xl border border-border/60 bg-card p-5"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand/20 bg-brand/8">
@@ -229,13 +229,27 @@ export default function GettingStartedPage() {
             Tech Stack
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            All primitives are built for this stack. If your project uses these
-            technologies, everything works out of the box.
+            Bring a Next.js app with these three things — feature101 installs
+            everything else automatically per feature.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {["Next.js 14+ (App Router)", "TypeScript", "PostgreSQL"].map(
+              (tech) => (
+                <span
+                  key={tech}
+                  className="tech-chip inline-flex items-center rounded-lg border border-brand/30 bg-brand/8 px-3 py-1.5 text-sm font-medium text-brand"
+                >
+                  {tech}
+                </span>
+              ),
+            )}
+          </div>
+
+          <p className="pt-2 text-sm text-muted-foreground">
+            Installed automatically as needed:
           </p>
           <div className="flex flex-wrap gap-2">
             {[
-              "Next.js 14+ (App Router)",
-              "TypeScript",
               "Zustand",
               "Prisma",
               "Server Actions",

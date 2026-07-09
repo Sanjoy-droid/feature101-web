@@ -52,7 +52,7 @@ export function CopyCommandButton({
         onClick={copyCommand}
         className={cn(
           "inline-flex h-9 w-full items-center gap-2 rounded-lg px-3 py-1 font-mono text-xs transition-all",
-          "border border-border bg-muted text-muted-foreground",
+          "border border-border/70 bg-background text-muted-foreground",
           "hover:border-brand/25 hover:text-foreground",
           "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/30",
           className,

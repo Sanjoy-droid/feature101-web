@@ -168,28 +168,22 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
               </div>
             )}
 
-            {/* shadcn/ui — prominent when present */}
+            {/* shadcn/ui */}
             {hasShadcn && (
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50">
                   <Blocks className="h-3 w-3" />
                   shadcn/ui
                 </span>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {config!.shadcnComponents!.map((comp) => (
-                    <span
-                      key={comp}
-                      className="rounded-md border border-brand/20 bg-brand/[0.07] px-2 py-0.5 font-mono text-[11px] font-medium text-brand shadow-[0_0_0_1px_rgba(0,0,0,0)] transition-colors hover:border-brand/40 hover:bg-brand/[0.12]"
-                    >
-                      {comp}
-                    </span>
-                  ))}
-                </div>
-
-                <span className="mx-0.5 h-3 w-px bg-border" />
-
-                <span className="text-sm text-muted-foreground/50">
+                {config!.shadcnComponents!.map((comp) => (
+                  <span
+                    key={comp}
+                    className="rounded-md border border-brand/20 bg-brand/[0.07] px-2 py-0.5 font-mono text-[11px] font-medium text-brand transition-colors hover:border-brand/40 hover:bg-brand/[0.12]"
+                  >
+                    {comp}
+                  </span>
+                ))}
+                <span className="whitespace-nowrap pl-1 text-[11px] text-muted-foreground/50">
                   auto-installed by CLI
                 </span>
               </div>

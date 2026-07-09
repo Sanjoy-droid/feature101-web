@@ -28,6 +28,7 @@ import Image from "next/image";
 import { FeatureGuides } from "@/components/feature-notes";
 import { SectionLabel } from "@/components/section-label";
 import { FeaturePreviewImage } from "@/components/feature-preview-image";
+import { DataFlow } from "@/components/data-flow";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -79,10 +80,30 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
   ];
 
   const layerDefs = [
-    { label: "UI Component", tag: "client", icon: MonitorSmartphone },
-    { label: "Hook / Store", tag: "zustand", icon: Boxes },
-    { label: "Server Action", tag: "server", icon: ServerCog },
-    { label: "Prisma Model", tag: "prisma", icon: Database },
+    {
+      label: "UI Component",
+      tag: "client",
+      icon: MonitorSmartphone,
+      caption: "What the user clicks and types.",
+    },
+    {
+      label: "Hook / Store",
+      tag: "zustand",
+      icon: Boxes,
+      caption: "Updates the screen instantly, before the server replies.",
+    },
+    {
+      label: "Server Action",
+      tag: "server",
+      icon: ServerCog,
+      caption: "Validates and saves the change securely.",
+    },
+    {
+      label: "Prisma Model",
+      tag: "prisma",
+      icon: Database,
+      caption: "Your data, permanently written to the database.",
+    },
   ] as const;
 
   const presentTags = new Set(
@@ -249,30 +270,9 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <div className="space-y-8">
             {/* Layer legend */}
             {activeLayerDefs.length > 0 && (
-              <div className="flex flex-wrap items-center gap-y-2 gap-x-1 rounded-lg border border-border/40 bg-gradient-to-r from-muted/25 via-muted/15 to-transparent p-3.5 text-sm">
-                <span className="flex shrink-0 items-center gap-1.5 font-medium text-muted-foreground/60 mr-1">
-                  <Layers className="h-3.5 w-3.5" />
-                  Data flow:
-                </span>
-                {activeLayerDefs.map((l, i) => {
-                  const Icon = l.icon;
-                  return (
-                    <div key={l.tag} className="flex items-center gap-1.5">
-                      {i > 0 && (
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/30" />
-                      )}
-                      <span
-                        className={`fp-tag tag-${l.tag} inline-flex items-center gap-1.5 whitespace-nowrap transition-colors`}
-                      >
-                        <Icon className="h-3 w-3" />
-                        {l.tag}
-                      </span>
-                      <span className="hidden whitespace-nowrap text-xs text-muted-foreground/60 lg:inline">
-                        {l.label}
-                      </span>
-                    </div>
-                  );
-                })}
+              <div className="space-y-3">
+                <SectionLabel>Data Flow</SectionLabel>
+                <DataFlow layers={activeLayerDefs} />
               </div>
             )}
             <FeatureContent feature={feature} premium={feature?.premium} />

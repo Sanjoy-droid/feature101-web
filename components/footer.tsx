@@ -78,16 +78,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Contact */}
+          {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold tracking-tight">Support</h4>
+            <h4 className="text-sm font-semibold tracking-tight">
+              Get in Touch
+            </h4>
             <ul className="mt-3 space-y-2.5">
               <li>
                 <a
-                  href="mailto:support@feature101.xyz"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground break-all sm:break-normal"
+                  href="mailto:contact@feature101.xyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Email us at contact@feature101.xyz"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground break-all sm:break-normal"
                 >
-                  support@feature101.xyz
+                  contact@feature101.xyz
                 </a>
               </li>
             </ul>

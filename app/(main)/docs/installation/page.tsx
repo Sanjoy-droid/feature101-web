@@ -52,7 +52,7 @@ export default function InstallationPage() {
             {[
               "Next.js 14+ with App Router enabled",
               "TypeScript configured in your project",
-              "A database with a connection string (PostgreSQL recommended)",
+              "A PostgreSQL database with a connection string",
             ].map((req) => (
               <div
                 key={req}
@@ -246,6 +246,14 @@ export default function InstallationPage() {
                     name: "prisma.ts",
                     type: "file",
                     label: "shared singleton — skipped if init already ran",
+                    tag: null,
+                  },
+                  {
+                    indent: 1,
+                    name: "get-current-user.ts",
+                    type: "file",
+                    label:
+                      "trust boundary — auth stub, skipped if init already ran",
                     tag: null,
                   },
                   {

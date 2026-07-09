@@ -178,7 +178,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                 {config!.shadcnComponents!.map((comp) => (
                   <span
                     key={comp}
-                    className="rounded-md border border-brand/20 bg-brand/[0.07] px-2 py-0.5 font-mono text-[11px] font-medium text-brand transition-colors hover:border-brand/40 hover:bg-brand/[0.12]"
+                    className="rounded-md border border-brand/20 bg-brand/[0.07] px-2 py-0.5 font-mono text-[11px] font-medium text-brand transition-colors "
                   >
                     {comp}
                   </span>

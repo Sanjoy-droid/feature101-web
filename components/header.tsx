@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Crown, GitPullRequestCreateArrow, Menu } from "lucide-react";
+import { Crown, GitPullRequestCreateArrow, Binary, Menu } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -61,9 +61,10 @@ export function Header() {
               className="mr-6 flex items-center gap-2 transition-opacity hover:opacity-80"
             >
               <span className="logo-icon-wrap flex h-8 w-8 items-center justify-center rounded-lg border border-brand/30 bg-brand/10">
-                <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+                {/* <GitPullRequestCreateArrow className="h-5 w-5 text-brand" /> */}
+                <Binary className="h-5 w-5 text-brand" />
               </span>
-              {/* <span className="font-semibold tracking-tight">feature101</span> */}
+              <span className="font-semibold tracking-tight">feature101</span>
             </Link>
 
             {/* ✨ ENHANCEMENT: active nav link gets an underline dot indicator */}

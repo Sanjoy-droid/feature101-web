@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GitPullRequestCreateArrow } from "lucide-react";
+import { Binary } from "lucide-react";
 
 const footerLinks = {
   product: [
@@ -33,7 +33,7 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
             >
-              <GitPullRequestCreateArrow className="h-5 w-5 text-brand" />
+              <Binary className="h-5 w-5 text-brand" />
               <span className="font-semibold tracking-tight">feature101</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">

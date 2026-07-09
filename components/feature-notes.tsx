@@ -26,7 +26,7 @@ export function FeatureGuides({ notes }: FeatureGuidesProps) {
       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         PostInstall Guides
       </h2>
-      <ol className="rounded-md border-l-[3px] border-brand/40 pl-4 py-3 space-y-2.5 bg-muted/40">
+      <ol className="rounded-md border-l-[3px] border-brand/40 pl-4 py-3 space-y-2.5 bg-muted/75">
         {notes.map((note, i) => (
           <li
             key={i}

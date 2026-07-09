@@ -50,7 +50,7 @@ export function PackageManagerCommand({
             className={cn(
               "rounded-md px-2.5 py-1 text-sm font-medium transition-colors",
               active === pm
-                ? "bg-primary text-foreground shadow-sm ring-1 ring-border/50"
+                ? "bg-primary text-primary-foreground shadow-sm ring-1 ring-border/50"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

@@ -27,6 +27,7 @@ import { renderDescriptionWithLinks } from "@/lib/render/description";
 import Image from "next/image";
 import { FeatureGuides } from "@/components/feature-notes";
 import { SectionLabel } from "@/components/section-label";
+import { FeaturePreviewImage } from "@/components/feature-preview-image";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -184,26 +185,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
                 <DemoRenderer slug={slug} />
               </div>
             ) : feature.previewImage ? (
-              <Link
-                href={`/preview/${slug}`}
-                className="group relative block overflow-hidden rounded-xl border border-brand/10 bg-card/95"
-              >
-                <Image
-                  src={feature.previewImage}
-                  alt={`${feature.name} preview`}
-                  width={1200}
-                  height={675}
-                  className="w-full object-cover"
-                  loading="eager"
-                  priority
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">
-                    Live Preview
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
+              <FeaturePreviewImage
+                previewImage={feature.previewImage}
+                slug={slug}
+                featureName={feature.name}
+              />
             ) : (
               <Link
                 href={`/preview/${slug}`}

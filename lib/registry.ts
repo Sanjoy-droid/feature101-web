@@ -436,7 +436,10 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/auth2.png",
+    previewImage: {
+      light: "/previews/auth-light.png",
+      dark: "/previews/auth-dark.png",
+    },
     notes: [
       "/login and /signup pages are ready to use out of the box",
       "/dashboard is protected via proxy & requireSession() — visit it logged out to see the redirect",

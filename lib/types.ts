@@ -46,7 +46,7 @@ export interface FeatureConfig {
   previewType?: "inline" | "live" | "none"; // default: 'none'
   envVars?: EnvVar[];
   descriptionLinks?: Record<string, string>; // { "Better Auth": "https://better-auth.com", "Zod": "https://zod.dev" }
-  previewImage?: string; // path under /public, e.g. "/previews/auth.png"
+  previewImage?: string | { light: string; dark: string }; // path under /public, e.g. "/previews/auth.png"
   notes?: string[];
 }
 

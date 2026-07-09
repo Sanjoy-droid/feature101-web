@@ -26,13 +26,13 @@ export function FeatureGuides({ notes }: FeatureGuidesProps) {
       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         PostInstall Guides
       </h2>
-      <ol className="rounded-md border-l-[3px] border-blue-500/40 pl-4 py-3 space-y-2.5 bg-[oklch(0.16_0.02_289.19)]">
+      <ol className="rounded-md border-l-[3px] border-brand/40 pl-4 py-3 space-y-2.5 bg-muted/40">
         {notes.map((note, i) => (
           <li
             key={i}
             className="grid grid-cols-[1.5rem_1fr] gap-x-2.5 text-sm text-muted-foreground leading-relaxed"
           >
-            <span className="text-xs font-mono text-blue-400/70 tabular-nums leading-relaxed">
+            <span className="text-xs font-mono text-brand/70 tabular-nums leading-relaxed">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span>{renderNote(note)}</span>

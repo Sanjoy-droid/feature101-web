@@ -307,7 +307,10 @@ export const featureRegistry: FeatureConfig[] = [
         description: "Custom CSS classes for the card wrapper (BookingWidget).",
       },
     ],
-    previewImage: "/previews/booking1.png",
+    previewImage: {
+      light: "/previews/booking-light.png",
+      dark: "/previews/booking-dark.png",
+    },
     postInstall: [
       "Replace the stub in lib/get-current-user.ts with your real auth provider",
       "Import: import { BookingWidget, BookingList } from '@/features/booking'",
@@ -515,7 +518,10 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/payments3.png",
+    previewImage: {
+      light: "/previews/payments-light.png",
+      dark: "/previews/payments-dark.png",
+    },
     notes: [
       "Visit /pricing to see the checkout flow, pricing page, and webhook handler in action",
       "Fill in your product IDs in features/payments/payment.config.ts",
@@ -588,7 +594,10 @@ export const featureRegistry: FeatureConfig[] = [
         required: true,
       },
     ],
-    previewImage: "/previews/ai1.png",
+    previewImage: {
+      light: "/previews/ai-light.png",
+      dark: "/previews/ai-dark1.png",
+    },
     postInstall: [
       "Visit /ai to see the floating widget and live store state in action",
       "Ensure DATABASE_URL is set in your .env file",

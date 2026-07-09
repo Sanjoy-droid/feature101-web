@@ -39,11 +39,12 @@ export function FreePlanCard() {
         ))}
       </ul>
       <Button
-        asChild
+        render={<Link href={FREE_PLAN.ctaHref} />}
+        nativeButton={false}
         variant="outline"
         className="h-11 w-full rounded-xl text-[15px]"
       >
-        <Link href={FREE_PLAN.ctaHref}>{FREE_PLAN.cta}</Link>
+        {FREE_PLAN.cta}
       </Button>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Crown, GitPullRequestCreateArrow, Binary, Menu } from "lucide-react";
+import { Crown, GitPullRequestCreateArrow, Menu } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Binary } from "lucide-react";
 
 const footerLinks = {
   product: [

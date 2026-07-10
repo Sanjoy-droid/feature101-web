@@ -124,7 +124,7 @@ export function TerminalDemo() {
   const cursor = cursorVisible && phase !== "done" ? "▋" : "\u00A0";
 
   return (
-    <div className="terminal-window w-full max-w-[600px]">
+    <div className="terminal-window w-full">
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
         <div className="flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />

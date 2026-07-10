@@ -56,7 +56,7 @@ export function FeaturePreview() {
   const streaming = thinking || (asked && streamedChars < AI_REPLY.length);
 
   return (
-    <div className="relative w-full max-w-[400px]">
+    <div className="relative w-full">
       <div
         className="pointer-events-none absolute -inset-12 rounded-3xl"
         style={{

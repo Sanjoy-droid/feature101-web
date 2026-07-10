@@ -104,15 +104,11 @@ export function Hero() {
 
         {/* Row 2 — terminal (installing) left, live preview (result) right */}
         <div className="animate-fade-in-up-delay-4 mx-auto mt-10 flex flex-col items-center gap-6 md:mt-14 lg:flex-row lg:items-start lg:justify-center lg:gap-8">
-          <div className="flex justify-center">
-            <div className="terminal-glow-ring w-full max-w-[600px]">
-              <TerminalDemo />
-            </div>
+          <div className="terminal-glow-ring w-full max-w-[600px] shrink-0">
+            <TerminalDemo />
           </div>
-          <div className="flex justify-center">
-            <div className="feature-preview-float">
-              <FeaturePreview />
-            </div>
+          <div className="feature-preview-float w-full max-w-[400px] shrink-0">
+            <FeaturePreview />
           </div>
         </div>
       </div>

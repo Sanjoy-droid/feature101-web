@@ -157,15 +157,15 @@ export const heroLiveSlugs = [
 
 export const manualSteps = [
   { file: "index.ts", lines: 20 },
-  { file: "follow.types.ts", lines: 20 },
-  { file: "follow.actions.ts", lines: 45 },
-  { file: "follow.hooks.tsx", lines: 50 },
-  { file: "follow.store.ts", lines: 35 },
-  { file: "FollowButton.tsx", lines: 55 },
-  { file: "lib/get-current-user.ts", lines: 15 },
-  { file: "lib/prisma.ts", lines: 15 },
-  { file: "prisma.config.ts", lines: 20 },
-  { file: "schema.prisma", lines: 10 },
+  { file: "follow.types.ts", lines: 25 },
+  { file: "follow.actions.ts", lines: 120 },
+  { file: "follow.hooks.tsx", lines: 100 },
+  { file: "follow.store.ts", lines: 65 },
+  { file: "FollowButton.tsx", lines: 50 },
+  { file: "lib/get-current-user.ts", lines: 25 },
+  { file: "lib/prisma.ts", lines: 10 },
+  { file: "prisma.config.ts", lines: 10 },
+  { file: "schema.prisma", lines: 20 },
 ];
 
 export const shadcnComponentsList = [

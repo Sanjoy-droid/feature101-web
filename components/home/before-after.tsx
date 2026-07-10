@@ -71,14 +71,14 @@ export function BeforeAfter() {
               </div>
             </div>
 
-            <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6 lg:w-120">
+            <div className="panel-feature101 rounded-xl border bg-card p-4 overflow-hidden sm:p-6 lg:w-120 flex flex-col">
               <div className="mb-4 flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 shrink-0">
                   <Zap className="h-4 w-4 text-brand" />
                 </div>
                 <h3 className="text-sm font-semibold">The feature101 way</h3>
               </div>
-              <div className="min-w-0 space-y-3 sm:space-y-4">
+              <div className="min-w-0 flex-1 space-y-3 sm:space-y-4">
                 <CodeBlock
                   code="npx feature101@latest add follow"
                   language="bash"

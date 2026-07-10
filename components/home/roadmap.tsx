@@ -7,7 +7,7 @@ import { liveFeatures } from "@/lib/homepage-data";
 export function Roadmap() {
   return (
     <section className="border-t border-border/50">
-      <div className="container py-12 md:py-24">
+      <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
             <SectionLabel>The registry</SectionLabel>
@@ -22,11 +22,15 @@ export function Roadmap() {
         </AnimateIn>
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {liveFeatures.map((feature, index) => (
-            <AnimateIn key={feature.slug} delay={80 + index * 50}>
-              <div className="category-glow-wrapper rounded-[13px] p-px">
+            <AnimateIn
+              key={feature.slug}
+              delay={80 + index * 50}
+              className="h-full"
+            >
+              <div className="category-glow-wrapper h-full rounded-[13px] p-px">
                 <Link
                   href={`/docs/features/${feature.slug}`}
-                  className="category-card category-card-available group block cursor-pointer rounded-xl border-0 bg-card p-4 sm:p-6"
+                  className="category-card category-card-available group flex h-full flex-col cursor-pointer rounded-xl border-0 bg-card p-4 sm:p-6"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand/10 sm:h-10 sm:w-10 transition-transform duration-200 group-hover:scale-110">

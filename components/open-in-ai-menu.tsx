@@ -1,33 +1,35 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
+import { OpenAI, Claude, Perplexity } from "@lobehub/icons";
 
 interface OpenInAiMenuProps {
   slug: string;
 }
 
+function buildPrompt(pageUrl: string) {
+  return `I'm looking at this feature101 documentation: ${pageUrl}. Help me understand how to use it, explain the code, and help me debug integration issues if I run into any.`;
+}
+
 const providers = [
   {
-    label: "Open in ChatGPT",
-    build: (url: string) =>
-      `https://chatgpt.com/?hints=search&q=${encodeURIComponent(
-        `Read ${url} so I can ask questions about it.`,
-      )}`,
+    label: "ChatGPT",
+    Icon: OpenAI,
+    build: (pageUrl: string) =>
+      `https://chatgpt.com/?hints=search&q=${encodeURIComponent(buildPrompt(pageUrl))}`,
   },
   {
-    label: "Open in Claude",
-    build: (url: string) =>
-      `https://claude.ai/new?q=${encodeURIComponent(
-        `Read ${url} so I can ask questions about it.`,
-      )}`,
+    label: "Claude",
+    Icon: Claude,
+    build: (pageUrl: string) =>
+      `https://claude.ai/new?q=${encodeURIComponent(buildPrompt(pageUrl))}`,
   },
   {
-    label: "Open in Perplexity",
-    build: (url: string) =>
-      `https://www.perplexity.ai/search/new?q=${encodeURIComponent(
-        `Read ${url} so I can ask questions about it.`,
-      )}`,
+    label: "Perplexity",
+    Icon: Perplexity,
+    build: (pageUrl: string) =>
+      `https://www.perplexity.ai/search/new?q=${encodeURIComponent(buildPrompt(pageUrl))}`,
   },
 ];
 
@@ -45,8 +47,8 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  function markdownUrl() {
-    return `${window.location.origin}/api/features/${slug}/markdown`;
+  function pageUrl() {
+    return `${window.location.origin}/docs/features/${slug}`;
   }
 
   return (
@@ -55,23 +57,24 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
         onClick={() => setOpen((o) => !o)}
         className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
+        <Sparkles className="h-3.5 w-3.5 text-brand" />
         Open in AI
         <ChevronDown className="h-3.5 w-3.5" />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1.5 w-56 overflow-hidden rounded-lg border border-border/60 bg-card shadow-lg">
-          {providers.map((p) => (
+        <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-lg border border-border/60 bg-card py-1 shadow-lg">
+          {providers.map(({ label, Icon, build }) => (
             <a
-              key={p.label}
-              href={p.build(markdownUrl())}
+              key={label}
+              href={build(pageUrl())}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              {p.label}
-              <ExternalLink className="h-3.5 w-3.5" />
+              <Icon size={16} />
+              Open in {label}
             </a>
           ))}
         </div>

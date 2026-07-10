@@ -44,7 +44,7 @@ export function Anatomy() {
                 <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
                   {layer.description}
                 </p>
-                <pre className="mt-3 overflow-hidden rounded-lg bg-muted/50 p-2 font-mono text-[9px] leading-relaxed text-muted-foreground sm:text-[10px] sm:p-2.5">
+                <pre className="mt-3 overflow-x-auto rounded-lg bg-muted/50 p-2 font-mono text-[9px] leading-relaxed text-muted-foreground sm:text-[10px] sm:p-2.5 whitespace-pre-wrap">
                   {layer.code}
                 </pre>
               </div>

@@ -19,7 +19,7 @@ export const anatomyLayers = [
     icon: Component,
     label: "Component",
     description: "Ready-to-use React component",
-    code: `<FollowButton\n  targetUserId="user_xyz"\n  showCount\n/>`,
+    code: `<FollowButton\n  targetUserId=\n  "user_xyz"\n  showCount\n/>`,
     color: "text-pink-500",
     bg: "bg-pink-500/10",
     glowShadow: "oklch(0.65 0.2 340 / 20%)",
@@ -49,7 +49,7 @@ export const anatomyLayers = [
     icon: Server,
     label: "Server Action",
     description: '"use server" mutations',
-    code: `"use server"\nasync function toggleFollow(\n  targetUserId) { ... }`,
+    code: `"use server"\nasync function\ntoggleFollow(\n  targetUserId\n) { ... }`,
     color: "text-emerald-500",
     bg: "bg-emerald-500/10",
     glowShadow: "oklch(0.65 0.2 160 / 20%)",
@@ -59,7 +59,7 @@ export const anatomyLayers = [
     icon: Database,
     label: "Prisma Model",
     description: "Prisma schema",
-    code: `model Follow {\n  id         String @id\n  followerId String\n}`,
+    code: `model Follow {\n  id String @id\n  followerId\n  String\n}`,
     color: "text-purple-500",
     bg: "bg-purple-500/10",
     glowShadow: "oklch(0.6 0.22 310 / 20%)",
@@ -182,7 +182,7 @@ export const shadcnComponentsList = [
 export const faqs = [
   {
     q: "Is feature101 a library or a runtime dependency?",
-    a: "Neither. feature101 is a CLI that copies code directly into your project — just like shadcn/ui does for components. Once added, feature101 has zero runtime footprint. You own the files; you depend on nothing.",
+    a: "Neither. feature101 is a registry of full-stack features, and the CLI is how you pull from it — copying code directly into your project, the same way shadcn/ui's CLI copies components. Nothing from feature101 itself becomes a dependency. That said, the generated code does use runtime packages like Zustand and Prisma, which get installed normally into your project.",
   },
   {
     q: "Can I modify the generated code?",

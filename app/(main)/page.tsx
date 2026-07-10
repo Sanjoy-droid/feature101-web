@@ -1,5 +1,4 @@
 import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
 import { Stats } from "@/components/home/stats";
 import { Anatomy } from "@/components/home/anatomy";
 import { BeforeAfter } from "@/components/home/before-after";
@@ -15,7 +14,6 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <main id="main-content" className="flex-1">
         <Hero />
-        <Marquee />
         <Stats />
         <Anatomy />
         <BeforeAfter />

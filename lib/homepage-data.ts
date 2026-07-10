@@ -205,8 +205,8 @@ export const faqs = [
 ];
 
 export const statsStrip = [
-  { before: "8 files", after: "1 command", label: "complete vertical slice" },
-  { before: "~250 lines", after: "30 seconds", label: "from zero to working" },
+  { before: "10 files", after: "1 command", label: "complete vertical slice" },
+  { before: "~500 lines", after: "30 seconds", label: "from zero to working" },
   { before: "~2 hours", after: "you own it", label: "of boilerplate, gone" },
   { before: "0 runtime", after: "zero deps", label: "nothing added to bundle" },
 ];

@@ -4,7 +4,7 @@ import { anatomyLayers } from "@/lib/homepage-data";
 
 export function Anatomy() {
   return (
-    <section className="container py-12 md:py-24">
+    <section className="container py-12 md:py-20">
       <AnimateIn>
         <div className="mb-8 text-center md:mb-12">
           <SectionLabel>Anatomy of a feature</SectionLabel>
@@ -32,7 +32,7 @@ export function Anatomy() {
                 }
               >
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${layer.bg} md:h-10 md:w-10 transition-transform duration-200 group-hover:scale-110`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${layer.bg} md:h-10 md:w-10`}
                 >
                   <layer.icon
                     className={`h-4 w-4 ${layer.color} md:h-5 md:w-5`}

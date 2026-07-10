@@ -1,22 +1,21 @@
 "use client";
 
 /**
- * feature-preview.tsx — hero interactive demo, anchored on `follow`
+ * feature-preview.tsx — hero interactive demo, anchored on `ai`
  *
- * Live Preview tab: profile card with FollowButton (350ms simulated loading, ticking follower count)
- * Generated Files tab: follow's real file tree, typed in one-by-one
+ * Live Preview tab: floating AskAI widget — user prompt + streamed assistant reply
+ * Generated Files tab: ai's real 13-file tree, typed in one-by-one
  */
 
 import { useState, useEffect, useRef } from "react";
 import {
-  MessageCircle,
-  Share2,
   Copy,
   Check,
   CheckCircle,
-  Loader2,
   Play,
   FolderOpen,
+  Sparkles,
+  Send,
 } from "lucide-react";
 
 type Tab = "preview" | "files";
@@ -32,34 +31,35 @@ interface FileNode {
 
 const fileTree: FileNode[] = [
   {
-    name: "features/follow/",
+    name: "features/ai/",
     indent: 0,
     isDir: true,
     color: "oklch(0.72 0.06 280)",
   },
   { name: "index.ts", indent: 1, color: "oklch(0.65 0.15 265)" },
   {
-    name: "follow.actions.ts",
+    name: "ai.actions.ts",
     indent: 1,
     tag: "use server",
     tagClass: "tag-server",
     color: "oklch(0.72 0.18 150)",
   },
   {
-    name: "follow.hooks.tsx",
+    name: "ai.hooks.tsx",
     indent: 1,
     tag: "use client",
     tagClass: "tag-client",
     color: "oklch(0.65 0.2 240)",
   },
   {
-    name: "follow.store.ts",
+    name: "ai.store.ts",
     indent: 1,
     tag: "zustand",
     tagClass: "tag-zustand",
     color: "oklch(0.72 0.18 80)",
   },
-  { name: "follow.types.ts", indent: 1, color: "oklch(0.68 0.05 280)" },
+  { name: "ai.types.ts", indent: 1, color: "oklch(0.68 0.05 280)" },
+  { name: "ai.constants.ts", indent: 1, color: "oklch(0.68 0.05 280)" },
   {
     name: "components/",
     indent: 1,
@@ -67,11 +67,19 @@ const fileTree: FileNode[] = [
     color: "oklch(0.72 0.06 280)",
   },
   {
-    name: "FollowButton.tsx",
+    name: "AskAI.tsx",
     indent: 2,
     tag: "shadcn/ui",
     tagClass: "tag-shadcn",
     color: "oklch(0.72 0.18 340)",
+  },
+  { name: "app/ai/page.tsx", indent: 0, color: "oklch(0.65 0.15 265)" },
+  {
+    name: "app/api/ai/route.ts",
+    indent: 0,
+    tag: "streaming",
+    tagClass: "tag-server",
+    color: "oklch(0.72 0.18 150)",
   },
   { name: "lib/prisma.ts", indent: 0, color: "oklch(0.65 0.15 265)" },
   { name: "lib/get-current-user.ts", indent: 0, color: "oklch(0.7 0.14 30)" },
@@ -85,23 +93,45 @@ const fileTree: FileNode[] = [
   { name: "prisma.config.ts", indent: 0, color: "oklch(0.65 0.15 265)" },
 ];
 
+const USER_PROMPT = "How do I add auth to my app?";
+const AI_REPLY =
+  "Run npx feature101@latest add auth — installs Better Auth, Prisma, and session handling in about 30 seconds.";
+
 export function FeaturePreview() {
-  const [following, setFollowing] = useState(false);
-  const [followLoading, setFollowLoading] = useState(false);
-  const [followerCount, setFollowerCount] = useState(312);
   const [activeTab, setActiveTab] = useState<Tab>("preview");
   const [visibleFiles, setVisibleFiles] = useState(0);
   const fileTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const handleFollow = async () => {
-    if (followLoading) return;
-    setFollowLoading(true);
-    await new Promise((r) => setTimeout(r, 350));
-    const next = !following;
-    setFollowing(next);
-    setFollowerCount((c) => (next ? c + 1 : c - 1));
-    setFollowLoading(false);
+  const [asked, setAsked] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  const [streamedChars, setStreamedChars] = useState(0);
+  const streamTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const runDemo = () => {
+    if (thinking) return;
+    setAsked(true);
+    setThinking(true);
+    setStreamedChars(0);
+    setTimeout(() => {
+      setThinking(false);
+      let i = 0;
+      const tick = () => {
+        i += 2;
+        setStreamedChars(i);
+        if (i < AI_REPLY.length) {
+          streamTimerRef.current = setTimeout(tick, 18);
+        }
+      };
+      tick();
+    }, 550);
   };
+
+  // Auto-run once when the preview tab first mounts into view
+  useEffect(() => {
+    const t = setTimeout(() => runDemo(), 500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (activeTab !== "files") return;
@@ -111,7 +141,7 @@ export function FeaturePreview() {
       i++;
       setVisibleFiles(i);
       if (i < fileTree.length) {
-        fileTimerRef.current = setTimeout(tick, 110);
+        fileTimerRef.current = setTimeout(tick, 90);
       }
     };
     fileTimerRef.current = setTimeout(tick, 250);
@@ -120,7 +150,14 @@ export function FeaturePreview() {
     };
   }, [activeTab]);
 
+  useEffect(() => {
+    return () => {
+      if (streamTimerRef.current) clearTimeout(streamTimerRef.current);
+    };
+  }, []);
+
   const done = visibleFiles >= fileTree.length;
+  const streaming = thinking || (asked && streamedChars < AI_REPLY.length);
 
   return (
     <div className="relative w-full max-w-[400px]">
@@ -142,7 +179,7 @@ export function FeaturePreview() {
             border: "1px solid oklch(0.6 0.15 265 / 22%)",
           }}
         >
-          $ npx feature101@latest add follow
+          $ npx feature101@latest add ai
         </span>
       </div>
 
@@ -210,101 +247,120 @@ export function FeaturePreview() {
         <div className="p-4">
           {activeTab === "preview" ? (
             <div
-              className="rounded-xl border p-4"
+              className="flex flex-col rounded-xl border"
               style={{
                 background: "var(--background)",
                 borderColor: "var(--border)",
               }}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+              <div
+                className="flex items-center gap-2 border-b px-3.5 py-2.5"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <div
+                  className="flex h-6 w-6 items-center justify-center rounded-full"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, oklch(0.6 0.15 265), oklch(0.58 0.22 300))",
+                  }}
+                >
+                  <Sparkles className="h-3 w-3 text-white" />
+                </div>
+                <span
+                  className="text-xs font-semibold"
+                  style={{ color: "var(--foreground)" }}
+                >
+                  Ask AI
+                </span>
+                <span
+                  className="ml-auto text-[9px] font-mono"
+                  style={{ color: "oklch(0.6 0.15 265 / 55%)" }}
+                >
+                  llama-3.3-70b
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2.5 px-3.5 py-3.5 min-h-[132px]">
+                <div className="flex justify-end">
                   <div
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
+                    className="max-w-[80%] rounded-2xl rounded-br-sm px-3 py-1.5 text-[11px] leading-relaxed"
                     style={{
-                      background:
-                        "linear-gradient(135deg, oklch(0.6 0.15 265), oklch(0.58 0.22 300))",
-                      color: "white",
-                      boxShadow: "0 0 0 2px oklch(0.6 0.15 265 / 20%)",
+                      background: "oklch(0.6 0.15 265)",
+                      color: "oklch(0.14 0.02 280)",
                     }}
                   >
-                    AC
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs font-semibold leading-tight"
-                      style={{ color: "var(--foreground)" }}
-                    >
-                      Alex Chen
-                    </p>
-                    <p
-                      className="text-[10px] leading-tight"
-                      style={{ color: "var(--muted-foreground)" }}
-                    >
-                      @alexchen · 2m ago
-                    </p>
+                    {USER_PROMPT}
                   </div>
                 </div>
 
-                <button
-                  onClick={handleFollow}
-                  disabled={followLoading}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-not-allowed"
-                  style={
-                    following
-                      ? {
-                          border: "1px solid var(--border)",
-                          color: "var(--muted-foreground)",
-                          background: "transparent",
-                        }
-                      : {
-                          background: "oklch(0.6 0.15 265)",
-                          color: "oklch(0.14 0.02 280)",
-                          border: "1px solid transparent",
-                          boxShadow: "0 0 10px -2px oklch(0.6 0.15 265 / 40%)",
-                        }
-                  }
-                >
-                  {followLoading && (
-                    <Loader2 className="h-3 w-3 animate-spin" />
-                  )}
-                  {following ? "Following" : "Follow"}
-                </button>
+                {asked && (
+                  <div className="flex justify-start">
+                    <div
+                      className="max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-1.5 text-[11px] leading-relaxed"
+                      style={{
+                        background: "var(--muted)",
+                        color: "var(--foreground)",
+                      }}
+                    >
+                      {thinking ? (
+                        <span className="fp-shimmer inline-flex gap-1">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ background: "oklch(0.6 0.15 265 / 60%)" }}
+                          />
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ background: "oklch(0.6 0.15 265 / 60%)" }}
+                          />
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ background: "oklch(0.6 0.15 265 / 60%)" }}
+                          />
+                        </span>
+                      ) : (
+                        <>
+                          {AI_REPLY.slice(0, streamedChars)}
+                          {streaming && (
+                            <span
+                              className="fp-cursor"
+                              style={{ color: "oklch(0.6 0.15 265)" }}
+                            >
+                              ▋
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <p
-                className="mt-3 text-xs leading-relaxed"
-                style={{ color: "var(--muted-foreground)" }}
-              >
-                Added{" "}
-                <span
-                  className="font-semibold"
-                  style={{ color: "oklch(0.6 0.15 265)" }}
-                >
-                  feature101
-                </span>
-                &apos;s follow primitive to my profile page. 30 seconds flat. 🚀
-              </p>
-
               <div
-                className="mt-3 flex items-center gap-4 border-t pt-3"
+                className="flex items-center gap-2 border-t px-3 py-2.5"
                 style={{ borderColor: "var(--border)" }}
               >
-                <button className="flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
-                  <MessageCircle
-                    className="h-4 w-4"
-                    style={{ color: "var(--muted-foreground)" }}
-                  />
-                  <span
-                    className="text-xs"
-                    style={{ color: "var(--muted-foreground)" }}
-                  >
-                    8
-                  </span>
-                </button>
-                <button className="ml-auto opacity-60 hover:opacity-100 transition-opacity">
-                  <Share2
-                    className="h-4 w-4"
-                    style={{ color: "var(--muted-foreground)" }}
+                <div
+                  className="flex-1 rounded-full px-3 py-1.5 text-[11px]"
+                  style={{
+                    background: "var(--muted)",
+                    color: "var(--muted-foreground)",
+                  }}
+                >
+                  Ask anything…
+                </div>
+                <button
+                  onClick={runDemo}
+                  disabled={streaming}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-150 active:scale-90 disabled:opacity-50"
+                  style={{
+                    background: "oklch(0.6 0.15 265)",
+                    boxShadow: "0 0 10px -2px oklch(0.6 0.15 265 / 40%)",
+                  }}
+                  aria-label="Ask again"
+                >
+                  <Send
+                    className="h-3.5 w-3.5"
+                    style={{ color: "oklch(0.14 0.02 280)" }}
                   />
                 </button>
               </div>
@@ -357,7 +413,7 @@ export function FeaturePreview() {
                   </span>
                   <span style={{ color: "oklch(0.45 0.05 280)" }}>
                     {" · "}
-                    {fileTree.length} files · ~230 lines · you own it
+                    13 files · streaming · you own it
                   </span>
                 </div>
               )}
@@ -369,20 +425,12 @@ export function FeaturePreview() {
           className="flex items-center justify-between px-4 pb-3.5 text-[10px]"
           style={{ color: "var(--muted-foreground)" }}
         >
-          <span>
-            <span
-              className="font-semibold tabular-nums transition-all duration-300"
-              style={{ color: "var(--foreground)" }}
-            >
-              {followerCount}
-            </span>{" "}
-            {followerCount === 1 ? "follower" : "followers"}
-          </span>
+          <span>Groq · streaming · zero paid runtime dep</span>
           <span
             className="font-mono"
             style={{ color: "oklch(0.6 0.15 265 / 55%)" }}
           >
-            {activeTab === "preview" ? "FollowButton" : "feature101 CLI output"}
+            {activeTab === "preview" ? "AskAI widget" : "feature101 CLI output"}
             {" →"}
           </span>
         </div>
@@ -396,12 +444,14 @@ export function FeaturePreview() {
           }}
         >
           <span style={{ color: "oklch(0.62 0.15 200)" }}>import</span>
-          <span style={{ color: "oklch(0.68 0.05 280)" }}>
-            {" { FollowButton } "}
-          </span>
+          <span style={{ color: "oklch(0.68 0.05 280)" }}>{" { AskAI } "}</span>
           <span style={{ color: "oklch(0.62 0.15 200)" }}>from</span>
           <span style={{ color: "oklch(0.75 0.18 150)" }}>
-            {' "@/features/follow"'}
+            {' "@/features/ai"'}
+          </span>
+          <br />
+          <span style={{ color: "oklch(0.45 0.05 280)" }}>
+            {"// drop it in app/layout.tsx"}
           </span>
         </div>
       </div>
@@ -410,7 +460,7 @@ export function FeaturePreview() {
         className="mt-2.5 text-center text-[10px]"
         style={{ color: "oklch(0.6 0.15 265 / 45%)" }}
       >
-        ↑ interactive — click Follow or switch tabs
+        ↑ interactive — tap send or switch tabs
       </p>
     </div>
   );

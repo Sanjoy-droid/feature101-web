@@ -3,33 +3,42 @@
 import { useState, useEffect, useRef } from "react";
 
 const TYPING_SPEED = 50;
-const LINE_DELAY = 120;
+const LINE_DELAY = 110;
 const PAUSE_AFTER_COMMAND = 600;
 
-const command = "npx feature101@latest add follow";
+const command = "npx feature101@latest add ai";
 
 const outputLines = [
   { text: "", type: "blank" as const },
-  { text: "  Creating features/follow/...", type: "info" as const },
+  { text: "  Creating features/ai/...", type: "info" as const },
   { text: "", type: "blank" as const },
   { text: "  ✓ index.ts", type: "success" as const },
   {
-    text: "  ✓ follow.actions.ts      server actions",
+    text: "  ✓ ai.actions.ts          server actions",
     type: "success" as const,
   },
   {
-    text: "  ✓ follow.hooks.tsx       optimistic updates",
+    text: "  ✓ ai.hooks.tsx           streaming + store orchestration",
     type: "success" as const,
   },
   {
-    text: "  ✓ follow.store.ts        zustand store",
+    text: "  ✓ ai.store.ts            zustand store",
     type: "success" as const,
   },
   {
-    text: "  ✓ follow.types.ts        type definitions",
+    text: "  ✓ ai.types.ts            type definitions",
     type: "success" as const,
   },
-  { text: "  ✓ components/FollowButton.tsx", type: "success" as const },
+  {
+    text: "  ✓ ai.constants.ts        history limit config",
+    type: "success" as const,
+  },
+  { text: "  ✓ components/AskAI.tsx", type: "success" as const },
+  { text: "  ✓ app/ai/page.tsx        demo route", type: "success" as const },
+  {
+    text: "  ✓ app/api/ai/route.ts    streaming handler",
+    type: "success" as const,
+  },
   { text: "", type: "blank" as const },
   {
     text: "  ✓ lib/get-current-user.ts  trust boundary",
@@ -40,7 +49,7 @@ const outputLines = [
     type: "success" as const,
   },
   {
-    text: "  ✓ prisma/schema.prisma   Follow model merged",
+    text: "  ✓ prisma/schema.prisma   AiConversation model merged",
     type: "success" as const,
   },
   {
@@ -49,22 +58,20 @@ const outputLines = [
   },
   { text: "", type: "blank" as const },
   {
-    text: "  Installing @prisma/client zustand lucide-react...",
+    text: "  Installing ai @ai-sdk/react @ai-sdk/groq zustand zod...",
     type: "info" as const,
   },
   { text: "  ✓ Dependencies installed", type: "success" as const },
+  {
+    text: "  ⚠ Set GROQ_API_KEY in .env — console.groq.com/keys",
+    type: "info" as const,
+  },
   { text: "", type: "blank" as const },
   { text: "  Done. Import and use:", type: "done" as const },
   { text: "", type: "blank" as const },
-  {
-    text: '  import { FollowButton } from "@/features/follow"',
-    type: "code" as const,
-  },
+  { text: '  import { AskAI } from "@/features/ai"', type: "code" as const },
   { text: "", type: "blank" as const },
-  {
-    text: '  <FollowButton targetUserId="user_xyz" showCount />',
-    type: "code" as const,
-  },
+  { text: "  <AskAI />", type: "code" as const },
 ];
 
 export function TerminalDemo() {

@@ -5,7 +5,7 @@ import { differentiators } from "@/lib/homepage-data";
 export function Differentiators() {
   return (
     <section className="border-t border-border/50 bg-muted/20">
-      <div className="container py-12 md:py-24">
+      <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
             <SectionLabel>Philosophy</SectionLabel>
@@ -18,12 +18,13 @@ export function Differentiators() {
             </p>
           </div>
         </AnimateIn>
+
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
           {differentiators.map((d, i) => (
-            <AnimateIn key={d.label} delay={80 + i * 60}>
-              <div className="differentiator-card group rounded-xl border bg-card p-5 transition-all duration-200 hover:-translate-y-1">
+            <AnimateIn key={d.label} delay={80 + i * 60} className="h-full">
+              <div className="differentiator-card flex h-full flex-col rounded-xl border bg-card p-5">
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-lg ${d.bg} transition-all duration-200 group-hover:scale-110`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-lg ${d.bg}`}
                 >
                   <d.icon className={`h-5 w-5 ${d.color}`} />
                 </div>

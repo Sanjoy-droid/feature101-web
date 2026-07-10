@@ -11,7 +11,7 @@ import { SectionLabel } from "@/components/home/section-label";
 export function FAQ() {
   return (
     <section className="border-t border-border/50 bg-muted/20">
-      <div className="container py-12 md:py-24">
+      <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
             <SectionLabel>FAQ</SectionLabel>
@@ -25,17 +25,23 @@ export function FAQ() {
         </AnimateIn>
         <AnimateIn delay={80}>
           <div className="mx-auto max-w-2xl">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="multiple" className="w-full">
               {faqs.map((faq, i) => (
                 <AccordionItem
                   key={faq.q}
                   value={`item-${i}`}
-                  className="faq-accordion-item border-b border-border/50"
+                  className="border-b border-border/50 last:border-b-0"
                 >
-                  <AccordionTrigger className="faq-accordion-trigger py-4 text-sm font-semibold tracking-tight text-left hover:text-brand hover:no-underline transition-colors sm:py-5 sm:text-base [&[data-state=open]]:text-brand">
+                  <AccordionTrigger
+                    className="rounded-lg px-3 py-4 text-sm font-semibold tracking-tight text-left
+                      no-underline hover:no-underline hover:bg-muted/40
+                      data-[state=open]:text-brand
+                      transition-colors duration-150
+                      -mx-3 sm:py-5 sm:text-base"
+                  >
                     {faq.q}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground sm:pb-5">
+                  <AccordionContent className="px-3 pb-4 text-sm leading-relaxed text-muted-foreground sm:pb-5">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>

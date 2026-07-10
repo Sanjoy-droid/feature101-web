@@ -188,7 +188,7 @@ export const faqs = [
   },
   {
     q: "What databases are supported?",
-    a: "Any database Prisma supports: PostgreSQL, MySQL, SQLite, MongoDB, CockroachDB, and more. Bring your own database, set DATABASE_URL in your .env, and the feature works.",
+    a: "PostgreSQL out of the box — every primitive ships with the Postgres driver adapter configured. Prisma's schema supports MySQL, SQLite, MongoDB, and more, but switching means updating the schema provider and adapter yourself; it's a schema change, not a config toggle.",
   },
   {
     q: "Does it work with an existing Prisma schema?",

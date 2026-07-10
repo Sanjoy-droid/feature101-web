@@ -121,65 +121,6 @@ const anatomyLayers = [
   },
 ];
 
-const shipsWithItems = [
-  {
-    icon: Component,
-    label: "React Component",
-    desc: "shadcn/ui powered, drop-in ready",
-    color: "text-pink-500",
-    bg: "bg-pink-500/10",
-  },
-  {
-    icon: Workflow,
-    label: "Custom Hook",
-    desc: "Optimistic updates out of the box",
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
-  },
-  {
-    icon: Layers,
-    label: "Zustand Store",
-    desc: "Client-side state, no boilerplate",
-    color: "text-amber-500",
-    bg: "bg-amber-500/10",
-  },
-  {
-    icon: Server,
-    label: "Server Action",
-    desc: "Next.js 14+ App Router native",
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10",
-  },
-  {
-    icon: Database,
-    label: "Prisma Model",
-    desc: "Merged into your existing schema",
-    color: "text-purple-500",
-    bg: "bg-purple-500/10",
-  },
-  {
-    icon: FileCode,
-    label: "TypeScript Types",
-    desc: "Fully typed, end to end",
-    color: "text-sky-500",
-    bg: "bg-sky-500/10",
-  },
-  {
-    icon: Package,
-    label: "Auto Dependencies",
-    desc: "npm + shadcn installs itself",
-    color: "text-orange-500",
-    bg: "bg-orange-500/10",
-  },
-  {
-    icon: BookOpen,
-    label: "README Docs",
-    desc: "Usage, props, and examples",
-    color: "text-rose-500",
-    bg: "bg-rose-500/10",
-  },
-];
-
 const differentiators = [
   {
     icon: Shield,
@@ -348,8 +289,8 @@ const faqs = [
 ];
 
 const statsStrip = [
-  { before: "8 files", after: "1 command", label: "complete vertical slice" },
-  { before: "~250 lines", after: "30 seconds", label: "from zero to working" },
+  { before: "10 files", after: "1 command", label: "complete vertical slice" },
+  { before: "~500 lines", after: "30 seconds", label: "from zero to working" },
   { before: "~2 hours", after: "you own it", label: "of boilerplate, gone" },
   { before: "0 runtime", after: "zero deps", label: "nothing added to bundle" },
 ];
@@ -488,7 +429,7 @@ export default function Home() {
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500/80" />
                     </span>
-                    2 features live
+                    6 features live
                   </span>
                   <span className="opacity-40">·</span>
                   <span>Next.js · Prisma · Zustand</span>
@@ -537,30 +478,6 @@ export default function Home() {
               <div className="terminal-glow-ring w-full max-w-[600px]">
                 <TerminalDemo />
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════
-            §2  FEATURE MARQUEE
-        ══════════════════════════════════════ */}
-        <section
-          className="relative border-b border-border/40 overflow-hidden bg-muted/10"
-          aria-label="Feature registry"
-        >
-          <div className="marquee-fade-left absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" />
-          <div className="marquee-fade-right absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" />
-          <div className="py-3 sm:py-4">
-            <div className="marquee-track flex gap-2.5">
-              {[...marqueeFeatures, ...marqueeFeatures].map((slug, i) => (
-                <span
-                  key={i}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/50 bg-card/60 px-3 py-1 font-mono text-[10px] text-muted-foreground/50 backdrop-blur-sm sm:text-[11px]"
-                >
-                  <span className="h-1 w-1 rounded-full bg-brand/40" />
-                  {slug}
-                </span>
-              ))}
             </div>
           </div>
         </section>
@@ -652,47 +569,6 @@ export default function Home() {
             </p>
           </div>
         </section>
-
-        {/* ══════════════════════════════════════
-            §5  SHIPS WITH
-        ══════════════════════════════════════ */}
-        {/* <section className="border-t border-border/50 bg-muted/20"> */}
-        {/*   <div className="container py-12 md:py-24"> */}
-        {/*     <AnimateIn> */}
-        {/*       <div className="mb-8 text-center md:mb-12"> */}
-        {/*         <SectionLabel>What ships</SectionLabel> */}
-        {/*         <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl"> */}
-        {/*           Everything included. Nothing missing. */}
-        {/*         </h2> */}
-        {/*         <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3"> */}
-        {/*           Every feature is a complete vertical slice. No wiring */}
-        {/*           required. */}
-        {/*         </p> */}
-        {/*       </div> */}
-        {/*     </AnimateIn> */}
-        {/*     <div className="mx-auto max-w-4xl grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4"> */}
-        {/*       {shipsWithItems.map((item, i) => ( */}
-        {/*         <AnimateIn key={item.label} delay={60 + i * 35}> */}
-        {/*           <div className="ships-with-card group flex items-start gap-3 rounded-xl border bg-card p-4"> */}
-        {/*             <div */}
-        {/*               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${item.bg} transition-transform duration-200 group-hover:scale-110`} */}
-        {/*             > */}
-        {/*               <item.icon className={`h-4 w-4 ${item.color}`} /> */}
-        {/*             </div> */}
-        {/*             <div className="min-w-0"> */}
-        {/*               <h4 className="text-xs font-semibold tracking-tight sm:text-sm"> */}
-        {/*                 {item.label} */}
-        {/*               </h4> */}
-        {/*               <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground"> */}
-        {/*                 {item.desc} */}
-        {/*               </p> */}
-        {/*             </div> */}
-        {/*           </div> */}
-        {/*         </AnimateIn> */}
-        {/*       ))} */}
-        {/*     </div> */}
-        {/*   </div> */}
-        {/* </section> */}
 
         {/* ══════════════════════════════════════
             §6  BEFORE / AFTER

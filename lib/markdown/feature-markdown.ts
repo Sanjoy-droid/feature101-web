@@ -103,11 +103,5 @@ export function buildFeatureMarkdown(slug: string): string | null {
       lines.push("```", "");
     });
   }
-
-  if (feature.readme && feature.readme.trim().length > 0) {
-    lines.push("## README", "");
-    lines.push(feature.readme.trim(), "");
-  }
-
   return lines.join("\n");
 }

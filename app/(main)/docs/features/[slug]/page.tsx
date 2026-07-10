@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
-import { CopyPageMenu } from "@/components/copy-page-menu";
+import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { CodeBlock } from "@/components/code-block";
@@ -143,7 +143,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            <CopyPageMenu slug={feature.slug} />
+            <OpenInAiMenu slug={feature.slug} />
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {renderDescriptionWithLinks(

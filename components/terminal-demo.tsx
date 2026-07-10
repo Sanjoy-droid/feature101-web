@@ -6,37 +6,41 @@ const TYPING_SPEED = 50;
 const LINE_DELAY = 120;
 const PAUSE_AFTER_COMMAND = 600;
 
-const command = "npx feature101@latest add like";
+const command = "npx feature101@latest add follow";
 
 const outputLines = [
   { text: "", type: "blank" as const },
-  { text: "  Creating features/like/...", type: "info" as const },
+  { text: "  Creating features/follow/...", type: "info" as const },
   { text: "", type: "blank" as const },
   { text: "  ✓ index.ts", type: "success" as const },
   {
-    text: "  ✓ like.actions.ts        server actions",
+    text: "  ✓ follow.actions.ts      server actions",
     type: "success" as const,
   },
   {
-    text: "  ✓ like.hooks.ts          optimistic updates",
+    text: "  ✓ follow.hooks.tsx       optimistic updates",
     type: "success" as const,
   },
   {
-    text: "  ✓ like.store.ts          zustand store",
+    text: "  ✓ follow.store.ts        zustand store",
     type: "success" as const,
   },
   {
-    text: "  ✓ like.types.ts          type definitions",
+    text: "  ✓ follow.types.ts        type definitions",
     type: "success" as const,
   },
-  { text: "  ✓ components/LikeButton.tsx", type: "success" as const },
+  { text: "  ✓ components/FollowButton.tsx", type: "success" as const },
   { text: "", type: "blank" as const },
+  {
+    text: "  ✓ lib/get-current-user.ts  trust boundary",
+    type: "success" as const,
+  },
   {
     text: "  ✓ prisma.config.ts       prisma client config",
     type: "success" as const,
   },
   {
-    text: "  ✓ prisma/schema.prisma   Like model merged",
+    text: "  ✓ prisma/schema.prisma   Follow model merged",
     type: "success" as const,
   },
   {
@@ -53,12 +57,12 @@ const outputLines = [
   { text: "  Done. Import and use:", type: "done" as const },
   { text: "", type: "blank" as const },
   {
-    text: '  import { LikeButton } from "@/features/like"',
+    text: '  import { FollowButton } from "@/features/follow"',
     type: "code" as const,
   },
   { text: "", type: "blank" as const },
   {
-    text: '  <LikeButton userId="user_123" targetId="post_789" targetType="post" />',
+    text: '  <FollowButton targetUserId="user_xyz" showCount />',
     type: "code" as const,
   },
 ];
@@ -70,7 +74,6 @@ export function TerminalDemo() {
   const [cursorVisible, setCursorVisible] = useState(true);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Cursor blink
   useEffect(() => {
     const blink = setInterval(() => {
       setCursorVisible((v) => !v);
@@ -78,7 +81,6 @@ export function TerminalDemo() {
     return () => clearInterval(blink);
   }, []);
 
-  // Type the command
   useEffect(() => {
     if (phase !== "typing") return;
     let i = 0;
@@ -95,7 +97,6 @@ export function TerminalDemo() {
     };
   }, [phase]);
 
-  // Output lines one by one
   useEffect(() => {
     if (phase !== "output") return;
     let line = 0;
@@ -116,7 +117,6 @@ export function TerminalDemo() {
 
   return (
     <div className="terminal-window w-full max-w-[600px]">
-      {/* Title bar */}
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
         <div className="flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
@@ -126,9 +126,7 @@ export function TerminalDemo() {
         <span className="ml-2 font-mono text-xs text-white/30">terminal</span>
       </div>
 
-      {/* Terminal body */}
       <div className="p-4 font-mono text-[13px] leading-relaxed h-132 sm:h-128 md:h-120 overflow-hidden">
-        {/* Command line */}
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>
           <span className="text-white/90">{typedCommand}</span>
@@ -137,7 +135,6 @@ export function TerminalDemo() {
           </span>
         </div>
 
-        {/* Output */}
         {outputLines.slice(0, visibleLines).map((line, i) => {
           if (line.type === "blank") {
             return <div key={i} className="h-3" />;
@@ -149,7 +146,6 @@ export function TerminalDemo() {
           if (line.type === "code") className = "text-purple-400";
           if (line.type === "info") className = "text-white/40";
 
-          // Split the success lines to dim the description part
           if (line.type === "success" && line.text.includes("   ")) {
             const parts = line.text.split(/(\s{3,})/);
             return (

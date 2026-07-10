@@ -1,29 +1,14 @@
 "use client";
 
 /**
- * feature-preview.tsx — feature101 hero interactive demo (PRO v3)
- * Place at: src/components/feature-preview.tsx
+ * feature-preview.tsx — hero interactive demo, anchored on `follow`
  *
- * Exports:
- *   FeaturePreview  — 2-tab widget: "Live Preview" | "Generated Files"
- *   CopyCommand     — click-to-copy CLI chip for CTA section
- *
- * Live Preview tab:
- *   - Interactive post card with LikeButton + FollowButton
- *   - Heart scales + pulses on click
- *   - Follow button simulates 350 ms loading state
- *   - Follower count ticks up/down
- *
- * Generated Files tab:
- *   - Files type in one-by-one (120 ms per file, simulating CLI output)
- *   - Color-coded by type: server / client / zustand / shadcn / prisma
- *   - "Done in ~30s" summary line after all files appear
- *   - Blinking cursor while in-progress
+ * Live Preview tab: profile card with FollowButton (350ms simulated loading, ticking follower count)
+ * Generated Files tab: follow's real file tree, typed in one-by-one
  */
 
 import { useState, useEffect, useRef } from "react";
 import {
-  Heart,
   MessageCircle,
   Share2,
   Copy,
@@ -34,7 +19,6 @@ import {
   FolderOpen,
 } from "lucide-react";
 
-/* ─── Types ─── */
 type Tab = "preview" | "files";
 
 interface FileNode {
@@ -46,37 +30,36 @@ interface FileNode {
   color?: string;
 }
 
-/* ─── Data ─── */
 const fileTree: FileNode[] = [
   {
-    name: "features/like/",
+    name: "features/follow/",
     indent: 0,
     isDir: true,
     color: "oklch(0.72 0.06 280)",
   },
   { name: "index.ts", indent: 1, color: "oklch(0.65 0.15 265)" },
   {
-    name: "like.actions.ts",
+    name: "follow.actions.ts",
     indent: 1,
     tag: "use server",
     tagClass: "tag-server",
     color: "oklch(0.72 0.18 150)",
   },
   {
-    name: "like.hooks.ts",
+    name: "follow.hooks.tsx",
     indent: 1,
     tag: "use client",
     tagClass: "tag-client",
     color: "oklch(0.65 0.2 240)",
   },
   {
-    name: "like.store.ts",
+    name: "follow.store.ts",
     indent: 1,
     tag: "zustand",
     tagClass: "tag-zustand",
     color: "oklch(0.72 0.18 80)",
   },
-  { name: "like.types.ts", indent: 1, color: "oklch(0.68 0.05 280)" },
+  { name: "follow.types.ts", indent: 1, color: "oklch(0.68 0.05 280)" },
   {
     name: "components/",
     indent: 1,
@@ -84,13 +67,14 @@ const fileTree: FileNode[] = [
     color: "oklch(0.72 0.06 280)",
   },
   {
-    name: "LikeButton.tsx",
+    name: "FollowButton.tsx",
     indent: 2,
     tag: "shadcn/ui",
     tagClass: "tag-shadcn",
     color: "oklch(0.72 0.18 340)",
   },
   { name: "lib/prisma.ts", indent: 0, color: "oklch(0.65 0.15 265)" },
+  { name: "lib/get-current-user.ts", indent: 0, color: "oklch(0.7 0.14 30)" },
   {
     name: "prisma/schema.prisma",
     indent: 0,
@@ -101,30 +85,14 @@ const fileTree: FileNode[] = [
   { name: "prisma.config.ts", indent: 0, color: "oklch(0.65 0.15 265)" },
 ];
 
-/* ═══════════════════════════════════════════
-   FeaturePreview
-═══════════════════════════════════════════ */
 export function FeaturePreview() {
-  const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(24);
   const [following, setFollowing] = useState(false);
   const [followLoading, setFollowLoading] = useState(false);
   const [followerCount, setFollowerCount] = useState(312);
   const [activeTab, setActiveTab] = useState<Tab>("preview");
-  const [heartAnim, setHeartAnim] = useState(false);
   const [visibleFiles, setVisibleFiles] = useState(0);
   const fileTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  /* ── Like handler ── */
-  const handleLike = () => {
-    const next = !liked;
-    setLiked(next);
-    setLikeCount((c) => (next ? c + 1 : c - 1));
-    setHeartAnim(true);
-    setTimeout(() => setHeartAnim(false), 380);
-  };
-
-  /* ── Follow handler — simulates 350 ms loading ── */
   const handleFollow = async () => {
     if (followLoading) return;
     setFollowLoading(true);
@@ -135,7 +103,6 @@ export function FeaturePreview() {
     setFollowLoading(false);
   };
 
-  /* ── Animate file tree when "files" tab opens ── */
   useEffect(() => {
     if (activeTab !== "files") return;
     setVisibleFiles(0);
@@ -157,7 +124,6 @@ export function FeaturePreview() {
 
   return (
     <div className="relative w-full max-w-[400px]">
-      {/* ── Ambient glow ── */}
       <div
         className="pointer-events-none absolute -inset-12 rounded-3xl"
         style={{
@@ -167,24 +133,19 @@ export function FeaturePreview() {
         aria-hidden="true"
       />
 
-      {/* ── CLI command badges ── */}
       <div className="relative mb-3 flex flex-wrap items-center gap-1.5 px-1">
-        {["add like", "add follow"].map((cmd) => (
-          <span
-            key={cmd}
-            className="rounded-full font-mono text-[10px] tracking-tight px-2.5 py-0.5"
-            style={{
-              background: "oklch(0.6 0.15 265 / 10%)",
-              color: "oklch(0.65 0.15 265)",
-              border: "1px solid oklch(0.6 0.15 265 / 22%)",
-            }}
-          >
-            $ npx feature101@latest {cmd}
-          </span>
-        ))}
+        <span
+          className="rounded-full font-mono text-[10px] tracking-tight px-2.5 py-0.5"
+          style={{
+            background: "oklch(0.6 0.15 265 / 10%)",
+            color: "oklch(0.65 0.15 265)",
+            border: "1px solid oklch(0.6 0.15 265 / 22%)",
+          }}
+        >
+          $ npx feature101@latest add follow
+        </span>
       </div>
 
-      {/* ── Main card ── */}
       <div
         className="relative overflow-hidden rounded-2xl shadow-2xl"
         style={{
@@ -194,7 +155,6 @@ export function FeaturePreview() {
             "0 0 0 1px oklch(0.6 0.15 265 / 8%), 0 28px 56px -14px oklch(0 0 0 / 42%)",
         }}
       >
-        {/* ── Tab bar ── */}
         <div
           className="flex items-center border-b"
           style={{
@@ -234,7 +194,6 @@ export function FeaturePreview() {
             </button>
           ))}
 
-          {/* Installed badge */}
           <span
             className="ml-auto mr-3 flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-semibold"
             style={{
@@ -248,10 +207,8 @@ export function FeaturePreview() {
           </span>
         </div>
 
-        {/* ── Tab content ── */}
         <div className="p-4">
           {activeTab === "preview" ? (
-            /* ══ PREVIEW TAB ══ */
             <div
               className="rounded-xl border p-4"
               style={{
@@ -259,7 +216,6 @@ export function FeaturePreview() {
                 borderColor: "var(--border)",
               }}
             >
-              {/* Author row */}
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
@@ -289,7 +245,6 @@ export function FeaturePreview() {
                   </div>
                 </div>
 
-                {/* ← FollowButton (with loading state) */}
                 <button
                   onClick={handleFollow}
                   disabled={followLoading}
@@ -316,57 +271,24 @@ export function FeaturePreview() {
                 </button>
               </div>
 
-              {/* Post body */}
               <p
                 className="mt-3 text-xs leading-relaxed"
                 style={{ color: "var(--muted-foreground)" }}
               >
-                Shipped my SaaS MVP in 3 days using{" "}
+                Added{" "}
                 <span
                   className="font-semibold"
                   style={{ color: "oklch(0.6 0.15 265)" }}
                 >
                   feature101
                 </span>
-                . Like + Follow added in 60 seconds flat. This is insane. 🚀
+                &apos;s follow primitive to my profile page. 30 seconds flat. 🚀
               </p>
 
-              {/* Action row */}
               <div
                 className="mt-3 flex items-center gap-4 border-t pt-3"
                 style={{ borderColor: "var(--border)" }}
               >
-                {/* ← LikeButton (with scale pulse) */}
-                <button
-                  onClick={handleLike}
-                  className="flex items-center gap-1.5 transition-all duration-150 active:scale-90"
-                  aria-label={liked ? "Unlike" : "Like"}
-                >
-                  <Heart
-                    className="h-4 w-4 transition-all duration-200"
-                    style={{
-                      transform: heartAnim ? "scale(1.35)" : "scale(1)",
-                      fill: liked ? "rgb(239 68 68)" : "transparent",
-                      color: liked
-                        ? "rgb(239 68 68)"
-                        : "var(--muted-foreground)",
-                      filter: heartAnim
-                        ? "drop-shadow(0 0 6px rgb(239 68 68 / 60%))"
-                        : "none",
-                    }}
-                  />
-                  <span
-                    className="font-mono text-xs tabular-nums transition-colors duration-200"
-                    style={{
-                      color: liked
-                        ? "rgb(239 68 68)"
-                        : "var(--muted-foreground)",
-                    }}
-                  >
-                    {likeCount}
-                  </span>
-                </button>
-
                 <button className="flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
                   <MessageCircle
                     className="h-4 w-4"
@@ -379,7 +301,6 @@ export function FeaturePreview() {
                     8
                   </span>
                 </button>
-
                 <button className="ml-auto opacity-60 hover:opacity-100 transition-opacity">
                   <Share2
                     className="h-4 w-4"
@@ -389,7 +310,6 @@ export function FeaturePreview() {
               </div>
             </div>
           ) : (
-            /* ══ FILES TAB ══ */
             <div
               className="rounded-xl border px-4 py-3 font-mono text-[10px] leading-loose"
               style={{
@@ -416,7 +336,6 @@ export function FeaturePreview() {
                 </div>
               ))}
 
-              {/* Blinking cursor while animating */}
               {!done && (
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
@@ -428,7 +347,6 @@ export function FeaturePreview() {
                 </div>
               )}
 
-              {/* Done summary */}
               {done && (
                 <div
                   className="mt-3 border-t pt-2"
@@ -438,7 +356,8 @@ export function FeaturePreview() {
                     ✓ Done in ~30s
                   </span>
                   <span style={{ color: "oklch(0.45 0.05 280)" }}>
-                    {" · "}11 files · ~250 lines · you own it
+                    {" · "}
+                    {fileTree.length} files · ~230 lines · you own it
                   </span>
                 </div>
               )}
@@ -446,7 +365,6 @@ export function FeaturePreview() {
           )}
         </div>
 
-        {/* ── Footer stats row ── */}
         <div
           className="flex items-center justify-between px-4 pb-3.5 text-[10px]"
           style={{ color: "var(--muted-foreground)" }}
@@ -464,14 +382,11 @@ export function FeaturePreview() {
             className="font-mono"
             style={{ color: "oklch(0.6 0.15 265 / 55%)" }}
           >
-            {activeTab === "preview"
-              ? "FollowButton + LikeButton"
-              : "feature101 CLI output"}
+            {activeTab === "preview" ? "FollowButton" : "feature101 CLI output"}
             {" →"}
           </span>
         </div>
 
-        {/* ── Import snippet ── */}
         <div
           className="border-t px-4 py-3 font-mono text-[10px] leading-relaxed"
           style={{
@@ -480,15 +395,6 @@ export function FeaturePreview() {
             color: "oklch(0.55 0.05 280)",
           }}
         >
-          <span style={{ color: "oklch(0.62 0.15 200)" }}>import</span>
-          <span style={{ color: "oklch(0.68 0.05 280)" }}>
-            {" { LikeButton } "}
-          </span>
-          <span style={{ color: "oklch(0.62 0.15 200)" }}>from</span>
-          <span style={{ color: "oklch(0.75 0.18 150)" }}>
-            {' "@/features/like"'}
-          </span>
-          <br />
           <span style={{ color: "oklch(0.62 0.15 200)" }}>import</span>
           <span style={{ color: "oklch(0.68 0.05 280)" }}>
             {" { FollowButton } "}
@@ -500,21 +406,16 @@ export function FeaturePreview() {
         </div>
       </div>
 
-      {/* ── Hint text ── */}
       <p
         className="mt-2.5 text-center text-[10px]"
         style={{ color: "oklch(0.6 0.15 265 / 45%)" }}
       >
-        ↑ interactive — click buttons or switch tabs
+        ↑ interactive — click Follow or switch tabs
       </p>
     </div>
   );
 }
 
-/* ═══════════════════════════════════════════
-   CopyCommand
-   Click-to-copy CLI chip used in CTA section.
-═══════════════════════════════════════════ */
 export function CopyCommand({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 

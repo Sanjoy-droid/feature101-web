@@ -156,6 +156,7 @@ export const heroLiveSlugs = [
 ];
 
 export const manualSteps = [
+  { file: "index.ts", lines: 20 },
   { file: "follow.types.ts", lines: 20 },
   { file: "follow.actions.ts", lines: 45 },
   { file: "follow.hooks.tsx", lines: 50 },
@@ -163,6 +164,7 @@ export const manualSteps = [
   { file: "FollowButton.tsx", lines: 55 },
   { file: "lib/get-current-user.ts", lines: 15 },
   { file: "lib/prisma.ts", lines: 15 },
+  { file: "prisma.config.ts", lines: 20 },
   { file: "schema.prisma", lines: 10 },
 ];
 

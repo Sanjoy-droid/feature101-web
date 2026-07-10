@@ -81,6 +81,12 @@ export function TerminalDemo() {
   const [phase, setPhase] = useState<"typing" | "output" | "done">("typing");
   const [cursorVisible, setCursorVisible] = useState(true);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [visibleLines, typedCommand]);
 
   useEffect(() => {
     const blink = setInterval(() => {
@@ -134,7 +140,10 @@ export function TerminalDemo() {
         <span className="ml-2 font-mono text-xs text-white/30">terminal</span>
       </div>
 
-      <div className="p-4 font-mono text-[13px] leading-relaxed h-[580px] overflow-hidden">
+      <div
+        ref={scrollRef}
+        className="p-4 font-mono text-[13px] leading-relaxed h-[380px] sm:h-[480px] lg:h-[580px] overflow-y-auto scrollbar-none"
+      >
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>
           <span className="text-white/90">{typedCommand}</span>

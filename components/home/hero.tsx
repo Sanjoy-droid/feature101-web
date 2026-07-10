@@ -18,23 +18,14 @@ export function Hero() {
       <div className="relative container pb-10 pt-[calc(2.5rem+3.5rem)] md:pb-14 md:pt-[calc(4.5rem+3.5rem)]">
         {/* Row 1 — full-width copy block */}
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center lg:max-w-none lg:items-center">
-          <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-[oklch(0.6_0.15_265/35%)] bg-[oklch(0.6_0.15_265/10%)] px-3.5 py-1.5 text-xs text-primary backdrop-blur-sm shadow-[0_0_12px_-3px_oklch(0.6_0.15_265/20%)] sm:text-sm">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
-            <span className="font-medium tracking-tight">
-              Not UI components — full-stack features
-            </span>
-          </div>
-
           <div className="animate-fade-in-up-delay-1 flex flex-col items-center gap-3">
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-[3.5rem] lg:leading-[1.07]">
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl lg:leading-[1.07]">
               <span className="block">Full-stack features.</span>
               <span className="hero-gradient-text">Copy. Paste. Ship.</span>
             </h1>
-            <p className="max-w-[560px] text-base text-muted-foreground sm:text-lg">
-              Drop complete features into your{" "}
+            <p className="max-w-[680px] text-base text-muted-foreground sm:text-lg">
+              One command. A complete feature — component, hook, store, server
+              action, database model — all of it, in your{" "}
               <a
                 href="https://nextjs.org/"
                 target="_blank"
@@ -43,7 +34,7 @@ export function Hero() {
               >
                 Next.js
               </a>{" "}
-              app with one command. You own every line.
+              repo. You own every line.
             </p>
           </div>
 

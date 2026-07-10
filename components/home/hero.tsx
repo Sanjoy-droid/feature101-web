@@ -71,38 +71,34 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className="animate-fade-in-up-delay-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground/50 sm:text-xs">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500/80" />
-              </span>
-              {heroLiveSlugs.join(" · ")}
-            </span>
-            <span className="opacity-40">·</span>
-            <span>Next.js · Prisma · Zustand</span>
-            <span className="opacity-40">·</span>
-            <span>You own every line</span>
-          </div>
+          {/* <div className="animate-fade-in-up-delay-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground/50 sm:text-xs"> */}
+          {/*   <span className="inline-flex items-center gap-1.5"> */}
+          {/*     <span className="relative flex h-1.5 w-1.5"> */}
+          {/*       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" /> */}
+          {/*       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500/80" /> */}
+          {/*     </span> */}
+          {/*     {heroLiveSlugs.join(" · ")} */}
+          {/*   </span> */}
+          {/*   <span className="opacity-40">·</span> */}
+          {/*   <span>Next.js · Prisma · Zustand</span> */}
+          {/*   <span className="opacity-40">·</span> */}
+          {/*   <span>You own every line</span> */}
+          {/* </div> */}
 
           <div className="animate-fade-in-up-delay-3 flex flex-wrap items-center justify-center gap-1.5">
             <span className="text-[10px] text-muted-foreground/40 sm:text-[11px]">
               Built for:
             </span>
-            {[
-              "Next.js 14+",
-              "TypeScript",
-              "Prisma",
-              "Zustand",
-              "shadcn/ui",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="tech-chip rounded-full border border-border/60 bg-card/60 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground/70 backdrop-blur-sm sm:text-[11px]"
-              >
-                {tech}
-              </span>
-            ))}
+            {["Next.js 14+", "TypeScript", "Prisma", "PostgreSQL"].map(
+              (tech) => (
+                <span
+                  key={tech}
+                  className="tech-chip rounded-full border border-border/60 bg-card/60 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground/70 backdrop-blur-sm sm:text-[11px]"
+                >
+                  {tech}
+                </span>
+              ),
+            )}
           </div>
         </div>
 

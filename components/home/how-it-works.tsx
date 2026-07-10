@@ -87,7 +87,7 @@ export default function Profile() {
   return (
     <FollowButton
       targetUserId="user_xyz"
-      showCount
+      showCount={true}
     />
   );
 }`}

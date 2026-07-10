@@ -21,7 +21,9 @@ export function BeforeAfter() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>Why feature101</SectionLabel>
+            <SectionLabel>
+              Why <span className="normal-case">feature101</span>
+            </SectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Stop rebuilding the same patterns
             </h2>
@@ -86,7 +88,7 @@ export function BeforeAfter() {
 
 <FollowButton
   targetUserId="user_xyz"
-  showCount
+  showCount={true}
 />`}
                   language="tsx"
                 />

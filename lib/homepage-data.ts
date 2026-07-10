@@ -86,11 +86,11 @@ export const differentiators = [
   },
   {
     icon: Database,
-    label: "DB-agnostic",
+    label: "Prisma-powered",
     color: "text-purple-500",
     bg: "bg-purple-500/10",
     description:
-      "Prisma handles the ORM layer. Use PostgreSQL, MySQL, SQLite, or any other Prisma-supported database.",
+      "PostgreSQL by default. Prisma's driver-adapter architecture means MySQL, SQLite, or any other supported database is a schema change away — not a rewrite.",
   },
   {
     icon: Blocks,
@@ -209,44 +209,6 @@ export const statsStrip = [
   { before: "~500 lines", after: "30 seconds", label: "from zero to working" },
   { before: "~2 hours", after: "you own it", label: "of boilerplate, gone" },
   { before: "0 runtime", after: "zero deps", label: "nothing added to bundle" },
-];
-
-export const marqueeFeatures = [
-  "follow",
-  "tasks",
-  "auth",
-  "payments",
-  "ai",
-  "booking",
-  "comment",
-  "feed",
-  "notifications",
-  "post-create",
-  "cart",
-  "checkout",
-  "product-list",
-  "order-history",
-  "product-detail",
-  "send-message",
-  "typing-indicator",
-  "mark-read",
-  "message-list",
-  "drag-drop",
-  "filter",
-  "assign-user",
-  "task-update",
-  "availability",
-  "booking-create",
-  "date-select",
-  "booking-cancel",
-  "video-play",
-  "watchlist",
-  "watch-history",
-  "video-list",
-  "search",
-  "upload-file",
-  "pagination",
-  "sort",
 ];
 
 export const howItWorksFeatures = [

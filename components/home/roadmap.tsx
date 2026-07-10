@@ -12,11 +12,11 @@ export function Roadmap() {
           <div className="mb-8 text-center md:mb-12">
             <SectionLabel>The registry</SectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
-              {liveFeatures.length} full-stack primitives, live today
+              Full-stack primitives, ready to ship
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground sm:text-base md:mt-3">
-              Each one is a complete vertical slice — component, hook, store,
-              server action, and Prisma model. New primitives ship continuously.
+              Component, hook, store, server action, and Prisma model — in every
+              primitive. Copy it, own it, ship it.
             </p>
           </div>
         </AnimateIn>

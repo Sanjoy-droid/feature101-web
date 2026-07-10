@@ -6,7 +6,7 @@ import { howItWorksFeatures } from "@/lib/homepage-data";
 export function HowItWorks() {
   return (
     <section className="border-t border-border/50 bg-muted/20">
-      <div className="container py-12 md:py-24">
+      <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
             <SectionLabel>How it works</SectionLabel>

@@ -1,3 +1,4 @@
+// components/terminal-demo.tsx
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -133,7 +134,7 @@ export function TerminalDemo() {
         <span className="ml-2 font-mono text-xs text-white/30">terminal</span>
       </div>
 
-      <div className="p-4 font-mono text-[13px] leading-relaxed h-132 sm:h-128 md:h-120 overflow-hidden">
+      <div className="p-4 font-mono text-[13px] leading-relaxed h-[580px] overflow-hidden">
         <div className="flex">
           <span className="mr-2 select-none text-emerald-400">$</span>
           <span className="text-white/90">{typedCommand}</span>

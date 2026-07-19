@@ -31,7 +31,7 @@ function FollowBtn({
 const FollowButton = memo(
   ({
     initialIsFollowing = false,
-    initialFollowerCount = 23,
+    initialFollowerCount = 99,
     showCount = true,
     className = "",
   }: {

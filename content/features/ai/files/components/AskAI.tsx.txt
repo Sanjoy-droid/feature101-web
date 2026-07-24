@@ -20,7 +20,7 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { useAi } from "../ai.hooks";
 import type { AskAIProps } from "../ai.types";
 
-const AskAI = memo(({ className }: AskAIProps) => {
+const AskAI = memo(function AskAI({ className }: AskAIProps) {
   const {
     isOpen,
     messages,
@@ -204,7 +204,5 @@ const AskAI = memo(({ className }: AskAIProps) => {
     </div>
   );
 });
-
-AskAI.displayName = "AskAI";
 
 export default AskAI;

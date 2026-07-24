@@ -6,46 +6,39 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useFollow } from "../follow.hooks";
 import type { FollowButtonProps } from "../follow.types";
 
-const FollowButton = memo(
-  ({
-    targetUserId,
-    showCount = true,
-    className = "",
-    onFollowChange,
-  }: FollowButtonProps) => {
-    const { isFollowing, followerCount, isFetching, error, toggleFollow } =
-      useFollow({ targetUserId, onFollowChange });
-
-    if (isFetching) {
-      return (
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-9 w-20 rounded-md" />
-          {showCount && <Skeleton className="h-4 w-16 rounded" />}
-        </div>
-      );
-    }
-
+const FollowButton = memo(function FollowButton({
+  targetUserId,
+  showCount = true,
+  className = "",
+  onFollowChange,
+}: FollowButtonProps) {
+  const { isFollowing, followerCount, isFetching, error, toggleFollow } =
+    useFollow({ targetUserId, onFollowChange });
+  if (isFetching) {
     return (
-      <div className={`inline-flex items-center gap-2 ${className}`}>
-        <Button
-          onClick={toggleFollow}
-          variant={isFollowing ? "outline" : "default"}
-          aria-label={isFollowing ? "Unfollow" : "Follow"}
-        >
-          {isFollowing ? "Following" : "Follow"}
-        </Button>
-
-        {showCount && (
-          <span className="text-sm text-muted-foreground tabular-nums">
-            {followerCount} {followerCount === 1 ? "follower" : "followers"}
-          </span>
-        )}
-
-        {error && <span className="text-xs text-destructive">{error}</span>}
+      <div className="flex items-center gap-2">
+        <Skeleton className="h-9 w-20 rounded-md" />
+        {showCount && <Skeleton className="h-4 w-16 rounded" />}
       </div>
     );
-  },
-);
+  }
+  return (
+    <div className={`inline-flex items-center gap-2 ${className}`}>
+      <Button
+        onClick={toggleFollow}
+        variant={isFollowing ? "outline" : "default"}
+        aria-label={isFollowing ? "Unfollow" : "Follow"}
+      >
+        {isFollowing ? "Following" : "Follow"}
+      </Button>
+      {showCount && (
+        <span className="text-sm text-muted-foreground tabular-nums">
+          {followerCount} {followerCount === 1 ? "follower" : "followers"}
+        </span>
+      )}
+      {error && <span className="text-xs text-destructive">{error}</span>}
+    </div>
+  );
+});
 
-FollowButton.displayName = "FollowButton";
 export default FollowButton;

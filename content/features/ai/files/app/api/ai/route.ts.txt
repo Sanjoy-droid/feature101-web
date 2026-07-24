@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { createGroq } from "@ai-sdk/groq";
 import { streamText } from "ai";
-import { z } from "zod/v4";
+import { z } from "zod";
 import { getCurrentUserId } from "@/lib/get-current-user";
 import { prisma } from "@/lib/prisma";
 import { HISTORY_LIMIT } from "@/features/ai/ai.constants";

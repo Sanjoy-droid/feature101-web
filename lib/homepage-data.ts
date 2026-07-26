@@ -111,13 +111,13 @@ export const liveFeatures = [
     description:
       "Follow/unfollow users with optimistic updates and follower count display.",
   },
-  {
-    icon: ListTodo,
-    slug: "tasks",
-    label: "Tasks",
-    description:
-      "Full task CRUD with optimistic status toggling and list management.",
-  },
+  // {
+  //   icon: ListTodo,
+  //   slug: "tasks",
+  //   label: "Tasks",
+  //   description:
+  //     "Full task CRUD with optimistic status toggling and list management.",
+  // },
   {
     icon: Shield,
     slug: "auth",

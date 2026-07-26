@@ -183,12 +183,12 @@
     --card-foreground: oklch(0.92 0.01 280);
     --popover: oklch(0.18 0.02 280);
     --popover-foreground: oklch(0.92 0.01 280);
-    --primary: oklch(0.6 0.15 265);
+    --primary: oklch(0.72 0.16 265.47);
     --primary-foreground: oklch(0.18 0.02 280);
     --secondary: oklch(0.22 0.03 280);
     --secondary-foreground: oklch(0.92 0.01 280);
     --muted: oklch(0.22 0.03 280);
-    --muted-foreground: oklch(0.72 0.06 280);
+    --muted-foreground: oklch(0.78 0.05 280);
     --accent: oklch(0.22 0.03 280);
     --accent-foreground: oklch(0.92 0.01 280);
     --destructive: oklch(0.65 0.18 20);

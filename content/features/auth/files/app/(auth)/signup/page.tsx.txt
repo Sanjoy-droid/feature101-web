@@ -23,7 +23,7 @@ export default function SignupPage() {
       </div>
       <div className="relative hidden lg:block overflow-hidden">
         <Image
-          src="/jonatan-pie-unsplash.jpg"
+          src="/jonatan-pie-unsplash-image.jpg"
           alt="Off-road car silhouette"
           fill
           priority

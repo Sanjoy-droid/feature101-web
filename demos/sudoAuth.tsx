@@ -352,7 +352,7 @@ export default function SudoAuth() {
       </div>
       <div className="relative hidden bg-muted lg:block">
         <Image
-          src="/jonatan-pie-unsplash.jpg"
+          src="/jonatan-pie-unsplash-image.jpg"
           alt="Off-road car silhouette"
           fill
           priority

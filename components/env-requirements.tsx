@@ -28,9 +28,8 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
           </span>
         </div>
         <p className="pl-6 text-sm text-muted-foreground">
-          The CLI checks for these at install time — missing values mean the
-          database step gets skipped, and the feature won&apos;t work until
-          it&apos;s added.
+          The CLI runs Prisma generate and migrate using these values during
+          install — add them first, or the install will fail partway through.
         </p>
       </div>
       {/* Divider */}

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://feature101.xyz/schema/features.json",
+  "$id": "https://www.feature101.dev/schema/features.json",
   "title": "feature101 project config",
   "description": "Tracks features installed by the feature101 CLI",
   "type": "object",

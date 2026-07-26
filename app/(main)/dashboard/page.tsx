@@ -77,7 +77,7 @@ export default async function DashboardPage() {
                 <Link href="/pricing">View plans</Link>
               </Button>
               <Button asChild variant="outline" size="sm">
-                <a href="mailto:support@feature101.xyz">Contact support</a>
+                <a href="mailto:contact@feature101.dev">Contact support</a>
               </Button>
             </div>
           </div>

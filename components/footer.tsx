@@ -86,13 +86,13 @@ export function Footer() {
             <ul className="mt-3 space-y-2.5">
               <li>
                 <a
-                  href="mailto:contact@feature101.xyz"
+                  href="mailto:contact@feature101.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Email us at contact@feature101.xyz"
+                  aria-label="Email us at contact@feature101.dev"
                   className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground break-all sm:break-normal"
                 >
-                  contact@feature101.xyz
+                  contact@feature101.dev
                 </a>
               </li>
             </ul>

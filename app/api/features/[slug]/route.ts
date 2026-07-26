@@ -37,7 +37,7 @@ export async function GET(
     return NextResponse.json(
       {
         error: "🔒 This is a Pro feature. A license key is required.",
-        upgrade: "https://feature101.xyz/pricing",
+        upgrade: "https://www.feature101.dev/pricing",
       },
       { status: 403 },
     );
@@ -49,7 +49,7 @@ export async function GET(
     return NextResponse.json(
       {
         error: "🔒 Invalid or revoked license key.",
-        upgrade: "https://feature101.xyz/pricing",
+        upgrade: "https://www.feature101.dev/pricing",
       },
       { status: 403 },
     );
@@ -58,8 +58,8 @@ export async function GET(
   if (license.expiresAt && license.expiresAt < new Date()) {
     return NextResponse.json(
       {
-        error: "🔒 Your license has expired. Renew at feature101.xyz/pricing",
-        upgrade: "https://feature101.xyz/pricing",
+        error: "🔒 Your license has expired. Renew at feature101.dev/pricing",
+        upgrade: "https://www.feature101.dev/pricing",
       },
       { status: 403 },
     );
@@ -94,7 +94,7 @@ export async function GET(
           return {
             path: cleanPath,
             encoding: "binary" as const,
-            url: `https://feature101.xyz/registry/files/${config.slug}/${f.name}`,
+            url: `https://www.feature101.dev/registry/files/${config.slug}/${f.name}`,
           };
         }
         return { path: cleanPath, content: f.content };

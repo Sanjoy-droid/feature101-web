@@ -35,7 +35,7 @@ async function main() {
         return {
           path: cleanPath,
           encoding: "binary" as const,
-          url: `https://feature101.xyz/registry/files/${config.slug}/${f.name}`,
+          url: `https://www.feature101.dev/registry/files/${config.slug}/${f.name}`,
         };
       }
 

@@ -11,12 +11,12 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
-  trustedOrigins: ["https://feature101.xyz", "https://www.feature101.xyz"],
+  trustedOrigins: ["https://feature101.dev", "https://www.feature101.dev"],
   plugins: [
     magicLink({
       sendMagicLink: async ({ email, url }) => {
         await resend.emails.send({
-          from: "feature101 <noreply@feature101.xyz>",
+          from: "feature101 <noreply@feature101.dev>",
           to: email,
           subject: "Your sign-in link for feature101",
           html: `

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "feature101",
     description:
       "Production-ready full-stack features, not just UI components.",
-    url: "https://www.feature101.xyz",
+    url: "https://www.feature101.dev",
     siteName: "feature101",
     locale: "en_US",
     type: "website",

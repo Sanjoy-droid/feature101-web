@@ -192,7 +192,7 @@ async function sendKeyEmail(
 ) {
   try {
     await resend.emails.send({
-      from: "feature101 <keys@feature101.xyz>",
+      from: "feature101 <keys@feature101.dev>",
       to: email,
       subject: "Your feature101 Pro license key 🎉",
       html: buildEmail(key, plan),
@@ -231,7 +231,7 @@ function buildEmail(key: string, plan: "lifetime" | "yearly"): string {
                 <code style="color:#60a5fa;font-size:14px;">npx feature101@latest add bookmark</code>
               </div>
               <p style="color:#555;font-size:12px;margin:0;">
-                Questions? Email <a href="mailto:support@feature101.xyz" style="color:#888;">support@feature101.xyz</a>
+                Questions? Email <a href="mailto:support@feature101.dev" style="color:#888;">support@feature101.dev</a>
               </p>
             </td>
           </tr>

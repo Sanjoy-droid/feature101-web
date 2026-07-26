@@ -1,15 +1,7 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Sparkles, FileText } from "lucide-react";
-import {
-  OpenAI,
-  Claude,
-  Perplexity,
-  Grok,
-  Gemini,
-  Mistral,
-} from "@lobehub/icons";
+import { ChevronDown, Copy, Check, FileText } from "lucide-react";
+import { OpenAI, Claude, Perplexity, Grok, Mistral } from "@lobehub/icons";
 
 interface OpenInAiMenuProps {
   slug: string;
@@ -44,11 +36,6 @@ const providers = [
     build: (pageUrl: string) =>
       `https://grok.com/?q=${encodeURIComponent(buildPrompt(pageUrl))}`,
   },
-  //   label: "Gemini",
-  //   Icon: Gemini,
-  //   build: (pageUrl: string) =>
-  //     `https://gemini.google.com/app?q=${encodeURIComponent(buildPrompt(pageUrl))}`,
-  // },
   {
     label: "Mistral",
     Icon: Mistral,
@@ -59,6 +46,7 @@ const providers = [
 
 export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,33 +63,61 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
     return `${window.location.origin}/docs/features/${slug}`;
   }
 
-  // async function handleCopyMarkdown() {
-  //   const res = await fetch(`/docs/features/${slug}.md`);
-  //   const text = await res.text();
-  //   await navigator.clipboard.writeText(text);
-  //   setOpen(false);
-  // }
-  //
+  function markdownUrl() {
+    return `${window.location.origin}/api/features/${slug}/markdown`;
+  }
+
+  async function handleCopyMarkdown() {
+    const res = await fetch(markdownUrl());
+    const text = await res.text();
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }
+
   return (
     <div ref={menuRef} className="relative inline-flex shrink-0">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-      >
-        <Sparkles className="h-3.5 w-3.5 text-brand" />
-        Open in AI
-        <ChevronDown className="h-3.5 w-3.5" />
-      </button>
+      <div className="flex items-center overflow-hidden rounded-lg border border-border/60 bg-card">
+        {/* Left: copy action */}
+        <button
+          onClick={handleCopyMarkdown}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          {copied ? (
+            <Check className="h-3.5 w-3.5 text-emerald" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
+          {copied ? "Copied" : "Copy Page"}
+        </button>
+
+        {/* Divider */}
+        <div className="h-4 w-px bg-border/60" />
+
+        {/* Right: dropdown toggle */}
+        <button
+          onClick={() => setOpen((o) => !o)}
+          className="flex items-center px-2 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <ChevronDown className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
       {open && (
         <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-lg border border-border/60 bg-card py-1 shadow-lg">
-          {/* <button */}
-          {/*   onClick={handleCopyMarkdown} */}
-          {/*   className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" */}
-          {/* > */}
-          {/*   <FileText className="h-4 w-4" /> */}
-          {/*   Copy as Markdown */}
-          {/* </button> */}
+          <a
+            href={markdownUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <FileText className="h-4 w-4" />
+            View as Markdown
+          </a>
+
           <div className="my-1 border-t border-border/60" />
+
           {providers.map(({ label, Icon, build }) => (
             <a
               key={label}

@@ -5,11 +5,7 @@ import { cn } from "@/lib/utils";
 import { groupFeaturesByCategory } from "@/lib/registry";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { featureRegistry } from "@/lib/registry";
-import {
-  BookOpen,
-  Zap,
-  ChevronRight,
-} from "lucide-react";
+import { BookOpen, Zap, ChevronRight } from "lucide-react";
 
 /* ─── Static nav ─────────────────────────────────────────── */
 const docsNav = [
@@ -54,7 +50,9 @@ function NavLink({
       />
 
       {/* Content */}
-      <span className="pl-1 flex-1 flex items-center gap-1 min-w-0">{children}</span>
+      <span className="pl-1 flex-1 flex items-center gap-1 min-w-0">
+        {children}
+      </span>
 
       {/* Chevron — only on hover for inactive */}
       {!isActive && (
@@ -152,7 +150,7 @@ export function Sidebar() {
                             <span className="flex-1 truncate">
                               {feature.name}
                               {feature.isNew && (
-                                <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shrink-0" />
+                                <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shrink-0" />
                               )}
                             </span>
                           </NavLink>

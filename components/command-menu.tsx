@@ -11,7 +11,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { groupFeaturesByCategory } from "@/lib/registry";
+import { featureRegistry } from "@/lib/registry";
 
 const docsPages = [
   { title: "Introduction", href: "/docs/getting-started" },
@@ -46,7 +46,9 @@ export function CommandMenu() {
     [router],
   );
 
-  const featuresByCategory = groupFeaturesByCategory();
+  const features = featureRegistry
+    .filter((f) => f.category !== "core")
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
@@ -71,19 +73,17 @@ export function CommandMenu() {
             </CommandItem>
           ))}
         </CommandGroup>
-        {Object.entries(featuresByCategory).map(([category, features]) => (
-          <CommandGroup key={category} heading={category.charAt(0).toUpperCase() + category.slice(1)}>
-            {features.map((feature) => (
-              <CommandItem
-                key={feature.slug}
-                onSelect={() => runCommand(`/docs/features/${feature.slug}`)}
-              >
-                <FileText className="mr-2 h-4 w-4" />
-                <span>{feature.name}</span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        ))}
+        <CommandGroup heading="Features">
+          {features.map((feature) => (
+            <CommandItem
+              key={feature.slug}
+              onSelect={() => runCommand(`/docs/features/${feature.slug}`)}
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              <span>{feature.name}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
       </CommandList>
     </CommandDialog>
   );

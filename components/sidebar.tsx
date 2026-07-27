@@ -54,7 +54,7 @@ function NavLink({
       />
 
       {/* Content */}
-      <span className="pl-1 flex-1 truncate">{children}</span>
+      <span className="pl-1 flex-1 flex items-center gap-1 min-w-0">{children}</span>
 
       {/* Chevron — only on hover for inactive */}
       {!isActive && (
@@ -151,12 +151,10 @@ export function Sidebar() {
                           >
                             <span className="flex-1 truncate">
                               {feature.name}
+                              {feature.isNew && (
+                                <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shrink-0" />
+                              )}
                             </span>
-                            {feature.isNew && (
-                              <span className="ml-auto shrink-0 rounded-sm bg-primary/12 border border-primary/20 px-1.5 py-px text-[9px] font-bold leading-none text-primary tracking-wide">
-                                NEW
-                              </span>
-                            )}
                           </NavLink>
                         );
                       })}

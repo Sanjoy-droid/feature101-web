@@ -44,6 +44,8 @@ export function WaitlistForm() {
         onChange={(e) => setEmail(e.target.value)}
         required
         disabled={state === "loading"}
+        aria-label="Email for waitlist"
+        autoComplete="email"
         className={cn(
           "h-11 flex-1 rounded-xl border-border/60 bg-card text-sm placeholder:text-muted-foreground/40",
           "focus-visible:ring-brand/40 focus-visible:border-brand/50",

@@ -50,6 +50,7 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
             <select
               value={selectedFile}
               onChange={(e) => setSelectedFile(e.target.value)}
+              aria-label="Select a file"
               className="mb-4 w-full rounded-xl border bg-card px-4 py-2.5 text-sm transition-colors focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/30"
             >
               {feature.files.map((file) => (

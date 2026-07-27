@@ -97,6 +97,7 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
         {/* Right: dropdown toggle */}
         <button
           onClick={() => setOpen((o) => !o)}
+          aria-label="Open in AI"
           className="flex items-center px-2 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <ChevronDown className="h-3.5 w-3.5" />

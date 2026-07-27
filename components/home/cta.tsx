@@ -45,7 +45,7 @@ export function CTA() {
               >
                 <Link href="/docs/installation">
                   Start Shipping
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" data-icon="inline-end" />
                 </Link>
               </Button>
               <Button
@@ -56,7 +56,7 @@ export function CTA() {
               >
                 <Link href="/docs/features">
                   Browse Features
-                  <ChevronRight className="h-4 w-4 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  <ChevronRight className="h-4 w-4 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" data-icon="inline-end" />
                 </Link>
               </Button>
               <Button
@@ -71,7 +71,7 @@ export function CTA() {
                   rel="noopener noreferrer"
                 >
                   View on npm
-                  <ExternalLink className="ml-2 h-3.5 w-3.5 opacity-50" />
+                  <ExternalLink className="ml-2 h-3.5 w-3.5 opacity-50" data-icon="inline-end" />
                 </a>
               </Button>
             </div>

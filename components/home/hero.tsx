@@ -46,7 +46,7 @@ export function Hero() {
             >
               <Link href="/docs/getting-started">
                 Get Started
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" data-icon="inline-end" />
               </Link>
             </Button>
             <Button
@@ -57,7 +57,7 @@ export function Hero() {
             >
               <Link href="/docs/features">
                 Browse Features
-                <ChevronRight className="h-4 w-4 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" />
+                <ChevronRight className="h-4 w-4 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" data-icon="inline-end" />
               </Link>
             </Button>
           </div>

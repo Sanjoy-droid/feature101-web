@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Ubuntu, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeHotkey } from "@/components/theme-hotkey";
+import { CommandMenu } from "@/components/command-menu";
 import { Toaster } from "react-hot-toast";
 
 const ubuntu = Ubuntu({
@@ -65,6 +67,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <ThemeHotkey />
+          <CommandMenu />
           <Toaster
             position="top-center"
             toastOptions={{

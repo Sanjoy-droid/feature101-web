@@ -22,7 +22,7 @@ export default function NotFound() {
       <div className="flex gap-3">
         <Button asChild variant="outline">
           <Link href="/">
-            <ArrowLeft className="mr-2 h-4 w-4" />
+            <ArrowLeft className="mr-2 h-4 w-4" data-icon="inline-start" />
             Home
           </Link>
         </Button>

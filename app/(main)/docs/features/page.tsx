@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileCode, Package, Clock, Layers } from "lucide-react";
+import { ArrowRight, FileCode, Package, Clock } from "lucide-react";
 import { DocsLayout } from "@/components/docs-layout";
 import { featureRegistry } from "@/lib/registry";
 import { getFeature } from "@/lib/features";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -64,10 +64,7 @@ export function WaitlistForm() {
         {state === "loading" ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
-          <>
-            Notify me
-            <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-          </>
+          "Notify me"
         )}
       </Button>
     </form>

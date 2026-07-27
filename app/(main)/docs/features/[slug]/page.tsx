@@ -7,11 +7,9 @@ import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { CodeBlock } from "@/components/code-block";
 import { hasDemoComponent, hasLivePreview } from "@/lib/demo-registry";
 import { DemoRenderer } from "@/lib/demo-renderer";
-import { getFeatureBySlug, featureRegistry } from "@/lib/registry";
+import { getFeatureBySlug } from "@/lib/registry";
 import {
   Package,
-  ArrowRight,
-  Layers,
   ExternalLink,
   Blocks,
   MonitorSmartphone,
@@ -24,7 +22,6 @@ import { PropsTable } from "@/components/props-table";
 import { PackageManagerCommand } from "@/components/package-manager";
 import { EnvRequirements } from "@/components/env-requirements";
 import { renderDescriptionWithLinks } from "@/lib/render/description";
-import Image from "next/image";
 import { FeatureGuides } from "@/components/feature-notes";
 import { SectionLabel } from "@/components/section-label";
 import { FeaturePreviewImage } from "@/components/feature-preview-image";
@@ -64,8 +61,6 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     notFound();
   }
 
-  const currentIndex = featureRegistry.findIndex((f) => f.slug === slug);
-  const nextFeature = featureRegistry[currentIndex + 1];
   const importLine = config?.postInstall
     ?.find((s) => s.startsWith("Import:"))
     ?.replace("Import: ", "");

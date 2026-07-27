@@ -1,6 +1,5 @@
 "use client";
 import { memo, useState } from "react";
-import { Button } from "@/components/ui/button";
 
 function FollowBtn({
   isFollowing,
@@ -43,7 +42,7 @@ const FollowButton = memo(
     const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
     const [followerCount, setFollowerCount] = useState(initialFollowerCount);
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState("");
+    const [error] = useState("");
 
     const handleClick = async () => {
       setIsLoading(true);

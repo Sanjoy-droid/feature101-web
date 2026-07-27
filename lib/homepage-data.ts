@@ -8,7 +8,6 @@ import {
   Palette,
   Blocks,
   UserPlus,
-  ListTodo,
   CreditCard,
   Bot,
   CalendarCheck,

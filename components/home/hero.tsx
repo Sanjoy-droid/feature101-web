@@ -3,7 +3,6 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TerminalDemo } from "@/components/terminal-demo";
 import { FeaturePreview } from "@/components/feature-preview";
-import { heroLiveSlugs } from "@/lib/homepage-data";
 
 export function Hero() {
   return (

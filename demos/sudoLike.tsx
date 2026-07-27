@@ -7,7 +7,7 @@ import { Heart } from "lucide-react";
 const LikeButton = () => {
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(42);
-  const [showCount, setShowCount] = useState(true);
+  const [showCount] = useState(true);
   const toggleLike = () => {
     setIsLiked((prev) => !prev);
     setLikeCount((prev) => (isLiked ? prev - 1 : prev + 1));

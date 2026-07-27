@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { ExternalLink } from "lucide-react";
 
 const emptySubscribe = () => () => {};
 
@@ -61,7 +60,6 @@ export function FeaturePreviewImage({
       <div className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
         <span className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">
           Live Preview
-          <ExternalLink className="h-3.5 w-3.5" />
         </span>
       </div>
     </Link>

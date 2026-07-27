@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { CopyCommandButton } from "@/components/copy-command-button";
 import Link from "next/link";
 
@@ -73,12 +72,18 @@ export default async function DashboardPage() {
               doesn&apos;t have an active pro yearly plan.
             </p>
             <div className="flex gap-2 justify-center pt-2">
-              <Button asChild size="sm">
-                <Link href="/pricing">View plans</Link>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <a href="mailto:contact@feature101.dev">Contact support</a>
-              </Button>
+              <Link
+                href="/pricing"
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
+              >
+                View plans
+              </Link>
+              <a
+                href="mailto:contact@feature101.dev"
+                className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                Contact support
+              </a>
             </div>
           </div>
         ) : (
@@ -143,20 +148,14 @@ export default async function DashboardPage() {
                     Manage billing, cancel, or update your plan.
                   </p>
                 </div>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="shrink-0"
+                <a
+                  href={`https://dodopayments.com/customer-portal/${license.subscriptionId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground shrink-0"
                 >
-                  <a
-                    href={`https://dodopayments.com/customer-portal/${license.subscriptionId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Manage →
-                  </a>
-                </Button>
+                  Manage →
+                </a>
               </div>
             )}
           </>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Files } from "lucide-react";
 import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
 import { Feature } from "@/lib/types";
@@ -26,7 +25,6 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
       {/* Section header — replaces the old Code/README tab bar */}
       <div className="mb-4 flex items-center justify-between">
         <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <Files className="h-4 w-4" />
           Files
           <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-normal text-muted-foreground/70">
             {feature.files.length}

@@ -1,6 +1,4 @@
-import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar";
-import { Footer } from "@/components/footer";
 import { DocsPager } from "@/components/docs-pager";
 
 interface DocsLayoutProps {

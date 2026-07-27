@@ -15,9 +15,6 @@ import {
   SheetClose,
   SheetDescription,
 } from "@/components/ui/sheet";
-import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
-import { LogIn, LayoutDashboard, LogOut } from "lucide-react";
 import { groupFeaturesByCategory } from "@/lib/registry";
 
 const navLinks = [
@@ -73,16 +70,16 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-1">
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
               }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/60 text-muted-foreground shadow-sm transition-colors hover:border-brand/40 hover:bg-muted hover:text-foreground md:h-9 md:w-auto md:gap-1.5 md:px-3 md:text-xs"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95"
             >
               <Search className="h-4 w-4" />
               <span className="hidden md:inline">Search...</span>
-              <kbd className="pointer-events-none ml-1 hidden h-5 select-none items-center gap-0.5 rounded border border-border/60 bg-background/50 px-1.5 font-mono text-[10px] font-medium text-muted-foreground/70 md:inline-flex">
+              <kbd className="pointer-events-none ml-1 hidden h-5 select-none items-center gap-0.5 rounded border border-border/60 bg-muted/50 px-1.5 font-mono text-[10px] font-medium text-muted-foreground/70 md:inline-flex">
                 <span className="text-xs">⌘</span>K
               </kbd>
             </button>
@@ -213,42 +210,3 @@ export function Header() {
   );
 }
 
-function AuthNav() {
-  const { data: session } = authClient.useSession();
-  const router = useRouter();
-
-  if (!session) {
-    return (
-      <Link
-        href="/login"
-        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
-      >
-        <LogIn className="h-3.5 w-3.5" />
-        Sign in
-      </Link>
-    );
-  }
-
-  return (
-    <>
-      <Link
-        href="/dashboard"
-        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground border border-border/40 hover:border-border transition-colors"
-      >
-        <LayoutDashboard className="h-3.5 w-3.5" />
-        Dashboard
-      </Link>
-      <button
-        onClick={async () => {
-          await authClient.signOut();
-          router.push("/");
-          router.refresh();
-        }}
-        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg text-muted-foreground hover:text-destructive border border-border/40 hover:border-destructive/30 transition-colors"
-      >
-        <LogOut className="h-3.5 w-3.5" />
-        Sign out
-      </button>
-    </>
-  );
-}

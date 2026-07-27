@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { groupFeaturesByCategory } from "@/lib/registry";
 
 interface NavItem {
@@ -48,7 +47,6 @@ export function DocsPager() {
           href={prev.href}
           className="group flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           <span className="group-hover:underline">{prev.title}</span>
         </Link>
       ) : (
@@ -60,7 +58,6 @@ export function DocsPager() {
           className="group flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <span className="group-hover:underline">{next.title}</span>
-          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </div>

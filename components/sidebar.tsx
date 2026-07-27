@@ -3,14 +3,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { groupFeaturesByCategory } from "@/lib/registry";
-import { categoryLabels, Category } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { featureRegistry } from "@/lib/registry";
 import {
   BookOpen,
-  Download,
   Zap,
-  ExternalLink,
   ChevronRight,
 } from "lucide-react";
 
@@ -86,15 +83,6 @@ function SectionLabel({
         </span>
       )}
     </div>
-  );
-}
-
-/* ─── CategoryLabel ───────────────────────────────────────── */
-function CategoryLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mt-4 mb-0.5 px-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/35 first:mt-1">
-      {children}
-    </p>
   );
 }
 

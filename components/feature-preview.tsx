@@ -209,7 +209,7 @@ export function FeaturePreview() {
               style={{ borderColor: "var(--border)" }}
             >
               <div
-                className="flex-1 rounded-full px-3 py-1.5 text-[11px]"
+                className="flex-1 rounded-full px-3 py-1.5 text-[11px] opacity-50"
                 style={{
                   background: "var(--muted)",
                   color: "var(--muted-foreground)",
@@ -218,14 +218,13 @@ export function FeaturePreview() {
                 Ask anything…
               </div>
               <button
-                onClick={runDemo}
-                disabled={streaming}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-150 active:scale-90 disabled:opacity-50"
+                disabled
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full opacity-30 "
                 style={{
                   background: "oklch(0.6 0.15 265)",
-                  boxShadow: "0 0 10px -2px oklch(0.6 0.15 265 / 40%)",
                 }}
-                aria-label="Ask again"
+                aria-label="Preview only"
+                tabIndex={-1}
               >
                 <Send
                   className="h-3.5 w-3.5"
@@ -274,7 +273,7 @@ export function FeaturePreview() {
         className="mt-2.5 text-center text-[10px]"
         style={{ color: "oklch(0.6 0.15 265 / 45%)" }}
       >
-        ↑ interactive — tap send to ask again
+        ↑ preview — auto-playing demo
       </p>
     </div>
   );

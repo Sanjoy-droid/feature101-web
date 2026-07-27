@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileCode, Package, Clock } from "lucide-react";
 import { DocsLayout } from "@/components/docs-layout";
@@ -5,6 +6,11 @@ import { featureRegistry } from "@/lib/registry";
 import { getFeature } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
 import { CopyCommandButton } from "@/components/copy-command-button";
+
+export const metadata: Metadata = {
+  title: "Features - feature101",
+  description: "Browse all available full-stack primitives. Each feature is a complete, production-ready vertical slice — from UI to database.",
+};
 
 export default function FeaturesPage() {
   const visibleFeatures = featureRegistry.filter((f) => f.category !== "core");
@@ -79,6 +85,11 @@ export default function FeaturesPage() {
                       {feature.isNew && (
                         <Badge className="bg-brand/10 px-1.5 py-0 text-[10px] font-bold text-brand hover:bg-brand/10">
                           New
+                        </Badge>
+                      )}
+                      {feature.popular && (
+                        <Badge className="bg-amber-500/10 px-1.5 py-0 text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
+                          Popular
                         </Badge>
                       )}
                     </div>

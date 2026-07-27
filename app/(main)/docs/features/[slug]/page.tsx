@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
@@ -45,6 +46,20 @@ function inferLayerTag(path: string): string | null {
   )
     return "client";
   return null;
+}
+
+export async function generateMetadata({ params }: FeaturePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const config = getFeatureBySlug(slug);
+  if (!config) return {};
+  return {
+    title: `${config.name} - feature101`,
+    description: config.description,
+    openGraph: {
+      title: `${config.name} - feature101`,
+      description: config.description,
+    },
+  };
 }
 
 export async function generateStaticParams() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { DocsLayout } from "@/components/docs-layout";
 import Link from "next/link";
 import { Callout } from "@/components/callout";
@@ -11,6 +12,12 @@ import {
   Shield,
   Terminal,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Introduction - feature101",
+  description:
+    "A registry of production-ready, full-stack primitives for Next.js — not just components, but complete vertical slices.",
+};
 
 export default function GettingStartedPage() {
   return (
@@ -48,9 +55,9 @@ export default function GettingStartedPage() {
         <div className="rounded-xl border border-brand/30 bg-brand/8 p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-brand" />
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-brand">
               Quick Start
-            </h3>
+            </h2>
           </div>
           <CodeBlock code="npx feature101@latest add follow" language="bash" />
           <p className="text-sm text-muted-foreground">

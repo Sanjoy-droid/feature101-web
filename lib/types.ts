@@ -42,6 +42,7 @@ export interface FeatureConfig {
   shadcnComponents?: string[];
   postInstall: string[];
   isNew?: boolean;
+  popular?: boolean;
   props?: PropDefinition[];
   previewType?: "inline" | "live" | "none"; // default: 'none'
   envVars?: EnvVar[];

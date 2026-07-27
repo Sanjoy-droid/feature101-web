@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/constants";
 import { getAllFeatures } from "@/lib/features";
 
-const BASE_URL = "https://www.feature101.dev";
+const BASE_URL = SITE.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const features = getAllFeatures().filter((f) => f.category !== "core");

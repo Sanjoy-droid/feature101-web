@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { FileText, Moon, Search, Sun } from "lucide-react";
+import { FileText, Moon, Search, Sun, Monitor } from "lucide-react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -52,6 +52,18 @@ export function CommandMenu() {
     .filter((f) => f.category !== "core")
     .sort((a, b) => a.name.localeCompare(b.name));
 
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof document !== "undefined"
+      ? document.documentElement.classList.contains("reduce-motion")
+      : false,
+  );
+
+  const toggleReducedMotion = () => {
+    const next = !reducedMotion;
+    setReducedMotion(next);
+    document.documentElement.classList.toggle("reduce-motion", next);
+  };
+
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <CommandInput placeholder="Search pages and features..." />
@@ -75,9 +87,13 @@ export function CommandMenu() {
               <Moon className="mr-2 h-4 w-4" />
             )}
             <span>Toggle theme</span>
-            <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center rounded border border-border/60 bg-muted/50 px-1.5 font-mono text-base font-medium text-muted-foreground/70">
+            <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center rounded border border-border/60 bg-muted/50 px-1.5 font-mono text-xs font-medium text-muted-foreground/70">
               d
             </kbd>
+          </CommandItem>
+          <CommandItem onSelect={toggleReducedMotion}>
+            <Monitor className="mr-2 h-4 w-4" />
+            <span>{reducedMotion ? "Enable motion" : "Reduce motion"}</span>
           </CommandItem>
         </CommandGroup>
         <CommandGroup heading="Docs">

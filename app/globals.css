@@ -27,3 +27,12 @@
 @import "./styles/cards.css";
 @import "./styles/ui-sections.css";
 @import "./styles/prose.css";
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

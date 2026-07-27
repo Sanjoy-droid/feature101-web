@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Ubuntu, JetBrains_Mono } from "next/font/google";
+import { SITE } from "@/lib/constants";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeHotkey } from "@/components/theme-hotkey";
@@ -20,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.feature101.dev"),
+  metadataBase: new URL(SITE.url),
   title: "feature101 - Full-stack features for your app",
   description:
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
@@ -28,8 +29,8 @@ export const metadata: Metadata = {
     title: "feature101",
     description:
       "Production-ready full-stack features, not just UI components.",
-    url: "https://www.feature101.dev",
-    siteName: "feature101",
+    url: SITE.url,
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
     images: [

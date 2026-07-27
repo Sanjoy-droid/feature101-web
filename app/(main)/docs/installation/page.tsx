@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsLayout } from "@/components/docs-layout";
 import { CodeBlock } from "@/components/code-block";
@@ -11,6 +12,11 @@ import {
   GitMerge,
   AlertCircle,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Installation - feature101",
+  description: "Install feature101 CLI and scaffold your first full-stack feature in 30 seconds.",
+};
 
 export default function InstallationPage() {
   return (

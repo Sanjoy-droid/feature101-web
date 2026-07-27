@@ -29,8 +29,13 @@ export function CommandMenu() {
         setOpen((prev) => !prev);
       }
     };
+    const customHandler = () => setOpen(true);
     document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
+    document.addEventListener("open-command-menu", customHandler);
+    return () => {
+      document.removeEventListener("keydown", handler);
+      document.removeEventListener("open-command-menu", customHandler);
+    };
   }, []);
 
   const runCommand = useCallback(

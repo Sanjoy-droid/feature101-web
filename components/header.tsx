@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -74,6 +74,16 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center gap-2">
+            <button
+              onClick={() => document.dispatchEvent(new CustomEvent("open-command-menu"))}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground md:h-9 md:w-auto md:gap-1.5 md:px-3 md:text-xs"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden md:inline">Search...</span>
+              <kbd className="pointer-events-none ml-1 hidden h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground/70 md:inline-flex">
+                <span className="text-xs">⌘</span>K
+              </kbd>
+            </button>
             <ModeToggle />
           </nav>
 

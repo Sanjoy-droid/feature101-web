@@ -115,7 +115,6 @@ export const featureRegistry: FeatureConfig[] = [
     premium: false,
     description: "Add follow/unfollow functionality to user profiles.",
     category: "engagement",
-    popular: true,
     dependencies: [
       "@prisma/client",
       "@prisma/adapter-pg",
@@ -227,7 +226,7 @@ export const featureRegistry: FeatureConfig[] = [
   {
     slug: "booking",
     name: "Booking",
-    isNew: true,
+    isNew: false,
     description:
       "Drop-in slot booking system with calendar picker, server-enforced availability, conflict detection, and cancellation — pure Prisma and Server Actions, no external scheduling service.",
     descriptionLinks: {},
@@ -386,7 +385,6 @@ export const featureRegistry: FeatureConfig[] = [
     name: "Auth",
     premium: false,
     isNew: true,
-    popular: true,
     description:
       "Production-ready email/password auth. Login, signup, session management, and route protection — server and client — powered by Better Auth and Zod.",
     descriptionLinks: {
@@ -453,7 +451,6 @@ export const featureRegistry: FeatureConfig[] = [
   {
     slug: "payments",
     name: "Payments",
-    popular: true,
     description:
       "Drop-in pricing page with checkout, subscription management and webhook-synced state — powered by Dodo Payments and Zod. Configure your plans and ship.",
     descriptionLinks: {
@@ -535,7 +532,6 @@ export const featureRegistry: FeatureConfig[] = [
     slug: "ai",
     name: "AI Assistant",
     isNew: true,
-    popular: true,
     description:
       "Self-hosted floating AI chat widget with streaming responses and persisted conversation history. Powered by Groq and the Vercel AI SDK — zero paid runtime dependency.",
     descriptionLinks: {

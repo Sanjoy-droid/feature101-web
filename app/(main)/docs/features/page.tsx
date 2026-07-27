@@ -87,11 +87,6 @@ export default function FeaturesPage() {
                           New
                         </Badge>
                       )}
-                      {feature.popular && (
-                        <Badge className="bg-amber-500/10 px-1.5 py-0 text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
-                          Popular
-                        </Badge>
-                      )}
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {feature.description}

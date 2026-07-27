@@ -10,6 +10,7 @@ const ubuntu = Ubuntu({
   weight: ["300", "400", "500", "700"],
   display: "swap",
 });
+
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -17,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.feature101.dev"),
   title: "feature101 - Full-stack features for your app",
   description:
     "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
@@ -28,11 +30,20 @@ export const metadata: Metadata = {
     siteName: "feature101",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "feature101 - Full-stack features. Copy. Paste. Ship.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "feature101 - Full-stack features. Copy. Paste. Ship.",
     description: "Production-ready full-stack primitives.",
+    images: ["/opengraph-image"],
   },
   icons: {
     icon: "/icon.svg",

@@ -73,7 +73,7 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center gap-2">
+          <nav className="flex items-center gap-6">
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))

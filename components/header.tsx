@@ -70,12 +70,12 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center gap-1">
+          <nav className="flex items-center gap-6">
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
               }
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-muted/40 px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/70 hover:text-muted-foreground/95"
             >
               <Search className="h-4 w-4" />
               <span className="hidden md:inline">Search...</span>
@@ -209,4 +209,3 @@ export function Header() {
     </header>
   );
 }
-

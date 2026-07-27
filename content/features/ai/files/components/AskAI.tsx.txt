@@ -205,4 +205,4 @@ const AskAI = memo(function AskAI({ className }: AskAIProps) {
   );
 });
 
-export default AskAI;
+export { AskAI };

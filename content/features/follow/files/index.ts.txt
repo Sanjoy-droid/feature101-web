@@ -1,5 +1,5 @@
 // Components
-export { default as FollowButton } from "./components/FollowButton";
+export { FollowButton } from "./components/FollowButton";
 
 // Hooks
 export { useFollow } from "./follow.hooks";

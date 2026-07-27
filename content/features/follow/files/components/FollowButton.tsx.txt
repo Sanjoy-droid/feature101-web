@@ -41,4 +41,4 @@ const FollowButton = memo(function FollowButton({
   );
 });
 
-export default FollowButton;
+export { FollowButton };

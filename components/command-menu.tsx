@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { FileText, Search } from "lucide-react";
+import { useTheme } from "next-themes";
+import { FileText, Moon, Search, Sun } from "lucide-react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -21,6 +22,7 @@ const docsPages = [
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const { setTheme, resolvedTheme } = useTheme();
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -57,17 +59,30 @@ export function CommandMenu() {
         <CommandEmpty>
           <div className="flex flex-col items-center gap-2 py-4">
             <Search className="h-5 w-5 text-muted-foreground/50" />
-            <p className="text-sm text-muted-foreground">
-              No results found.
-            </p>
+            <p className="text-sm text-muted-foreground">No results found.</p>
           </div>
         </CommandEmpty>
+        <CommandGroup heading="Commands">
+          <CommandItem
+            onSelect={() => {
+              setOpen(false);
+              setTheme(resolvedTheme === "dark" ? "light" : "dark");
+            }}
+          >
+            {resolvedTheme === "dark" ? (
+              <Sun className="mr-2 h-4 w-4" />
+            ) : (
+              <Moon className="mr-2 h-4 w-4" />
+            )}
+            <span>Toggle theme</span>
+            <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center rounded border border-border/60 bg-muted/50 px-1.5 font-mono text-base font-medium text-muted-foreground/70">
+              d
+            </kbd>
+          </CommandItem>
+        </CommandGroup>
         <CommandGroup heading="Docs">
           {docsPages.map((page) => (
-            <CommandItem
-              key={page.href}
-              onSelect={() => runCommand(page.href)}
-            >
+            <CommandItem key={page.href} onSelect={() => runCommand(page.href)}>
               <FileText className="mr-2 h-4 w-4" />
               <span>{page.title}</span>
             </CommandItem>

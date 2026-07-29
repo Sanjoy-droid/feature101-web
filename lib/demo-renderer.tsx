@@ -37,6 +37,10 @@ const SudoBooking = dynamic(() => import("@/demos/sudoBooking"), {
   loading: () => <DemoLoading label="Loading preview..." />,
 });
 
+const SudoSubscribe = dynamic(() => import("@/demos/sudoSubscribe"), {
+  loading: () => <DemoLoading label="Loading preview..." />,
+});
+
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
   follow: SudoFollow,
@@ -49,6 +53,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   payments: SudoPayments,
   ai: SudoAi,
   booking: SudoBooking,
+  subscribe: SudoSubscribe,
 };
 
 export function DemoRenderer({ slug }: { slug: string }) {

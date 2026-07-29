@@ -3,8 +3,16 @@ export function hasDemoComponent(slug: string): boolean {
 }
 
 export function hasLivePreview(slug: string): boolean {
-  return new Set(["tasks", "auth", "payments", "ai", "booking"]).has(slug);
+  return new Set([
+    "tasks",
+    "auth",
+    "payments",
+    "ai",
+    "booking",
+    "subscribe",
+  ]).has(slug);
 }
+// isFullPagePreview stays untouched — subscribe correctly excluded, centers like tasks
 
 export function isFullPagePreview(slug: string): boolean {
   return new Set(["auth", "payments", "ai", "booking"]).has(slug);

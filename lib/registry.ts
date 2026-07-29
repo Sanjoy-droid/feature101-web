@@ -619,7 +619,11 @@ export const featureRegistry: FeatureConfig[] = [
     name: "Subscribe",
     premium: false,
     description:
-      "Email capture form with confirmation email — newsletters, waitlists, footer signups.",
+      "Email capture form with confirmation email — newsletters, waitlists, footer signups. Powered by Resend and React Email.",
+    descriptionLinks: {
+      Resend: "https://resend.com",
+      "React Email": "https://react.email",
+    },
     category: "engagement",
     dependencies: [
       "@prisma/client",

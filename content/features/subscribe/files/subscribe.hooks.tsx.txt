@@ -1,0 +1,64 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { subscribeEmail, getSubscriberCount } from "./subscribe.actions";
+import useSubscribeStore from "./subscribe.store";
+import type { SubscribeFormStatus, SubscribeResult } from "./subscribe.types";
+import { subscribeSchema } from "./subscribe.schema";
+
+interface UseSubscribeOptions {
+  onSubscribed?: (email: string, result?: SubscribeResult) => void;
+}
+
+export function useSubscribe(options?: UseSubscribeOptions) {
+  const [status, setStatus] = useState<SubscribeFormStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [subscriberCount, setSubscriberCount] = useState<number | null>(null);
+  const inflightRef = useRef(false);
+  const markSubscribed = useSubscribeStore((s) => s.markSubscribed);
+  const resetStore = useSubscribeStore((s) => s.reset);
+
+  useEffect(() => {
+    getSubscriberCount()
+      .then(setSubscriberCount)
+      .catch(() => setSubscriberCount(null));
+  }, []);
+
+  async function subscribe(email: string) {
+    if (inflightRef.current) return;
+
+    const parsed = subscribeSchema.safeParse({ email });
+    if (!parsed.success) {
+      setStatus("error");
+      setError(parsed.error.issues[0]?.message ?? "Invalid email");
+      return;
+    }
+
+    inflightRef.current = true;
+    setStatus("loading");
+    setError(null);
+
+    try {
+      const result = await subscribeEmail({ email: parsed.data.email });
+      markSubscribed(result.email);
+      setStatus("success");
+      if (!result.alreadySubscribed) {
+        setSubscriberCount((c) => (c !== null ? c + 1 : c));
+      }
+      options?.onSubscribed?.(result.email, result);
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "Failed to subscribe");
+    } finally {
+      inflightRef.current = false;
+    }
+  }
+
+  function reset() {
+    setStatus("idle");
+    setError(null);
+    resetStore();
+  }
+
+  return { subscribe, status, error, subscriberCount, reset };
+}

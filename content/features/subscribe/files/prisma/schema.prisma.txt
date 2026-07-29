@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NewsletterSubscriberStatus {
+  ACTIVE
+  UNSUBSCRIBED
+}
+
+model NewsletterSubscriber {
+  id           String                     @id @default(cuid())
+  email        String                     @unique
+  status       NewsletterSubscriberStatus @default(ACTIVE)
+  subscribedAt DateTime                   @default(now())
+
+  @@map("subscribers")
+}

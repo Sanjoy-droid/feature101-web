@@ -1,0 +1,54 @@
+"use server";
+
+import { Resend } from "resend";
+import { prisma } from "@/lib/prisma";
+import { ConfirmSubscriptionEmail } from "./emails/ConfirmSubscriptionEmail";
+import type { SubscribeInput, SubscribeResult } from "./subscribe.types";
+import { subscribeSchema } from "./subscribe.schema";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function subscribeEmail(
+  input: SubscribeInput,
+): Promise<SubscribeResult> {
+  const { email } = subscribeSchema.parse(input);
+
+  const existing = await prisma.newsletterSubscriber.findUnique({
+    where: { email },
+    select: { id: true, email: true, status: true },
+  });
+
+  if (existing) {
+    return { ...existing, status: "ACTIVE", alreadySubscribed: true };
+  }
+
+  const subscriber = await prisma.newsletterSubscriber.create({
+    data: { email },
+    select: { id: true, email: true, status: true },
+  });
+
+  const { error } = await resend.emails.send(
+    {
+      from: process.env.SUBSCRIBE_FROM_EMAIL ?? "onboarding@resend.dev",
+      to: email,
+      subject: "You're subscribed",
+      react: ConfirmSubscriptionEmail({ email }),
+    },
+    { idempotencyKey: `subscribe-confirm/${subscriber.id}` },
+  );
+
+  if (error) {
+    await prisma.newsletterSubscriber.delete({ where: { id: subscriber.id } });
+    throw new Error(`Failed to send confirmation email: ${error.message}`);
+  }
+
+  return {
+    ...subscriber,
+    status: subscriber.status as "ACTIVE",
+    alreadySubscribed: false,
+  };
+}
+
+export async function getSubscriberCount(): Promise<number> {
+  return prisma.newsletterSubscriber.count({ where: { status: "ACTIVE" } });
+}

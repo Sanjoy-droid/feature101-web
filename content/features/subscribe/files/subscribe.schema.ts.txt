@@ -1,0 +1,5 @@
+import * as z from "zod";
+
+export const subscribeSchema = z.object({
+  email: z.email("Enter a valid email").trim().toLowerCase(),
+});

@@ -1,0 +1,94 @@
+"use client";
+
+import { useState, memo, type SubmitEvent } from "react";
+import { Check } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useSubscribe } from "../subscribe.hooks";
+import type { SubscribeFormProps } from "../subscribe.types";
+
+export const SubscribeForm = memo(function SubscribeForm({
+  title = "Subscribe to our newsletter",
+  description = "Get updates delivered straight to your inbox.",
+  className,
+  onSubscribed,
+}: SubscribeFormProps) {
+  const [email, setEmail] = useState("");
+  const [alreadySubscribed, setAlreadySubscribed] = useState(false);
+  const { subscribe, status, error, subscriberCount } = useSubscribe({
+    onSubscribed: (email, result) => {
+      setAlreadySubscribed(result?.alreadySubscribed ?? false);
+      onSubscribed?.(email, result);
+    },
+  });
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!email) return;
+    subscribe(email);
+  }
+
+  const successMessage = alreadySubscribed
+    ? "You're already subscribed."
+    : "You're in — check your inbox.";
+
+  return (
+    <div className={`text-center ${className ?? ""}`}>
+      <h2 className="mx-auto max-w-md text-2xl font-semibold tracking-tight text-foreground">
+        {title}
+      </h2>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+        {description}
+      </p>
+
+      {status === "success" ? (
+        <p className="mt-7 flex items-center justify-center gap-2 text-sm font-medium text-foreground">
+          <Check className="h-4 w-4 text-primary" />
+          {successMessage}
+        </p>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="mx-auto mt-6 flex max-w-sm items-center gap-2 rounded-lg border border-border bg-muted p-1.5"
+        >
+          <Input
+            type="text"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com"
+            disabled={status === "loading"}
+            className="h-9 flex-1 min-w-0 border-0 bg-transparent shadow-none focus-visible:ring-0"
+          />
+          <Button
+            type="submit"
+            disabled={status === "loading" || email.trim().length === 0}
+            className="h-9 shrink-0 gap-1.5"
+          >
+            {status === "loading" ? "Sending…" : "Subscribe"}
+          </Button>
+        </form>
+      )}
+
+      {status === "error" && (
+        <p className="mt-2 text-xs text-destructive">{error}</p>
+      )}
+
+      {status !== "success" && (
+        <p
+          className={`mt-4 text-xs text-muted-foreground transition-opacity duration-200 ${
+            subscriberCount !== null && subscriberCount > 0
+              ? "opacity-100"
+              : "opacity-0"
+          }`}
+        >
+          {subscriberCount !== null && subscriberCount > 0
+            ? `${subscriberCount.toLocaleString()} ${
+                subscriberCount === 1 ? "person has" : "people have"
+              } already joined`
+            : "\u00A0"}
+        </p>
+      )}
+    </div>
+  );
+});

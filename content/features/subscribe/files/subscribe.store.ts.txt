@@ -1,0 +1,17 @@
+"use client";
+
+import { create } from "zustand";
+
+interface SubscribeStoreState {
+  lastSubscribedEmail: string | null;
+  markSubscribed: (email: string) => void;
+  reset: () => void;
+}
+
+const useSubscribeStore = create<SubscribeStoreState>((set) => ({
+  lastSubscribedEmail: null,
+  markSubscribed: (email) => set({ lastSubscribedEmail: email }),
+  reset: () => set({ lastSubscribedEmail: null }),
+}));
+
+export default useSubscribeStore;

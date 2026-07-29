@@ -1,0 +1,39 @@
+import {
+  Body,
+  Container,
+  Head,
+  Heading,
+  Html,
+  Preview,
+  Tailwind,
+  pixelBasedPreset,
+  Text,
+} from "react-email";
+
+interface ConfirmSubscriptionEmailProps {
+  email: string;
+}
+
+export function ConfirmSubscriptionEmail({
+  email,
+}: ConfirmSubscriptionEmailProps) {
+  return (
+    <Html>
+      <Head />
+      <Preview>You&apos;re subscribed</Preview>
+      <Tailwind config={{ presets: [pixelBasedPreset] }}>
+        <Body className="bg-stone-100 font-sans">
+          <Container className="mx-auto my-10 max-w-md rounded-lg bg-white p-8">
+            <Heading className="text-xl font-bold text-stone-900">
+              You&apos;re in.
+            </Heading>
+            <Text className="text-stone-600">
+              Thanks for subscribing with {email}. You&apos;ll hear from us
+              soon.
+            </Text>
+          </Container>
+        </Body>
+      </Tailwind>
+    </Html>
+  );
+}

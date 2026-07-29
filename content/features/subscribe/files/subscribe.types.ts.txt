@@ -1,0 +1,28 @@
+export type NewsletterSubscriberStatus = "ACTIVE" | "UNSUBSCRIBED";
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: NewsletterSubscriberStatus;
+  subscribedAt: Date;
+}
+
+export interface SubscribeInput {
+  email: string;
+}
+
+export interface SubscribeResult {
+  id: string;
+  email: string;
+  status: NewsletterSubscriberStatus;
+  alreadySubscribed: boolean;
+}
+
+export type SubscribeFormStatus = "idle" | "loading" | "success" | "error";
+
+export interface SubscribeFormProps {
+  title?: string;
+  description?: string;
+  className?: string;
+  onSubscribed?: (email: string, result?: SubscribeResult) => void;
+}

@@ -633,7 +633,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: ["input", "button"],
-    previewType: "inline",
+    previewType: "live",
     props: [
       {
         name: "title",
@@ -688,6 +688,10 @@ export const featureRegistry: FeatureConfig[] = [
         required: false,
       },
     ],
+    previewImage: {
+      light: "/previews/sub-light.png",
+      dark: "/previews/sub-dark.png",
+    },
   },
   // ──────────────────────────────────────────────────────
   // Add more futures below

@@ -47,7 +47,7 @@ export function Header() {
           <Link href="/" className="mr-6 flex items-center">
             <span className="text-lg font-semibold tracking-tight">
               feature
-              <span className="font-mono text-blue-500/90 tracking-normal">
+              <span className="font-mono text-blue-500 dark:text-blue-500/90 tracking-normal">
                 101
               </span>
             </span>

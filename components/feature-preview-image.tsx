@@ -1,12 +1,9 @@
 "use client";
-
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-
 const emptySubscribe = () => () => {};
-
 function useMounted() {
   return useSyncExternalStore(
     emptySubscribe,
@@ -14,13 +11,11 @@ function useMounted() {
     () => false, // server snapshot
   );
 }
-
 interface FeaturePreviewImageProps {
   previewImage: string | { light: string; dark: string };
   slug: string;
   featureName: string;
 }
-
 export function FeaturePreviewImage({
   previewImage,
   slug,
@@ -28,24 +23,21 @@ export function FeaturePreviewImage({
 }: FeaturePreviewImageProps) {
   const { resolvedTheme } = useTheme();
   const mounted = useMounted();
-
   if (!mounted) {
     return (
-      <div className="aspect-[1200/675] w-full animate-pulse rounded-xl border border-brand/10 bg-card/95" />
+      <div className="aspect-[1200/675] w-full animate-pulse rounded-xl border border-border bg-muted" />
     );
   }
-
   const src =
     typeof previewImage === "string"
       ? previewImage
       : resolvedTheme === "dark"
         ? previewImage.dark
         : previewImage.light;
-
   return (
     <Link
       href={`/preview/${slug}`}
-      className="group relative block overflow-hidden rounded-xl border border-brand/10 bg-card/95"
+      className="group relative block overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-brand/40"
     >
       <Image
         key={src}

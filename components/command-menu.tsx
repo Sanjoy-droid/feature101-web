@@ -88,7 +88,7 @@ export function CommandMenu() {
             )}
             <span>Toggle theme</span>
             <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center rounded border border-border/60 bg-muted/50 px-1.5 font-mono text-xs font-medium text-muted-foreground/70">
-              d
+              D
             </kbd>
           </CommandItem>
           <CommandItem onSelect={toggleReducedMotion}>

@@ -209,7 +209,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <div className="space-y-3">
             <SectionLabel>Preview</SectionLabel>
             {hasDemoComponent(slug) ? (
-              <div className="flex min-h-96 items-center justify-center rounded-xl border border-brand/10 bg-card/95 py-14">
+              <div className="flex min-h-96 items-center justify-center rounded-xl border border-border bg-card shadow-sm py-14">
                 <DemoRenderer slug={slug} />
               </div>
             ) : feature.previewImage ? (
@@ -221,7 +221,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             ) : (
               <Link
                 href={`/preview/${slug}`}
-                className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-xl border border-brand/10 bg-card/95"
+                className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-brand/40"
               >
                 <p className="text-sm text-muted-foreground">
                   This feature includes an interactive live preview.

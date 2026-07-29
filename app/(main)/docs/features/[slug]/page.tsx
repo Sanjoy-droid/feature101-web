@@ -48,7 +48,9 @@ function inferLayerTag(path: string): string | null {
   return null;
 }
 
-export async function generateMetadata({ params }: FeaturePageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: FeaturePageProps): Promise<Metadata> {
   const { slug } = await params;
   const config = getFeatureBySlug(slug);
   if (!config) return {};

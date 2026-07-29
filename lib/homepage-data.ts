@@ -1,5 +1,6 @@
 import {
   Component,
+  Mail,
   Workflow,
   Layers,
   Server,
@@ -110,6 +111,13 @@ export const liveFeatures = [
     description:
       "Follow/unfollow users with optimistic updates and follower count display.",
   },
+  {
+    icon: Mail,
+    slug: "subscribe",
+    label: "Subscribe",
+    description:
+      "Email capture form with confirmation email — newsletters, waitlists, footer signups.",
+  },
   // {
   //   icon: ListTodo,
   //   slug: "tasks",
@@ -117,6 +125,13 @@ export const liveFeatures = [
   //   description:
   //     "Full task CRUD with optimistic status toggling and list management.",
   // },
+  {
+    icon: CalendarCheck,
+    slug: "booking",
+    label: "Booking",
+    description:
+      "Calendar picker + booking list (upcoming + past), full-stack with Prisma.",
+  },
   {
     icon: Shield,
     slug: "auth",
@@ -135,13 +150,6 @@ export const liveFeatures = [
     slug: "ai",
     label: "AI",
     description: "Groq + Vercel AI SDK + Prisma integration.",
-  },
-  {
-    icon: CalendarCheck,
-    slug: "booking",
-    label: "Booking",
-    description:
-      "Calendar picker + booking list (upcoming + past), full-stack with Prisma.",
   },
 ];
 

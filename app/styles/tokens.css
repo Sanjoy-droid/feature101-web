@@ -176,9 +176,9 @@
   }
 
   .dark {
-    --background: oklch(0.19 0.02 284.29);
+    --background: oklch(0.13 0.01 284.31);
     --sidebar: oklch(0.24 0.005 280);
-    --card: oklch(0.16 0.02 290.3);
+    --card: oklch(0 0 0);
     --foreground: oklch(0.92 0.01 280);
     --card-foreground: oklch(0.92 0.01 280);
     --popover: oklch(0.18 0.02 280);

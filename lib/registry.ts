@@ -270,7 +270,7 @@ export const featureRegistry: FeatureConfig[] = [
       "react-dropzone",
     ],
     devDependencies: ["prisma", "@types/pg"],
-    shadcnComponents: ["button", "skeleton"],
+    shadcnComponents: ["button", "skeleton", "dialog"],
     previewType: "inline",
     props: [
       {

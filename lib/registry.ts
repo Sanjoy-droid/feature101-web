@@ -252,60 +252,78 @@ export const featureRegistry: FeatureConfig[] = [
       dark: "/previews/sub-dark.png",
     },
   },
-
-  // {
-  //   slug: "tasks",
-  //   name: "Tasks",
-  //   premium: false,
-  //   description:
-  //     "Full task management with create, edit, complete, and delete — optimistic updates included.",
-  //   category: "productivity",
-  //   dependencies: [
-  //     "@prisma/client",
-  //     "@prisma/adapter-pg",
-  //     "pg",
-  //     "dotenv",
-  //     "zustand",
-  //     "lucide-react",
-  //   ],
-  //   devDependencies: ["prisma", "@types/pg"],
-  //   shadcnComponents: ["button", "input", "textarea", "skeleton"],
-  //   previewType: "live",
-  //   props: [
-  //     {
-  //       name: "currentUserId",
-  //       type: "string",
-  //       required: true,
-  //       description: "ID of the user whose tasks are loaded and managed.",
-  //     },
-  //     {
-  //       name: "className",
-  //       type: "string",
-  //       required: false,
-  //       description: "Custom CSS classes for the task list container.",
-  //     },
-  //     {
-  //       name: "emptyMessage",
-  //       type: "string",
-  //       required: false,
-  //       default: "No tasks yet. Add one below.",
-  //       description: "Message shown when the user has no tasks.",
-  //     },
-  //   ],
-  //   postInstall: [
-  //     "Ensure DATABASE_URL is set in your .env file",
-  //     "Import: import { TaskList } from '@/features/tasks'",
-  //     'Usage: <TaskList currentUserId="user_123" />',
-  //   ],
-  //   envVars: [
-  //     {
-  //       key: "DATABASE_URL",
-  //       description: "PostgreSQL connection string.",
-  //       example: "postgresql://user:pass@localhost:5432/mydb",
-  //       required: true,
-  //     },
-  //   ],
-  // },
+  {
+    slug: "upload",
+    name: "Upload",
+    premium: true,
+    description:
+      "Drag-and-drop file uploads with per-user storage quotas, ownership-enforced access, and an asset library grid.",
+    category: "media",
+    dependencies: [
+      "@prisma/client",
+      "@prisma/adapter-pg",
+      "pg",
+      "dotenv",
+      "zustand",
+      "uploadthing",
+      "@uploadthing/react",
+      "react-dropzone",
+    ],
+    devDependencies: ["prisma", "@types/pg"],
+    shadcnComponents: ["button", "skeleton"],
+    previewType: "inline",
+    props: [
+      {
+        name: "maxFiles",
+        type: "number",
+        required: false,
+        default: "10",
+        description: "Max files accepted per drop/select in FileUploader.",
+      },
+      {
+        name: "onUploadComplete",
+        type: "(file: FileAsset) => void",
+        required: false,
+        description:
+          "Callback fired with real server result once a file finishes uploading and is persisted. Never fires on optimistic add or rollback.",
+      },
+      {
+        name: "emptyState",
+        type: "ReactNode",
+        required: false,
+        description:
+          "Custom empty state for AssetGrid when the user has no files.",
+      },
+    ],
+    postInstall: [
+      "Ensure DATABASE_URL and UPLOADTHING_TOKEN are set in your .env file",
+      "Replace the stub in lib/get-current-user.ts with your real auth provider",
+      "Optionally set UPLOAD_MAX_BYTES_PER_USER to override the 100MB default quota",
+      "Import: import { FileUploader, AssetGrid } from '@/features/upload'",
+      "Usage: <FileUploader onUploadComplete={(file) => console.log(file)} /> and <AssetGrid />",
+    ],
+    envVars: [
+      {
+        key: "DATABASE_URL",
+        description: "PostgreSQL connection string.",
+        example: "postgresql://user:pass@localhost:5432/mydb",
+        required: true,
+      },
+      {
+        key: "UPLOADTHING_TOKEN",
+        description: "UploadThing API token from your dashboard.",
+        example: "sk_live_...",
+        required: true,
+      },
+      {
+        key: "UPLOAD_MAX_BYTES_PER_USER",
+        description:
+          "Optional per-user storage cap in bytes. Defaults to 100MB (104857600).",
+        example: "104857600",
+        required: false,
+      },
+    ],
+  },
 
   {
     slug: "booking",

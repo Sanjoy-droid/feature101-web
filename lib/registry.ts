@@ -168,7 +168,6 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
   },
-
   {
     slug: "subscribe",
     name: "Subscribe",
@@ -258,6 +257,9 @@ export const featureRegistry: FeatureConfig[] = [
     premium: true,
     description:
       "Drag-and-drop file uploads with per-user storage quotas, ownership-enforced access, and an asset library grid.",
+    descriptionLinks: {
+      UploadThing: "https://uploadthing.com",
+    },
     category: "media",
     dependencies: [
       "@prisma/client",
@@ -281,6 +283,12 @@ export const featureRegistry: FeatureConfig[] = [
         description: "Max files accepted per drop/select in FileUploader.",
       },
       {
+        name: "className",
+        type: "string",
+        required: false,
+        description: "Custom CSS classes for FileUploader or AssetGrid.",
+      },
+      {
         name: "onUploadComplete",
         type: "(file: FileAsset) => void",
         required: false,
@@ -295,6 +303,10 @@ export const featureRegistry: FeatureConfig[] = [
           "Custom empty state for AssetGrid when the user has no files.",
       },
     ],
+    previewImage: {
+      light: "/previews/upload-light.png",
+      dark: "/previews/upload-dark.png",
+    },
     postInstall: [
       "Ensure DATABASE_URL and UPLOADTHING_TOKEN are set in your .env file",
       "Replace the stub in lib/get-current-user.ts with your real auth provider",

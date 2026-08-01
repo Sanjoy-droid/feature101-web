@@ -62,4 +62,4 @@ const useFollowStore = create<FollowStoreState>((set, get) => ({
   },
 }));
 
-export default useFollowStore;
+export { useFollowStore };

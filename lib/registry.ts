@@ -273,7 +273,7 @@ export const featureRegistry: FeatureConfig[] = [
     ],
     devDependencies: ["prisma", "@types/pg"],
     shadcnComponents: ["button", "skeleton", "dialog"],
-    previewType: "inline",
+    previewType: "live",
     props: [
       {
         name: "maxFiles",

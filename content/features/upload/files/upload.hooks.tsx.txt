@@ -1,0 +1,199 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useUploadThing } from "@/lib/uploadthing";
+import { useUploadStore } from "./upload.store";
+import { deleteFile as deleteFileAction, getUserFiles } from "./upload.actions";
+import type { FileAsset, UseUploadOptions } from "./upload.types";
+
+// Module-scope (not useRef) — FileUploader and AssetGrid each call useUpload()
+// independently but share the same underlying store. Per-component refs would
+// let both fire their own getUserFiles() on mount. These are shared across every
+// instance so only one fetch ever happens, no matter how many components mount.
+let hasFetchedGlobally = false;
+let inflightFetchPromise: Promise<void> | null = null;
+
+export function useUpload(options: UseUploadOptions = {}) {
+  const { onUploadComplete, onUploadError } = options;
+
+  const files = useUploadStore((state) => state.files);
+  const setFiles = useUploadStore((state) => state.setFiles);
+  const addPending = useUploadStore((state) => state.addPending);
+  const confirmUpload = useUploadStore((state) => state.confirmUpload);
+  const rollbackUpload = useUploadStore((state) => state.rollbackUpload);
+  const removeFile = useUploadStore((state) => state.removeFile);
+  const updateProgress = useUploadStore((state) => state.updateProgress);
+
+  // Split rather than one generic isLoading: upload and delete can be
+  // concurrent (delete file A while file B uploads), UI needs to tell them apart.
+  const [isFetching, setIsFetching] = useState(!hasFetchedGlobally);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isDeleting, setIsDeleting] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    // Already fetched by another instance before this one mounted — the
+    // useState initializer above already set isFetching correctly, nothing
+    // to do here.
+    if (hasFetchedGlobally) {
+      return;
+    }
+
+    if (!inflightFetchPromise) {
+      inflightFetchPromise = getUserFiles()
+        .then((serverFiles) => {
+          setFiles(serverFiles);
+          hasFetchedGlobally = true;
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setError(
+              err instanceof Error ? err.message : "Failed to load files",
+            );
+          }
+        })
+        .finally(() => {
+          inflightFetchPromise = null;
+        });
+    }
+
+    inflightFetchPromise.finally(() => {
+      if (!cancelled) setIsFetching(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [setFiles]);
+
+  // onUploadProgress is one aggregate number per hook, not per-file.
+  // Tracks the currently-uploading tempId to attribute progress correctly —
+  // safe only because upload() processes files sequentially, not in parallel.
+  const currentTempIdRef = useRef<string | null>(null);
+
+  const { startUpload, routeConfig } = useUploadThing("fileUploader", {
+    onUploadProgress: (progress) => {
+      const tempId = currentTempIdRef.current;
+      if (tempId) updateProgress(tempId, progress);
+    },
+
+    // Errors are handled in upload()'s try/catch below, which also owns
+    // rollback — this callback exists only because useUploadThing requires
+    // it; avoid setting error state here to prevent duplicate/racy writes.
+    onUploadError: () => {},
+  });
+
+  const upload = useCallback(
+    async (fileList: File[]) => {
+      setIsUploading(true);
+      setError(null);
+
+      // Sequential, not parallel — see onUploadProgress note above.
+      // Trade-off: slower wall-clock for real per-card progress.
+      for (const file of fileList) {
+        const tempId = crypto.randomUUID();
+        const previewUrl = file.type.startsWith("image/")
+          ? URL.createObjectURL(file)
+          : undefined;
+
+        addPending(tempId, {
+          id: tempId,
+          ownerId: "",
+          key: "",
+          url: "",
+          name: file.name,
+          size: file.size,
+          mimeType: file.type,
+          status: "PENDING",
+          createdAt: new Date(), // local placeholder for sort order only; overwritten by server value on confirm
+          progress: 0,
+          previewUrl,
+        });
+
+        currentTempIdRef.current = tempId;
+
+        try {
+          const results = await startUpload([file]);
+
+          if (!results || !results[0]) {
+            throw new Error("Upload failed to start");
+          }
+
+          // createdAt arrives as an ISO string (onUploadComplete must return
+          // JSON-serializable data) — reconstruct to Date here.
+          const raw = results[0].serverData as Omit<FileAsset, "createdAt"> & {
+            createdAt: string;
+          };
+          const confirmed: FileAsset = {
+            ...raw,
+            createdAt: new Date(raw.createdAt),
+          };
+          confirmUpload(tempId, confirmed);
+          onUploadComplete?.(confirmed);
+        } catch (err) {
+          const uploadError =
+            err instanceof Error ? err : new Error("Upload failed");
+          rollbackUpload(tempId);
+          onUploadError?.(uploadError, tempId);
+          setError(uploadError.message);
+          // Deliberately not re-thrown — one bad file in a multi-file drop
+          // shouldn't abort the rest of the batch.
+        } finally {
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          currentTempIdRef.current = null;
+        }
+      }
+
+      setIsUploading(false);
+    },
+    [
+      startUpload,
+      addPending,
+      confirmUpload,
+      rollbackUpload,
+      onUploadComplete,
+      onUploadError,
+    ],
+  );
+
+  const remove = useCallback(
+    async (fileId: string) => {
+      setIsDeleting(fileId);
+      setError(null);
+
+      const snapshot = files[fileId];
+      removeFile(fileId); // optimistic
+
+      try {
+        await deleteFileAction(fileId);
+      } catch (err) {
+        if (snapshot) addPending(fileId, snapshot); // rollback: restores the file (reuses addPending as a generic upsert, not a new PENDING row)
+        setError(err instanceof Error ? err.message : "Failed to delete file");
+      } finally {
+        setIsDeleting(null);
+      }
+    },
+    [files, removeFile, addPending],
+  );
+
+  const sortedFiles = useMemo(
+    () =>
+      Object.values(files).sort(
+        (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
+      ),
+    [files],
+  );
+
+  return {
+    files: sortedFiles,
+    upload,
+    remove,
+    isFetching,
+    isUploading,
+    isDeleting,
+    error,
+    routeConfig,
+  };
+}

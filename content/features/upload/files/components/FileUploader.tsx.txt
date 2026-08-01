@@ -1,0 +1,138 @@
+"use client";
+
+import { memo, useCallback, useMemo } from "react";
+import { useDropzone } from "react-dropzone";
+import { FileIcon, Loader2, UploadCloud } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useUpload } from "../upload.hooks";
+import type { FileUploaderProps } from "../upload.types";
+
+// Route config keys are internal category names, not user-facing labels
+// ("blob" especially means nothing to a picker).
+const TYPE_LABELS: Record<string, string> = {
+  image: "images",
+  video: "videos",
+  audio: "audio",
+  pdf: "PDFs",
+  text: "text files",
+  blob: "other files",
+};
+
+export const FileUploader = memo(function FileUploader({
+  className,
+  maxFiles = 10,
+  onUploadComplete,
+}: FileUploaderProps) {
+  const { upload, isUploading, error, routeConfig, files } = useUpload({
+    onUploadComplete,
+  });
+
+  const pendingFiles = useMemo(
+    () => files.filter((file) => file.status === "PENDING"),
+    [files],
+  );
+
+  const acceptedTypesText = useMemo(() => {
+    if (!routeConfig) return null;
+    return Object.entries(routeConfig)
+      .map(
+        ([type, config]) =>
+          `${TYPE_LABELS[type] ?? type} up to ${config.maxFileSize}`,
+      )
+      .join(", ");
+  }, [routeConfig]);
+
+  const onDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      if (acceptedFiles.length === 0) return;
+      void upload(acceptedFiles);
+    },
+    [upload],
+  );
+
+  // noClick + an explicit "Browse files" button, rather than making the
+  // whole zone implicitly clickable, so the affordance is visible instead
+  // of implied.
+  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+    onDrop,
+    maxFiles,
+    disabled: isUploading,
+    noClick: true,
+    noKeyboard: true,
+  });
+
+  return (
+    <div className={cn("mx-auto w-full max-w-xl", className)}>
+      <div
+        {...getRootProps()}
+        className={cn(
+          "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card/50 px-8 py-10 text-center transition-colors",
+          isDragActive ? "border-primary bg-primary/5" : "border-border",
+          isUploading && "opacity-60",
+        )}
+      >
+        <input {...getInputProps()} />
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-muted">
+          {isUploading ? (
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+          ) : (
+            <UploadCloud className="h-5 w-5 text-muted-foreground" />
+          )}
+        </div>
+
+        <div className="space-y-1">
+          <p className="text-sm font-medium">
+            {isDragActive ? "Drop files here" : "Drag & drop files here"}
+          </p>
+          {acceptedTypesText && (
+            <p className="text-xs text-muted-foreground">{acceptedTypesText}</p>
+          )}
+        </div>
+
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={isUploading}
+          onClick={open}
+        >
+          Browse files
+        </Button>
+      </div>
+
+      {pendingFiles.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {pendingFiles.map((file) => (
+            <li
+              key={file.id}
+              className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2.5"
+            >
+              <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1 truncate text-sm">
+                {file.name}
+              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full bg-primary transition-all duration-150"
+                    style={{ width: `${file.progress ?? 0}%` }}
+                  />
+                </div>
+                <span className="w-9 text-right text-xs tabular-nums text-muted-foreground">
+                  {Math.round(file.progress ?? 0)}%
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {error && (
+        <p className="mt-3 text-sm text-destructive" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+});

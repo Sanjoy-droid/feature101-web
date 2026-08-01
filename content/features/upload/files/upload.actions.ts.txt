@@ -1,0 +1,59 @@
+"use server";
+
+import { UTApi } from "uploadthing/server";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/get-current-user";
+import type { FileAsset } from "./upload.types";
+
+const utapi = new UTApi();
+
+export async function getUserFiles(): Promise<FileAsset[]> {
+  const userId = await getCurrentUserId();
+
+  return prisma.file.findMany({
+    where: { ownerId: userId },
+    select: {
+      id: true,
+      ownerId: true,
+      key: true,
+      url: true,
+      name: true,
+      size: true,
+      mimeType: true,
+      status: true,
+      createdAt: true,
+    },
+  });
+}
+
+export async function deleteFile(fileId: string): Promise<void> {
+  const userId = await getCurrentUserId();
+
+  if (!fileId) {
+    throw new Error("fileId is required");
+  }
+
+  const file = await prisma.file.findUnique({
+    where: { id: fileId },
+    select: { id: true, ownerId: true, key: true },
+  });
+
+  if (!file) {
+    throw new Error("File not found");
+  }
+
+  if (file.ownerId !== userId) {
+    throw new Error("Unauthorized: you do not own this file");
+  }
+
+  // Provider delete first (deliberate): a stale DB row pointing at a
+  // deleted file is cheap to clean up; an orphaned file with no DB
+  // trace, still costing storage, is not. Not transactional — can't be,
+  // cross-system.
+  const result = await utapi.deleteFiles(file.key);
+  if (!result.success) {
+    throw new Error("Failed to delete file from storage");
+  }
+
+  await prisma.file.delete({ where: { id: file.id } });
+}

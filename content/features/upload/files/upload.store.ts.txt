@@ -1,0 +1,59 @@
+"use client";
+
+import { create } from "zustand";
+import type { UploadFileState } from "./upload.types";
+
+interface UploadStoreState {
+  files: Record<string, UploadFileState>;
+  setFiles: (files: UploadFileState[]) => void;
+  addPending: (tempId: string, file: UploadFileState) => void;
+  confirmUpload: (tempId: string, confirmed: UploadFileState) => void;
+  rollbackUpload: (tempId: string) => void;
+  removeFile: (fileId: string) => void;
+  updateProgress: (tempId: string, progress: number) => void;
+}
+
+const useUploadStore = create<UploadStoreState>((set) => ({
+  files: {},
+
+  setFiles: (files) =>
+    set(() => ({
+      files: Object.fromEntries(files.map((f) => [f.id, f])),
+    })),
+
+  addPending: (tempId, file) =>
+    set((state) => ({
+      files: { ...state.files, [tempId]: file },
+    })),
+
+  confirmUpload: (tempId, confirmed) =>
+    set((state) => {
+      const next = { ...state.files };
+      delete next[tempId];
+      next[confirmed.id] = confirmed;
+      return { files: next };
+    }),
+
+  rollbackUpload: (tempId) =>
+    set((state) => {
+      const next = { ...state.files };
+      delete next[tempId];
+      return { files: next };
+    }),
+
+  removeFile: (fileId) =>
+    set((state) => {
+      const next = { ...state.files };
+      delete next[fileId];
+      return { files: next };
+    }),
+
+  updateProgress: (tempId, progress) =>
+    set((state) => {
+      const existing = state.files[tempId];
+      if (!existing) return state;
+      return { files: { ...state.files, [tempId]: { ...existing, progress } } };
+    }),
+}));
+
+export { useUploadStore };

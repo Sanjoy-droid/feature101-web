@@ -1,0 +1,10 @@
+{
+  "$schema": "https://www.feature101.dev/schema/features.json",
+  "version": "1",
+  "installedFeatures": [
+    {
+      "slug": "auth",
+      "installedAt": "August 2, 2026 at 09:29 PM"
+    }
+  ]
+}

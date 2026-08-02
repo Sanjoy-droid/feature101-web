@@ -1,6 +1,5 @@
 // --- Auth UI components (use in your pages) ---
-export { LoginForm } from "./components/login-form";
-export { SignupForm } from "./components/signup-form";
+export { MagicLinkForm } from "./components/MagicLinkForm";
 
 // --- Logout Button ---
 export { LogoutButton } from "./components/logout-button";
@@ -13,23 +12,17 @@ export { useAuth } from "./auth.hooks";
 // NOTE: USE THESE FUNCTIONS ONLY IN SERVER COMPONENTS / SERVER ACTIONS
 export { requireSession, getOptionalSession } from "./auth.actions";
 
-// --- Server-side auth actions (used internally by useAuth hook) ---
-export { signInAction, signUpAction } from "./auth.actions";
-
 // --- Validation schemas (shared between client and server) ---
-export { SignInSchema, SignUpSchema } from "./auth.schemas";
+export { MagicLinkSchema } from "./auth.schemas";
 
 // --- Types ---
 export type {
   Session,
   User,
   ServerSession,
-  SignInCredentials,
-  SignUpCredentials,
-  SignInFieldErrors,
-  SignUpFieldErrors,
-  AuthState,
+  MagicLinkCredentials,
+  MagicLinkFieldErrors,
 } from "./auth.types";
 
 // --- Schemas ---
-export type { SignInInput, SignUpInput } from "./auth.schemas";
+export type { MagicLinkInput } from "./auth.schemas";

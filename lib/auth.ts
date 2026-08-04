@@ -18,8 +18,7 @@ export const auth = betterAuth({
     magicLink({
       sendMagicLink: async ({ email, url }) => {
         await resend.emails.send({
-          // TODO: swap to auth@feature101.dev once domain is verified in Resend
-          from: "feature101 <onboarding@resend.dev>",
+          from: "feature101 <noreply@feature101.dev>",
           to: email,
           subject: "Your sign-in link",
           html: `<p>Click below to sign in:</p><p><a href="${url}">${url}</a></p>`,

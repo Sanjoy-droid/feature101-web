@@ -16,7 +16,7 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import { groupFeaturesByCategory } from "@/lib/registry";
-import { useAuth } from "@/features/auth";
+import { LogoutButton, useAuth } from "@/features/auth";
 
 const navLinks = [
   { href: "/docs/getting-started", label: "Docs" },
@@ -87,16 +87,20 @@ export function Header() {
             <ModeToggle />
 
             {!isSessionPending && (
-              <Button
-                asChild
-                size="sm"
-                variant={isAuthenticated ? "outline" : "default"}
-                className="hidden md:inline-flex"
-              >
-                <Link href={isAuthenticated ? "/dashboard" : "/login"}>
-                  {isAuthenticated ? "Dashboard" : "Login"}
-                </Link>
-              </Button>
+              <div className="hidden md:flex items-center gap-2">
+                {isAuthenticated ? (
+                  <>
+                    <Button asChild size="sm" variant="outline">
+                      <Link href="/dashboard">Dashboard</Link>
+                    </Button>
+                    <LogoutButton variant="ghost" />
+                  </>
+                ) : (
+                  <Button asChild size="sm">
+                    <Link href="/login">Login</Link>
+                  </Button>
+                )}
+              </div>
             )}
           </nav>
 
@@ -214,15 +218,34 @@ export function Header() {
                 </div>
 
                 {!isSessionPending && (
-                  <div className="mt-6 border-t border-border/50 pt-4">
-                    <SheetClose asChild>
-                      <Link
-                        href={isAuthenticated ? "/dashboard" : "/login"}
-                        className="flex w-full items-center justify-center rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
-                      >
-                        {isAuthenticated ? "Go to Dashboard" : "Login"}
-                      </Link>
-                    </SheetClose>
+                  <div className="mt-6 border-t border-border/50 pt-4 flex flex-col gap-2">
+                    {isAuthenticated ? (
+                      <>
+                        <SheetClose asChild>
+                          <Link
+                            href="/dashboard"
+                            className="flex w-full items-center justify-center rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
+                          >
+                            Go to Dashboard
+                          </Link>
+                        </SheetClose>
+                        <SheetClose asChild>
+                          <LogoutButton
+                            variant="outline"
+                            className="w-full justify-center"
+                          />
+                        </SheetClose>
+                      </>
+                    ) : (
+                      <SheetClose asChild>
+                        <Link
+                          href="/login"
+                          className="flex w-full items-center justify-center rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
+                        >
+                          Login
+                        </Link>
+                      </SheetClose>
+                    )}
                   </div>
                 )}
               </div>

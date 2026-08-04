@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { MagicLinkSchema } from "./auth.schemas";
+import { validateMagicLinkEmail } from "./auth.actions";
 import type { MagicLinkCredentials, MagicLinkFieldErrors } from "./auth.types";
 
 export function useAuth() {
@@ -24,17 +25,26 @@ export function useAuth() {
     setError(null);
     setFieldErrors({});
 
-    // Client-side Zod — instant, no network call
-    const result = MagicLinkSchema.safeParse({ email });
-    if (!result.success) {
-      setFieldErrors({ email: result.error.issues[0]?.message });
+    // Layer 1 — client-side Zod, instant, no network call
+    const clientResult = MagicLinkSchema.safeParse({ email });
+    if (!clientResult.success) {
+      setFieldErrors({ email: clientResult.error.issues[0]?.message });
       return;
     }
 
     setIsLoading(true);
 
+    // Layer 2 — server action re-validates, catches bypassed/malformed JS input
+    const serverCheck = await validateMagicLinkEmail(clientResult.data.email);
+    if (serverCheck.error) {
+      setFieldErrors({ email: serverCheck.error });
+      setIsLoading(false);
+      return;
+    }
+
+    // Layer 2b — Better Auth's own handler
     const { error: sendError } = await authClient.signIn.magicLink({
-      email: result.data.email,
+      email: clientResult.data.email,
       callbackURL: "/dashboard",
     });
 
@@ -48,8 +58,6 @@ export function useAuth() {
     setLinkSent(true);
   };
 
-  // signOut stays on authClient — it handles both cookie clearing and
-  // client store update in one call, no refetch needed
   const signOut = async () => {
     setIsLoading(true);
     setError(null);
@@ -64,19 +72,16 @@ export function useAuth() {
   };
 
   return {
-    // Actions
     sendMagicLink,
     signOut,
     clearErrors,
-    // State
     session,
     user,
     isAuthenticated,
     isLoading,
     isSessionPending,
     linkSent,
-    // Errors
-    error, // general / server-level error
-    fieldErrors, // per-field errors for the magic link form
+    error,
+    fieldErrors,
   };
 }

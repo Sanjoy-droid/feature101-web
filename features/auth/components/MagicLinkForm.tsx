@@ -28,6 +28,7 @@ export function MagicLinkForm() {
         e.preventDefault();
         sendMagicLink({ email });
       }}
+      noValidate
       className="flex flex-col gap-4"
     >
       <div className="flex flex-col gap-2">

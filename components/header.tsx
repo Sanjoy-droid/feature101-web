@@ -16,6 +16,7 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import { groupFeaturesByCategory } from "@/lib/registry";
+import { useAuth } from "@/features/auth";
 
 const navLinks = [
   { href: "/docs/getting-started", label: "Docs" },
@@ -29,6 +30,7 @@ const docsNav = [
 
 export function Header() {
   const pathname = usePathname();
+  const { isAuthenticated, isSessionPending } = useAuth();
 
   const isActive = (href: string) => {
     if (href === "/docs/features") {
@@ -37,7 +39,6 @@ export function Header() {
     return pathname.startsWith(href);
   };
 
-  // Flattened — category grouping is dead, this is just for filtering (core excluded upstream)
   const features = Object.values(groupFeaturesByCategory()).flat();
 
   return (
@@ -84,6 +85,19 @@ export function Header() {
               </kbd>
             </button>
             <ModeToggle />
+
+            {!isSessionPending && (
+              <Button
+                asChild
+                size="sm"
+                variant={isAuthenticated ? "outline" : "default"}
+                className="hidden md:inline-flex"
+              >
+                <Link href={isAuthenticated ? "/dashboard" : "/login"}>
+                  {isAuthenticated ? "Dashboard" : "Login"}
+                </Link>
+              </Button>
+            )}
           </nav>
 
           <Sheet>
@@ -98,7 +112,6 @@ export function Header() {
               </Button>
             </SheetTrigger>
 
-            {/* Full-screen overlay — opens from the right, matches trigger side */}
             <SheetContent
               side="right"
               className="w-full max-w-none h-dvh p-0 gap-0 border-none flex flex-col"
@@ -132,7 +145,6 @@ export function Header() {
               </SheetHeader>
 
               <div className="flex-1 overflow-y-auto px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
-                {/* Getting Started */}
                 <div className="mb-6">
                   <h4 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                     Getting Started
@@ -163,7 +175,6 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* Features — flat, no category headers */}
                 <div>
                   <h4 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                     Features
@@ -201,6 +212,19 @@ export function Header() {
                     ))}
                   </div>
                 </div>
+
+                {!isSessionPending && (
+                  <div className="mt-6 border-t border-border/50 pt-4">
+                    <SheetClose asChild>
+                      <Link
+                        href={isAuthenticated ? "/dashboard" : "/login"}
+                        className="flex w-full items-center justify-center rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
+                      >
+                        {isAuthenticated ? "Go to Dashboard" : "Login"}
+                      </Link>
+                    </SheetClose>
+                  </div>
+                )}
               </div>
             </SheetContent>
           </Sheet>

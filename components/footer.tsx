@@ -31,7 +31,7 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center">
               <span className="text-sm font-semibold tracking-tight">
                 feature
-                <span className="font-mono text-brand tracking-normal">
+                <span className="font-mono text-brand opacity-100 brightness-125">
                   101
                 </span>
               </span>

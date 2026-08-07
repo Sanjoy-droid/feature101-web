@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { GalleryVerticalEnd } from "lucide-react";
+import { GalleryVerticalEnd, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -66,6 +66,7 @@ type SignUpErrors = {
   password?: string;
   confirmPassword?: string;
 };
+
 // ── Fake login form — structure mirrors LoginForm exactly, logic stripped ──
 
 function SudoLoginForm({
@@ -77,6 +78,7 @@ function SudoLoginForm({
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<SignInErrors>({});
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -137,14 +139,30 @@ function SudoLoginForm({
           <div className="flex items-center">
             <FieldLabel htmlFor="login-password">Password</FieldLabel>
           </div>
-          <Input
-            id="login-password"
-            name="password"
-            type="password"
-            onChange={() =>
-              setFieldErrors((e) => ({ ...e, password: undefined }))
-            }
-          />
+          <div className="relative">
+            <Input
+              id="login-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              className="pr-10"
+              onChange={() =>
+                setFieldErrors((e) => ({ ...e, password: undefined }))
+              }
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              tabIndex={-1}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? (
+                <EyeOff className="size-4" />
+              ) : (
+                <Eye className="size-4" />
+              )}
+            </button>
+          </div>
           {fieldErrors.password && (
             <p className="text-xs text-destructive">{fieldErrors.password}</p>
           )}
@@ -184,6 +202,8 @@ function SudoSignupForm({
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<SignUpErrors>({});
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -261,14 +281,30 @@ function SudoSignupForm({
           <Field className="grid grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="signup-password">Password</FieldLabel>
-              <Input
-                id="signup-password"
-                name="password"
-                type="password"
-                onChange={() =>
-                  setFieldErrors((e) => ({ ...e, password: undefined }))
-                }
-              />
+              <div className="relative">
+                <Input
+                  id="signup-password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  className="pr-10"
+                  onChange={() =>
+                    setFieldErrors((e) => ({ ...e, password: undefined }))
+                  }
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? (
+                    <EyeOff className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )}
+                </button>
+              </div>
               {fieldErrors.password && (
                 <p className="text-xs text-destructive">
                   {fieldErrors.password}
@@ -277,17 +313,35 @@ function SudoSignupForm({
             </Field>
             <Field>
               <FieldLabel htmlFor="signup-confirm">Confirm Password</FieldLabel>
-              <Input
-                id="signup-confirm"
-                name="confirmPassword"
-                type="password"
-                onChange={() =>
-                  setFieldErrors((e) => ({
-                    ...e,
-                    confirmPassword: undefined,
-                  }))
-                }
-              />
+              <div className="relative">
+                <Input
+                  id="signup-confirm"
+                  name="confirmPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  className="pr-10"
+                  onChange={() =>
+                    setFieldErrors((e) => ({
+                      ...e,
+                      confirmPassword: undefined,
+                    }))
+                  }
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  tabIndex={-1}
+                  aria-label={
+                    showConfirmPassword ? "Hide password" : "Show password"
+                  }
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )}
+                </button>
+              </div>
               {fieldErrors.confirmPassword && (
                 <p className="text-xs text-destructive">
                   {fieldErrors.confirmPassword}

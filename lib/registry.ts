@@ -554,8 +554,8 @@ export const featureRegistry: FeatureConfig[] = [
       },
     ],
     previewImage: {
-      light: "/previews/auth-light.png",
-      dark: "/previews/auth-dark.png",
+      light: "/previews/auth-light1.png",
+      dark: "/previews/auth-dark1.png",
     },
     notes: [
       "/login and /signup pages are ready to use out of the box",

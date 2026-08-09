@@ -1,12 +1,27 @@
-import { Binary } from "lucide-react";
+"use client";
+
+import { ArrowLeft, Binary } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="flex justify-center md:justify-start">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => router.back()}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-muted px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted/70"
+          >
+            <ArrowLeft className="size-4" />
+            Back
+          </button>
+
+          <span className="h-4 w-px bg-border" />
+
           <Link href="/" className="flex items-center">
             <span className="text-lg font-semibold tracking-tight">
               feature
@@ -16,6 +31,7 @@ export default function LoginPage() {
             </span>
           </Link>
         </div>
+
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
             <LoginForm />

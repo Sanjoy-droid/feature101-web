@@ -39,8 +39,13 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div className="relative hidden items-center justify-center border-l border-border bg-muted lg:flex">
-        <Binary className="size-32 text-muted-foreground/70" strokeWidth={1} />
+      <div className="relative hidden items-center justify-center overflow-hidden border-l border-border bg-muted lg:flex">
+        <div className="dot-grid absolute inset-0" />
+        <div className="login-orb" aria-hidden="true" />
+        <Binary
+          className="relative z-10 size-32 text-muted-foreground/70"
+          strokeWidth={1}
+        />
       </div>
     </div>
   );

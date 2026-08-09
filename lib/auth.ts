@@ -2,8 +2,8 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { magicLink } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
-import { prisma } from "@/lib/prisma"; // your existing prisma client
 import { Resend } from "resend";
+import { prisma } from "@/lib/prisma";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -11,24 +11,19 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
-  trustedOrigins: ["https://feature101.dev", "https://www.feature101.dev"],
+  secret: process.env.BETTER_AUTH_SECRET,
+  baseURL: process.env.BETTER_AUTH_URL,
   plugins: [
     magicLink({
       sendMagicLink: async ({ email, url }) => {
         await resend.emails.send({
-          from: "feature101 <noreply@feature101.dev>",
+          from: "feature101 <login@feature101.dev>", // confirm verified sender
           to: email,
-          subject: "Your sign-in link for feature101",
-          html: `
-            <p>Click the link below to access your dashboard.</p>
-            <a href="${url}">Sign in to feature101</a>
-            <p>This link expires in 5 minutes.</p>
-          `,
+          subject: "Sign in to feature101",
+          html: `<p>Click below to sign in to feature101:</p><p><a href="${url}">${url}</a></p><p>This link expires in 5 minutes. Didn't request this? Ignore this email.</p>`,
         });
       },
-      //disableSignUp: true, // only existing yearly subscribers can sign in
-      expiresIn: 300,
     }),
-    nextCookies(), // must be last
+    nextCookies(), // must stay last
   ],
 });

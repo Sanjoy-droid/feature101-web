@@ -361,3 +361,24 @@ a:hover .logo-icon-wrap {
     oklch(0.18 0.02 280) 100%
   );
 }
+
+.flow-connector {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-connector::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(var(--primary)),
+    transparent
+  );
+  animation: flow-pulse 3s linear infinite;
+}

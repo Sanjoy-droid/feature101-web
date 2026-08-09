@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { loginSchema } from "@/lib/auth.schema";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,14 +16,22 @@ export function LoginForm({
 }: React.ComponentProps<"form">) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [fieldError, setFieldError] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email) return;
+
+    const parsed = loginSchema.safeParse({ email });
+    if (!parsed.success) {
+      setFieldError(parsed.error.issues[0]?.message ?? "Invalid email");
+      setStatus("error");
+      return;
+    }
+    setFieldError(null);
     setStatus("loading");
 
     const { error } = await authClient.signIn.magicLink({
-      email,
+      email: parsed.data.email,
       callbackURL: "/dashboard",
     });
 
@@ -45,7 +54,7 @@ export function LoginForm({
 
       {status === "error" && (
         <p className="text-sm text-center text-destructive">
-          Something went wrong. Try again.
+          {fieldError ?? "Something went wrong. Try again."}
         </p>
       )}
 
@@ -77,7 +86,10 @@ export function LoginForm({
               type="email"
               placeholder="you@example.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldError) setFieldError(null);
+              }}
               disabled={status === "loading"}
               required
             />
@@ -89,10 +101,7 @@ export function LoginForm({
             disabled={status === "loading"}
           >
             {status === "loading" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                Sending…
-              </>
+              <>Sending…</>
             ) : (
               <>
                 Send magic link

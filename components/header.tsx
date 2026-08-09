@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, X, LayoutDashboard, LogIn, LogOut } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { authClient } from "@/lib/auth-client";
 import {
   Sheet,
   SheetContent,
@@ -29,6 +30,7 @@ const docsNav = [
 
 export function Header() {
   const pathname = usePathname();
+  const { data: session } = authClient.useSession();
 
   const isActive = (href: string) => {
     if (href === "/docs/features") {
@@ -72,7 +74,7 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-3">
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
@@ -85,7 +87,38 @@ export function Header() {
                 <span className="text-xs">⌘</span>K
               </kbd>
             </button>
+
             <ModeToggle />
+
+            {/* Session-aware auth entry — desktop only, mobile handled in the sheet below */}
+            {session ? (
+              <div className="hidden items-center gap-1 md:flex">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95"
+                >
+                  <LayoutDashboard className="h-4 w-4" />
+                  Dashboard
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                  onClick={() => authClient.signOut()}
+                  aria-label="Log out"
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95 md:flex"
+              >
+                <LogIn className="h-4 w-4" />
+                Login
+              </Link>
+            )}
           </nav>
 
           <Sheet>
@@ -166,7 +199,7 @@ export function Header() {
                 </div>
 
                 {/* Features — flat, no category headers */}
-                <div>
+                <div className="mb-6">
                   <h4 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
                     Features
                   </h4>
@@ -201,6 +234,52 @@ export function Header() {
                         </Link>
                       </SheetClose>
                     ))}
+                  </div>
+                </div>
+
+                {/* Account — session-aware */}
+                <div>
+                  <h4 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                    Account
+                  </h4>
+                  <div className="grid grid-flow-row auto-rows-max">
+                    {session ? (
+                      <>
+                        <SheetClose asChild>
+                          <Link
+                            href="/dashboard"
+                            className={cn(
+                              "group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-base transition-colors",
+                              pathname === "/dashboard"
+                                ? "font-medium text-brand"
+                                : "text-muted-foreground hover:text-brand",
+                            )}
+                          >
+                            <LayoutDashboard className="h-4 w-4" />
+                            Dashboard
+                          </Link>
+                        </SheetClose>
+                        <SheetClose asChild>
+                          <button
+                            onClick={() => authClient.signOut()}
+                            className="group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-left text-base text-muted-foreground transition-colors hover:text-brand"
+                          >
+                            <LogOut className="h-4 w-4" />
+                            Log out
+                          </button>
+                        </SheetClose>
+                      </>
+                    ) : (
+                      <SheetClose asChild>
+                        <Link
+                          href="/login"
+                          className="group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-base text-muted-foreground transition-colors hover:text-brand"
+                        >
+                          <LogIn className="h-4 w-4" />
+                          Login
+                        </Link>
+                      </SheetClose>
+                    )}
                   </div>
                 </div>
               </div>

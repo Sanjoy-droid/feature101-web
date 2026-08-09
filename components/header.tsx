@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { Menu, Search, X, LayoutDashboard, LogIn, LogOut } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,9 @@ const docsNav = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const { data: session } = authClient.useSession();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/docs/features") {
@@ -38,6 +41,13 @@ export function Header() {
     }
     return pathname.startsWith(href);
   };
+
+  async function handleLogout() {
+    setIsLoggingOut(true);
+    await authClient.signOut();
+    router.push("/");
+    router.refresh();
+  }
 
   // Flattened — category grouping is dead, this is just for filtering (core excluded upstream)
   const features = Object.values(groupFeaturesByCategory()).flat();
@@ -64,7 +74,7 @@ export function Header() {
                   "relative rounded-lg px-3 py-1.5 transition-all duration-150",
                   isActive(link.href)
                     ? "text-primary font-medium"
-                    : "text-muted-foreground/90 hover:text-muted-foreground/95",
+                    : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -74,12 +84,12 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center gap-3">
+          <nav className="flex items-center gap-1">
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-muted/40 px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/70 hover:text-muted-foreground/95"
+              className="mr-2 inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-muted/40 px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/70 hover:text-muted-foreground/95"
             >
               <Search className="h-4 w-4" />
               <span className="hidden md:inline">Search...</span>
@@ -95,25 +105,29 @@ export function Header() {
               <div className="hidden items-center gap-1 md:flex">
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95"
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150",
+                    isActive("/dashboard")
+                      ? "text-primary font-medium"
+                      : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground",
+                  )}
                 >
                   <LayoutDashboard className="h-4 w-4" />
                   Dashboard
                 </Link>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 text-muted-foreground hover:text-foreground"
-                  onClick={() => authClient.signOut()}
-                  aria-label="Log out"
+                <button
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <LogOut className="h-4 w-4" />
-                </Button>
+                  Logout
+                </button>
               </div>
             ) : (
               <Link
                 href="/login"
-                className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:text-muted-foreground/95 md:flex"
+                className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground md:flex"
               >
                 <LogIn className="h-4 w-4" />
                 Login
@@ -255,19 +269,21 @@ export function Header() {
                                 : "text-muted-foreground hover:text-brand",
                             )}
                           >
+                            {pathname === "/dashboard" && (
+                              <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
+                            )}
                             <LayoutDashboard className="h-4 w-4" />
                             Dashboard
                           </Link>
                         </SheetClose>
-                        <SheetClose asChild>
-                          <button
-                            onClick={() => authClient.signOut()}
-                            className="group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-left text-base text-muted-foreground transition-colors hover:text-brand"
-                          >
-                            <LogOut className="h-4 w-4" />
-                            Log out
-                          </button>
-                        </SheetClose>
+                        <button
+                          onClick={handleLogout}
+                          disabled={isLoggingOut}
+                          className="group relative flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-3 text-left text-base text-muted-foreground transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <LogOut className="h-4 w-4" />
+                          Logout
+                        </button>
                       </>
                     ) : (
                       <SheetClose asChild>

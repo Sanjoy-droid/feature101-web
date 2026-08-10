@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -32,6 +31,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
+  license License?
   @@unique([email])
   @@map("user")
 }
@@ -82,4 +82,22 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+enum LicenseStatus {
+  ACTIVE
+  REFUNDED
+}
+
+model License {
+  id             String        @id @default(cuid())
+  userId         String        @unique
+  status         LicenseStatus @default(ACTIVE)
+  dodoPaymentId  String?       @unique
+  dodoCustomerId String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@map("licenses")
 }

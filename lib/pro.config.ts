@@ -1,6 +1,6 @@
 // POST-CREATE: make the one-time "Pro" product in the Dodo dashboard,
 // then paste its product ID below.
-export const PRO_PRODUCT_ID = "pdt_FILL_IN_PRO"; // replace
+export const PRO_PRODUCT_ID = "pdt_0Nl3xkZO7BjIPrigeDvF3";
 
 export const FREE_PLAN = {
   name: "Free",

@@ -11,7 +11,7 @@ export const POST = Webhooks({
   onPaymentSucceeded: async (payload) => {
     const data = payload.data as unknown as {
       payment_id: string;
-      customer_id?: string;
+      customer?: { customer_id: string };
       metadata?: Record<string, string>;
     };
 
@@ -24,12 +24,12 @@ export const POST = Webhooks({
         userId,
         status: "ACTIVE",
         dodoPaymentId: data.payment_id,
-        dodoCustomerId: data.customer_id,
+        dodoCustomerId: data.customer?.customer_id,
       },
       update: {
         status: "ACTIVE",
         dodoPaymentId: data.payment_id,
-        dodoCustomerId: data.customer_id,
+        dodoCustomerId: data.customer?.customer_id,
       },
     });
   },

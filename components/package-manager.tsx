@@ -3,8 +3,10 @@
 import { Check, Copy, Terminal } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { usePackageManager } from "@/lib/use-package-manager";
+import type { PackageManager } from "@/lib/use-package-manager";
 
-type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
+const PACKAGE_MANAGERS: PackageManager[] = ["pnpm", "npm", "yarn", "bun"];
 
 const PM_COMMANDS: Record<PackageManager, (slug: string) => string> = {
   pnpm: (slug) => `pnpm dlx feature101@latest add ${slug}`,
@@ -12,8 +14,6 @@ const PM_COMMANDS: Record<PackageManager, (slug: string) => string> = {
   yarn: (slug) => `yarn dlx feature101@latest add ${slug}`,
   bun: (slug) => `bunx --bun feature101@latest add ${slug}`,
 };
-
-const PACKAGE_MANAGERS: PackageManager[] = ["pnpm", "npm", "yarn", "bun"];
 
 interface PackageManagerCommandProps {
   slug: string;
@@ -24,7 +24,7 @@ export function PackageManagerCommand({
   slug,
   className,
 }: PackageManagerCommandProps) {
-  const [active, setActive] = useState<PackageManager>("npm");
+  const [active, setActive] = usePackageManager();
   const [copied, setCopied] = useState(false);
 
   const command = PM_COMMANDS[active](slug);

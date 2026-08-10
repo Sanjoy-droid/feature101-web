@@ -9,7 +9,8 @@ import { CopyCommandButton } from "@/components/copy-command-button";
 
 export const metadata: Metadata = {
   title: "Features - feature101",
-  description: "Browse all available full-stack primitives. Each feature is a complete, production-ready vertical slice — from UI to database.",
+  description:
+    "Browse all available full-stack primitives. Each feature is a complete, production-ready vertical slice — from UI to database.",
 };
 
 export default function FeaturesPage() {

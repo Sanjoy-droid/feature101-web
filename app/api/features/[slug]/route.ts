@@ -43,22 +43,14 @@ export async function GET(
     );
   }
 
-  const license = await prisma.licenseKey.findUnique({ where: { key } });
-
-  if (!license || !license.valid) {
+  const license = await prisma.license.findUnique({ where: { key } });
+  if (!license || license.status !== "ACTIVE") {
     return NextResponse.json(
       {
-        error: "🔒 Invalid or revoked license key.",
-        upgrade: "https://www.feature101.dev/pricing",
-      },
-      { status: 403 },
-    );
-  }
-
-  if (license.expiresAt && license.expiresAt < new Date()) {
-    return NextResponse.json(
-      {
-        error: "🔒 Your license has expired. Renew at feature101.dev/pricing",
+        error:
+          license?.status === "REFUNDED"
+            ? "🔒 This license was refunded. Purchase again at feature101.dev/pricing"
+            : "🔒 Invalid license key.",
         upgrade: "https://www.feature101.dev/pricing",
       },
       { status: 403 },

@@ -1,10 +1,11 @@
 import { Webhooks } from "@dodopayments/nextjs";
 import { prisma } from "@/lib/prisma";
-
+import { generateLicenseKey } from "@/lib/license-key";
 // One-time purchase only — no subscription lifecycle events needed.
 // Field names below (payment_id, customer_id, metadata) follow Dodo's
 // existing naming elsewhere in their payloads. Confirm against a real
 // test webhook delivery in the Dodo dashboard before going live.
+
 export const POST = Webhooks({
   webhookKey: process.env.DODO_PAYMENTS_WEBHOOK_KEY!,
 
@@ -23,6 +24,7 @@ export const POST = Webhooks({
       create: {
         userId,
         status: "ACTIVE",
+        key: generateLicenseKey(),
         dodoPaymentId: data.payment_id,
         dodoCustomerId: data.customer?.customer_id,
       },
@@ -30,6 +32,7 @@ export const POST = Webhooks({
         status: "ACTIVE",
         dodoPaymentId: data.payment_id,
         dodoCustomerId: data.customer?.customer_id,
+        // key intentionally omitted — never rotate on retry
       },
     });
   },

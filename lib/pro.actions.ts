@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getSessionUserId } from "@/lib/get-session-user";
 import { dodo } from "@/lib/dodo";
 import { prisma } from "@/lib/prisma";
+import { generateLicenseKey } from "@/lib/license-key";
 import { PRO_PRODUCT_ID } from "@/lib/pro.config";
 
 const returnUrlSchema = z.string().url();
@@ -14,6 +15,7 @@ const returnUrlSchema = z.string().url();
  * accepted from the client. It's the webhook's only way to map a Dodo
  * payment back to a user.
  */
+
 export async function createProCheckoutAction(): Promise<{
   checkoutUrl: string;
 }> {
@@ -59,4 +61,44 @@ export async function getProStatusAction(): Promise<{ isPro: boolean }> {
   });
 
   return { isPro: license?.status === "ACTIVE" };
+}
+
+/**
+ * Returns the current user's license key for display on /account.
+ * Session-gated — throws Unauthorized for anonymous users (unlike
+ * getProStatusAction, this page requires a real session to reach at all).
+ */
+export async function getLicenseAction(): Promise<{
+  key: string | null;
+  status: "ACTIVE" | "REFUNDED" | null;
+}> {
+  const userId = await getSessionUserId();
+
+  const license = await prisma.license.findUnique({
+    where: { userId },
+    select: { key: true, status: true },
+  });
+
+  if (!license) return { key: null, status: null };
+  return { key: license.key, status: license.status };
+}
+
+/**
+ * Rotates the current user's license key. Old key stops working
+ * immediately — any CLI using it will get 403 on next call.
+ */
+export async function regenerateLicenseKeyAction(): Promise<{ key: string }> {
+  const userId = await getSessionUserId();
+
+  const license = await prisma.license.findUnique({
+    where: { userId },
+    select: { status: true },
+  });
+  if (!license || license.status !== "ACTIVE") {
+    throw new Error("No active Pro license to regenerate a key for.");
+  }
+
+  const key = generateLicenseKey();
+  await prisma.license.update({ where: { userId }, data: { key } });
+  return { key };
 }

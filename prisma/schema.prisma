@@ -81,6 +81,7 @@ model License {
   id             String        @id @default(cuid())
   userId         String        @unique
   status         LicenseStatus @default(ACTIVE)
+  key            String        @unique // sent as x-feature101-key header by the CLI
   dodoPaymentId  String?       @unique
   dodoCustomerId String?
   createdAt      DateTime      @default(now())

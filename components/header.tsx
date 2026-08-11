@@ -118,7 +118,7 @@ export function Header() {
                 <button
                   onClick={handleLogout}
                   disabled={isLoggingOut}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground disabled:opacity-50 disabled:cursor-default"
                 >
                   <LogOut className="h-4 w-4" />
                   Logout

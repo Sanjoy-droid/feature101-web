@@ -1,7 +1,7 @@
 import { AnimateIn } from "@/components/animate-in";
 import { CodeBlock } from "@/components/code-block";
-import { SectionLabel } from "@/components/home/section-label";
 import { howItWorksFeatures } from "@/lib/homepage-data";
+import { HomeSectionLabel } from "./home-section-label";
 
 export function HowItWorks() {
   return (
@@ -9,7 +9,7 @@ export function HowItWorks() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>How it works</SectionLabel>
+            <HomeSectionLabel>How it works</HomeSectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Three steps. Ship in seconds.
             </h2>

@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 import { AnimateIn } from "@/components/animate-in";
 import { CodeBlock } from "@/components/code-block";
-import { SectionLabel } from "@/components/home/section-label";
 import { manualSteps } from "@/lib/homepage-data";
+import { HomeSectionLabel } from "./home-section-label";
 
 export function BeforeAfter() {
   const totalLines = manualSteps.reduce((sum, s) => sum + s.lines, 0);
@@ -21,9 +21,9 @@ export function BeforeAfter() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>
+            <HomeSectionLabel>
               Why <span className="normal-case">feature101</span>
-            </SectionLabel>
+            </HomeSectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Stop rebuilding the same patterns
             </h2>

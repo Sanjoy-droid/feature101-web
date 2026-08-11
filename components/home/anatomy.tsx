@@ -1,13 +1,13 @@
 import { AnimateIn } from "@/components/animate-in";
-import { SectionLabel } from "@/components/home/section-label";
 import { anatomyLayers } from "@/lib/homepage-data";
+import { HomeSectionLabel } from "./home-section-label";
 
 export function Anatomy() {
   return (
     <section className="container py-12 md:py-20">
       <AnimateIn>
         <div className="mb-8 text-center md:mb-12">
-          <SectionLabel>Anatomy of a feature</SectionLabel>
+          <HomeSectionLabel>Anatomy of a feature</HomeSectionLabel>
           <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
             What one command gives you
           </h2>

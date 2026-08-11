@@ -87,7 +87,12 @@ export function OpenInAiMenu({ slug, markdown }: OpenInAiMenuProps) {
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          {copied ? "Copied" : "Copy Page"}
+          <span className="grid">
+            <span className="invisible col-start-1 row-start-1">Copy Page</span>
+            <span className="col-start-1 row-start-1">
+              {copied ? "Copied" : "Copy Page"}
+            </span>
+          </span>
         </button>
 
         {/* Divider */}

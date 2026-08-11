@@ -56,3 +56,13 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+::selection {
+  background-color: color-mix(in oklch, var(--color-brand) 45%, transparent);
+  color: var(--color-foreground);
+}
+
+::-moz-selection {
+  background-color: color-mix(in oklch, var(--color-brand) 45%, transparent);
+  color: var(--color-foreground);
+}

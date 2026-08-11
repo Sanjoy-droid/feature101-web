@@ -32,7 +32,7 @@ export function PackageManagerCommand({
   const copy = async () => {
     await navigator.clipboard.writeText(command);
     setCopied(true);
-    setTimeout(() => setCopied(false), 800);
+    setTimeout(() => setCopied(false), 1500);
   };
 
   return (

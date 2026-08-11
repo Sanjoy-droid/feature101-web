@@ -8,11 +8,16 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import * as z from "zod";
 
 type SubscribeFormStatus = "idle" | "loading" | "success" | "error";
 
 const FAKE_SUBSCRIBE_MS = 700;
 const DEMO_SUBSCRIBER_COUNT = 1284;
+
+const subscribeSchema = z.object({
+  email: z.email("Enter a valid email").trim().toLowerCase(),
+});
 
 function SudoSubscribeForm() {
   const [email, setEmail] = useState("");
@@ -24,12 +29,19 @@ function SudoSubscribeForm() {
     e.preventDefault();
     if (!email || status === "loading") return;
 
+    const parsed = subscribeSchema.safeParse({ email });
+    if (!parsed.success) {
+      setStatus("error");
+      setError(parsed.error.issues[0]?.message ?? "Invalid email");
+      return;
+    }
+
     setStatus("loading");
     setError(null);
 
     setTimeout(() => {
       // Simple canned branch so the demo can show both success copy paths
-      const isAlready = email.trim().toLowerCase() === "demo@feature101.dev";
+      const isAlready = parsed.data.email === "demo@feature101.dev";
       setAlreadySubscribed(isAlready);
       setStatus("success");
     }, FAKE_SUBSCRIBE_MS);

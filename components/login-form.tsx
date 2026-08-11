@@ -69,7 +69,7 @@ export function LoginForm({
               setStatus("idle");
               setEmail("");
             }}
-            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground cursor-pointer"
           >
             Use a different email
           </button>

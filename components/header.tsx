@@ -32,7 +32,7 @@ const docsNav = [
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isActive = (href: string) => {
@@ -101,7 +101,7 @@ export function Header() {
             <ModeToggle />
 
             {/* Session-aware auth entry — desktop only, mobile handled in the sheet below */}
-            {session ? (
+            {isPending ? null : session ? (
               <div className="hidden items-center gap-1 md:flex">
                 <Link
                   href="/dashboard"
@@ -257,7 +257,7 @@ export function Header() {
                     Account
                   </h4>
                   <div className="grid grid-flow-row auto-rows-max">
-                    {session ? (
+                    {isPending ? null : session ? (
                       <>
                         <SheetClose asChild>
                           <Link

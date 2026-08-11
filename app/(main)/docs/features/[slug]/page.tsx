@@ -5,6 +5,7 @@ import { DocsLayout } from "@/components/docs-layout";
 import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
+import { buildFeatureMarkdown } from "@/lib/markdown/feature-markdown";
 import { CodeBlock } from "@/components/code-block";
 import { hasDemoComponent, hasLivePreview } from "@/lib/demo-registry";
 import { DemoRenderer } from "@/lib/demo-renderer";
@@ -77,6 +78,8 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
   if (!feature) {
     notFound();
   }
+
+  const markdown = buildFeatureMarkdown(slug) ?? "";
 
   const importLine = config?.postInstall
     ?.find((s) => s.startsWith("Import:"))
@@ -155,7 +158,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            <OpenInAiMenu slug={feature.slug} />
+            <OpenInAiMenu slug={feature.slug} markdown={markdown} />
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {renderDescriptionWithLinks(

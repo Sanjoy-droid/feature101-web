@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { regenerateLicenseKeyAction } from "@/lib/pro.actions";
+//import { regenerateLicenseKeyAction } from "@/lib/pro.actions";
 
 export function LicenseKeyCard({ licenseKey }: { licenseKey: string }) {
   const [key, setKey] = useState(licenseKey);
@@ -26,8 +26,8 @@ export function LicenseKeyCard({ licenseKey }: { licenseKey: string }) {
     setIsRegenerating(true);
     setError(null);
     try {
-      const result = await regenerateLicenseKeyAction();
-      setKey(result.key);
+      // const result = await regenerateLicenseKeyAction();
+      // setKey(result.key);
       setConfirming(false);
     } catch (err) {
       setError(

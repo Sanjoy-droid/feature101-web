@@ -5,6 +5,7 @@ import { OpenAI, Claude, Perplexity, Grok, Mistral } from "@lobehub/icons";
 
 interface OpenInAiMenuProps {
   slug: string;
+  markdown: string;
 }
 
 function buildPrompt(pageUrl: string) {
@@ -44,7 +45,7 @@ const providers = [
   },
 ];
 
-export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
+export function OpenInAiMenu({ slug, markdown }: OpenInAiMenuProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -68,9 +69,7 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
   }
 
   async function handleCopyMarkdown() {
-    const res = await fetch(markdownUrl());
-    const text = await res.text();
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(markdown);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }

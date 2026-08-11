@@ -21,13 +21,13 @@ export async function createProCheckoutAction(): Promise<{
 }> {
   const userId = await getSessionUserId();
 
-  const existing = await prisma.license.findUnique({
-    where: { userId },
-    select: { status: true },
-  });
-  if (existing?.status === "ACTIVE") {
-    throw new Error("You already have an active Pro license.");
-  }
+  // const existing = await prisma.license.findUnique({
+  //   where: { userId },
+  //   select: { status: true },
+  // });
+  // if (existing?.status === "ACTIVE") {
+  //   throw new Error("You already have an active Pro license.");
+  // }
 
   const returnUrl = returnUrlSchema.parse(process.env.DODO_PAYMENTS_RETURN_URL);
 
@@ -55,12 +55,13 @@ export async function getProStatusAction(): Promise<{ isPro: boolean }> {
     return { isPro: false };
   }
 
-  const license = await prisma.license.findUnique({
-    where: { userId },
-    select: { status: true },
-  });
+  // const license = await prisma.license.findUnique({
+  //   where: { userId },
+  //   select: { status: true },
+  // });
 
-  return { isPro: license?.status === "ACTIVE" };
+  //return { isPro: license?.status === "ACTIVE" };
+  return { isPro: true }; // temporarily
 }
 
 /**
@@ -68,37 +69,37 @@ export async function getProStatusAction(): Promise<{ isPro: boolean }> {
  * Session-gated — throws Unauthorized for anonymous users (unlike
  * getProStatusAction, this page requires a real session to reach at all).
  */
-export async function getLicenseAction(): Promise<{
-  key: string | null;
-  status: "ACTIVE" | "REFUNDED" | null;
-}> {
-  const userId = await getSessionUserId();
+// export async function getLicenseAction(): Promise<{
+//   key: string | null;
+//   status: "ACTIVE" | "REFUNDED" | null;
+// }> {
+//   const userId = await getSessionUserId();
 
-  const license = await prisma.license.findUnique({
-    where: { userId },
-    select: { key: true, status: true },
-  });
+// const license = await prisma.license.findUnique({
+//   where: { userId },
+//   select: { key: true, status: true },
+// });
 
-  if (!license) return { key: null, status: null };
-  return { key: license.key, status: license.status };
-}
+// if (!license) return { key: null, status: null };
+// return { key: license.key, status: license.status };
+// }
 
 /**
  * Rotates the current user's license key. Old key stops working
  * immediately — any CLI using it will get 403 on next call.
  */
-export async function regenerateLicenseKeyAction(): Promise<{ key: string }> {
-  const userId = await getSessionUserId();
-
-  const license = await prisma.license.findUnique({
-    where: { userId },
-    select: { status: true },
-  });
-  if (!license || license.status !== "ACTIVE") {
-    throw new Error("No active Pro license to regenerate a key for.");
-  }
-
-  const key = generateLicenseKey();
-  await prisma.license.update({ where: { userId }, data: { key } });
-  return { key };
-}
+// export async function regenerateLicenseKeyAction(): Promise<{ key: string }> {
+//   const userId = await getSessionUserId();
+//
+//   const license = await prisma.license.findUnique({
+//     where: { userId },
+//     select: { status: true },
+//   });
+//   if (!license || license.status !== "ACTIVE") {
+//     throw new Error("No active Pro license to regenerate a key for.");
+//   }
+//
+//   const key = generateLicenseKey();
+//   await prisma.license.update({ where: { userId }, data: { key } });
+//   return { key };
+// }

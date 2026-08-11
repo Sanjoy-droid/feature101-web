@@ -19,22 +19,22 @@ export const POST = Webhooks({
     const userId = data.metadata?.userId;
     if (!userId) throw new Error("Webhook received with no userId in metadata");
 
-    await prisma.license.upsert({
-      where: { userId },
-      create: {
-        userId,
-        status: "ACTIVE",
-        key: generateLicenseKey(),
-        dodoPaymentId: data.payment_id,
-        dodoCustomerId: data.customer?.customer_id,
-      },
-      update: {
-        status: "ACTIVE",
-        dodoPaymentId: data.payment_id,
-        dodoCustomerId: data.customer?.customer_id,
-        // key intentionally omitted — never rotate on retry
-      },
-    });
+    // await prisma.license.upsert({
+    //   where: { userId },
+    //   create: {
+    //     userId,
+    //     status: "ACTIVE",
+    //     key: generateLicenseKey(),
+    //     dodoPaymentId: data.payment_id,
+    //     dodoCustomerId: data.customer?.customer_id,
+    //   },
+    //   update: {
+    //     status: "ACTIVE",
+    //     dodoPaymentId: data.payment_id,
+    //     dodoCustomerId: data.customer?.customer_id,
+    //     // key intentionally omitted — never rotate on retry
+    //   },
+    // });
   },
 
   onRefundSucceeded: async (payload) => {

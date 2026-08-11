@@ -15,13 +15,14 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   plugins: [
     magicLink({
-      expiresIn: 300, // 5 minutes — matches the copy in the email below
+      expiresIn: 300, // 5 minutes — matches the copy in MagicLinkEmail
       sendMagicLink: async ({ email, url }) => {
+        const { MagicLinkEmail } = await import("@/emails/MagicLinkEmail");
         await resend.emails.send({
           from: "feature101 <login@feature101.dev>",
           to: email,
           subject: "Sign in to feature101",
-          html: `<p>Click below to sign in to feature101:</p><p><a href="${url}">${url}</a></p><p>This link expires in 5 minutes. Didn't request this? Ignore this email.</p>`,
+          react: MagicLinkEmail({ url }),
         });
       },
     }),

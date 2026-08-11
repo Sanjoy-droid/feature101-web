@@ -18,6 +18,11 @@ import {
   Boxes,
   ServerCog,
   Database,
+  Terminal,
+  Code2,
+  Workflow,
+  PackagePlus,
+  Download,
 } from "lucide-react";
 
 import { PropsTable } from "@/components/props-table";
@@ -210,7 +215,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {/* Demo / Preview */}
         {(hasDemoComponent(slug) || hasLivePreview(slug)) && (
           <div className="space-y-3">
-            <SectionLabel>Preview</SectionLabel>
+            <SectionLabel icon={MonitorSmartphone}>Preview</SectionLabel>
             {hasDemoComponent(slug) ? (
               <div className="flex min-h-96 items-center justify-center rounded-xl border border-border bg-card shadow-sm py-14">
                 <DemoRenderer slug={slug} />
@@ -243,14 +248,14 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         )}
         {/* Install via CLI */}
         <div className="space-y-3">
-          <SectionLabel>Install via CLI</SectionLabel>
+          <SectionLabel icon={Download}>Install via CLI</SectionLabel>
           <PackageManagerCommand slug={feature.slug} />
         </div>
 
         {/* Import */}
         {importLine && (
           <div className="space-y-3">
-            <SectionLabel>Import</SectionLabel>
+            <SectionLabel icon={PackagePlus}>Import</SectionLabel>
             <CodeBlock code={importLine} language="ts" />
           </div>
         )}
@@ -258,7 +263,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {/* Usage */}
         {usageLines && usageLines.length > 0 && (
           <div className="space-y-3">
-            <SectionLabel>Usage</SectionLabel>
+            <SectionLabel icon={Code2}>Usage</SectionLabel>
             {usageLines.map((line, i) => (
               <CodeBlock key={i} code={line} language="tsx" />
             ))}
@@ -281,7 +286,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             {/* Layer legend */}
             {activeLayerDefs.length > 0 && (
               <div className="space-y-3">
-                <SectionLabel>Data Flow</SectionLabel>
+                <SectionLabel icon={Workflow}>Data Flow</SectionLabel>
                 <DataFlow layers={activeLayerDefs} />
               </div>
             )}

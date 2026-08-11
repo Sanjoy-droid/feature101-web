@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { loginSchema } from "@/lib/auth.schema";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { loginSchema } from "@/lib/auth.schema";
 
 type Status = "idle" | "loading" | "sent" | "error";
 
@@ -20,7 +20,6 @@ export function LoginForm({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     const parsed = loginSchema.safeParse({ email });
     if (!parsed.success) {
       setFieldError(parsed.error.issues[0]?.message ?? "Invalid email");
@@ -29,12 +28,10 @@ export function LoginForm({
     }
     setFieldError(null);
     setStatus("loading");
-
     const { error } = await authClient.signIn.magicLink({
       email: parsed.data.email,
       callbackURL: "/dashboard",
     });
-
     setStatus(error ? "error" : "sent");
   }
 
@@ -51,13 +48,11 @@ export function LoginForm({
           Enter your email — we&apos;ll send you a login link.
         </p>
       </div>
-
       {status === "error" && (
         <p className="text-sm text-center text-destructive">
           {fieldError ?? "Something went wrong. Try again."}
         </p>
       )}
-
       {status === "sent" ? (
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-sm text-emerald-400">
@@ -69,7 +64,7 @@ export function LoginForm({
               setStatus("idle");
               setEmail("");
             }}
-            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground cursor-pointer"
+            className="cursor-pointer text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
             Use a different email
           </button>
@@ -94,7 +89,6 @@ export function LoginForm({
               required
             />
           </div>
-
           <Button
             type="submit"
             className="w-full"

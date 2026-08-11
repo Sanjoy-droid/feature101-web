@@ -10,11 +10,11 @@ export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
 
-  const license = await prisma.licenseKey.findFirst({
+  const license = await prisma.license.findFirst({
     where: {
       email: session.user.email,
-      plan: { in: ["pro_yearly", "pro_lifetime"] },
-      valid: true,
+      plan: { in: ["PRO_YEARLY", "PRO_LIFETIME"] },
+      status: "ACTIVE",
     },
   });
 
@@ -25,7 +25,6 @@ export default async function DashboardPage() {
         day: "numeric",
       })
     : null;
-
   const isExpired = license?.expiresAt
     ? new Date(license.expiresAt) < new Date()
     : false;
@@ -34,7 +33,6 @@ export default async function DashboardPage() {
     <main className="relative min-h-[calc(100vh-4rem)] px-4 py-16">
       <div className="dot-grid absolute inset-0 pointer-events-none opacity-50" />
       <div className="hero-glow absolute inset-0 pointer-events-none" />
-
       <div className="relative z-10 container max-w-2xl mx-auto space-y-6 animate-fade-in-up">
         {/* header */}
         <div>
@@ -45,7 +43,6 @@ export default async function DashboardPage() {
             Your dashboard
           </h1>
         </div>
-
         {!license ? (
           /* no license state */
           <div className="rounded-xl border border-border bg-card p-8 text-center space-y-3">
@@ -68,8 +65,8 @@ export default async function DashboardPage() {
               No active license found for{" "}
               <span className="text-foreground font-medium">
                 {session.user.email}
-              </span>{" "}
-              doesn&apos;t have an active pro yearly plan.
+              </span>
+              .
             </p>
             <div className="flex gap-2 justify-center pt-2">
               <Link
@@ -103,7 +100,6 @@ export default async function DashboardPage() {
                   {isExpired ? "Expired" : "Active"}
                 </Badge>
               </div>
-
               {/* key display */}
               <div className="rounded-lg border border-border bg-muted/40 px-4 py-3 flex items-center justify-between gap-3">
                 <code className="font-mono text-sm tracking-wide truncate text-foreground/80">
@@ -111,18 +107,13 @@ export default async function DashboardPage() {
                 </code>
                 <CopyCommandButton command={license.key} />
               </div>
-
               {/* meta */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-border bg-muted/30 px-4 py-3">
+                <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 col-span-2">
                   <p className="text-xs text-muted-foreground mb-1">Plan</p>
                   <p className="text-sm font-medium capitalize">
                     {license.plan.replace(/_/g, " ")}
                   </p>
-                </div>
-                <div className="rounded-lg border border-border bg-muted/30 px-4 py-3">
-                  <p className="text-xs text-muted-foreground mb-1">Seats</p>
-                  <p className="text-sm font-medium">{license.seats}</p>
                 </div>
                 {expiresAt && (
                   <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 col-span-2">
@@ -138,9 +129,8 @@ export default async function DashboardPage() {
                 )}
               </div>
             </div>
-
             {/* subscription management */}
-            {license.subscriptionId && (
+            {license.dodoPaymentId && (
               <div className="rounded-xl border border-border bg-card p-6 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-medium">Subscription</p>
@@ -149,7 +139,7 @@ export default async function DashboardPage() {
                   </p>
                 </div>
                 <a
-                  href={`https://dodopayments.com/customer-portal/${license.subscriptionId}`}
+                  href={`https://dodopayments.com/customer-portal/${license.dodoPaymentId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground shrink-0"

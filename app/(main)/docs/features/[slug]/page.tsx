@@ -18,7 +18,6 @@ import {
   Boxes,
   ServerCog,
   Database,
-  Terminal,
   Code2,
   Workflow,
   PackagePlus,

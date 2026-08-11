@@ -1,3 +1,6 @@
+import { SectionLabel } from "@/components/section-label";
+import { Table2 } from "lucide-react";
+
 import { PropDefinition } from "@/lib/types";
 
 interface PropsTableProps {
@@ -7,9 +10,7 @@ interface PropsTableProps {
 export function PropsTable({ props }: PropsTableProps) {
   return (
     <div className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ">
-        Props
-      </h2>
+      <SectionLabel icon={Table2}>Props</SectionLabel>
       <div className="overflow-hidden rounded-xl border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">

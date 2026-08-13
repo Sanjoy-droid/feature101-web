@@ -103,7 +103,20 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row">
           <p className="text-sm text-muted-foreground/85">
             &copy; {new Date().getFullYear()} feature101. Built for developers
-            who ship fast.
+            who ship fast. <span className="mx-1">·</span>
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-foreground"
+            >
+              Privacy
+            </Link>
+            <span className="mx-1">·</span>
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-foreground"
+            >
+              Terms
+            </Link>
           </p>
           <p className="text-center text-sm text-muted-foreground/85 sm:text-right">
             Next.js &middot; Prisma &middot; PostgreSQL &middot; Zustand

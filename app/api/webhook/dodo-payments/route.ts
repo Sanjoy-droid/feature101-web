@@ -30,12 +30,12 @@ export const POST = Webhooks({
         plan: plan as "PRO_LIFETIME" | "PRO_YEARLY",
         status: "ACTIVE",
         key: generateLicenseKey(),
-        dodoPaymentId: data.payment_id,
+        dodoExternalId: data.payment_id,
         dodoCustomerId: data.customer?.customer_id,
       },
       update: {
         status: "ACTIVE",
-        dodoPaymentId: data.payment_id,
+        dodoExternalId: data.payment_id,
         dodoCustomerId: data.customer?.customer_id,
       },
     });
@@ -44,7 +44,7 @@ export const POST = Webhooks({
   onRefundSucceeded: async (payload) => {
     const data = payload.data as unknown as { payment_id: string };
     await prisma.license.update({
-      where: { dodoPaymentId: data.payment_id },
+      where: { dodoExternalId: data.payment_id },
       data: { status: "REFUNDED" },
     });
   },
@@ -68,7 +68,7 @@ export const POST = Webhooks({
         plan: "PRO_YEARLY",
         status: "ACTIVE",
         key: generateLicenseKey(),
-        dodoPaymentId: data.subscription_id,
+        dodoExternalId: data.subscription_id,
         dodoCustomerId: data.customer?.customer_id,
         expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
       },
@@ -83,7 +83,7 @@ export const POST = Webhooks({
   onSubscriptionRenewed: async (payload) => {
     const data = payload.data as unknown as { subscription_id: string };
     await prisma.license.update({
-      where: { dodoPaymentId: data.subscription_id },
+      where: { dodoExternalId: data.subscription_id },
       data: {
         status: "ACTIVE",
         expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
@@ -94,7 +94,7 @@ export const POST = Webhooks({
   onSubscriptionCancelled: async (payload) => {
     const data = payload.data as unknown as { subscription_id: string };
     await prisma.license.update({
-      where: { dodoPaymentId: data.subscription_id },
+      where: { dodoExternalId: data.subscription_id },
       data: { status: "CANCELLED" },
     });
   },
@@ -102,7 +102,7 @@ export const POST = Webhooks({
   onSubscriptionExpired: async (payload) => {
     const data = payload.data as unknown as { subscription_id: string };
     await prisma.license.update({
-      where: { dodoPaymentId: data.subscription_id },
+      where: { dodoExternalId: data.subscription_id },
       data: { status: "EXPIRED" },
     });
   },

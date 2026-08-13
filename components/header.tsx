@@ -54,6 +54,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[100] w-full border-b border-border/20 bg-background/60 backdrop-blur-md">
+      {/* Live region for dynamic status announcements */}
+      <span
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
+        {isLoggingOut ? "Signing out…" : ""}
+      </span>
+
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center">

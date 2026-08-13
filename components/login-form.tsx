@@ -40,6 +40,7 @@ export function LoginForm({
       className={cn("flex flex-col gap-6", className)}
       onSubmit={handleSubmit}
       noValidate
+      aria-busy={status === "loading"}
       {...props}
     >
       <div className="flex flex-col items-center gap-1 text-center">
@@ -79,6 +80,7 @@ export function LoginForm({
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => {

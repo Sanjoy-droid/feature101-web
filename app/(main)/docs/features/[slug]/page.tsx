@@ -162,7 +162,11 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               {feature.name}
             </h1>
-            <OpenInAiMenu slug={feature.slug} markdown={markdown} />
+            <OpenInAiMenu
+              pagePath={`/docs/features/${feature.slug}`}
+              markdown={markdown}
+              markdownHref={`/api/features/${feature.slug}/markdown`}
+            />
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {renderDescriptionWithLinks(

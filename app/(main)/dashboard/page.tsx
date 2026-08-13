@@ -130,24 +130,24 @@ export default async function DashboardPage() {
               </div>
             </div>
             {/* subscription management */}
-            {license.dodoPaymentId && (
-              <div className="rounded-xl border border-border bg-card p-6 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-sm font-medium">Subscription</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Manage billing, cancel, or update your plan.
-                  </p>
-                </div>
-                <a
-                  href={`https://dodopayments.com/customer-portal/${license.dodoPaymentId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground shrink-0"
-                >
-                  Manage →
-                </a>
-              </div>
-            )}
+            {/* {license.dodoPaymentId && ( */}
+            {/*   <div className="rounded-xl border border-border bg-card p-6 flex items-center justify-between gap-4"> */}
+            {/*     <div> */}
+            {/*       <p className="text-sm font-medium">Subscription</p> */}
+            {/*       <p className="text-xs text-muted-foreground mt-0.5"> */}
+            {/*         Manage billing, cancel, or update your plan. */}
+            {/*       </p> */}
+            {/*     </div> */}
+            {/*     <a */}
+            {/*       href={`https://dodopayments.com/customer-portal/${license.dodoPaymentId}`} */}
+            {/*       target="_blank" */}
+            {/*       rel="noopener noreferrer" */}
+            {/*       className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground shrink-0" */}
+            {/*     > */}
+            {/*       Manage → */}
+            {/*     </a> */}
+            {/*   </div> */}
+            {/* )} */}
           </>
         )}
       </div>

@@ -57,20 +57,20 @@ export async function createProCheckoutAction(
  * Catches Unauthorized so anonymous visitors on /pricing get
  * { isPro: false } instead of an error.
  */
-export async function getProStatusAction(): Promise<{ isPro: boolean }> {
+export async function getProStatusAction(): Promise<{
+  plan: "PRO_LIFETIME" | "PRO_YEARLY" | null;
+}> {
   let userId: string;
   try {
     userId = await getSessionUserId();
   } catch {
-    return { isPro: false };
+    return { plan: null };
   }
-
   const license = await prisma.license.findUnique({
     where: { userId },
-    select: { status: true },
+    select: { status: true, plan: true },
   });
-
-  return { isPro: license?.status === "ACTIVE" };
+  return { plan: license?.status === "ACTIVE" ? license.plan : null };
 }
 
 /**

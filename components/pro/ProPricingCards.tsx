@@ -11,7 +11,11 @@ import {
   PRO_YEARLY_PLAN,
 } from "@/lib/pro.config";
 
-export function ProPricingCards({ isPro }: { isPro: boolean }) {
+export function ProPricingCards({
+  plan,
+}: {
+  plan: "PRO_LIFETIME" | "PRO_YEARLY" | null;
+}) {
   const [loadingPlan, setLoadingPlan] = useState<
     "PRO_LIFETIME" | "PRO_YEARLY" | null
   >(null);
@@ -81,7 +85,7 @@ export function ProPricingCards({ isPro }: { isPro: boolean }) {
               {PRO_YEARLY_PLAN.description}
             </p>
           </div>
-          {isPro && (
+          {plan === "PRO_YEARLY" && (
             <Badge
               variant="secondary"
               className="shrink-0 border border-primary/20 bg-primary/10 text-primary text-xs"
@@ -112,7 +116,7 @@ export function ProPricingCards({ isPro }: { isPro: boolean }) {
             </li>
           ))}
         </ul>
-        {isPro ? (
+        {plan === "PRO_YEARLY" ? (
           <Button
             variant="outline"
             className="h-11 w-full rounded-xl text-[15px]"
@@ -152,7 +156,7 @@ export function ProPricingCards({ isPro }: { isPro: boolean }) {
               {PRO_LIFETIME_PLAN.description}
             </p>
           </div>
-          {isPro && (
+          {plan === "PRO_LIFETIME" && (
             <Badge
               variant="secondary"
               className="shrink-0 border border-primary/20 bg-primary/10 text-primary text-xs"
@@ -183,7 +187,7 @@ export function ProPricingCards({ isPro }: { isPro: boolean }) {
             </li>
           ))}
         </ul>
-        {isPro ? (
+        {plan === "PRO_LIFETIME" ? (
           <Button
             variant="outline"
             className="h-11 w-full rounded-xl text-[15px]"

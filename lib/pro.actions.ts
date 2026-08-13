@@ -5,9 +5,13 @@ import { getSessionUserId } from "@/lib/get-session-user";
 import { dodo } from "@/lib/dodo";
 import { prisma } from "@/lib/prisma";
 import { generateLicenseKey } from "@/lib/license-key";
-import { PRO_PRODUCT_ID } from "@/lib/pro.config";
+import {
+  PRO_LIFETIME_PRODUCT_ID,
+  PRO_YEARLY_PRODUCT_ID,
+} from "@/lib/pro.config";
+import { LicenseStatus } from "@/generated/prisma/enums";
 
-const returnUrlSchema = z.string().url();
+const returnUrlSchema = z.url();
 
 /**
  * Creates a one-time checkout session for the site-wide Pro license.
@@ -16,24 +20,30 @@ const returnUrlSchema = z.string().url();
  * payment back to a user.
  */
 
-export async function createProCheckoutAction(): Promise<{
-  checkoutUrl: string;
-}> {
+export async function createProCheckoutAction(
+  plan: "PRO_LIFETIME" | "PRO_YEARLY",
+): Promise<{ checkoutUrl: string }> {
   const userId = await getSessionUserId();
+  const user = await prisma.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { email: true },
+  });
 
-  // const existing = await prisma.license.findUnique({
-  //   where: { userId },
-  //   select: { status: true },
-  // });
-  // if (existing?.status === "ACTIVE") {
-  //   throw new Error("You already have an active Pro license.");
-  // }
+  const existing = await prisma.license.findUnique({
+    where: { userId },
+    select: { status: true },
+  });
+  if (existing?.status === "ACTIVE") {
+    throw new Error("You already have an active Pro license.");
+  }
 
   const returnUrl = returnUrlSchema.parse(process.env.DODO_PAYMENTS_RETURN_URL);
+  const productId =
+    plan === "PRO_LIFETIME" ? PRO_LIFETIME_PRODUCT_ID : PRO_YEARLY_PRODUCT_ID;
 
   const session = await dodo.checkoutSessions.create({
-    product_cart: [{ product_id: PRO_PRODUCT_ID, quantity: 1 }],
-    metadata: { userId },
+    product_cart: [{ product_id: productId, quantity: 1 }],
+    metadata: { userId, plan, email: user.email },
     return_url: returnUrl,
   });
 
@@ -55,13 +65,12 @@ export async function getProStatusAction(): Promise<{ isPro: boolean }> {
     return { isPro: false };
   }
 
-  // const license = await prisma.license.findUnique({
-  //   where: { userId },
-  //   select: { status: true },
-  // });
+  const license = await prisma.license.findUnique({
+    where: { userId },
+    select: { status: true },
+  });
 
-  //return { isPro: license?.status === "ACTIVE" };
-  return { isPro: true }; // temporarily
+  return { isPro: license?.status === "ACTIVE" };
 }
 
 /**
@@ -69,37 +78,37 @@ export async function getProStatusAction(): Promise<{ isPro: boolean }> {
  * Session-gated — throws Unauthorized for anonymous users (unlike
  * getProStatusAction, this page requires a real session to reach at all).
  */
-// export async function getLicenseAction(): Promise<{
-//   key: string | null;
-//   status: "ACTIVE" | "REFUNDED" | null;
-// }> {
-//   const userId = await getSessionUserId();
+export async function getLicenseAction(): Promise<{
+  key: string | null;
+  status: LicenseStatus | null;
+}> {
+  const userId = await getSessionUserId();
 
-// const license = await prisma.license.findUnique({
-//   where: { userId },
-//   select: { key: true, status: true },
-// });
+  const license = await prisma.license.findUnique({
+    where: { userId },
+    select: { key: true, status: true },
+  });
 
-// if (!license) return { key: null, status: null };
-// return { key: license.key, status: license.status };
-// }
+  if (!license) return { key: null, status: null };
+  return { key: license.key, status: license.status };
+}
 
 /**
  * Rotates the current user's license key. Old key stops working
  * immediately — any CLI using it will get 403 on next call.
  */
-// export async function regenerateLicenseKeyAction(): Promise<{ key: string }> {
-//   const userId = await getSessionUserId();
-//
-//   const license = await prisma.license.findUnique({
-//     where: { userId },
-//     select: { status: true },
-//   });
-//   if (!license || license.status !== "ACTIVE") {
-//     throw new Error("No active Pro license to regenerate a key for.");
-//   }
-//
-//   const key = generateLicenseKey();
-//   await prisma.license.update({ where: { userId }, data: { key } });
-//   return { key };
-// }
+export async function regenerateLicenseKeyAction(): Promise<{ key: string }> {
+  const userId = await getSessionUserId();
+
+  const license = await prisma.license.findUnique({
+    where: { userId },
+    select: { status: true },
+  });
+  if (!license || license.status !== "ACTIVE") {
+    throw new Error("No active Pro license to regenerate a key for.");
+  }
+
+  const key = generateLicenseKey();
+  await prisma.license.update({ where: { userId }, data: { key } });
+  return { key };
+}

@@ -6,6 +6,8 @@ import { featureRegistry } from "@/lib/registry";
 import { getFeature } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
 import { CopyCommandButton } from "@/components/copy-command-button";
+import { OpenInAiMenu } from "@/components/open-in-ai-menu";
+import { buildFeaturesIndexMarkdown } from "@/lib/markdown/features-index-markdown";
 
 export const metadata: Metadata = {
   title: "Features - feature101",
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function FeaturesPage() {
+  const markdown = buildFeaturesIndexMarkdown();
+
   const visibleFeatures = featureRegistry.filter((f) => f.category !== "core");
   const totalFeatures = visibleFeatures.length;
 
@@ -33,13 +37,16 @@ export default function FeaturesPage() {
       <div className="space-y-10">
         {/* Header */}
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
-              Features
-            </h1>
-            <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
-              {totalFeatures} live
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+                Features
+              </h1>
+              <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+                {totalFeatures} live
+              </span>
+            </div>
+            <OpenInAiMenu pagePath="/docs/features" markdown={markdown} />
           </div>
           <p className="mt-2 text-lg text-muted-foreground">
             Browse all available primitives. Each feature is a complete,

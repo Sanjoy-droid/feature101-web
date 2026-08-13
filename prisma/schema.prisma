@@ -91,7 +91,7 @@ model License {
   plan           LicensePlan   @default(PRO_LIFETIME)
   status         LicenseStatus @default(ACTIVE)
   key            String        @unique // sent as x-feature101-key header by the CLI
-  dodoPaymentId  String?       @unique
+  dodoExternalId String?       @unique
   dodoCustomerId String?
   expiresAt      DateTime? // null for lifetime plans
   createdAt      DateTime      @default(now())

@@ -127,7 +127,7 @@ export function TerminalDemo() {
     };
   }, [phase]);
 
-  const cursor = cursorVisible && phase !== "done" ? "▋" : "\u00A0";
+  const cursor = cursorVisible && phase === "typing" ? "▋" : "\u00A0";
 
   return (
     <div className="terminal-window w-full">

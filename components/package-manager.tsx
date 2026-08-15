@@ -26,7 +26,7 @@ const PM_ICONS: Partial<
 
 const PM_ICON_COLORS: Partial<Record<PackageManager, string>> = {
   pnpm: "text-[#F69220]",
-  npm: "text-[#CB3837]",
+  npm: "text-[#b82f2e]",
   yarn: "text-[#2C8EBB]",
 };
 interface PackageManagerCommandProps {

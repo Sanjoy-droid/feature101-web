@@ -52,7 +52,7 @@ export function PackageManagerCommand({
   return (
     <div className={cn("overflow-hidden rounded-xl border bg-card", className)}>
       {/* Tab bar */}
-      <div className="flex items-center gap-1 border-b border-border/50 bg-muted/30 px-3 py-2">
+      <div className="flex items-center gap-3 border-b border-border/50 bg-muted/30 px-3 py-2">
         {active === "bun" ? (
           // eslint-disable-next-line @next/next/no-img-element -- external brand SVG, not an optimizable local asset
           <img

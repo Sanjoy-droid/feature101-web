@@ -170,11 +170,6 @@ export function FileSelector({
   );
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
-      <div className="border-b border-border/50 bg-muted/30 px-4 py-3">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Files
-        </h4>
-      </div>
       <div className="p-2">
         {tree.map((node) => (
           <FileTreeNode

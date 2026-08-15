@@ -16,13 +16,11 @@ export function ModeToggle() {
   }, []);
 
   const isDark = mounted && resolvedTheme === "dark";
-  console.log("RENDER", { mounted, resolvedTheme, isDark }); // ADD THIS
 
   return (
     <Switch
       checked={isDark}
       onCheckedChange={(checked) => {
-        console.log("CLICK FIRED", { checked }); // ADD THIS
         setTheme(checked ? "dark" : "light");
       }}
       aria-label="Toggle theme"

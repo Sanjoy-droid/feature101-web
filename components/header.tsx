@@ -118,8 +118,8 @@ export function Header() {
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150",
                     isActive("/dashboard")
-                      ? "text-primary font-medium"
-                      : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground",
+                      ? "text-primary font-medium border border-border/60"
+                      : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground border border-transparent hover:border-border/60",
                   )}
                 >
                   <LayoutDashboard className="h-4 w-4" />
@@ -137,7 +137,7 @@ export function Header() {
             ) : (
               <Link
                 href="/login"
-                className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground md:flex"
+                className="hidden items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-muted/60 hover:text-foreground hover:border-border md:flex"
               >
                 <LogIn className="h-4 w-4" />
                 Login

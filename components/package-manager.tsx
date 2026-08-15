@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Copy, Terminal } from "lucide-react";
+import { Check, Copy } from "lucide-react";
+import { SiNpm, SiPnpm, SiYarn } from "react-icons/si";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePackageManager } from "@/lib/use-package-manager";
@@ -15,6 +16,19 @@ const PM_COMMANDS: Record<PackageManager, (slug: string) => string> = {
   bun: (slug) => `bunx --bun feature101@latest add ${slug}`,
 };
 
+const PM_ICONS: Partial<
+  Record<PackageManager, React.ComponentType<{ className?: string }>>
+> = {
+  pnpm: SiPnpm,
+  npm: SiNpm,
+  yarn: SiYarn,
+};
+
+const PM_ICON_COLORS: Partial<Record<PackageManager, string>> = {
+  pnpm: "text-[#F69220]",
+  npm: "text-[#CB3837]",
+  yarn: "text-[#2C8EBB]",
+};
 interface PackageManagerCommandProps {
   slug: string;
   className?: string;
@@ -39,10 +53,31 @@ export function PackageManagerCommand({
     <div className={cn("overflow-hidden rounded-xl border bg-card", className)}>
       {/* Tab bar */}
       <div className="flex items-center gap-1 border-b border-border/50 bg-muted/30 px-3 py-2">
-        <Terminal
-          className="mr-1 h-3.5 w-3.5 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
+        {active === "bun" ? (
+          // eslint-disable-next-line @next/next/no-img-element -- external brand SVG, not an optimizable local asset
+          <img
+            src="/icons/bun.svg"
+            alt=""
+            width={14}
+            height={14}
+            className="mr-1 h-3.5 w-3.5 shrink-0"
+            aria-hidden
+          />
+        ) : (
+          PM_ICONS[active] &&
+          (() => {
+            const Icon = PM_ICONS[active]!;
+            return (
+              <Icon
+                className={cn(
+                  "mr-1 h-3.5 w-3.5 shrink-0",
+                  PM_ICON_COLORS[active],
+                )}
+                aria-hidden
+              />
+            );
+          })()
+        )}
         {PACKAGE_MANAGERS.map((pm) => (
           <button
             key={pm}

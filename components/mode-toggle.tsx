@@ -28,7 +28,7 @@ export function ModeToggle() {
     >
       <Sun
         className={cn(
-          "absolute h-3 w-3 text-muted-foreground transition-all duration-300",
+          "absolute h-3.5 w-3.5 text-muted-foreground transition-all duration-300",
           isDark
             ? "scale-0 -rotate-90 opacity-0"
             : "scale-100 rotate-0 opacity-100",
@@ -36,7 +36,7 @@ export function ModeToggle() {
       />
       <Moon
         className={cn(
-          "absolute h-3 w-3 text-muted-foreground transition-all duration-300",
+          "absolute h-3.5 w-3.5 text-muted-foreground transition-all duration-300",
           isDark
             ? "scale-100 rotate-0 opacity-100"
             : "scale-0 rotate-90 opacity-0",

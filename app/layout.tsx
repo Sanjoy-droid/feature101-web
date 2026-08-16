@@ -22,13 +22,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "feature101 - Full-stack features for your app",
+  title: "feature101 - Full-stack features. Copy. Paste. Ship.",
   description:
-    "Production-ready primitives for likes, bookmarks, comments, and more. Not UI components — complete features with hooks, server actions, and database schemas.",
+    "Production-ready primitives for auth, payments, AI, and engagement — not UI components. Full-stack features with hooks, server actions, and database schemas you own.",
   openGraph: {
     title: "feature101",
-    description:
-      "Production-ready full-stack features, not just UI components.",
+    description: "Full-stack features. Copy. Paste. Ship.",
     url: SITE.url,
     siteName: SITE.name,
     locale: "en_US",
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "feature101 - Full-stack features. Copy. Paste. Ship.",
-    description: "Production-ready full-stack primitives.",
+    description: "One command. You own the code.",
     images: ["/opengraph-image"],
   },
   icons: {

@@ -13,6 +13,7 @@ export const POST = Webhooks({
   onPaymentSucceeded: async (payload) => {
     const data = payload.data as unknown as {
       payment_id: string;
+      subscription_id?: string;
       customer?: { customer_id: string };
       metadata?: Record<string, string>;
     };
@@ -22,6 +23,13 @@ export const POST = Webhooks({
     if (!userId || !plan || !email) {
       throw new Error("Webhook received with missing metadata");
     }
+
+    const isYearly = plan === "PRO_YEARLY";
+    const externalId = isYearly ? data.subscription_id : data.payment_id;
+    const expiresAt = isYearly
+      ? new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+      : null;
+
     await prisma.license.upsert({
       where: { userId },
       create: {
@@ -30,13 +38,15 @@ export const POST = Webhooks({
         plan: plan as "PRO_LIFETIME" | "PRO_YEARLY",
         status: "ACTIVE",
         key: generateLicenseKey(),
-        dodoExternalId: data.payment_id,
+        dodoExternalId: externalId,
         dodoCustomerId: data.customer?.customer_id,
+        expiresAt,
       },
       update: {
         status: "ACTIVE",
-        dodoExternalId: data.payment_id,
+        dodoExternalId: externalId,
         dodoCustomerId: data.customer?.customer_id,
+        ...(isYearly && { expiresAt }),
       },
     });
   },

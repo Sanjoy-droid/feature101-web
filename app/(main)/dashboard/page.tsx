@@ -10,12 +10,8 @@ export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
 
-  const license = await prisma.license.findFirst({
-    where: {
-      email: session.user.email,
-      plan: { in: ["PRO_YEARLY", "PRO_LIFETIME"] },
-      status: "ACTIVE",
-    },
+  const license = await prisma.license.findUnique({
+    where: { userId: session.user.id },
   });
 
   const expiresAt = license?.expiresAt
@@ -25,9 +21,9 @@ export default async function DashboardPage() {
         day: "numeric",
       })
     : null;
-  const isExpired = license?.expiresAt
-    ? new Date(license.expiresAt) < new Date()
-    : false;
+
+  const planLabel =
+    license?.plan === "PRO_LIFETIME" ? "Pro Lifetime" : "Pro Yearly";
 
   return (
     <main className="relative min-h-[calc(100vh-4rem)] px-4 py-16">
@@ -91,13 +87,9 @@ export default async function DashboardPage() {
                 <span className="text-sm font-medium">License key</span>
                 <Badge
                   variant="outline"
-                  className={
-                    isExpired
-                      ? "text-destructive border-destructive/30"
-                      : "text-primary border-primary/30"
-                  }
+                  className="text-primary border-primary/30"
                 >
-                  {isExpired ? "Expired" : "Active"}
+                  Active
                 </Badge>
               </div>
               {/* key display */}
@@ -111,26 +103,20 @@ export default async function DashboardPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 col-span-2">
                   <p className="text-xs text-muted-foreground mb-1">Plan</p>
-                  <p className="text-sm font-medium capitalize">
-                    {license.plan.replace(/_/g, " ")}
-                  </p>
+                  <p className="text-sm font-medium capitalize">{planLabel}</p>
                 </div>
                 {expiresAt && (
                   <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 col-span-2">
                     <p className="text-xs text-muted-foreground mb-1">
                       Renews / Expires
                     </p>
-                    <p
-                      className={`text-sm font-medium ${isExpired ? "text-destructive" : ""}`}
-                    >
-                      {expiresAt}
-                    </p>
+                    <p className="text-sm font-medium">{expiresAt}</p>
                   </div>
                 )}
               </div>
             </div>
             {/* subscription management */}
-            {/* {license.dodoPaymentId && ( */}
+            {/* {license.dodoExternalId && ( */}
             {/*   <div className="rounded-xl border border-border bg-card p-6 flex items-center justify-between gap-4"> */}
             {/*     <div> */}
             {/*       <p className="text-sm font-medium">Subscription</p> */}

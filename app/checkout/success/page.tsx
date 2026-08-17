@@ -7,16 +7,21 @@ export const metadata: Metadata = {
 };
 
 interface CheckoutSuccessPageProps {
-  searchParams: Promise<{ payment_id?: string; status?: string }>;
+  searchParams: Promise<{
+    payment_id?: string;
+    subscription_id?: string;
+    status?: string;
+  }>;
 }
 
-const SUCCESS_STATUSES = new Set(["succeeded"]);
+const SUCCESS_STATUSES = new Set(["succeeded", "active"]);
 
 export default async function CheckoutSuccessPage({
   searchParams,
 }: CheckoutSuccessPageProps) {
   const params = await searchParams;
   const succeeded = !params.status || SUCCESS_STATUSES.has(params.status);
+  const referenceId = params.payment_id ?? params.subscription_id;
 
   if (!succeeded) {
     return (
@@ -54,10 +59,10 @@ export default async function CheckoutSuccessPage({
         </p>
       </div>
 
-      {params.payment_id && (
+      {referenceId && (
         <div className="bg-muted rounded-lg px-6 py-4 text-left w-full max-w-sm">
           <p className="font-mono text-xs text-muted-foreground truncate">
-            {params.payment_id}
+            {referenceId}
           </p>
         </div>
       )}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Search, TerminalSquare } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 
 const linkButton =
   "inline-flex h-9 items-center justify-center gap-1 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
@@ -33,13 +33,9 @@ export default function NotFound() {
       {/* fake terminal, on-brand with the CLI */}
       <div className="relative w-full max-w-md rounded-lg border border-border bg-card font-mono text-sm shadow-sm">
         <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="ml-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-            <TerminalSquare className="h-3.5 w-3.5" data-icon="inline-start" />
-            zsh
-          </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </div>
         <div className="space-y-1.5 px-4 py-3">
           <p className="text-foreground">
@@ -49,10 +45,10 @@ export default function NotFound() {
           <p className="text-destructive">
             ✗ Error: feature not found in registry
           </p>
-          <p className="text-muted-foreground">
-            → run <span className="text-foreground">feature101 list</span> to
-            see what&apos;s available
-          </p>
+          {/* <p className="text-muted-foreground"> */}
+          {/*   → run <span className="text-foreground">feature101 list</span> to */}
+          {/*   see what&apos;s available */}
+          {/* </p> */}
         </div>
       </div>
 

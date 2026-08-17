@@ -21,7 +21,6 @@ export default async function CheckoutSuccessPage({
 }: CheckoutSuccessPageProps) {
   const params = await searchParams;
   const succeeded = !params.status || SUCCESS_STATUSES.has(params.status);
-  const referenceId = params.payment_id ?? params.subscription_id;
 
   if (!succeeded) {
     return (
@@ -56,22 +55,14 @@ export default async function CheckoutSuccessPage({
         <h1 className="text-3xl font-bold">You&apos;re Pro.</h1>
         <p className="text-muted-foreground max-w-sm">
           Every premium primitive is unlocked — including ones we ship later.
+          Your license key is on your dashboard.
         </p>
       </div>
-
-      {referenceId && (
-        <div className="bg-muted rounded-lg px-6 py-4 text-left w-full max-w-sm">
-          <p className="font-mono text-xs text-muted-foreground truncate">
-            {referenceId}
-          </p>
-        </div>
-      )}
-
       <Link
-        href="/"
+        href="/dashboard"
         className="bg-foreground text-background font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition text-sm"
       >
-        Back to registry →
+        Go to dashboard →
       </Link>
     </main>
   );

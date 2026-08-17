@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, LayoutDashboard, LogIn, LogOut } from "lucide-react";
+import { Menu, X, LogIn, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -183,6 +183,32 @@ export function MobileNavSheet({
               </SheetClose>
             </div>
           </div>
+          {/* ADD THIS NEW BLOCK HERE */}
+          {!isPending && Boolean(session) && (
+            <div className="mb-6">
+              <h4 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                Dashboard
+              </h4>
+              <div className="grid grid-flow-row auto-rows-max">
+                <SheetClose asChild>
+                  <Link
+                    href="/dashboard"
+                    className={cn(
+                      "group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-base transition-colors",
+                      pathname === "/dashboard"
+                        ? "font-medium text-brand"
+                        : "text-muted-foreground hover:text-brand",
+                    )}
+                  >
+                    {pathname === "/dashboard" && (
+                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
+                    )}
+                    Dashboard
+                  </Link>
+                </SheetClose>
+              </div>
+            </div>
+          )}
 
           {/* Account — session-aware */}
           <div>
@@ -191,33 +217,14 @@ export function MobileNavSheet({
             </h4>
             <div className="grid grid-flow-row auto-rows-max">
               {isPending ? null : session ? (
-                <>
-                  <SheetClose asChild>
-                    <Link
-                      href="/dashboard"
-                      className={cn(
-                        "group relative flex w-full items-center gap-2 rounded-md px-2 py-3 text-base transition-colors",
-                        pathname === "/dashboard"
-                          ? "font-medium text-brand"
-                          : "text-muted-foreground hover:text-brand",
-                      )}
-                    >
-                      {pathname === "/dashboard" && (
-                        <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-brand" />
-                      )}
-                      <LayoutDashboard className="h-4 w-4" />
-                      Dashboard
-                    </Link>
-                  </SheetClose>
-                  <button
-                    onClick={onLogout}
-                    disabled={isLoggingOut}
-                    className="group relative flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-3 text-left text-base text-muted-foreground transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Logout
-                  </button>
-                </>
+                <button
+                  onClick={onLogout}
+                  disabled={isLoggingOut}
+                  className="group relative flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-3 text-left text-base text-muted-foreground transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </button>
               ) : (
                 <SheetClose asChild>
                   <Link

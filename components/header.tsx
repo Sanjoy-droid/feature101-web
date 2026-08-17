@@ -13,6 +13,7 @@ import { MobileNavSheet } from "./mobile-nav-sheet";
 const navLinks = [
   { href: "/docs/getting-started", label: "Docs" },
   { href: "/docs/features", label: "Features" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 const docsNav = [
@@ -81,23 +82,24 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            {!isPending && session && (
+              <Link
+                href="/dashboard"
+                className={cn(
+                  "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-all duration-150",
+                  isActive("/dashboard")
+                    ? "text-primary font-medium"
+                    : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground",
+                )}
+              >
+                Dashboard
+              </Link>
+            )}
           </nav>
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center gap-2">
-            <Link
-              href="/pricing"
-              className={cn(
-                "hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 md:flex",
-                isActive("/pricing")
-                  ? "text-primary font-medium border border-border/60"
-                  : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground border border-transparent hover:border-border/60",
-              )}
-            >
-              <Crown className="h-4 w-4" />
-              Pricing
-            </Link>
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
@@ -116,18 +118,6 @@ export function Header() {
             {/* Session-aware auth entry — desktop only, mobile handled in MobileNavSheet */}
             {isPending ? null : session ? (
               <div className="hidden items-center gap-1 md:flex">
-                <Link
-                  href="/dashboard"
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150",
-                    isActive("/dashboard")
-                      ? "text-primary font-medium border border-border/60"
-                      : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground border border-transparent hover:border-border/60",
-                  )}
-                >
-                  <LayoutDashboard className="h-4 w-4" />
-                  Dashboard
-                </Link>
                 <button
                   onClick={handleLogout}
                   disabled={isLoggingOut}

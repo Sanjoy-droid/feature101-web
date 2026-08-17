@@ -13,7 +13,6 @@ import { MobileNavSheet } from "./mobile-nav-sheet";
 const navLinks = [
   { href: "/docs/getting-started", label: "Docs" },
   { href: "/docs/features", label: "Features" },
-  { href: "/pricing", label: "Pricing", icon: Crown },
 ];
 
 const docsNav = [
@@ -79,7 +78,6 @@ export function Header() {
                     : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground",
                 )}
               >
-                {link.icon && <link.icon className="h-3.5 w-3.5" />}
                 {link.label}
               </Link>
             ))}
@@ -88,6 +86,18 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center gap-2">
+            <Link
+              href="/pricing"
+              className={cn(
+                "hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 md:flex",
+                isActive("/pricing")
+                  ? "text-primary font-medium border border-border/60"
+                  : "text-muted-foreground/90 hover:bg-muted/60 hover:text-foreground border border-transparent hover:border-border/60",
+              )}
+            >
+              <Crown className="h-4 w-4" />
+              Pricing
+            </Link>
             <button
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))

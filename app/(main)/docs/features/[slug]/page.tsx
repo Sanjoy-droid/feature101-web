@@ -1,47 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
-import { FeatureContent } from "@/components/feature-content";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
 import { buildFeatureMarkdown } from "@/lib/markdown/feature-markdown";
 import { getFeatureBySlug } from "@/lib/registry";
-import {
-  MonitorSmartphone,
-  Boxes,
-  ServerCog,
-  Database,
-  Workflow,
-} from "lucide-react";
 
 import { PropsTable } from "@/components/props-table";
 import { EnvRequirements } from "@/components/env-requirements";
 import { FeatureGuides } from "@/components/feature-notes";
-import { SectionLabel } from "@/components/section-label";
-import { DataFlow } from "@/components/data-flow";
 import { getProStatusAction } from "@/lib/pro.actions";
 import { FeatureHeader } from "@/components/feature-page/feature-header";
 import { FeaturePreviewSection } from "@/components/feature-page/feature-preview-section";
 import { FeatureInstallSection } from "@/components/feature-page/feature-install-section";
 import { FeatureCodeSection } from "@/components/feature-page/feature-code-section";
+import { getImportUsageLines } from "@/lib/features-page-helpers";
 
 interface FeaturePageProps {
   params: Promise<{
     slug: string;
   }>;
-}
-
-function inferLayerTag(path: string): string | null {
-  const clean = path.replace(/\.txt$/, "");
-  if (clean.includes("prisma") || clean.endsWith(".prisma")) return "prisma";
-  if (clean.includes(".store.")) return "zustand";
-  if (clean.includes(".actions.")) return "server";
-  if (
-    clean.includes(".hooks.") ||
-    clean.endsWith(".tsx") ||
-    clean.endsWith(".jsx")
-  )
-    return "client";
-  return null;
 }
 
 export async function generateMetadata({
@@ -78,45 +55,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
   const markdown = buildFeatureMarkdown(slug) ?? "";
 
-  const importLine = config?.postInstall
-    ?.find((s) => s.startsWith("Import:"))
-    ?.replace("Import: ", "");
-
-  const usageLines = config?.postInstall
-    ?.filter((s) => s.startsWith("Usage:"))
-    .map((s) => s.replace("Usage: ", ""));
-
-  const layerDefs = [
-    {
-      label: "UI Component",
-      tag: "client",
-      icon: MonitorSmartphone,
-      caption: "What the user clicks and types.",
-    },
-    {
-      label: "Hook / Store",
-      tag: "zustand",
-      icon: Boxes,
-      caption: "Updates the screen instantly, before the server replies.",
-    },
-    {
-      label: "Server Action",
-      tag: "server",
-      icon: ServerCog,
-      caption: "Validates and saves the change securely.",
-    },
-    {
-      label: "Prisma Model",
-      tag: "prisma",
-      icon: Database,
-      caption: "Your data, permanently written to the database.",
-    },
-  ] as const;
-
-  const presentTags = new Set(
-    feature.files.map((f) => inferLayerTag(f.path)).filter(Boolean),
-  );
-  const activeLayerDefs = layerDefs.filter((l) => presentTags.has(l.tag));
+  const { importLine, usageLines } = getImportUsageLines(config);
 
   return (
     <DocsLayout>

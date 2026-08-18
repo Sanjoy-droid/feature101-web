@@ -53,7 +53,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
     notFound();
   }
 
-  const markdown = buildFeatureMarkdown(slug) ?? "";
+  const markdown = buildFeatureMarkdown(slug, isEntitled) ?? "";
 
   const { importLine, usageLines } = getImportUsageLines(config);
 

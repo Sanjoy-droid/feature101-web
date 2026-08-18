@@ -32,6 +32,7 @@ import { FeatureGuides } from "@/components/feature-notes";
 import { SectionLabel } from "@/components/section-label";
 import { FeaturePreviewImage } from "@/components/feature-preview-image";
 import { DataFlow } from "@/components/data-flow";
+import { getProStatusAction } from "@/lib/pro.actions";
 
 interface FeaturePageProps {
   params: Promise<{
@@ -76,7 +77,9 @@ export async function generateStaticParams() {
 
 export default async function FeaturePage({ params }: FeaturePageProps) {
   const { slug } = await params;
-  const feature = getFeature(slug);
+  const { plan } = await getProStatusAction();
+  const isEntitled = plan !== null;
+  const feature = getFeature(slug, isEntitled);
   const config = getFeatureBySlug(slug);
 
   if (!feature) {

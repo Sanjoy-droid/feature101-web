@@ -44,25 +44,24 @@ function getFilesRecursively(
   return files;
 }
 
-export function getFeature(slug: string): Feature | null {
+export function getFeature(
+  slug: string,
+  isEntitled: boolean = false,
+): Feature | null {
   const config = getFeatureBySlug(slug);
   if (!config) return null;
 
   const featureDir = path.join(CONTENT_DIR, slug);
   if (!fs.existsSync(featureDir)) return null;
 
+  const locked = !!config.premium && !isEntitled;
   const filesDir = path.join(featureDir, "files");
-  const files = getFilesRecursively(filesDir);
-
-  const readmePath = path.join(featureDir, "README.md");
-  const readme = fs.existsSync(readmePath)
-    ? fs.readFileSync(readmePath, "utf-8")
-    : "";
+  const files = locked ? [] : getFilesRecursively(filesDir);
 
   return {
     ...config,
     files,
-    readme,
+    locked,
   };
 }
 

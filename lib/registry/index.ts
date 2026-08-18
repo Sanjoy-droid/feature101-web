@@ -26,61 +26,61 @@ export const featureRegistry: FeatureConfig[] = [
   payments,
   ai,
 
-  {
-    slug: "bookmark",
-    name: "Bookmark",
-    premium: true,
-    description:
-      "Add bookmark/save functionality to any content. Users can save items to their personal collection.",
-    category: "engagement",
-    dependencies: [
-      "@prisma/client",
-      "@prisma/adapter-pg",
-      "pg",
-      "dotenv",
-      "zustand",
-      "lucide-react",
-    ],
-    devDependencies: ["prisma", "@types/pg"],
-    props: [
-      {
-        name: "userId",
-        type: "string",
-        required: true,
-        description: "ID of the user bookmarking the content.",
-      },
-      {
-        name: "targetId",
-        type: "string",
-        required: true,
-        description: "Unique ID of the content being bookmarked.",
-      },
-      {
-        name: "targetType",
-        type: '"post" | "article" | "video" | "product" | "repo"',
-        required: true,
-        description: "Type of content being bookmarked.",
-      },
-      {
-        name: "initialBookmarked",
-        type: "boolean",
-        required: false,
-        default: "false",
-        description: "Start as already bookmarked.",
-      },
-      {
-        name: "className",
-        type: "string",
-        required: false,
-        description: "Custom CSS classes for styling.",
-      },
-    ],
-    postInstall: [
-      "Ensure DATABASE_URL is set in your .env file",
-      "Import: import { BookmarkButton } from '@/features/bookmark'",
-      'Usage: <BookmarkButton userId="user_123" targetId="post_456" targetType="post" />',
-    ],
-  },
+  // {
+  //   slug: "bookmark",
+  //   name: "Bookmark",
+  //   premium: true,
+  //   description:
+  //     "Add bookmark/save functionality to any content. Users can save items to their personal collection.",
+  //   category: "engagement",
+  //   dependencies: [
+  //     "@prisma/client",
+  //     "@prisma/adapter-pg",
+  //     "pg",
+  //     "dotenv",
+  //     "zustand",
+  //     "lucide-react",
+  //   ],
+  //   devDependencies: ["prisma", "@types/pg"],
+  //   props: [
+  //     {
+  //       name: "userId",
+  //       type: "string",
+  //       required: true,
+  //       description: "ID of the user bookmarking the content.",
+  //     },
+  //     {
+  //       name: "targetId",
+  //       type: "string",
+  //       required: true,
+  //       description: "Unique ID of the content being bookmarked.",
+  //     },
+  //     {
+  //       name: "targetType",
+  //       type: '"post" | "article" | "video" | "product" | "repo"',
+  //       required: true,
+  //       description: "Type of content being bookmarked.",
+  //     },
+  //     {
+  //       name: "initialBookmarked",
+  //       type: "boolean",
+  //       required: false,
+  //       default: "false",
+  //       description: "Start as already bookmarked.",
+  //     },
+  //     {
+  //       name: "className",
+  //       type: "string",
+  //       required: false,
+  //       description: "Custom CSS classes for styling.",
+  //     },
+  //   ],
+  //   postInstall: [
+  //     "Ensure DATABASE_URL is set in your .env file",
+  //     "Import: import { BookmarkButton } from '@/features/bookmark'",
+  //     'Usage: <BookmarkButton userId="user_123" targetId="post_456" targetType="post" />',
+  //   ],
+  // },
 
   // {
   //   slug: "like",

@@ -104,7 +104,7 @@ export function Header() {
               onClick={() =>
                 document.dispatchEvent(new CustomEvent("open-command-menu"))
               }
-              className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-transparent bg-accent px-3 text-sm font-medium text-muted-foreground/90 transition-all duration-150 hover:border-muted-foreground/40 hover:bg-accent/80 hover:text-muted-foreground/95"
+              className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border bg-accent px-3 text-sm font-medium text-muted-foreground/90 transition-all duration-150 border-muted-foreground/40 hover:bg-accent/80 hover:text-muted-foreground/95"
             >
               <Search className="h-4 w-4" />
               <span className="hidden md:inline">Search...</span>

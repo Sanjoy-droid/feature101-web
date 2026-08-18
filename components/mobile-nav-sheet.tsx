@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, LogIn, LogOut } from "lucide-react";
+import { Menu, X, LogIn, LogOut, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -24,6 +24,7 @@ interface FeatureNavItem {
   slug: string;
   name: string;
   isNew?: boolean;
+  premium?: boolean;
 }
 
 interface MobileNavSheetProps {
@@ -147,12 +148,17 @@ export function MobileNavSheet({
                       )}
                     >
                       {feature.name}
+                      {feature.premium && (
+                        <Crown
+                          className="ml-1.5 inline-block h-3.5 w-3.5 text-premium align-middle shrink-0"
+                          fill="currentColor"
+                          strokeWidth={1.5}
+                        />
+                      )}
+                      {feature.isNew && (
+                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shrink-0" />
+                      )}
                     </span>
-                    {feature.isNew && (
-                      <span className="ml-auto rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-brand">
-                        New
-                      </span>
-                    )}
                   </Link>
                 </SheetClose>
               ))}

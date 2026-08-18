@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileCode, Package, Clock } from "lucide-react";
+import { ArrowRight, FileCode, Package, Clock, Crown } from "lucide-react";
 import { DocsLayout } from "@/components/docs-layout";
 import { featureRegistry } from "@/lib/registry";
 import { getFeature } from "@/lib/features";
@@ -90,6 +90,13 @@ export default function FeaturesPage() {
                       <h3 className="font-semibold tracking-tight transition-colors group-hover:text-brand">
                         {feature.name}
                       </h3>
+                      {feature.premium && (
+                        <Crown
+                          className="h-3.5 w-3.5 text-premium shrink-0"
+                          fill="currentColor"
+                          strokeWidth={1.5}
+                        />
+                      )}
                       {feature.isNew && (
                         <Badge className="bg-brand/10 px-1.5 py-0 text-[10px] font-bold text-brand hover:bg-brand/10">
                           New

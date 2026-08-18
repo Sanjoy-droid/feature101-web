@@ -95,32 +95,33 @@ export function PackageManagerCommand({
             {pm}
           </button>
         ))}
-        <button
-          onClick={copy}
-          disabled={locked}
-          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
-          aria-label="Copy command"
-        >
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-brand" />
-          ) : (
-            <Copy className="h-3.5 w-3.5" />
-          )}
-        </button>
+        {!locked && (
+          <button
+            onClick={copy}
+            className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label="Copy command"
+          >
+            {copied ? (
+              <Check className="h-3.5 w-3.5 text-brand" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
       </div>
 
       {/* Command / Locked state */}
       {locked ? (
-        <div className="flex items-center justify-between gap-3 px-4 py-3.5">
-          <span className="flex items-center gap-2 font-mono text-sm text-muted-foreground/60">
+        <div className="flex flex-col items-center justify-center gap-2 px-4 py-6 text-center">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <Lock className="h-3.5 w-3.5" />
-            {PM_COMMANDS[active]("").replace("  ", " ")} ••••••
-          </span>
+            Install command available with Pro
+          </div>
           <Link
             href="/pricing"
-            className="shrink-0 text-xs font-medium text-brand hover:underline"
+            className="text-sm font-medium text-brand hover:underline"
           >
-            Unlock
+            Unlock →
           </Link>
         </div>
       ) : (

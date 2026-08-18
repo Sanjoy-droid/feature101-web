@@ -56,7 +56,11 @@ export function getFeature(
 
   const locked = !!config.premium && !isEntitled;
   const filesDir = path.join(featureDir, "files");
-  const files = locked ? [] : getFilesRecursively(filesDir);
+  const allFiles = getFilesRecursively(filesDir);
+
+  const files = locked
+    ? allFiles.map((f) => ({ ...f, content: "" }))
+    : allFiles;
 
   return {
     ...config,

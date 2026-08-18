@@ -286,19 +286,19 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           <PropsTable props={config.props} />
         )}
 
-        {/* Code — with layer legend */}
+        {/* Data Flow */}
+        {activeLayerDefs.length > 0 && (
+          <div className="space-y-3">
+            <SectionLabel icon={Workflow}>Data Flow</SectionLabel>
+            <DataFlow layers={activeLayerDefs} />
+          </div>
+        )}
+
+        {/* Code */}
         {feature.locked ? (
           <FeatureContent feature={feature} premium />
         ) : feature.files.length > 0 ? (
-          <div className="space-y-8">
-            {activeLayerDefs.length > 0 && (
-              <div className="space-y-3">
-                <SectionLabel icon={Workflow}>Data Flow</SectionLabel>
-                <DataFlow layers={activeLayerDefs} />
-              </div>
-            )}
-            <FeatureContent feature={feature} premium={feature.locked} />
-          </div>
+          <FeatureContent feature={feature} premium={feature.locked} />
         ) : (
           <div className="rounded-xl border border-dashed p-8 text-center">
             <p className="text-muted-foreground">

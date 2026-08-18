@@ -255,6 +255,7 @@ export const featureRegistry: FeatureConfig[] = [
     slug: "upload",
     name: "Upload",
     premium: true,
+    isNew: true,
     description:
       "Drag-and-drop file uploads with per-user storage quotas, ownership-enforced access, and an asset library grid.",
     descriptionLinks: {

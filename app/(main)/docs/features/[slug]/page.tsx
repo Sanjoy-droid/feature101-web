@@ -70,6 +70,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
 
         <FeatureInstallSection
           slug={feature.slug}
+          locked={feature.locked}
           importLine={importLine}
           usageLines={usageLines}
         />

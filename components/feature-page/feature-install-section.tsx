@@ -5,12 +5,13 @@ import { SectionLabel } from "@/components/section-label";
 
 interface FeatureInstallSectionProps {
   slug: string;
+  locked: boolean;
   importLine?: string;
   usageLines?: string[];
 }
-
 export function FeatureInstallSection({
   slug,
+  locked,
   importLine,
   usageLines,
 }: FeatureInstallSectionProps) {
@@ -19,7 +20,7 @@ export function FeatureInstallSection({
       {/* Install via CLI */}
       <div className="space-y-3">
         <SectionLabel icon={Download}>Install via CLI</SectionLabel>
-        <PackageManagerCommand slug={slug} />
+        <PackageManagerCommand slug={slug} locked={locked} />
       </div>
 
       {/* Import */}

@@ -1,14 +1,14 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Lock } from "lucide-react";
 import { SiNpm, SiPnpm, SiYarn } from "react-icons/si";
 import { useState } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePackageManager } from "@/lib/use-package-manager";
 import type { PackageManager } from "@/lib/use-package-manager";
 
 const PACKAGE_MANAGERS: PackageManager[] = ["pnpm", "npm", "yarn", "bun"];
-
 const PM_COMMANDS: Record<PackageManager, (slug: string) => string> = {
   pnpm: (slug) => `pnpm dlx feature101@latest add ${slug}`,
   npm: (slug) => `npx feature101@latest add ${slug}`,
@@ -29,21 +29,24 @@ const PM_ICON_COLORS: Partial<Record<PackageManager, string>> = {
   npm: "text-[#b82f2e]",
   yarn: "text-[#2C8EBB]",
 };
+
 interface PackageManagerCommandProps {
   slug: string;
   className?: string;
+  locked?: boolean;
 }
 
 export function PackageManagerCommand({
   slug,
   className,
+  locked = false,
 }: PackageManagerCommandProps) {
   const [active, setActive] = usePackageManager();
   const [copied, setCopied] = useState(false);
-
   const command = PM_COMMANDS[active](slug);
 
   const copy = async () => {
+    if (locked) return;
     await navigator.clipboard.writeText(command);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -92,11 +95,10 @@ export function PackageManagerCommand({
             {pm}
           </button>
         ))}
-
-        {/* copy button pushed to the right */}
         <button
           onClick={copy}
-          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          disabled={locked}
+          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
           aria-label="Copy command"
         >
           {copied ? (
@@ -107,12 +109,27 @@ export function PackageManagerCommand({
         </button>
       </div>
 
-      {/* Command */}
-      <pre className="overflow-x-auto px-4 py-3.5">
-        <code className="font-mono text-sm text-muted-foreground">
-          {command}
-        </code>
-      </pre>
+      {/* Command / Locked state */}
+      {locked ? (
+        <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+          <span className="flex items-center gap-2 font-mono text-sm text-muted-foreground/60">
+            <Lock className="h-3.5 w-3.5" />
+            {PM_COMMANDS[active]("").replace("  ", " ")} ••••••
+          </span>
+          <Link
+            href="/pricing"
+            className="shrink-0 text-xs font-medium text-brand hover:underline"
+          >
+            Unlock
+          </Link>
+        </div>
+      ) : (
+        <pre className="overflow-x-auto px-4 py-3.5">
+          <code className="font-mono text-sm text-muted-foreground">
+            {command}
+          </code>
+        </pre>
+      )}
     </div>
   );
 }

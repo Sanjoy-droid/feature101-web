@@ -135,7 +135,7 @@ function ProTierState({
             </div>
             <div className="flex-1 pt-1 space-y-2.5">
               <p className="text-sm text-muted-foreground">
-                Add your key to your project's{" "}
+                Add your key to your project&apos;s{" "}
                 <code className="font-mono text-xs bg-muted border border-border px-1.5 py-0.5 rounded text-foreground">
                   .env
                 </code>{" "}
@@ -249,7 +249,7 @@ function FreeTierState() {
         >
           Contact support
         </a>{" "}
-        and we'll sort it out.
+        and we&apos;ll sort it out.
       </p>
     </div>
   );

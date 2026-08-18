@@ -59,6 +59,9 @@ export function LoginForm({
           <p className="text-sm text-emerald-400">
             ✓ Check your email — link sent to {email}
           </p>
+          <p className="text-xs text-muted-foreground">
+            Can&apos;t find it? Check your spam or promotions folder.
+          </p>
           <button
             type="button"
             onClick={() => {

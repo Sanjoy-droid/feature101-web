@@ -37,6 +37,15 @@ export function MagicLinkEmail({ url }: MagicLinkEmailProps) {
               </a>
             </Text>
             <Text className="mt-6 text-xs text-stone-400">
+              If the button doesn&apos;t work, copy and paste this link into
+              your browser:
+            </Text>
+            <Text className="text-xs text-stone-500 break-all">
+              <a href={url} className="text-stone-500 underline">
+                {url}
+              </a>
+            </Text>
+            <Text className="mt-6 text-xs text-stone-400">
               Didn&apos;t request this? You can safely ignore this email.
             </Text>
           </Container>

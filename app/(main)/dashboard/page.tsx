@@ -93,7 +93,7 @@ function ProTierState({
             <code className="font-mono text-sm tracking-wide truncate text-foreground">
               {license.key}
             </code>
-            <CopyCommandButton command={license.key} />
+            <CopyCommandButton command={license.key} variant="icon" />
           </div>
 
           {/* Meta row */}
@@ -124,12 +124,12 @@ function ProTierState({
 
         <div className="relative space-y-0">
           {/* connecting line */}
-          <div className="absolute left-[15px] top-8 bottom-8 w-px bg-border" />
+          <div className="absolute left-[15px] top-8 bottom-8 w-px bg-primary/20" />
 
           {/* Step 1 */}
           <div className="relative flex gap-4 pb-6">
-            <div className="relative z-10 w-8 h-8 rounded-full border border-border bg-background flex items-center justify-center shrink-0 mt-0.5">
-              <span className="text-xs font-mono font-medium text-muted-foreground">
+            <div className="relative z-10 w-8 h-8 rounded-full border border-primary/40 bg-primary/8 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="text-xs font-mono font-semibold text-primary">
                 1
               </span>
             </div>
@@ -141,19 +141,28 @@ function ProTierState({
                 </code>{" "}
                 file:
               </p>
-              <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 flex items-center justify-between gap-3">
-                <code className="font-mono text-xs text-foreground/80 truncate">
-                  FEATURE101_KEY={license.key}
-                </code>
-                <CopyCommandButton command={`FEATURE101_KEY=${license.key}`} />
+              {/* Step 1 code block */}
+              <div className="rounded-lg overflow-hidden border border-primary/25 border-l-[3px] border-l-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.08)]">
+                <CopyCommandButton
+                  command={`FEATURE101_KEY=${license.key}`}
+                  variant="inline"
+                  className="dark:bg-black/25 bg-muted/60 border-0 rounded-none h-10"
+                />
               </div>
+              <p className="text-xs text-muted-foreground">
+                The variable must be named{" "}
+                <code className="font-mono text-xs bg-muted border border-border px-1.5 py-0.5 rounded text-foreground">
+                  FEATURE101_KEY
+                </code>{" "}
+                — the CLI reads exactly this name.
+              </p>
             </div>
           </div>
 
           {/* Step 2 */}
           <div className="relative flex gap-4">
-            <div className="relative z-10 w-8 h-8 rounded-full border border-border bg-background flex items-center justify-center shrink-0 mt-0.5">
-              <span className="text-xs font-mono font-medium text-muted-foreground">
+            <div className="relative z-10 w-8 h-8 rounded-full border border-primary/40 bg-primary/8 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="text-xs font-mono font-semibold text-primary">
                 2
               </span>
             </div>
@@ -161,11 +170,12 @@ function ProTierState({
               <p className="text-sm text-muted-foreground">
                 Run the CLI — your key is picked up automatically:
               </p>
-              <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 flex items-center justify-between gap-3">
-                <code className="font-mono text-xs text-foreground/80">
-                  npx feature101@latest add &lt;feature&gt;
-                </code>
-                <CopyCommandButton command="npx feature101@latest add <feature>" />
+              <div className="rounded-lg overflow-hidden border border-border/50">
+                <CopyCommandButton
+                  command="npx feature101@latest add <feature>"
+                  variant="inline"
+                  className="dark:bg-black/25 bg-muted/60 border-0 rounded-none h-10"
+                />
               </div>
             </div>
           </div>

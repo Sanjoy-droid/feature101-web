@@ -1,3 +1,9 @@
+-- CreateEnum
+CREATE TYPE "LicensePlan" AS ENUM ('PRO_YEARLY', 'PRO_LIFETIME');
+
+-- CreateEnum
+CREATE TYPE "LicenseStatus" AS ENUM ('ACTIVE', 'EXPIRED', 'REFUNDED', 'CANCELLED');
+
 -- CreateTable
 CREATE TABLE "user" (
     "id" TEXT NOT NULL,
@@ -56,6 +62,23 @@ CREATE TABLE "verification" (
     CONSTRAINT "verification_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "license" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "email" TEXT,
+    "plan" "LicensePlan" NOT NULL DEFAULT 'PRO_LIFETIME',
+    "status" "LicenseStatus" NOT NULL DEFAULT 'ACTIVE',
+    "key" TEXT NOT NULL,
+    "dodoExternalId" TEXT,
+    "dodoCustomerId" TEXT,
+    "expiresAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "license_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "user_email_key" ON "user"("email");
 
@@ -71,8 +94,23 @@ CREATE INDEX "account_userId_idx" ON "account"("userId");
 -- CreateIndex
 CREATE INDEX "verification_identifier_idx" ON "verification"("identifier");
 
+-- CreateIndex
+CREATE UNIQUE INDEX "license_userId_key" ON "license"("userId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "license_key_key" ON "license"("key");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "license_dodoExternalId_key" ON "license"("dodoExternalId");
+
+-- CreateIndex
+CREATE INDEX "license_email_idx" ON "license"("email");
+
 -- AddForeignKey
 ALTER TABLE "session" ADD CONSTRAINT "session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "account" ADD CONSTRAINT "account_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "license" ADD CONSTRAINT "license_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;

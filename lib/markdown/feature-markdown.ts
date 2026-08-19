@@ -11,21 +11,21 @@ function fenceLangForPath(path: string): string {
   return "";
 }
 
-export function buildFeatureMarkdown(slug: string): string | null {
-  const feature = getFeature(slug);
+export function buildFeatureMarkdown(
+  slug: string,
+  isEntitled: boolean = false,
+): string | null {
+  const feature = getFeature(slug, isEntitled);
   const config = getFeatureBySlug(slug);
-
   if (!feature) return null;
 
   const lines: string[] = [];
-
   lines.push(`# ${feature.name}`, "", feature.description, "");
 
   const allDeps = [
     ...(config?.dependencies || []),
     ...(config?.devDependencies || []),
   ];
-
   if (allDeps.length > 0) {
     lines.push("## Dependencies", "");
     allDeps.forEach((dep) => lines.push(`- \`${dep}\``));
@@ -38,14 +38,23 @@ export function buildFeatureMarkdown(slug: string): string | null {
     lines.push("");
   }
 
-  lines.push(
-    "## Install",
-    "",
-    "```bash",
-    `npx feature101@latest add ${feature.slug}`,
-    "```",
-    "",
-  );
+  if (feature.locked) {
+    lines.push(
+      "## Install",
+      "",
+      "_(Pro feature — install command available after upgrading. See /pricing)_",
+      "",
+    );
+  } else {
+    lines.push(
+      "## Install",
+      "",
+      "```bash",
+      `npx feature101@latest add ${feature.slug}`,
+      "```",
+      "",
+    );
+  }
 
   const importLine = config?.postInstall
     ?.find((s) => s.startsWith("Import:"))

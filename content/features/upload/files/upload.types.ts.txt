@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+
+export type UploadStatus = "PENDING" | "COMPLETE" | "FAILED";
+
+export interface FileAsset {
+  id: string;
+  ownerId: string;
+  key: string;
+  url: string;
+  name: string;
+  size: number;
+  mimeType: string;
+  status: UploadStatus;
+  createdAt: Date;
+}
+
+/**
+ * Store shape for a single file. While status is "PENDING" this is a
+ * client-generated optimistic row (ownerId/key/url are empty) keyed by a
+ * temp id — it gets replaced wholesale by the real FileAsset on confirm.
+ */
+export interface UploadFileState extends FileAsset {
+  /** 0-100. Only meaningful while status === "PENDING" during an active upload. */
+  progress?: number;
+  /** Local object URL for an instant thumbnail before the server confirms. Image files only, PENDING only. */
+  previewUrl?: string;
+}
+
+export interface UseUploadOptions {
+  /** Fired with real server result once a file finishes uploading. Never fires on optimistic add or rollback. */
+  onUploadComplete?: (file: FileAsset) => void;
+  onUploadError?: (error: Error, tempId: string) => void;
+}
+
+export interface FileUploaderProps extends Pick<
+  UseUploadOptions,
+  "onUploadComplete"
+> {
+  className?: string;
+  /** Max files accepted per drop/select. Default: 10. */
+  maxFiles?: number;
+}
+
+export interface AssetGridProps {
+  className?: string;
+  emptyState?: ReactNode;
+}

@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UploadStatus {
+  PENDING
+  COMPLETE
+  FAILED
+}
+
+model File {
+  id        String       @id @default(cuid())
+  ownerId   String
+  key       String       @unique
+  url       String
+  name      String
+  size      Int
+  mimeType  String
+  status    UploadStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+
+  @@index([ownerId])
+}

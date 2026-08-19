@@ -11,25 +11,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ valid: false, reason: "No key provided" });
     }
 
-    const license = await prisma.licenseKey.findUnique({
-      where: { key },
-    });
-
-    if (!license) {
-      return NextResponse.json({ valid: false, reason: "Key not found" });
-    }
-
-    if (!license.valid) {
-      return NextResponse.json({
-        valid: false,
-        reason: "Key has been revoked",
-      });
-    }
+    // const license = await prisma.licenseKey.findUnique({
+    //   where: { key },
+    // });
+    //
+    // if (!license) {
+    //   return NextResponse.json({ valid: false, reason: "Key not found" });
+    // }
+    //
+    // if (!license.valid) {
+    //   return NextResponse.json({
+    //     valid: false,
+    //     reason: "Key has been revoked",
+    //   });
+    // }
 
     return NextResponse.json({
-      valid: true,
-      plan: license.plan,
-      email: license.email,
+      data: "temporary commented license response",
+      // valid: true,
+      // plan: license.plan,
+      // email: license.email,
     });
   } catch (err) {
     console.error("validate-key error:", err);

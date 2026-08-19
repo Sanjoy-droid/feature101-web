@@ -12,13 +12,17 @@ import {
   GitMerge,
   AlertCircle,
 } from "lucide-react";
+import { OpenInAiMenu } from "@/components/open-in-ai-menu";
+import { buildInstallationMarkdown } from "@/lib/markdown/installation-markdown";
 
 export const metadata: Metadata = {
   title: "Installation - feature101",
-  description: "Install feature101 CLI and scaffold your first full-stack feature in 30 seconds.",
+  description:
+    "Install feature101 CLI and scaffold your first full-stack feature in 30 seconds.",
 };
 
 export default function InstallationPage() {
+  const markdown = buildInstallationMarkdown();
   return (
     <DocsLayout>
       <div className="space-y-12">
@@ -35,9 +39,12 @@ export default function InstallationPage() {
         </nav>
 
         <div>
-          <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            Installation
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+              Installation
+            </h1>
+            <OpenInAiMenu pagePath="/docs/installation" markdown={markdown} />
+          </div>
           <p className="mt-2 text-lg text-muted-foreground">
             Get feature101 set up and add your first feature in under 30
             seconds.

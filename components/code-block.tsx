@@ -79,7 +79,7 @@ export function CodeBlock({
   const copyToClipboard = async () => {
     await navigator.clipboard.writeText(code);
     setCopied(true);
-    setTimeout(() => setCopied(false), 800);
+    setTimeout(() => setCopied(false), 1500);
   };
 
   const codeContent =

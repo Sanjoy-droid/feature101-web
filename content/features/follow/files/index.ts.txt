@@ -12,7 +12,7 @@ export {
 } from "./follow.actions";
 
 // Store (for advanced use cases)
-export { default as useFollowStore } from "./follow.store";
+export { useFollowStore } from "./follow.store";
 
 // Types
 export type {

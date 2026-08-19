@@ -59,8 +59,8 @@ export interface FeatureFile {
 
 export interface Feature extends FeatureConfig {
   files: FeatureFile[];
-  readme: string;
   demoGif?: string;
+  locked: boolean;
 }
 
 // Add this to lib/types.ts alongside your existing types

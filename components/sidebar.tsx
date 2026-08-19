@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { groupFeaturesByCategory } from "@/lib/registry";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { featureRegistry } from "@/lib/registry";
-import { BookOpen, Zap, ChevronRight } from "lucide-react";
+import { BookOpen, Zap, ChevronRight, Crown } from "lucide-react";
 
 /* ─── Static nav ─────────────────────────────────────────── */
 const docsNav = [
@@ -88,7 +88,7 @@ function SectionLabel({
 function Divider() {
   return (
     <div className="relative my-2">
-      <div className="h-[2px] bg-gradient-to-r from-transparent via-border to-transparent shadow-[0_0_6px_hsl(var(--border)/0.25)]" />
+      <div className="h-0.5 bg-linear-to-r from-transparent via-border to-transparent shadow-[0_0_6px_hsl(var(--border)/0.25)]" />
     </div>
   );
 }
@@ -149,6 +149,13 @@ export function Sidebar() {
                           >
                             <span className="flex-1 truncate">
                               {feature.name}
+                              {feature.premium && (
+                                <Crown
+                                  className="ml-1.5 inline-block h-3.5 w-3.5 text-premium align-middle shrink-0"
+                                  fill="currentColor"
+                                  strokeWidth={1.5}
+                                />
+                              )}
                               {feature.isNew && (
                                 <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shrink-0" />
                               )}
@@ -167,19 +174,6 @@ export function Sidebar() {
             {/* ── Footer strip ──────────────────────────────── */}
             <div className="px-1">
               <div className="space-y-px rounded-xl border border-border/40 bg-muted/25 p-1">
-                {/* <a */}
-                {/*   href="https://www.npmjs.com/package/feature101" */}
-                {/*   target="_blank" */}
-                {/*   rel="noopener noreferrer" */}
-                {/*   className="group flex items-center gap-2.5 rounded-lg px-2 py-2 text-xs text-foreground/60 transition-all duration-150 hover:bg-background hover:text-foreground/90 hover:shadow-sm" */}
-                {/* > */}
-                {/*   <div className="flex h-6 w-6 items-center justify-center rounded-md border border-border/50 bg-background transition-colors group-hover:border-primary/30 group-hover:bg-primary/8"> */}
-                {/*     <Download className="h-3 w-3 transition-colors group-hover:text-primary" /> */}
-                {/*   </div> */}
-                {/*   <span className="font-medium">npm · feature101</span> */}
-                {/*   <ExternalLink className="ml-auto h-2.5 w-2.5 opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-60 group-hover:translate-x-0" /> */}
-                {/* </a> */}
-
                 <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
                   <div className="flex h-6 w-6 items-center justify-center rounded-md border border-primary/15 bg-primary/6">
                     <Zap className="h-3 w-3 text-primary/60" />

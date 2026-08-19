@@ -43,22 +43,21 @@ export async function GET(
     );
   }
 
-  const license = await prisma.licenseKey.findUnique({ where: { key } });
-
-  if (!license || !license.valid) {
+  const license = await prisma.license.findUnique({ where: { key } });
+  if (!license || license.status !== "ACTIVE") {
+    const messages: Record<string, string> = {
+      REFUNDED:
+        "🔒 This license was refunded. Purchase again at feature101.dev/pricing",
+      EXPIRED:
+        "🔒 Your Pro Yearly subscription has expired. Renew at feature101.dev/pricing",
+      CANCELLED:
+        "🔒 Your Pro Yearly subscription was cancelled. Resubscribe at feature101.dev/pricing",
+    };
     return NextResponse.json(
       {
-        error: "🔒 Invalid or revoked license key.",
-        upgrade: "https://www.feature101.dev/pricing",
-      },
-      { status: 403 },
-    );
-  }
-
-  if (license.expiresAt && license.expiresAt < new Date()) {
-    return NextResponse.json(
-      {
-        error: "🔒 Your license has expired. Renew at feature101.dev/pricing",
+        error: license
+          ? (messages[license.status] ?? "🔒 Invalid license key.")
+          : "🔒 Invalid license key.",
         upgrade: "https://www.feature101.dev/pricing",
       },
       { status: 403 },
@@ -86,7 +85,12 @@ export async function GET(
       dependencies: config.dependencies ?? [],
       devDependencies: config.devDependencies ?? [],
       shadcnComponents: config.shadcnComponents ?? [],
-      installCommands: config.installCommands ?? [],
+      installCommands: config.installCommands ?? {
+        npm: [],
+        pnpm: [],
+        yarn: [],
+        bun: [],
+      },
       postInstall: config.postInstall ?? [],
       files: feature.files.map((f) => {
         const cleanPath = f.path.replace(/\.txt$/, "");

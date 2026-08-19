@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileCode, Package, Clock } from "lucide-react";
+import { ArrowRight, FileCode, Package, Clock, Crown } from "lucide-react";
 import { DocsLayout } from "@/components/docs-layout";
 import { featureRegistry } from "@/lib/registry";
 import { getFeature } from "@/lib/features";
 import { Badge } from "@/components/ui/badge";
 import { CopyCommandButton } from "@/components/copy-command-button";
+import { OpenInAiMenu } from "@/components/open-in-ai-menu";
+import { buildFeaturesIndexMarkdown } from "@/lib/markdown/features-index-markdown";
 
 export const metadata: Metadata = {
   title: "Features - feature101",
-  description: "Browse all available full-stack primitives. Each feature is a complete, production-ready vertical slice — from UI to database.",
+  description:
+    "Browse all available full-stack primitives. Each feature is a complete, production-ready vertical slice — from UI to database.",
 };
 
 export default function FeaturesPage() {
+  const markdown = buildFeaturesIndexMarkdown();
+
   const visibleFeatures = featureRegistry.filter((f) => f.category !== "core");
   const totalFeatures = visibleFeatures.length;
 
@@ -32,13 +37,16 @@ export default function FeaturesPage() {
       <div className="space-y-10">
         {/* Header */}
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
-              Features
-            </h1>
-            <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
-              {totalFeatures} live
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+                Features
+              </h1>
+              <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+                {totalFeatures} live
+              </span>
+            </div>
+            <OpenInAiMenu pagePath="/docs/features" markdown={markdown} />
           </div>
           <p className="mt-2 text-lg text-muted-foreground">
             Browse all available primitives. Each feature is a complete,
@@ -82,6 +90,13 @@ export default function FeaturesPage() {
                       <h3 className="font-semibold tracking-tight transition-colors group-hover:text-brand">
                         {feature.name}
                       </h3>
+                      {feature.premium && (
+                        <Crown
+                          className="h-3.5 w-3.5 text-premium shrink-0"
+                          fill="currentColor"
+                          strokeWidth={1.5}
+                        />
+                      )}
                       {feature.isNew && (
                         <Badge className="bg-brand/10 px-1.5 py-0 text-[10px] font-bold text-brand hover:bg-brand/10">
                           New

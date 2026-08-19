@@ -7,19 +7,6 @@ datasource db {
   provider = "postgresql"
 }
 
-model LicenseKey {
-  id             String    @id @default(cuid())
-  key            String    @unique
-  email          String
-  plan           String // "pro_lifetime" | "pro_yearly"
-  seats          Int       @default(1)
-  valid          Boolean   @default(true)
-  paymentId      String?
-  subscriptionId String? // ← new: Dodo's subscription ID
-  expiresAt      DateTime? // ← new: null = lifetime, date = yearly
-  createdAt      DateTime  @default(now())
-}
-
 model User {
   id            String    @id
   name          String
@@ -30,6 +17,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+
+  licenses License[]
 
   @@unique([email])
   @@map("user")
@@ -81,4 +70,34 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+enum LicensePlan {
+  PRO_YEARLY
+  PRO_LIFETIME
+}
+
+enum LicenseStatus {
+  ACTIVE
+  EXPIRED
+  REFUNDED
+  CANCELLED
+}
+
+model License {
+  id             String        @id @default(cuid())
+  userId         String        @unique
+  email          String?
+  plan           LicensePlan   @default(PRO_LIFETIME)
+  status         LicenseStatus @default(ACTIVE)
+  key            String        @unique // sent as x-feature101-key header by the CLI
+  dodoExternalId String?       @unique
+  dodoCustomerId String?
+  expiresAt      DateTime? // null for lifetime plans
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email])
+  @@map("license")
 }

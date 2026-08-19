@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { AnimateIn } from "@/components/animate-in";
-import { SectionLabel } from "@/components/home/section-label";
 import { liveFeatures } from "@/lib/homepage-data";
+import { HomeSectionLabel } from "./home-section-label";
 
 export function Roadmap() {
   return (
@@ -10,7 +10,7 @@ export function Roadmap() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>The registry</SectionLabel>
+            <HomeSectionLabel>The registry</HomeSectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Full-stack primitives, ready to ship
             </h2>

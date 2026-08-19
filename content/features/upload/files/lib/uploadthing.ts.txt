@@ -1,0 +1,10 @@
+import { generateReactHelpers } from "@uploadthing/react";
+import type { OurFileRouter } from "@/app/api/uploadthing/core";
+
+// Headless helpers only — deliberately not using UploadThing's prebuilt
+// <UploadButton />/<UploadDropzone /> components, which ship their own CSS
+// and are hard to restyle to match shadcn. useUploadThing + react-dropzone
+// gives full control over markup, same as every other primitive in the
+// registry.
+export const { useUploadThing, uploadFiles } =
+  generateReactHelpers<OurFileRouter>();

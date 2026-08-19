@@ -361,3 +361,52 @@ a:hover .logo-icon-wrap {
     oklch(0.18 0.02 280) 100%
   );
 }
+
+.flow-connector {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-connector::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(var(--primary)),
+    transparent
+  );
+  animation: flow-pulse 3s linear infinite;
+}
+
+/* Login panel — single calmer orb, reuses hero's orb-drift-3 keyframe */
+.login-orb {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  will-change: transform, opacity;
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 14%) 0%,
+    transparent 70%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .login-orb {
+    animation: orb-drift-3 12s ease-in-out infinite;
+  }
+}
+.dark .login-orb {
+  background: radial-gradient(
+    ellipse at center,
+    oklch(0.6 0.15 265 / 20%) 0%,
+    transparent 70%
+  );
+}

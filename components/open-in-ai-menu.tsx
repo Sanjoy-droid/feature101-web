@@ -4,7 +4,9 @@ import { ChevronDown, Copy, Check, FileText } from "lucide-react";
 import { OpenAI, Claude, Perplexity, Grok, Mistral } from "@lobehub/icons";
 
 interface OpenInAiMenuProps {
-  slug: string;
+  pagePath: string; // e.g. "/docs/getting-started" or "/docs/features/auth"
+  markdown: string;
+  markdownHref?: string; // optional dedicated markdown route; falls back to a blob
 }
 
 function buildPrompt(pageUrl: string) {
@@ -44,7 +46,11 @@ const providers = [
   },
 ];
 
-export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
+export function OpenInAiMenu({
+  pagePath,
+  markdown,
+  markdownHref,
+}: OpenInAiMenuProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -60,17 +66,19 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
   }, []);
 
   function pageUrl() {
-    return `${window.location.origin}/docs/features/${slug}`;
+    return `${window.location.origin}${pagePath}`;
   }
 
-  function markdownUrl() {
-    return `${window.location.origin}/api/features/${slug}/markdown`;
+  function handleViewMarkdown() {
+    const url = markdownHref
+      ? `${window.location.origin}${markdownHref}`
+      : URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+    window.open(url, "_blank", "noopener,noreferrer");
+    setOpen(false);
   }
 
   async function handleCopyMarkdown() {
-    const res = await fetch(markdownUrl());
-    const text = await res.text();
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(markdown);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
@@ -88,7 +96,12 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          {copied ? "Copied" : "Copy Page"}
+          <span className="grid">
+            <span className="invisible col-start-1 row-start-1">Copy Page</span>
+            <span className="col-start-1 row-start-1">
+              {copied ? "Copied" : "Copy Page"}
+            </span>
+          </span>
         </button>
 
         {/* Divider */}
@@ -106,16 +119,13 @@ export function OpenInAiMenu({ slug }: OpenInAiMenuProps) {
 
       {open && (
         <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-lg border border-border/60 bg-card py-1 shadow-lg">
-          <a
-            href={markdownUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
+          <button
+            onClick={handleViewMarkdown}
             className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <FileText className="h-4 w-4" />
             View as Markdown
-          </a>
+          </button>
 
           <div className="my-1 border-t border-border/60" />
 

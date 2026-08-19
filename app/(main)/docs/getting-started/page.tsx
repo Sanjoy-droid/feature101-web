@@ -12,6 +12,8 @@ import {
   Shield,
   Terminal,
 } from "lucide-react";
+import { OpenInAiMenu } from "@/components/open-in-ai-menu";
+import { buildGettingStartedMarkdown } from "@/lib/markdown/getting-started-markdown";
 
 export const metadata: Metadata = {
   title: "Introduction - feature101",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function GettingStartedPage() {
+  const markdown = buildGettingStartedMarkdown();
   return (
     <DocsLayout>
       <div className="space-y-12">
@@ -41,9 +44,15 @@ export default function GettingStartedPage() {
             <Zap className="h-3 w-3" />
             Ship your first feature in 30 seconds
           </div>
-          <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            Introduction
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+              Introduction
+            </h1>
+            <OpenInAiMenu
+              pagePath="/docs/getting-started"
+              markdown={markdown}
+            />
+          </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             A registry of production-ready, full-stack primitives for Next.js —
             not just components, but complete vertical slices: UI, hook, store,

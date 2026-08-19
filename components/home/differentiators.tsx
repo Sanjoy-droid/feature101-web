@@ -1,5 +1,5 @@
 import { AnimateIn } from "@/components/animate-in";
-import { SectionLabel } from "@/components/home/section-label";
+import { HomeSectionLabel } from "@/components/home/home-section-label";
 import { differentiators } from "@/lib/homepage-data";
 
 export function Differentiators() {
@@ -8,7 +8,7 @@ export function Differentiators() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>Philosophy</SectionLabel>
+            <HomeSectionLabel>Philosophy</HomeSectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Built differently, on purpose
             </h2>

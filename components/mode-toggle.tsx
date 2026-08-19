@@ -1,24 +1,54 @@
 "use client";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
-
+  const [mounted, setMounted] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const isToggling = useRef(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-detection for hydration-safe theme rendering
+    setMounted(true);
+  }, []);
+  useEffect(() => {
+    if (!mounted || isToggling.current) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing local checked state with externally-resolved theme
+    setChecked(resolvedTheme === "dark");
+  }, [mounted, resolvedTheme]);
+  const isDark = checked;
   return (
-    <button
-      onClick={toggleTheme}
-      className="relative inline-flex items-center justify-center rounded-lg border border-border/40 bg-muted/40 px-2 py-1.5 text-muted-foreground/90 transition-all duration-150 hover:bg-muted/70 hover:text-muted-foreground/95"
+    <Switch
+      checked={checked}
+      onCheckedChange={(next) => {
+        isToggling.current = true;
+        setTheme(next ? "dark" : "light");
+        setTimeout(() => {
+          setChecked(next);
+          isToggling.current = false;
+        }, 150);
+      }}
       aria-label="Toggle theme"
+      className="cursor-pointer transition-transform duration-200 hover:brightness-110 active:scale-95"
     >
-      <Sun className="h-[1.1rem] w-[1.1rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-      <Moon className="absolute h-[1.1rem] w-[1.1rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-      <span className="sr-only">Toggle theme</span>
-    </button>
+      <Sun
+        className={cn(
+          "absolute h-3.5 w-3.5 text-muted-foreground transition-all duration-300",
+          isDark
+            ? "scale-0 -rotate-90 opacity-0"
+            : "scale-100 rotate-0 opacity-100",
+        )}
+      />
+      <Moon
+        className={cn(
+          "absolute h-3.5 w-3.5 text-muted-foreground transition-all duration-300",
+          isDark
+            ? "scale-100 rotate-0 opacity-100"
+            : "scale-0 rotate-90 opacity-0",
+        )}
+      />
+    </Switch>
   );
 }

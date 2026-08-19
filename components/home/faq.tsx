@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { AnimateIn } from "@/components/animate-in";
 import { faqs } from "@/lib/homepage-data";
-import { SectionLabel } from "@/components/home/section-label";
+import { HomeSectionLabel } from "./home-section-label";
 
 export function FAQ() {
   return (
@@ -14,7 +14,7 @@ export function FAQ() {
       <div className="container py-12 md:py-20">
         <AnimateIn>
           <div className="mb-8 text-center md:mb-12">
-            <SectionLabel>FAQ</SectionLabel>
+            <HomeSectionLabel>FAQ</HomeSectionLabel>
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
               Common questions
             </h2>

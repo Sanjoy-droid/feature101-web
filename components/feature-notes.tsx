@@ -1,3 +1,6 @@
+import { SectionLabel } from "@/components/section-label";
+import { ListChecks } from "lucide-react";
+
 interface FeatureGuidesProps {
   notes: string[];
 }
@@ -23,9 +26,7 @@ function renderNote(text: string) {
 export function FeatureGuides({ notes }: FeatureGuidesProps) {
   return (
     <div className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        PostInstall Guides
-      </h2>
+      <SectionLabel icon={ListChecks}>Postinstall Guides</SectionLabel>
       <ol className="rounded-md border-y border-r border-brand/10 border-l-[3px] border-l-brand/40 pl-4 py-3 space-y-2.5 bg-card">
         {notes.map((note, i) => (
           <li

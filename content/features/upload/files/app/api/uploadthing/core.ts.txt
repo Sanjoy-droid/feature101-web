@@ -1,0 +1,77 @@
+import { createUploadthing, type FileRouter } from "uploadthing/next";
+import { UploadThingError } from "uploadthing/server";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/get-current-user";
+
+const f = createUploadthing();
+
+const MAX_BYTES_PER_USER = (() => {
+  const raw = process.env.UPLOAD_MAX_BYTES_PER_USER;
+  const parsed = raw ? Number(raw) : 100 * 1024 * 1024; // 100MB default
+  if (Number.isNaN(parsed) || parsed <= 0) {
+    throw new Error("UPLOAD_MAX_BYTES_PER_USER must be a positive number");
+  }
+  return parsed;
+})();
+
+export const ourFileRouter = {
+  fileUploader: f({
+    image: { maxFileSize: "8MB", maxFileCount: 10 },
+    pdf: { maxFileSize: "16MB", maxFileCount: 5 },
+    blob: { maxFileSize: "16MB", maxFileCount: 5 },
+  })
+    // Trust boundary #1 — runs before an upload URL is ever granted.
+    // Dead stop on no session. Quota is checked against the incoming
+    // batch size, not just historical usage, so a single oversized batch
+    // can't slip through on a technicality.
+    .middleware(async ({ files }) => {
+      const userId = await getCurrentUserId();
+
+      const { _sum } = await prisma.file.aggregate({
+        where: { ownerId: userId },
+        _sum: { size: true },
+      });
+      const currentUsage = _sum.size ?? 0;
+      const incomingBytes = files.reduce((sum, file) => sum + file.size, 0);
+
+      if (currentUsage + incomingBytes > MAX_BYTES_PER_USER) {
+        throw new UploadThingError("Storage quota exceeded");
+      }
+
+      return { userId };
+    })
+    // Trust boundary #2 — server truth. Called by UploadThing's own
+    // infrastructure after the upload finishes, never directly reachable
+    // from the client. This is the only place a File row gets created.
+    .onUploadComplete(async ({ metadata, file }) => {
+      const record = await prisma.file.create({
+        data: {
+          ownerId: metadata.userId,
+          key: file.key,
+          url: file.ufsUrl, // `file.url` is deprecated in favor of UFS urls
+          name: file.name,
+          size: file.size,
+          mimeType: file.type,
+          status: "COMPLETE",
+        },
+        select: {
+          id: true,
+          ownerId: true,
+          key: true,
+          url: true,
+          name: true,
+          size: true,
+          mimeType: true,
+          status: true,
+          createdAt: true,
+        },
+      });
+
+      // Return value must satisfy JsonObject — Date isn't JSON-serializable,
+      // so it's sent as an ISO string and reconstructed client-side in
+      // upload.hooks.tsx.
+      return { ...record, createdAt: record.createdAt.toISOString() };
+    }),
+} satisfies FileRouter;
+
+export type OurFileRouter = typeof ourFileRouter;

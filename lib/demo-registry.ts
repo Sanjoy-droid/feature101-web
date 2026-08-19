@@ -10,6 +10,7 @@ export function hasLivePreview(slug: string): boolean {
     "ai",
     "booking",
     "subscribe",
+    "upload",
   ]).has(slug);
 }
 // isFullPagePreview stays untouched — subscribe correctly excluded, centers like tasks

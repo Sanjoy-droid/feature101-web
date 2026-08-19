@@ -12,8 +12,9 @@ type Status = "idle" | "loading" | "sent" | "error";
 
 export function LoginForm({
   className,
+  callbackURL = "/dashboard",
   ...props
-}: React.ComponentProps<"form">) {
+}: React.ComponentProps<"form"> & { callbackURL?: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -30,7 +31,7 @@ export function LoginForm({
     setStatus("loading");
     const { error } = await authClient.signIn.magicLink({
       email: parsed.data.email,
-      callbackURL: "/dashboard",
+      callbackURL,
     });
     setStatus(error ? "error" : "sent");
   }

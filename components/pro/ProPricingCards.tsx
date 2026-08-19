@@ -10,12 +10,14 @@ import {
   PRO_LIFETIME_PLAN,
   PRO_YEARLY_PLAN,
 } from "@/lib/pro.config";
+import { useRouter } from "next/navigation";
 
 export function ProPricingCards({
   plan,
 }: {
   plan: "PRO_LIFETIME" | "PRO_YEARLY" | null;
 }) {
+  const router = useRouter();
   const [loadingPlan, setLoadingPlan] = useState<
     "PRO_LIFETIME" | "PRO_YEARLY" | null
   >(null);
@@ -28,6 +30,10 @@ export function ProPricingCards({
       const { checkoutUrl } = await createProCheckoutAction(plan);
       window.location.href = checkoutUrl;
     } catch (err) {
+      if (err instanceof Error && err.message === "Unauthorized") {
+        router.push("/login?next=pricing");
+        return;
+      }
       setError(
         err instanceof Error
           ? err.message

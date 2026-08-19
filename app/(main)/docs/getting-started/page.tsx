@@ -5,7 +5,6 @@ import { Callout } from "@/components/callout";
 import { CodeBlock } from "@/components/code-block";
 import {
   ArrowRight,
-  CheckCircle2,
   Zap,
   Package,
   Code2,
@@ -14,12 +13,45 @@ import {
 } from "lucide-react";
 import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { buildGettingStartedMarkdown } from "@/lib/markdown/getting-started-markdown";
+import { ComparisonTable } from "@/components/docs/comparison-table";
+import {
+  HighlightGrid,
+  type Highlight,
+} from "@/components/docs/highlight-grid";
+import { TechChips } from "@/components/docs/tech-chips";
 
 export const metadata: Metadata = {
   title: "Introduction - feature101",
   description:
     "A registry of production-ready, full-stack primitives for Next.js — not just components, but complete vertical slices.",
 };
+
+const highlights: Highlight[] = [
+  {
+    icon: Package,
+    label: "No package updates",
+    desc: "Code is copied in, not installed as a dependency",
+  },
+  {
+    icon: Code2,
+    label: "Full transparency",
+    desc: "Read every line of every generated file",
+  },
+  {
+    icon: Shield,
+    label: "Zero vendor lock-in",
+    desc: "Delete it, fork it, rewrite it — it's your code",
+  },
+];
+
+const coreStack = ["Next.js 14+ (App Router)", "TypeScript", "PostgreSQL"];
+const autoStack = [
+  "Zustand",
+  "Prisma",
+  "Server Actions",
+  "shadcn/ui",
+  "lucide-react",
+];
 
 export default function GettingStartedPage() {
   const markdown = buildGettingStartedMarkdown();
@@ -100,74 +132,7 @@ export default function GettingStartedPage() {
             entire production-ready feature. Not just the UI. The hook, the
             store, the server action, the database model. All of it.
           </p>
-
-          {/* Comparison table */}
-          <div className="overflow-hidden rounded-xl border bg-card">
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-border/50 bg-muted/30">
-                    <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground" />
-                    <th className="px-4 py-2.5 text-left text-sm font-semibold tracking-wider text-muted-foreground">
-                      shadcn/ui
-                    </th>
-                    <th className="px-4 py-2.5 text-left text-sm font-semibold tracking-wider text-brand">
-                      feature101
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    {
-                      label: "What it drops",
-                      shadcn: "UI component",
-                      f101: "Full-stack feature",
-                    },
-                    {
-                      label: "Covers",
-                      shadcn: "Styling + accessibility",
-                      f101: "UI → Hook → Store → API → DB",
-                    },
-                    {
-                      label: "You own the code",
-                      shadcn: "✓ Yes",
-                      f101: "✓ Yes",
-                    },
-                    {
-                      label: "Database layer",
-                      shadcn: "—",
-                      f101: "Prisma model + migration",
-                    },
-                    {
-                      label: "State management",
-                      shadcn: "—",
-                      f101: "Zustand + optimistic updates",
-                    },
-                    {
-                      label: "Server mutations",
-                      shadcn: "—",
-                      f101: "Server Actions included",
-                    },
-                  ].map((row, i) => (
-                    <tr
-                      key={i}
-                      className="border-b border-border/30 last:border-0"
-                    >
-                      <td className="px-4 py-3 font-medium text-foreground/80">
-                        {row.label}
-                      </td>
-                      <td className="px-4 py-3 text-muted-foreground">
-                        {row.shadcn}
-                      </td>
-                      <td className="px-4 py-3 font-medium text-brand">
-                        {row.f101}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <ComparisonTable />
         </div>
 
         {/* Philosophy */}
@@ -202,41 +167,7 @@ export default function GettingStartedPage() {
               handles your features.
             </p>
           </div>
-
-          <div className="mt-2 grid gap-3 sm:grid-cols-3">
-            {[
-              {
-                icon: Package,
-                label: "No package updates",
-                desc: "Code is copied in, not installed as a dependency",
-              },
-              {
-                icon: Code2,
-                label: "Full transparency",
-                desc: "Read every line of every generated file",
-              },
-              {
-                icon: Shield,
-                label: "Zero vendor lock-in",
-                desc: "Delete it, fork it, rewrite it — it's your code",
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="space-y-3 rounded-xl border border-border/60 bg-card p-5"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand/20 bg-brand/8">
-                    <CheckCircle2 className="h-4 w-4 text-brand" />
-                  </div>
-                  <h3 className="text-sm font-semibold">{item.label}</h3>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+          <HighlightGrid items={highlights} />
         </div>
 
         {/* Tech Stack */}
@@ -248,38 +179,11 @@ export default function GettingStartedPage() {
             Bring a Next.js app with these three things — feature101 installs
             everything else automatically per feature.
           </p>
-          <div className="flex flex-wrap gap-2">
-            {["Next.js 14+ (App Router)", "TypeScript", "PostgreSQL"].map(
-              (tech) => (
-                <span
-                  key={tech}
-                  className="tech-chip inline-flex items-center rounded-lg border border-brand/30 bg-brand/8 px-3 py-1.5 text-sm font-medium text-brand"
-                >
-                  {tech}
-                </span>
-              ),
-            )}
-          </div>
-
+          <TechChips items={coreStack} variant="brand" />
           <p className="pt-2 text-sm text-muted-foreground">
             Installed automatically as needed:
           </p>
-          <div className="flex flex-wrap gap-2">
-            {[
-              "Zustand",
-              "Prisma",
-              "Server Actions",
-              "shadcn/ui",
-              "lucide-react",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="tech-chip inline-flex items-center rounded-lg border border-border/60 bg-muted/40 px-3 py-1.5 text-sm font-medium text-foreground/70"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <TechChips items={autoStack} variant="muted" />
         </div>
 
         <Callout variant="tip" title="Ready to add your first feature?">

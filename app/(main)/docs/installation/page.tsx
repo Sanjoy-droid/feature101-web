@@ -10,16 +10,182 @@ import {
   Package,
   Layers,
   GitMerge,
-  AlertCircle,
 } from "lucide-react";
 import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { buildInstallationMarkdown } from "@/lib/markdown/installation-markdown";
+import {
+  ProcessSteps,
+  type ProcessStep,
+} from "@/components/docs/process-steps";
+import { FileTree, type FileTreeEntry } from "@/components/docs/file-tree";
+import { NumberedSteps } from "@/components/docs/numbered-steps";
+import { TroubleshootItem } from "@/components/docs/troubleshoot-item";
 
 export const metadata: Metadata = {
   title: "Installation - feature101",
   description:
     "Install feature101 CLI and scaffold your first full-stack feature in 30 seconds.",
 };
+
+const prerequisites = [
+  "Next.js 14+ with App Router enabled",
+  "TypeScript configured in your project",
+  "A PostgreSQL database with a connection string",
+];
+
+const installSteps: ProcessStep[] = [
+  {
+    icon: Layers,
+    step: "01",
+    title: "Copies feature files",
+    desc: "All source files are written into features/follow/ in your project. You own every file immediately.",
+  },
+  {
+    icon: Package,
+    step: "02",
+    title: "Installs npm dependencies",
+    desc: "Runtime deps (@prisma/client, zustand, etc.) and dev deps (prisma, @types/pg) are installed automatically.",
+  },
+  {
+    icon: Terminal,
+    step: "03",
+    title: "Installs shadcn/ui components",
+    desc: "If shadcn/ui isn't set up yet, the CLI bootstraps it with Base UI + the Vega preset first. Then it runs npx shadcn@latest add [component] for whatever the feature needs.",
+  },
+  {
+    icon: GitMerge,
+    step: "04",
+    title: "Merges Prisma model",
+    desc: "The feature's model block is appended to your existing prisma/schema.prisma. Your existing models are untouched.",
+  },
+  {
+    icon: Database,
+    step: "05",
+    title: "Generates client and syncs the database",
+    desc: "Runs prisma generate, then prisma migrate dev if DATABASE_URL is set in .env. Skipped silently if the env var is missing.",
+  },
+];
+
+const fileTreeEntries: FileTreeEntry[] = [
+  { indent: 0, name: "features/follow/", type: "dir", label: null, tag: null },
+  {
+    indent: 1,
+    name: "index.ts",
+    type: "file",
+    label: "barrel export",
+    tag: null,
+  },
+  {
+    indent: 1,
+    name: "follow.types.ts",
+    type: "file",
+    label: "TypeScript interfaces",
+    tag: "client",
+  },
+  {
+    indent: 1,
+    name: "follow.store.ts",
+    type: "file",
+    label: "Zustand store",
+    tag: "zustand",
+  },
+  {
+    indent: 1,
+    name: "follow.hooks.tsx",
+    type: "file",
+    label: "optimistic updates",
+    tag: "client",
+  },
+  {
+    indent: 1,
+    name: "follow.actions.ts",
+    type: "file",
+    label: "DB mutations",
+    tag: "server",
+  },
+  { indent: 1, name: "components/", type: "dir", label: null, tag: null },
+  {
+    indent: 2,
+    name: "FollowButton.tsx",
+    type: "file",
+    label: "ready-to-use component",
+    tag: "client",
+  },
+  { indent: 0, name: "lib/", type: "dir", label: null, tag: null },
+  {
+    indent: 1,
+    name: "prisma.ts",
+    type: "file",
+    label: "shared singleton — skipped if init already ran",
+    tag: null,
+  },
+  {
+    indent: 1,
+    name: "get-current-user.ts",
+    type: "file",
+    label: "trust boundary — auth stub, skipped if init already ran",
+    tag: null,
+  },
+  { indent: 0, name: "prisma/", type: "dir", label: null, tag: null },
+  {
+    indent: 1,
+    name: "schema.prisma",
+    type: "file",
+    label: "Follow model merged in",
+    tag: "prisma",
+  },
+  {
+    indent: 0,
+    name: "prisma.config.ts",
+    type: "file",
+    label: "shared — skipped if init already ran",
+    tag: null,
+  },
+];
+
+const manualSteps = [
+  <>
+    Copy all files from the Code tab into{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      features/[slug]/
+    </code>{" "}
+    in your project
+  </>,
+  <>
+    Install the npm deps listed at the top of the feature page:{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      npm install [deps]
+    </code>
+  </>,
+  <>
+    If the feature uses shadcn/ui, run{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      npx shadcn@latest add [component]
+    </code>
+    . If shadcn/ui isn&apos;t initialized yet, run{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      npx shadcn@latest init -b base -p vega
+    </code>{" "}
+    first
+  </>,
+  <>
+    Copy the Prisma model block into{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      prisma/schema.prisma
+    </code>
+  </>,
+  <>
+    Run{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      npx prisma generate
+    </code>{" "}
+    then{" "}
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
+      npx prisma migrate dev
+    </code>{" "}
+    to sync your schema
+  </>,
+];
 
 export default function InstallationPage() {
   const markdown = buildInstallationMarkdown();
@@ -61,12 +227,7 @@ export default function InstallationPage() {
             have:
           </p>
           <div className="space-y-2">
-            {/* Required */}
-            {[
-              "Next.js 14+ with App Router enabled",
-              "TypeScript configured in your project",
-              "A PostgreSQL database with a connection string",
-            ].map((req) => (
+            {prerequisites.map((req) => (
               <div
                 key={req}
                 className="flex items-center gap-3 rounded-lg border border-border/50 bg-card p-3.5"
@@ -107,65 +268,11 @@ export default function InstallationPage() {
           </p>
           <CodeBlock code="npx feature101@latest add follow" language="bash" />
 
-          {/* What the CLI does — step breakdown */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               What happens when you run this
             </h3>
-            <div className="relative">
-              {[
-                {
-                  icon: Layers,
-                  step: "01",
-                  title: "Copies feature files",
-                  desc: "All source files are written into features/follow/ in your project. You own every file immediately.",
-                },
-                {
-                  icon: Package,
-                  step: "02",
-                  title: "Installs npm dependencies",
-                  desc: "Runtime deps (@prisma/client, zustand, etc.) and dev deps (prisma, @types/pg) are installed automatically.",
-                },
-                {
-                  icon: Terminal,
-                  step: "03",
-                  title: "Installs shadcn/ui components",
-                  desc: "If shadcn/ui isn't set up yet, the CLI bootstraps it with Base UI + the Vega preset first. Then it runs npx shadcn@latest add [component] for whatever the feature needs.",
-                },
-                {
-                  icon: GitMerge,
-                  step: "04",
-                  title: "Merges Prisma model",
-                  desc: "The feature's model block is appended to your existing prisma/schema.prisma. Your existing models are untouched.",
-                },
-                {
-                  icon: Database,
-                  step: "05",
-                  title: "Generates client and syncs the database",
-                  desc: "Runs prisma generate, then prisma migrate dev if DATABASE_URL is set in .env. Skipped silently if the env var is missing.",
-                },
-              ].map((item, i, arr) => (
-                <div key={i} className="flex gap-4 pb-5 last:pb-0">
-                  <div className="flex shrink-0 flex-col items-center">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 bg-brand/8 font-mono text-xs font-bold text-brand">
-                      {item.step}
-                    </div>
-                    {i < arr.length - 1 && (
-                      <div className="mt-1 w-px flex-1 bg-gradient-to-b from-brand/20 to-transparent min-h-8" />
-                    )}
-                  </div>
-                  <div className="space-y-1 pt-1">
-                    <div className="flex items-center gap-2">
-                      <item.icon className="h-3.5 w-3.5 text-brand" />
-                      <h4 className="text-sm font-semibold">{item.title}</h4>
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ProcessSteps steps={installSteps} />
           </div>
         </div>
 
@@ -174,7 +281,6 @@ export default function InstallationPage() {
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Generated File Structure
           </h2>
-
           <p className="leading-relaxed text-muted-foreground">
             Running{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
@@ -182,151 +288,7 @@ export default function InstallationPage() {
             </code>{" "}
             creates this complete file structure in your project:
           </p>
-
-          {/* File tree with layer tags */}
-          <div className="overflow-hidden rounded-xl border border-border/60 bg-card font-mono text-sm">
-            <div className="border-b border-border/60 bg-muted/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Generated output
-            </div>
-            <div className="space-y-0.5 p-4">
-              {(
-                [
-                  {
-                    indent: 0,
-                    name: "features/follow/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "index.ts",
-                    type: "file",
-                    label: "barrel export",
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "follow.types.ts",
-                    type: "file",
-                    label: "TypeScript interfaces",
-                    tag: "client",
-                  },
-                  {
-                    indent: 1,
-                    name: "follow.store.ts",
-                    type: "file",
-                    label: "Zustand store",
-                    tag: "zustand",
-                  },
-                  {
-                    indent: 1,
-                    name: "follow.hooks.tsx",
-                    type: "file",
-                    label: "optimistic updates",
-                    tag: "client",
-                  },
-                  {
-                    indent: 1,
-                    name: "follow.actions.ts",
-                    type: "file",
-                    label: "DB mutations",
-                    tag: "server",
-                  },
-                  {
-                    indent: 1,
-                    name: "components/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 2,
-                    name: "FollowButton.tsx",
-                    type: "file",
-                    label: "ready-to-use component",
-                    tag: "client",
-                  },
-                  {
-                    indent: 0,
-                    name: "lib/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "prisma.ts",
-                    type: "file",
-                    label: "shared singleton — skipped if init already ran",
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "get-current-user.ts",
-                    type: "file",
-                    label:
-                      "trust boundary — auth stub, skipped if init already ran",
-                    tag: null,
-                  },
-                  {
-                    indent: 0,
-                    name: "prisma/",
-                    type: "dir",
-                    label: null,
-                    tag: null,
-                  },
-                  {
-                    indent: 1,
-                    name: "schema.prisma",
-                    type: "file",
-                    label: "Follow model merged in",
-                    tag: "prisma",
-                  },
-                  {
-                    indent: 0,
-                    name: "prisma.config.ts",
-                    type: "file",
-                    label: "shared — skipped if init already ran",
-                    tag: null,
-                  },
-                ] as {
-                  indent: number;
-                  name: string;
-                  type: string;
-                  label: string | null;
-                  tag: string | null;
-                }[]
-              ).map((item, i) => (
-                <div
-                  key={i}
-                  className={`flex items-center gap-2 py-0.5 ${
-                    item.type === "dir"
-                      ? "text-muted-foreground"
-                      : "text-foreground/80"
-                  }`}
-                  style={{ paddingLeft: `${item.indent * 1.25}rem` }}
-                >
-                  <span className="select-none text-muted-foreground/40">
-                    {item.type === "dir" ? "▸" : "├─"}
-                  </span>
-                  <span className={item.type === "dir" ? "font-semibold" : ""}>
-                    {item.name}
-                  </span>
-                  {item.label && (
-                    <span className="ml-1 font-sans text-xs text-muted-foreground/50">
-                      — {item.label}
-                    </span>
-                  )}
-                  {item.tag && (
-                    <span className={`fp-tag ml-auto tag-${item.tag}`}>
-                      {item.tag}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          <FileTree title="Generated output" entries={fileTreeEntries} />
         </div>
 
         {/* Database Connection */}
@@ -427,63 +389,7 @@ export default function ProfilePage() {
             Prefer copy-paste? Every feature page has a Code tab with all files
             and syntax highlighting. To manually wire a feature:
           </p>
-          <div className="space-y-2">
-            {[
-              <>
-                Copy all files from the Code tab into{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  features/[slug]/
-                </code>{" "}
-                in your project
-              </>,
-              <>
-                Install the npm deps listed at the top of the feature page:{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npm install [deps]
-                </code>
-              </>,
-              <>
-                If the feature uses shadcn/ui, run{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npx shadcn@latest add [component]
-                </code>
-                . If shadcn/ui isn&apos;t initialized yet, run{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npx shadcn@latest init -b base -p vega
-                </code>{" "}
-                first
-              </>,
-              <>
-                Copy the Prisma model block into{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  prisma/schema.prisma
-                </code>
-              </>,
-              <>
-                Run{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npx prisma generate
-                </code>{" "}
-                then{" "}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                  npx prisma migrate dev
-                </code>{" "}
-                to sync your schema
-              </>,
-            ].map((step, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 rounded-lg border border-border/40 bg-card p-3.5"
-              >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 font-mono text-[11px] font-bold text-brand">
-                  {i + 1}
-                </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
-                  {step}
-                </span>
-              </div>
-            ))}
-          </div>
+          <NumberedSteps steps={manualSteps} />
         </div>
 
         {/* Troubleshooting */}
@@ -492,18 +398,10 @@ export default function ProfilePage() {
             Troubleshooting
           </h2>
           <div className="space-y-3">
-            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
-                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
-                <code className="font-mono text-sm font-medium text-destructive">
-                  Error: table does not exist
-                </code>
-              </div>
-              <div className="space-y-1.5 px-4 py-3">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">
-                    Cause:
-                  </span>{" "}
+            <TroubleshootItem
+              error="Error: table does not exist"
+              cause={
+                <>
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                     DATABASE_URL
                   </code>{" "}
@@ -512,9 +410,10 @@ export default function ProfilePage() {
                     prisma migrate dev
                   </code>{" "}
                   was skipped.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                </>
+              }
+              fix={
+                <>
                   Add{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
                     DATABASE_URL
@@ -528,29 +427,22 @@ export default function ProfilePage() {
                     npx prisma migrate dev
                   </code>
                   .
-                </p>
-              </div>
-            </div>
+                </>
+              }
+            />
 
-            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
-                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
-                <code className="font-mono text-sm font-medium text-destructive">
-                  shadcn components look unstyled or use the wrong primitives
-                </code>
-              </div>
-              <div className="space-y-1.5 px-4 py-3">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">
-                    Cause:
-                  </span>{" "}
+            <TroubleshootItem
+              error="shadcn components look unstyled or use the wrong primitives"
+              cause={
+                <>
                   shadcn/ui was already initialized in this project before you
                   started using feature101 — with Radix instead of Base UI, or
                   without the Vega preset — so newly added components don&apos;t
                   match.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                </>
+              }
+              fix={
+                <>
                   The CLI only bootstraps shadcn/ui automatically when{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                     components.json
@@ -561,26 +453,15 @@ export default function ProfilePage() {
                     npx shadcn@latest init -y -b base -p vega
                   </code>{" "}
                   manually.
-                </p>
-              </div>
-            </div>
+                </>
+              }
+            />
 
-            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
-                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
-                <code className="font-mono text-sm font-medium text-destructive">
-                  prisma: command not found
-                </code>
-              </div>
-              <div className="space-y-1.5 px-4 py-3">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">
-                    Cause:
-                  </span>{" "}
-                  The prisma dev dependency wasn&apos;t installed correctly.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+            <TroubleshootItem
+              error="prisma: command not found"
+              cause="The prisma dev dependency wasn't installed correctly."
+              fix={
+                <>
                   Run{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
                     npm install -D prisma
@@ -594,22 +475,14 @@ export default function ProfilePage() {
                     npx prisma migrate dev
                   </code>
                   .
-                </p>
-              </div>
-            </div>
+                </>
+              }
+            />
 
-            <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-              <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
-                <AlertCircle className="h-3.5 w-3.5 text-destructive" />
-                <code className="font-mono text-sm font-medium text-destructive">
-                  Cannot find module &apos;@/features/follow&apos;
-                </code>
-              </div>
-              <div className="space-y-1.5 px-4 py-3">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">
-                    Cause:
-                  </span>{" "}
+            <TroubleshootItem
+              error="Cannot find module '@/features/follow'"
+              cause={
+                <>
                   Your{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                     tsconfig.json
@@ -619,9 +492,10 @@ export default function ProfilePage() {
                     @/*
                   </code>{" "}
                   path alias configured.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground/70">Fix:</span>{" "}
+                </>
+              }
+              fix={
+                <>
                   Add{" "}
                   <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
                     &quot;@/*&quot;: [&quot;./*&quot;]
@@ -635,9 +509,9 @@ export default function ProfilePage() {
                     tsconfig.json
                   </code>
                   .
-                </p>
-              </div>
-            </div>
+                </>
+              }
+            />
           </div>
         </div>
 

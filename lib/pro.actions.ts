@@ -22,8 +22,16 @@ const returnUrlSchema = z.url();
 
 export async function createProCheckoutAction(
   plan: "PRO_LIFETIME" | "PRO_YEARLY",
-): Promise<{ checkoutUrl: string }> {
-  const userId = await getSessionUserId();
+): Promise<
+  { checkoutUrl: string } | { error: "UNAUTHORIZED" | "ALREADY_ACTIVE" }
+> {
+  let userId: string;
+  try {
+    userId = await getSessionUserId();
+  } catch {
+    return { error: "UNAUTHORIZED" };
+  }
+
   const user = await prisma.user.findUniqueOrThrow({
     where: { id: userId },
     select: { email: true },
@@ -34,7 +42,7 @@ export async function createProCheckoutAction(
     select: { status: true },
   });
   if (existing?.status === "ACTIVE") {
-    throw new Error("You already have an active Pro license.");
+    return { error: "ALREADY_ACTIVE" };
   }
 
   const returnUrl = returnUrlSchema.parse(process.env.DODO_PAYMENTS_RETURN_URL);

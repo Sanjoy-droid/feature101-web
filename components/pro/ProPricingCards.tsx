@@ -27,13 +27,18 @@ export function ProPricingCards({
     setLoadingPlan(plan);
     setError(null);
     try {
-      const { checkoutUrl } = await createProCheckoutAction(plan);
-      window.location.href = checkoutUrl;
-    } catch (err) {
-      if (err instanceof Error && err.message === "Unauthorized") {
-        router.push("/login?next=pricing");
+      const result = await createProCheckoutAction(plan);
+      if ("error" in result) {
+        if (result.error === "UNAUTHORIZED") {
+          router.push("/login?next=pricing");
+          return;
+        }
+        setError("You already have an active Pro license.");
+        setLoadingPlan(null);
         return;
       }
+      window.location.href = result.checkoutUrl;
+    } catch (err) {
       setError(
         err instanceof Error
           ? err.message

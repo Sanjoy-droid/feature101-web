@@ -3,189 +3,26 @@ import Link from "next/link";
 import { DocsLayout } from "@/components/docs-layout";
 import { CodeBlock } from "@/components/code-block";
 import { Callout } from "@/components/callout";
-import {
-  CheckCircle2,
-  Terminal,
-  Database,
-  Package,
-  Layers,
-  GitMerge,
-} from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { buildInstallationMarkdown } from "@/lib/markdown/installation-markdown";
-import {
-  ProcessSteps,
-  type ProcessStep,
-} from "@/components/docs/process-steps";
-import { FileTree, type FileTreeEntry } from "@/components/docs/file-tree";
+import { ProcessSteps } from "@/components/docs/process-steps";
+import { FileTree } from "@/components/docs/file-tree";
 import { NumberedSteps } from "@/components/docs/numbered-steps";
-import { TroubleshootItem } from "@/components/docs/troubleshoot-item";
+import { TroubleshootList } from "@/components/docs/troubleshoot-list";
+import {
+  prerequisites,
+  installSteps,
+  fileTreeEntries,
+  manualSteps,
+  troubleshootEntries,
+} from "@/lib/content/installation-content";
 
 export const metadata: Metadata = {
   title: "Installation - feature101",
   description:
     "Install feature101 CLI and scaffold your first full-stack feature in 30 seconds.",
 };
-
-const prerequisites = [
-  "Next.js 14+ with App Router enabled",
-  "TypeScript configured in your project",
-  "A PostgreSQL database with a connection string",
-];
-
-const installSteps: ProcessStep[] = [
-  {
-    icon: Layers,
-    step: "01",
-    title: "Copies feature files",
-    desc: "All source files are written into features/follow/ in your project. You own every file immediately.",
-  },
-  {
-    icon: Package,
-    step: "02",
-    title: "Installs npm dependencies",
-    desc: "Runtime deps (@prisma/client, zustand, etc.) and dev deps (prisma, @types/pg) are installed automatically.",
-  },
-  {
-    icon: Terminal,
-    step: "03",
-    title: "Installs shadcn/ui components",
-    desc: "If shadcn/ui isn't set up yet, the CLI bootstraps it with Base UI + the Vega preset first. Then it runs npx shadcn@latest add [component] for whatever the feature needs.",
-  },
-  {
-    icon: GitMerge,
-    step: "04",
-    title: "Merges Prisma model",
-    desc: "The feature's model block is appended to your existing prisma/schema.prisma. Your existing models are untouched.",
-  },
-  {
-    icon: Database,
-    step: "05",
-    title: "Generates client and syncs the database",
-    desc: "Runs prisma generate, then prisma migrate dev if DATABASE_URL is set in .env. Skipped silently if the env var is missing.",
-  },
-];
-
-const fileTreeEntries: FileTreeEntry[] = [
-  { indent: 0, name: "features/follow/", type: "dir", label: null, tag: null },
-  {
-    indent: 1,
-    name: "index.ts",
-    type: "file",
-    label: "barrel export",
-    tag: null,
-  },
-  {
-    indent: 1,
-    name: "follow.types.ts",
-    type: "file",
-    label: "TypeScript interfaces",
-    tag: "client",
-  },
-  {
-    indent: 1,
-    name: "follow.store.ts",
-    type: "file",
-    label: "Zustand store",
-    tag: "zustand",
-  },
-  {
-    indent: 1,
-    name: "follow.hooks.tsx",
-    type: "file",
-    label: "optimistic updates",
-    tag: "client",
-  },
-  {
-    indent: 1,
-    name: "follow.actions.ts",
-    type: "file",
-    label: "DB mutations",
-    tag: "server",
-  },
-  { indent: 1, name: "components/", type: "dir", label: null, tag: null },
-  {
-    indent: 2,
-    name: "FollowButton.tsx",
-    type: "file",
-    label: "ready-to-use component",
-    tag: "client",
-  },
-  { indent: 0, name: "lib/", type: "dir", label: null, tag: null },
-  {
-    indent: 1,
-    name: "prisma.ts",
-    type: "file",
-    label: "shared singleton — skipped if init already ran",
-    tag: null,
-  },
-  {
-    indent: 1,
-    name: "get-current-user.ts",
-    type: "file",
-    label: "trust boundary — auth stub, skipped if init already ran",
-    tag: null,
-  },
-  { indent: 0, name: "prisma/", type: "dir", label: null, tag: null },
-  {
-    indent: 1,
-    name: "schema.prisma",
-    type: "file",
-    label: "Follow model merged in",
-    tag: "prisma",
-  },
-  {
-    indent: 0,
-    name: "prisma.config.ts",
-    type: "file",
-    label: "shared — skipped if init already ran",
-    tag: null,
-  },
-];
-
-const manualSteps = [
-  <>
-    Copy all files from the Code tab into{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      features/[slug]/
-    </code>{" "}
-    in your project
-  </>,
-  <>
-    Install the npm deps listed at the top of the feature page:{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      npm install [deps]
-    </code>
-  </>,
-  <>
-    If the feature uses shadcn/ui, run{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      npx shadcn@latest add [component]
-    </code>
-    . If shadcn/ui isn&apos;t initialized yet, run{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      npx shadcn@latest init -b base -p vega
-    </code>{" "}
-    first
-  </>,
-  <>
-    Copy the Prisma model block into{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      prisma/schema.prisma
-    </code>
-  </>,
-  <>
-    Run{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      npx prisma generate
-    </code>{" "}
-    then{" "}
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-      npx prisma migrate dev
-    </code>{" "}
-    to sync your schema
-  </>,
-];
 
 export default function InstallationPage() {
   const markdown = buildInstallationMarkdown();
@@ -267,7 +104,6 @@ export default function InstallationPage() {
             Run the CLI with the feature slug you want to install:
           </p>
           <CodeBlock code="npx feature101@latest add follow" language="bash" />
-
           <div className="space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               What happens when you run this
@@ -397,122 +233,7 @@ export default function ProfilePage() {
           <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
             Troubleshooting
           </h2>
-          <div className="space-y-3">
-            <TroubleshootItem
-              error="Error: table does not exist"
-              cause={
-                <>
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    DATABASE_URL
-                  </code>{" "}
-                  wasn&apos;t set when the CLI ran, so{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    prisma migrate dev
-                  </code>{" "}
-                  was skipped.
-                </>
-              }
-              fix={
-                <>
-                  Add{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    DATABASE_URL
-                  </code>{" "}
-                  to{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    .env
-                  </code>
-                  , then run{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx prisma migrate dev
-                  </code>
-                  .
-                </>
-              }
-            />
-
-            <TroubleshootItem
-              error="shadcn components look unstyled or use the wrong primitives"
-              cause={
-                <>
-                  shadcn/ui was already initialized in this project before you
-                  started using feature101 — with Radix instead of Base UI, or
-                  without the Vega preset — so newly added components don&apos;t
-                  match.
-                </>
-              }
-              fix={
-                <>
-                  The CLI only bootstraps shadcn/ui automatically when{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    components.json
-                  </code>{" "}
-                  doesn&apos;t exist yet. To switch an existing setup to Base UI
-                  + Vega, re-run{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx shadcn@latest init -y -b base -p vega
-                  </code>{" "}
-                  manually.
-                </>
-              }
-            />
-
-            <TroubleshootItem
-              error="prisma: command not found"
-              cause="The prisma dev dependency wasn't installed correctly."
-              fix={
-                <>
-                  Run{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npm install -D prisma
-                  </code>
-                  , then{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx prisma generate
-                  </code>{" "}
-                  and{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    npx prisma migrate dev
-                  </code>
-                  .
-                </>
-              }
-            />
-
-            <TroubleshootItem
-              error="Cannot find module '@/features/follow'"
-              cause={
-                <>
-                  Your{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    tsconfig.json
-                  </code>{" "}
-                  doesn&apos;t have the{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-                    @/*
-                  </code>{" "}
-                  path alias configured.
-                </>
-              }
-              fix={
-                <>
-                  Add{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    &quot;@/*&quot;: [&quot;./*&quot;]
-                  </code>{" "}
-                  to the{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    paths
-                  </code>{" "}
-                  section of your{" "}
-                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-brand">
-                    tsconfig.json
-                  </code>
-                  .
-                </>
-              }
-            />
-          </div>
+          <TroubleshootList items={troubleshootEntries} />
         </div>
 
         <Callout variant="tip" title="Ready to browse features?">

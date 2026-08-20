@@ -36,7 +36,7 @@ function NavLink({
         "group relative flex items-center gap-2 w-full rounded-lg px-3 py-1.5 text-sm transition-all duration-150 select-none",
         isActive
           ? "bg-primary/10 text-primary font-medium"
-          : "text-muted-foreground/90  hover:text-muted-foreground/95 hover:bg-muted/70",
+          : "text-muted-foreground  hover:text-muted-foreground/95 hover:bg-muted/70",
       )}
     >
       {/* Active glow bar */}

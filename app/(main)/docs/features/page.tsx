@@ -37,12 +37,12 @@ export default function FeaturesPage() {
       <div className="space-y-10">
         {/* Header */}
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <h1 className="scroll-m-20 text-2xl sm:text-3xl font-bold tracking-tight truncate">
                 Features
               </h1>
-              <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+              <span className="shrink-0 rounded-full border border-brand/20 bg-brand/10 px-2 py-0.5 text-[10px] sm:text-xs font-bold text-brand">
                 {totalFeatures} live
               </span>
             </div>

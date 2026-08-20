@@ -54,6 +54,7 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --color-premium: var(--premium);
   --color-premium-foreground: var(--premium-foreground);
+  --color-heading-link: var(--heading-link);
 }
 
 /* ─────────────────────────────────────────────────
@@ -97,6 +98,7 @@
   --sidebar-ring: #7c6eea;
   --premium: #df8e1d;
   --premium-foreground: #faf4ed;
+  --heading-link: #7c6eea;
 }
 
 /* ─────────────────────────────────────────────────
@@ -138,6 +140,7 @@
   --sidebar-ring: rgb(137 180 250 / 40%);
   --premium: #f9e2af;
   --premium-foreground: #1e1e2e;
+  --heading-link: #b4befe; /* actual Catppuccin Lavender */
 }
 
 /* ─────────────────────────────────────────────────
@@ -181,6 +184,7 @@
     --sidebar-ring: oklch(0.55 0.1 270);
     --premium: oklch(0.63 0.14 65);
     --premium-foreground: oklch(0.98 0.005 80);
+    --heading-link: oklch(0.58 0.11 295);
   }
 
   .dark {
@@ -219,5 +223,6 @@
     --sidebar-ring: oklch(0.6 0.15 265 / 40%);
     --premium: oklch(0.9 0.08 95);
     --premium-foreground: oklch(0.18 0.02 280);
+    --heading-link: oklch(0.8 0.09 275);
   }
 }

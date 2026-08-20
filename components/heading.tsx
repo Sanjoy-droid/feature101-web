@@ -21,18 +21,17 @@ export function Heading({ children, id, level = 2, className }: HeadingProps) {
       data-toc-label={children}
       data-toc-level={level}
       className={cn(
-        "group flex scroll-mt-24 items-center gap-2 font-semibold tracking-tight",
+        "scroll-mt-24 font-semibold tracking-tight",
         level === 2 ? "mt-10 mb-4 text-2xl" : "mt-8 mb-3 text-xl",
         className,
       )}
     >
-      {children}
       <Link
         href={`#${headingId}`}
-        aria-label={`Link to ${children}`}
-        className="opacity-0 transition-opacity group-hover:opacity-100"
+        className="group inline-flex items-center gap-2 text-heading-link no-underline decoration-heading-link decoration-2 underline-offset-4 hover:underline"
       >
-        <Hash className="h-4 w-4 text-muted-foreground/50 hover:text-brand" />
+        <span>{children}</span>
+        <Hash className="h-4 w-4 text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100" />
       </Link>
     </Tag>
   );

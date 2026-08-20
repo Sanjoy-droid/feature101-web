@@ -13,24 +13,30 @@ export function SectionLabel({ icon: Icon, children, id }: SectionLabelProps) {
   const headingId =
     id ?? (typeof children === "string" ? slugify(children) : undefined);
 
+  if (!headingId) {
+    return (
+      <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-brand">
+        {Icon && <Icon className="h-4 w-4 text-muted-foreground/60" />}
+        {children}
+      </h2>
+    );
+  }
+
   return (
     <h2
       id={headingId}
-      data-toc={headingId ? "true" : undefined}
-      data-toc-label={headingId ? String(children) : undefined}
-      className="group flex scroll-mt-24 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+      data-toc="true"
+      data-toc-label={String(children)}
+      className="scroll-mt-24 text-xl font-bold tracking-tight"
     >
-      {Icon && <Icon className="h-3 w-3" />}
-      {children}
-      {headingId && (
-        <Link
-          href={`#${headingId}`}
-          aria-label={`Link to ${children}`}
-          className="opacity-0 transition-opacity group-hover:opacity-100"
-        >
-          <Hash className="h-3 w-3 text-muted-foreground/60 hover:text-brand" />
-        </Link>
-      )}
+      <Link
+        href={`#${headingId}`}
+        className="group inline-flex items-center gap-2 text-heading-link no-underline decoration-heading-link decoration-2 underline-offset-4 hover:underline"
+      >
+        {Icon && <Icon className="h-4 w-4 text-muted-foreground/60" />}
+        <span>{children}</span>
+        <Hash className="h-4 w-4 text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100" />
+      </Link>
     </h2>
   );
 }

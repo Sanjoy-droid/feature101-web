@@ -26,7 +26,7 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
     <div className="w-full">
       {/* Section header — replaces the old Code/README tab bar */}
       <div className="mb-4 flex items-center justify-between">
-        <SectionLabel icon={Folder}>
+        <SectionLabel icon={Folder} id="files" label="Files">
           Files
           <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-normal text-muted-foreground/70">
             {feature.files.length}

@@ -2,28 +2,42 @@
 import { useEffect, useState } from "react";
 import { FeatureCodeSection } from "@/components/feature-page/feature-code-section";
 import { CodeSectionSkeleton } from "@/components/feature-page/gated-skeletons";
-import type { Feature } from "@/lib/types";
+import type { Feature, FeatureConfig } from "@/lib/types";
 
-export function GatedCodeSection({ slug }: { slug: string }) {
+interface GatedCodeSectionProps {
+  slug: string;
+  config: FeatureConfig | null | undefined;
+  locked: boolean | null; // passed down from GatedSections now
+}
+
+export function GatedCodeSection({
+  slug,
+  config,
+  locked,
+}: GatedCodeSectionProps) {
   const [feature, setFeature] = useState<Feature | null>(null);
 
+  // DELETE the old useEffect that fetched /api/pro-status here.
+
   useEffect(() => {
+    if (locked !== false) return;
     let cancelled = false;
     fetch(`/api/features/${slug}/content`)
-      .then((r) => {
-        if (!r.ok) throw new Error("Failed to load");
-        return r.json();
-      })
-      .then((d) => {
-        if (!cancelled) setFeature(d);
-      })
-      .catch(() => {
-        if (!cancelled) setFeature(null); // stays on skeleton, won't crash
-      });
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => !cancelled && setFeature(d))
+      .catch(() => !cancelled && setFeature(null));
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, locked]);
+
+  if (locked === null || !config) return <CodeSectionSkeleton />;
+
+  if (locked === true) {
+    return (
+      <FeatureCodeSection feature={{ ...config, files: [], locked: true }} />
+    );
+  }
 
   if (!feature) return <CodeSectionSkeleton />;
 

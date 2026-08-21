@@ -1,5 +1,6 @@
 import { Info } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Heading } from "@/components/heading";
 import type { EnvVar } from "@/lib/types";
 
 interface EnvRequirementsProps {
@@ -21,15 +22,16 @@ export function EnvRequirements({ envVars, className }: EnvRequirementsProps) {
       <div className="mb-4">
         <div className="mb-1 flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0 text-brand" aria-hidden />
-          <span className="text-base font-medium text-brand">
-            Add these to your{" "}
-            <code className="font-mono text-foreground">.env</code> before
-            installing
-          </span>
+          <Heading level={3} className="mt-0 mb-0 text-base text-brand">
+            Environment Variables
+          </Heading>
         </div>
         <p className="pl-6 text-sm text-muted-foreground">
-          The CLI runs Prisma generate and migrate using these values during
-          install — add them first, or the install will fail partway through.
+          Add these to your{" "}
+          <code className="font-mono text-foreground">.env</code> before
+          installing. The CLI runs Prisma generate and migrate using these
+          values during install — add them first, or the install will fail
+          partway through.
         </p>
       </div>
       {/* Divider */}

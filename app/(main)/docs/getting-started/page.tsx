@@ -19,6 +19,7 @@ import {
   type Highlight,
 } from "@/components/docs/highlight-grid";
 import { TechChips } from "@/components/docs/tech-chips";
+import { Heading } from "@/components/heading";
 
 export const metadata: Metadata = {
   title: "Introduction - feature101",
@@ -115,9 +116,9 @@ export default function GettingStartedPage() {
 
         {/* What is feature101 */}
         <div className="space-y-6">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             What is feature101?
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Think of it like{" "}
             <Link
@@ -137,9 +138,9 @@ export default function GettingStartedPage() {
 
         {/* Philosophy */}
         <div className="space-y-6">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Philosophy
-          </h2>
+          </Heading>
           <div className="space-y-4 leading-relaxed text-muted-foreground">
             <p>
               <strong className="text-foreground">You own the code.</strong>{" "}
@@ -172,9 +173,9 @@ export default function GettingStartedPage() {
 
         {/* Tech Stack */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Tech Stack
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Bring a Next.js app with these three things — feature101 installs
             everything else automatically per feature.

@@ -17,6 +17,7 @@ import {
   manualSteps,
   troubleshootEntries,
 } from "@/lib/content/installation-content";
+import { Heading } from "@/components/heading";
 
 export const metadata: Metadata = {
   title: "Installation - feature101",
@@ -56,9 +57,9 @@ export default function InstallationPage() {
 
         {/* Prerequisites */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Prerequisites
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             feature101 works inside any existing Next.js project. Make sure you
             have:
@@ -78,9 +79,9 @@ export default function InstallationPage() {
 
         {/* Initialize Your Project */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Initialize Your Project
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Optional, but recommended before your first feature. This scaffolds
             the shared Prisma client, auth stub, and shadcn/ui setup every
@@ -97,9 +98,9 @@ export default function InstallationPage() {
 
         {/* Add a Feature */}
         <div className="space-y-6">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Add a Feature
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Run the CLI with the feature slug you want to install:
           </p>
@@ -114,9 +115,9 @@ export default function InstallationPage() {
 
         {/* Generated File Structure */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Generated File Structure
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Running{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
@@ -129,9 +130,9 @@ export default function InstallationPage() {
 
         {/* Database Connection */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Database Connection
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Set your database connection string in{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
@@ -166,9 +167,9 @@ export default function InstallationPage() {
 
         {/* Schema Merging */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Schema Merging
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             If you already have a{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-brand">
@@ -191,9 +192,7 @@ export default function InstallationPage() {
 
         {/* Usage */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
-            Usage
-          </h2>
+          <Heading className="border-b border-brand/15 pb-2">Usage</Heading>
           <p className="leading-relaxed text-muted-foreground">
             Import the component from the feature&apos;s barrel export and drop
             it anywhere in your app:
@@ -218,9 +217,9 @@ export default function ProfilePage() {
 
         {/* Manual Installation */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Manual Installation
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-muted-foreground">
             Prefer copy-paste? Every feature page has a Code tab with all files
             and syntax highlighting. To manually wire a feature:
@@ -230,9 +229,9 @@ export default function ProfilePage() {
 
         {/* Troubleshooting */}
         <div className="space-y-4">
-          <h2 className="scroll-m-20 border-b border-brand/15 pb-2 text-2xl font-semibold tracking-tight">
+          <Heading className="border-b border-brand/15 pb-2">
             Troubleshooting
-          </h2>
+          </Heading>
           <TroubleshootList items={troubleshootEntries} />
         </div>
 

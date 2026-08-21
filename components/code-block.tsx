@@ -38,6 +38,8 @@ interface CodeBlockProps {
   language?: string;
   className?: string;
   collapsible?: boolean;
+  /** Bleed past the prose column's max-width on large screens. */
+  wide?: boolean;
 }
 
 function useIsMounted() {
@@ -54,6 +56,7 @@ export function CodeBlock({
   language = "typescript",
   className,
   collapsible = false,
+  wide = false,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -131,6 +134,7 @@ export function CodeBlock({
     <div
       className={cn(
         "relative overflow-hidden rounded-xl border bg-card",
+        wide && "lg:-mx-8 xl:-mx-16",
         className,
       )}
     >

@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { FileSelector } from "@/components/file-selector";
@@ -7,21 +6,17 @@ import { Feature } from "@/lib/types";
 import { ProGate } from "./pro-gate";
 import { Folder } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-
 interface FeatureContentProps {
   feature: Feature;
   premium?: boolean;
 }
-
 export function FeatureContent({ feature, premium }: FeatureContentProps) {
   const [selectedFile, setSelectedFile] = useState(
     feature.files[0]?.path || "",
   );
-
   const selectedFileContent = feature.files.find(
     (f) => f.path === selectedFile,
   );
-
   return (
     <div className="w-full">
       {/* Section header — replaces the old Code/README tab bar */}
@@ -33,11 +28,10 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
           </span>
         </SectionLabel>
       </div>
-
       {premium ? (
         <ProGate />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
           <div className="hidden lg:block">
             <FileSelector
               files={feature.files}
@@ -74,11 +68,9 @@ export function FeatureContent({ feature, premium }: FeatureContentProps) {
     </div>
   );
 }
-
 function getDisplayName(path: string): string {
   return path.replace(/\.txt$/, "");
 }
-
 function getLanguageFromPath(path: string): string {
   const withoutTxt = path.replace(/\.txt$/, "");
   const ext = withoutTxt.split(".").pop()?.toLowerCase();

@@ -24,7 +24,7 @@ const footerLinks = {
 export function Footer() {
   return (
     <footer className="border-t border-border/50">
-      <div className="container py-12 md:py-16">
+      <div className="py-12 md:py-16 px-4 md:px-8">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-2">

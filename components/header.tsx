@@ -56,7 +56,7 @@ export function Header() {
         {isLoggingOut ? "Signing out…" : ""}
       </span>
 
-      <div className="container flex h-14 items-center">
+      <div className="flex h-14 items-center px-4 md:px-8">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center">
             <span className="text-lg font-semibold tracking-tight">

@@ -9,8 +9,8 @@ interface DocsLayoutProps {
 export function DocsLayout({ children }: DocsLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="container flex-1">
-        <div className="flex-1 items-start md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[220px_minmax(0,1fr)_200px] lg:gap-8">
+      <div className="flex-1 px-4 md:px-8">
+        <div className="flex-1 items-start md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)_240px] lg:gap-10">
           <Sidebar />
           <main id="main-content" className="relative py-8 lg:py-10">
             <div className="mx-auto w-full min-w-0 max-w-4xl">

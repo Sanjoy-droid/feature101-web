@@ -18,6 +18,7 @@ import {
   troubleshootEntries,
 } from "@/lib/content/installation-content";
 import { Heading } from "@/components/heading";
+import { NavArrows } from "@/components/nav-arrows";
 
 export const metadata: Metadata = {
   title: "Installation - feature101",
@@ -47,7 +48,10 @@ export default function InstallationPage() {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               Installation
             </h1>
-            <OpenInAiMenu pagePath="/docs/installation" markdown={markdown} />
+            <div className="flex items-center gap-1.5">
+              <OpenInAiMenu pagePath="/docs/installation" markdown={markdown} />
+              <NavArrows pathname="/docs/installation" />
+            </div>
           </div>
           <p className="mt-2 text-lg text-muted-foreground">
             Get feature101 set up and add your first feature in under 30

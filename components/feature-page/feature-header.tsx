@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Package, Blocks, ArrowLeft, ArrowRight } from "lucide-react";
+import { Package, Blocks } from "lucide-react";
 import { OpenInAiMenu } from "@/components/open-in-ai-menu";
 import { renderDescriptionWithLinks } from "@/lib/render/description";
 import type { Feature } from "@/lib/types";
 import type { FeatureConfig } from "@/lib/types";
-import { getAdjacentNav } from "@/lib/registry";
+import { NavArrows } from "@/components/nav-arrows";
 
 interface FeatureHeaderProps {
   feature: Feature;
@@ -17,7 +17,6 @@ export function FeatureHeader({
   config,
   markdown,
 }: FeatureHeaderProps) {
-  const { prev, next } = getAdjacentNav(`/docs/features/${feature.slug}`);
   const allDeps = [
     ...(config?.dependencies || []),
     ...(config?.devDependencies || []),
@@ -56,32 +55,7 @@ export function FeatureHeader({
               markdown={markdown}
               markdownHref={`/api/features/${feature.slug}/markdown`}
             />
-            {prev ? (
-              <Link
-                href={prev.href}
-                aria-label={`Previous: ${prev.title}`}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </Link>
-            ) : (
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-card text-muted-foreground/30">
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </span>
-            )}
-            {next ? (
-              <Link
-                href={next.href}
-                aria-label={`Next: ${next.title}`}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            ) : (
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-card text-muted-foreground/30">
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            )}
+            <NavArrows pathname={`/docs/features/${feature.slug}`} />
           </div>
         </div>
         <p className="text-lg leading-relaxed text-muted-foreground">

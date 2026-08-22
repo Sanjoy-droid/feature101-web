@@ -20,6 +20,7 @@ import {
 } from "@/components/docs/highlight-grid";
 import { TechChips } from "@/components/docs/tech-chips";
 import { Heading } from "@/components/heading";
+import { NavArrows } from "@/components/nav-arrows";
 
 export const metadata: Metadata = {
   title: "Introduction - feature101",
@@ -81,10 +82,13 @@ export default function GettingStartedPage() {
             <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">
               Introduction
             </h1>
-            <OpenInAiMenu
-              pagePath="/docs/getting-started"
-              markdown={markdown}
-            />
+            <div className="flex items-center gap-1.5">
+              <OpenInAiMenu
+                pagePath="/docs/getting-started"
+                markdown={markdown}
+              />
+              <NavArrows pathname="/docs/getting-started" />
+            </div>
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             A registry of production-ready, full-stack primitives for Next.js —

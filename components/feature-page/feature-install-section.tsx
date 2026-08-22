@@ -1,4 +1,4 @@
-import { PackagePlus, Code2, Download } from "lucide-react";
+import { Code2, Download } from "lucide-react";
 import { CodeBlock } from "@/components/code-block";
 import { PackageManagerCommand } from "@/components/package-manager";
 import { SectionLabel } from "@/components/section-label";
@@ -23,18 +23,11 @@ export function FeatureInstallSection({
         <PackageManagerCommand slug={slug} locked={locked} />
       </div>
 
-      {/* Import */}
-      {importLine && (
-        <div className="space-y-3">
-          <SectionLabel icon={PackagePlus}>Import</SectionLabel>
-          <CodeBlock code={importLine} language="ts" />
-        </div>
-      )}
-
       {/* Usage */}
-      {usageLines && usageLines.length > 0 && (
+      {usageLines && usageLines.length > 0 && importLine && (
         <div className="space-y-3">
           <SectionLabel icon={Code2}>Usage</SectionLabel>
+          <CodeBlock code={importLine} language="ts" />
           {usageLines.map((line, i) => (
             <CodeBlock key={i} code={line} language="tsx" />
           ))}

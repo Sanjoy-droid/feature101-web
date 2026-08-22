@@ -8,6 +8,11 @@ import { auth } from "./auth";
 import { payments } from "./payments";
 import { ai } from "./ai";
 
+export interface NavItem {
+  title: string;
+  href: string;
+}
+
 /**
  * Feature Registry
  * Single source of truth for all feature metadata.
@@ -166,4 +171,32 @@ export function groupFeaturesByCategory(): Record<string, FeatureConfig[]> {
 
 export function getFeatureBySlug(slug: string): FeatureConfig | undefined {
   return featureRegistry.find((f) => f.slug === slug);
+}
+export function getFlatNavItems(): NavItem[] {
+  const items: NavItem[] = [
+    { title: "Introduction", href: "/docs/getting-started" },
+    { title: "Installation", href: "/docs/installation" },
+  ];
+  const byCategory = groupFeaturesByCategory();
+  for (const category in byCategory) {
+    for (const feature of byCategory[category]) {
+      items.push({
+        title: feature.name,
+        href: `/docs/features/${feature.slug}`,
+      });
+    }
+  }
+  return items;
+}
+
+export function getAdjacentNav(pathname: string): {
+  prev: NavItem | null;
+  next: NavItem | null;
+} {
+  const items = getFlatNavItems();
+  const i = items.findIndex((item) => item.href === pathname);
+  return {
+    prev: i > 0 ? items[i - 1] : null,
+    next: i >= 0 && i < items.length - 1 ? items[i + 1] : null,
+  };
 }

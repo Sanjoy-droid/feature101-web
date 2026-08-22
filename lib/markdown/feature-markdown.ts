@@ -60,16 +60,15 @@ export function buildFeatureMarkdown(
     ?.find((s) => s.startsWith("Import:"))
     ?.replace("Import: ", "");
 
-  if (importLine) {
-    lines.push("## Import", "", "```ts", importLine, "```", "");
-  }
-
   const usageLines = config?.postInstall
     ?.filter((s) => s.startsWith("Usage:"))
     .map((s) => s.replace("Usage: ", ""));
 
   if (usageLines && usageLines.length > 0) {
     lines.push("## Usage", "");
+    if (importLine) {
+      lines.push("```tsx", importLine, "```", "");
+    }
     usageLines.forEach((u) => {
       lines.push("```tsx", u, "```", "");
     });

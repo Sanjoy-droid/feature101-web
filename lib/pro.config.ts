@@ -1,5 +1,5 @@
-export const PRO_LIFETIME_PRODUCT_ID = "pdt_0NlHj6dWugZUwcRo844xu";
-export const PRO_YEARLY_PRODUCT_ID = "pdt_0NlHjh6hc5OeQniJ2PQy4";
+export const PRO_LIFETIME_PRODUCT_ID = "pdt_0Nlj9b0L0Lj9U4e8GZTf0";
+export const PRO_YEARLY_PRODUCT_ID = "pdt_0Nlj9aH2v1vJfXxKICtF1";
 
 export const FREE_PLAN = {
   name: "Free",

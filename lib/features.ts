@@ -44,10 +44,7 @@ function getFilesRecursively(
   return files;
 }
 
-export function getFeature(
-  slug: string,
-  isEntitled: boolean = false,
-): Feature | null {
+export function getFeature(slug: string, isEntitled: boolean): Feature | null {
   const config = getFeatureBySlug(slug);
   if (!config) return null;
 
@@ -71,7 +68,7 @@ export function getFeature(
 
 export function getAllFeatures(): Feature[] {
   return featureRegistry
-    .map((config) => getFeature(config.slug))
+    .map((config) => getFeature(config.slug, false))
     .filter((f): f is Feature => f !== null);
 }
 

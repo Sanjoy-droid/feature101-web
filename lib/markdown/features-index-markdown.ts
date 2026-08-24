@@ -12,7 +12,7 @@ export function buildFeaturesIndexMarkdown(): string {
   );
 
   visibleFeatures.forEach((feature) => {
-    const full = getFeature(feature.slug);
+    const full = getFeature(feature.slug, false);
     const fileCount = full?.files.length ?? 0;
     lines.push(`## ${feature.name}${feature.isNew ? " (New)" : ""}`, "");
     lines.push(feature.description, "");

@@ -66,7 +66,7 @@ export async function GET(
 
   // Premium: still uses in-memory cache for file reads
   if (!featureCache.has(slug)) {
-    featureCache.set(slug, getFeature(slug));
+    featureCache.set(slug, getFeature(slug, true));
   }
 
   const feature = featureCache.get(slug);

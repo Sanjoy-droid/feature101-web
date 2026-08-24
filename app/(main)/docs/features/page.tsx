@@ -88,7 +88,7 @@ function FeatureCard({
 function getFeaturesWithFileCount() {
   const visibleFeatures = featureRegistry.filter((f) => f.category !== "core");
   return visibleFeatures.map((feature) => {
-    const full = getFeature(feature.slug);
+    const full = getFeature(feature.slug, false);
     return {
       ...feature,
       fileCount: full?.files.length ?? 0,

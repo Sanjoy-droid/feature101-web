@@ -15,7 +15,7 @@ async function main() {
   );
 
   for (const config of freeFeatures) {
-    const feature = getFeature(config.slug);
+    const feature = getFeature(config.slug, false);
     if (!feature) {
       console.warn(`  ⚠ Skipping "${config.slug}" — no files found`);
       continue;

@@ -30,13 +30,13 @@ export const upload: FeatureConfig = {
       type: "number",
       required: false,
       default: "10",
-      description: "Max files accepted per drop/select in FileUploader.",
+      description: "Max files accepted per drop/select.",
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Custom CSS classes for FileUploader or AssetGrid.",
+      description: "Custom CSS classes for FileUploader.",
     },
     {
       name: "onUploadComplete",
@@ -50,7 +50,7 @@ export const upload: FeatureConfig = {
       type: "ReactNode",
       required: false,
       description:
-        "Custom empty state for AssetGrid when the user has no files.",
+        "Custom subtext shown under the dropzone heading when the user has no files yet.",
     },
   ],
   previewImage: {
@@ -61,8 +61,8 @@ export const upload: FeatureConfig = {
     "Ensure DATABASE_URL and UPLOADTHING_TOKEN are set in your .env file",
     "Replace the stub in lib/get-current-user.ts with your real auth provider",
     "Optionally set UPLOAD_MAX_BYTES_PER_USER to override the 100MB default quota",
-    "Import: import { FileUploader, AssetGrid } from '@/features/upload'",
-    "Usage: <FileUploader onUploadComplete={(file) => console.log(file)} /> and <AssetGrid />",
+    "Import: import { FileUploader } from '@/features/upload'",
+    "Usage: <FileUploader onUploadComplete={(file) => console.log(file)} />",
   ],
   envVars: [
     {

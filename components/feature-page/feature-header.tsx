@@ -53,8 +53,14 @@ export function FeatureHeader({
             <OpenInAiMenu
               pagePath={`/docs/features/${feature.slug}`}
               markdown={markdown}
-              markdownHref={`/api/features/${feature.slug}/markdown`}
+              markdownHref={
+                feature.locked
+                  ? `/api/features/${feature.slug}/markdown/live`
+                  : `/api/features/${feature.slug}/markdown`
+              }
+              locked={feature.locked}
             />
+
             <NavArrows pathname={`/docs/features/${feature.slug}`} />
           </div>
         </div>

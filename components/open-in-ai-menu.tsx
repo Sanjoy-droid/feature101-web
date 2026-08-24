@@ -7,6 +7,7 @@ interface OpenInAiMenuProps {
   pagePath: string; // e.g. "/docs/getting-started" or "/docs/features/auth"
   markdown: string;
   markdownHref?: string; // optional dedicated markdown route; falls back to a blob
+  locked?: boolean; // true for premium features — forces a live fetch instead of the static shell
 }
 
 function buildPrompt(pageUrl: string) {
@@ -50,6 +51,7 @@ export function OpenInAiMenu({
   pagePath,
   markdown,
   markdownHref,
+  locked = false,
 }: OpenInAiMenuProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -70,15 +72,20 @@ export function OpenInAiMenu({
   }
 
   function handleViewMarkdown() {
-    const url = markdownHref
-      ? `${window.location.origin}${markdownHref}`
-      : URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+    const url =
+      locked && markdownHref
+        ? `${window.location.origin}${markdownHref}`
+        : URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
     window.open(url, "_blank", "noopener,noreferrer");
     setOpen(false);
   }
 
   async function handleCopyMarkdown() {
-    await navigator.clipboard.writeText(markdown);
+    const content =
+      locked && markdownHref
+        ? await fetch(markdownHref).then((r) => r.text())
+        : markdown;
+    await navigator.clipboard.writeText(content);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }

@@ -54,8 +54,8 @@ export const upload: FeatureConfig = {
     },
   ],
   previewImage: {
-    light: "/previews/upload-light.png",
-    dark: "/previews/upload-dark.png",
+    light: "/previews/upload-light3.png",
+    dark: "/previews/upload-dark3.png",
   },
   postInstall: [
     "Ensure DATABASE_URL and UPLOADTHING_TOKEN are set in your .env file",

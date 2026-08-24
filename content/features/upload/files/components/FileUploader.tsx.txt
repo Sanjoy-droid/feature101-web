@@ -1,12 +1,19 @@
 "use client";
 
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { FileIcon, Loader2, UploadCloud } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ExternalLink, FileIcon, UploadCloud } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useUpload } from "../upload.hooks";
-import type { FileUploaderProps } from "../upload.types";
+import { FileRow } from "./FileRow";
+import type { FileAsset, FileUploaderProps } from "../upload.types";
 
 // Route config keys are internal category names, not user-facing labels
 // ("blob" especially means nothing to a picker).
@@ -22,16 +29,21 @@ const TYPE_LABELS: Record<string, string> = {
 export const FileUploader = memo(function FileUploader({
   className,
   maxFiles = 10,
+  emptyState,
   onUploadComplete,
 }: FileUploaderProps) {
-  const { upload, isUploading, error, routeConfig, files } = useUpload({
-    onUploadComplete,
-  });
+  const {
+    files,
+    upload,
+    remove,
+    isFetching,
+    isUploading,
+    isDeleting,
+    error,
+    routeConfig,
+  } = useUpload({ onUploadComplete });
 
-  const pendingFiles = useMemo(
-    () => files.filter((file) => file.status === "PENDING"),
-    [files],
-  );
+  const [previewFile, setPreviewFile] = useState<FileAsset | null>(null);
 
   const acceptedTypesText = useMemo(() => {
     if (!routeConfig) return null;
@@ -51,9 +63,6 @@ export const FileUploader = memo(function FileUploader({
     [upload],
   );
 
-  // noClick + an explicit "Browse files" button, rather than making the
-  // whole zone implicitly clickable, so the affordance is visible instead
-  // of implied.
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop,
     maxFiles,
@@ -63,69 +72,72 @@ export const FileUploader = memo(function FileUploader({
   });
 
   return (
-    <div className={cn("mx-auto w-full max-w-xl", className)}>
+    <div className={cn("mx-auto w-full max-w-lg", className)}>
       <div
         {...getRootProps()}
+        onClick={open}
         className={cn(
-          "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card/50 px-8 py-10 text-center transition-colors",
-          isDragActive ? "border-primary bg-primary/5" : "border-border",
-          isUploading && "opacity-60",
+          "flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-8 py-10 text-center transition-colors",
+          isDragActive
+            ? "border-primary bg-primary/5"
+            : "border-border hover:border-muted-foreground/40 hover:bg-muted/30",
+          isUploading && "pointer-events-none opacity-60",
         )}
       >
         <input {...getInputProps()} />
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-muted">
-          {isUploading ? (
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-          ) : (
-            <UploadCloud className="h-5 w-5 text-muted-foreground" />
+        <div
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-full bg-muted transition-colors",
+            isDragActive && "bg-primary/10",
           )}
-        </div>
-
-        <div className="space-y-1">
-          <p className="text-sm font-medium">
-            {isDragActive ? "Drop files here" : "Drag & drop files here"}
-          </p>
-          {acceptedTypesText && (
-            <p className="text-xs text-muted-foreground">{acceptedTypesText}</p>
-          )}
-        </div>
-
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          disabled={isUploading}
-          onClick={open}
         >
-          Browse files
-        </Button>
+          <UploadCloud
+            className={cn(
+              "h-5 w-5 text-muted-foreground",
+              isDragActive && "text-primary",
+            )}
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="text-sm text-foreground">
+            {isDragActive ? (
+              "Drop to upload"
+            ) : (
+              <>
+                Drop files here or{" "}
+                <span className="font-medium text-primary">browse files</span>
+              </>
+            )}
+          </span>
+          <span className="text-xs text-muted-foreground">
+            {emptyState ?? acceptedTypesText ?? "No files uploaded yet."}
+          </span>
+        </div>
       </div>
 
-      {pendingFiles.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {pendingFiles.map((file) => (
-            <li
-              key={file.id}
-              className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2.5"
-            >
-              <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 flex-1 truncate text-sm">
-                {file.name}
-              </span>
-              <div className="flex shrink-0 items-center gap-2">
-                <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full bg-primary transition-all duration-150"
-                    style={{ width: `${file.progress ?? 0}%` }}
-                  />
-                </div>
-                <span className="w-9 text-right text-xs tabular-nums text-muted-foreground">
-                  {Math.round(file.progress ?? 0)}%
-                </span>
-              </div>
-            </li>
+      {isFetching ? (
+        <div className="mt-4 divide-y">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="flex items-center gap-3 py-3">
+              <Skeleton className="h-10 w-10 shrink-0 rounded-md" />
+              <Skeleton className="h-3.5 flex-1 rounded" />
+            </div>
           ))}
-        </ul>
+        </div>
+      ) : (
+        files.length > 0 && (
+          <div className="mt-4 divide-y">
+            {files.map((file) => (
+              <FileRow
+                key={file.id}
+                file={file}
+                isDeleting={isDeleting === file.id}
+                onSelect={setPreviewFile}
+                onRemove={remove}
+              />
+            ))}
+          </div>
+        )
       )}
 
       {error && (
@@ -133,6 +145,55 @@ export const FileUploader = memo(function FileUploader({
           {error}
         </p>
       )}
+
+      <Dialog
+        open={previewFile !== null}
+        onOpenChange={(open) => !open && setPreviewFile(null)}
+      >
+        <DialogContent className="max-w-2xl">
+          {previewFile && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="truncate pr-6">
+                  {previewFile.name}
+                </DialogTitle>
+              </DialogHeader>
+
+              {previewFile.mimeType.startsWith("image/") ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={previewFile.url}
+                  alt={previewFile.name}
+                  className="max-h-[70vh] w-full rounded-md object-contain"
+                />
+              ) : previewFile.mimeType.startsWith("video/") ? (
+                <video
+                  src={previewFile.url}
+                  controls
+                  className="max-h-[70vh] w-full rounded-md"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-3 rounded-md border border-dashed p-10 text-center">
+                  <FileIcon className="h-8 w-8 text-muted-foreground" />
+                  <p className="text-xs text-muted-foreground">
+                    Preview isn&apos;t available for this file type.
+                  </p>
+
+                  <a
+                    href={previewFile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Open in new tab
+                  </a>
+                </div>
+              )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 });

@@ -39,9 +39,6 @@ export interface FileUploaderProps extends Pick<
   className?: string;
   /** Max files accepted per drop/select. Default: 10. */
   maxFiles?: number;
-}
-
-export interface AssetGridProps {
-  className?: string;
+  /** Custom subtext shown under the dropzone heading when there are no files yet. */
   emptyState?: ReactNode;
 }

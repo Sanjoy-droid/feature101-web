@@ -1,5 +1,4 @@
 export { FileUploader } from "./components/FileUploader";
-export { AssetGrid } from "./components/AssetGrid";
 export { useUpload } from "./upload.hooks";
 export { getUserFiles, deleteFile } from "./upload.actions";
 export { useUploadStore } from "./upload.store";
@@ -9,5 +8,4 @@ export type {
   UploadFileState,
   UseUploadOptions,
   FileUploaderProps,
-  AssetGridProps,
 } from "./upload.types";

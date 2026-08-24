@@ -1,0 +1,123 @@
+"use client";
+
+import { FileIcon, Loader2, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { UploadFileState } from "../upload.types";
+
+function formatBytes(bytes: number): string {
+  if (bytes === 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  const exponent = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1,
+  );
+  const value = bytes / 1024 ** exponent;
+  return `${exponent === 0 ? value : value.toFixed(1)} ${units[exponent]}`;
+}
+
+// Extracts a short extension for the file badge (e.g. "MKV"); falls back
+// to the mime subtype if the filename has no dot.
+function getExtensionLabel(
+  file: Pick<UploadFileState, "name" | "mimeType">,
+): string {
+  const dotIndex = file.name.lastIndexOf(".");
+  if (dotIndex > 0 && dotIndex < file.name.length - 1) {
+    return file.name.slice(dotIndex + 1).toUpperCase();
+  }
+  return file.mimeType.split("/")[1]?.toUpperCase() ?? "FILE";
+}
+
+function FileRowThumb({ file }: { file: UploadFileState }) {
+  const imageSrc = file.status === "PENDING" ? file.previewUrl : file.url;
+  const isImage = file.mimeType.startsWith("image/") && imageSrc;
+
+  return (
+    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md border bg-muted">
+      {isImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={imageSrc}
+          alt={file.name}
+          className={cn(
+            "h-full w-full object-cover",
+            file.status === "PENDING" && "opacity-50",
+          )}
+        />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center">
+          {file.status === "PENDING" ? (
+            <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+          ) : (
+            <FileIcon className="h-4 w-4 text-muted-foreground" />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface FileRowProps {
+  file: UploadFileState;
+  isDeleting: boolean;
+  onSelect: (file: UploadFileState) => void;
+  onRemove: (fileId: string) => void;
+}
+
+export function FileRow({
+  file,
+  isDeleting,
+  onSelect,
+  onRemove,
+}: FileRowProps) {
+  return (
+    <div className="group/row flex items-center gap-3 py-3">
+      <div
+        onClick={() => file.status === "COMPLETE" && onSelect(file)}
+        className={cn(
+          "flex min-w-0 flex-1 items-center gap-3",
+          file.status === "COMPLETE" && "cursor-pointer",
+        )}
+      >
+        <FileRowThumb file={file} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="truncate text-sm">{file.name}</span>
+            <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+              {file.status === "PENDING"
+                ? `${Math.round(file.progress ?? 0)}%`
+                : formatBytes(file.size)}
+            </span>
+          </div>
+          {file.status === "PENDING" ? (
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full bg-primary transition-all duration-150"
+                style={{ width: `${file.progress ?? 0}%` }}
+              />
+            </div>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              {getExtensionLabel(file)}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {file.status === "COMPLETE" && (
+        <button
+          type="button"
+          aria-label={`Remove ${file.name}`}
+          disabled={isDeleting}
+          onClick={() => onRemove(file.id)}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover/row:opacity-100 disabled:opacity-100"
+        >
+          {isDeleting ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <X className="h-3.5 w-3.5" />
+          )}
+        </button>
+      )}
+    </div>
+  );
+}

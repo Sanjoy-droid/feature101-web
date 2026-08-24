@@ -6,10 +6,11 @@ import { useUploadStore } from "./upload.store";
 import { deleteFile as deleteFileAction, getUserFiles } from "./upload.actions";
 import type { FileAsset, UseUploadOptions } from "./upload.types";
 
-// Module-scope (not useRef) — FileUploader and AssetGrid each call useUpload()
-// independently but share the same underlying store. Per-component refs would
-// let both fire their own getUserFiles() on mount. These are shared across every
-// instance so only one fetch ever happens, no matter how many components mount.
+// Module-scope (not useRef) — FileUploader and any other useUpload() caller
+// each call it independently but share the same underlying store.
+// Per-component refs would let both fire their own getUserFiles() on mount.
+// These are shared across every instance so only one fetch ever happens,
+// no matter how many components mount.
 let hasFetchedGlobally = false;
 let inflightFetchPromise: Promise<void> | null = null;
 

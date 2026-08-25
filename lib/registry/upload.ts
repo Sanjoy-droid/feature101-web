@@ -6,9 +6,10 @@ export const upload: FeatureConfig = {
   premium: true,
   isNew: true,
   description:
-    "Drag-and-drop file uploads with per-user storage quotas, ownership-enforced access, and an asset library grid.",
+    "Drag-and-drop file uploads with per-user storage quotas and ownership-enforced access. Powered by UploadThing and React Dropzone.",
   descriptionLinks: {
     UploadThing: "https://uploadthing.com",
+    "React Dropzone": "https://react-dropzone.js.org",
   },
   category: "media",
   dependencies: [

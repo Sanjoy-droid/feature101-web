@@ -145,7 +145,7 @@ export function FeaturePreview() {
                 className="ml-auto text-[9px] font-mono"
                 style={{ color: "oklch(0.75 0.12 265)" }}
               >
-                llama-3.3-70b
+                gpt-oss-120b
               </span>
             </div>
 

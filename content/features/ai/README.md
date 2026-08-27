@@ -56,4 +56,4 @@ Build your own chat interface instead of the floating widget. `getOrCreateConver
 
 ## Swap providers
 
-Default is Groq (`llama-3.3-70b-versatile`). To switch, edit the `model` line in `app/api/ai/route.ts` — one line, any Vercel AI SDK provider works (`@ai-sdk/openai`, `@ai-sdk/google`, etc.).
+Default is Groq (`gpt-oss-120b`). To switch, edit the `model` line in `app/api/ai/route.ts` — one line, any Vercel AI SDK provider works (`@ai-sdk/openai`, `@ai-sdk/google`, etc.).

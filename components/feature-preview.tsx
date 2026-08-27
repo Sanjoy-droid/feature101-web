@@ -143,7 +143,7 @@ export function FeaturePreview() {
               </span>
               <span
                 className="ml-auto text-[9px] font-mono"
-                style={{ color: "oklch(0.6 0.15 265 / 55%)" }}
+                style={{ color: "oklch(0.6 0.15 265 / 90%)" }}
               >
                 llama-3.3-70b
               </span>
@@ -209,7 +209,7 @@ export function FeaturePreview() {
               style={{ borderColor: "var(--border)" }}
             >
               <div
-                className="flex-1 rounded-full px-3 py-1.5 text-[11px] opacity-50"
+                className="flex-1 rounded-full px-3 py-1.5 text-[11px]"
                 style={{
                   background: "var(--muted)",
                   color: "var(--muted-foreground)",

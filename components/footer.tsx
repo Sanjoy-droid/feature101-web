@@ -44,7 +44,7 @@ export function Footer() {
 
           {/* Product */}
           <div>
-            <h4 className="text-sm font-semibold tracking-tight">Product</h4>
+            <h3 className="text-sm font-semibold tracking-tight">Product</h3>
             <ul className="mt-3 space-y-2.5">
               {footerLinks.product.map((link) => (
                 <li key={link.href}>
@@ -61,7 +61,7 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-semibold tracking-tight">Resources</h4>
+            <h3 className="text-sm font-semibold tracking-tight">Resources</h3>
             <ul className="mt-3 space-y-2.5">
               {footerLinks.resources.map((link) => (
                 <li key={link.href}>
@@ -80,9 +80,9 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold tracking-tight">
+            <h3 className="text-sm font-semibold tracking-tight">
               Get in Touch
-            </h4>
+            </h3>
             <ul className="mt-3 space-y-2.5">
               <li>
                 <a

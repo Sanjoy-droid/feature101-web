@@ -152,6 +152,7 @@ function SudoAskAI() {
             size="icon"
             className="h-7 w-7 rounded-full"
             onClick={() => setIsOpen(false)}
+            aria-label="Close chat"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -232,9 +233,12 @@ function SudoAskAI() {
 
       {/* Floating Trigger Button */}
       <Button
-        size="lg"
+        size={isOpen ? "icon" : "lg"}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="rounded-full shadow-xl gap-2 px-5 h-12 transition-all duration-200 text-white"
+        aria-label={isOpen ? "Close chat" : undefined}
+        className={`rounded-full shadow-xl transition-all duration-200 text-white ${
+          isOpen ? "h-12 w-12" : "gap-2 px-5 h-12"
+        }`}
       >
         {isOpen ? (
           <X className="h-5 w-5" />

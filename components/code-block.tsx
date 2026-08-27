@@ -146,6 +146,7 @@ export function CodeBlock({
           </span>
           <button
             onClick={copyToClipboard}
+            aria-label={copied ? "Copied" : "Copy code"}
             className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             {copied ? (
@@ -162,6 +163,7 @@ export function CodeBlock({
         {!filename && (
           <button
             onClick={copyToClipboard}
+            aria-label={copied ? "Copied" : "Copy code"}
             className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md bg-background/60 text-muted-foreground backdrop-blur-sm transition-colors hover:bg-muted hover:text-foreground"
           >
             {copied ? (

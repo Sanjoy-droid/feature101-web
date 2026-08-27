@@ -2,3 +2,6 @@
 // Increase for longer memory, decrease for faster/cheaper responses + smaller payloads.
 // Shared by ai.actions.ts (getHistory) and app/api/ai/route.ts (LLM context window).
 export const HISTORY_LIMIT = 20;
+
+// Groq model ID for chat completion. Swap this to change models.
+export const AI_MODEL = "openai/gpt-oss-120b";

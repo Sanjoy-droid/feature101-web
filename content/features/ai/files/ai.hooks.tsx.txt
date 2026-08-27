@@ -74,6 +74,7 @@ export function useAi(options: UseAiOptions = {}) {
 
     return () => {
       isMounted = false;
+      inflightRef.current = false;
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

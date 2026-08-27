@@ -82,7 +82,7 @@ export const ai: FeatureConfig = {
   ],
   notes: [
     "Visit /ai to see the floating widget and live store state in action",
-    "Swap Groq for another provider (OpenAI, Gemini, etc.) by changing the model in app/api/ai/route.ts — one line",
+    "Swap Groq for another provider (OpenAI, Gemini, etc.) or model by changing AI_MODEL in features/ai/ai.constants.ts — one line",
     "drop <AskAI /> anywhere — most commonly app/layout.tsx",
   ],
 };

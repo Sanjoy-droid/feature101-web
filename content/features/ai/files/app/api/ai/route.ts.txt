@@ -4,7 +4,7 @@ import { streamText } from "ai";
 import * as z from "zod";
 import { getCurrentUserId } from "@/lib/get-current-user";
 import { prisma } from "@/lib/prisma";
-import { HISTORY_LIMIT } from "@/features/ai/ai.constants";
+import { AI_MODEL, HISTORY_LIMIT } from "@/features/ai/ai.constants";
 
 const groq = createGroq({
   apiKey: process.env.GROQ_API_KEY,
@@ -25,7 +25,7 @@ const bodySchema = z.object({
  * 3. Verify conversation ownership
  * 4. Save user message to DB
  * 5. Fetch recent history for LLM context
- * 6. streamText — Groq / llama-3.3-70b-versatile
+ * 6. streamText — Groq / AI_MODEL (see ai.constants.ts)
  * 7. Manual stream pump — persist assistant message in `finally` (catches generation failures)
  * 8. Return text stream response
  */
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
 
   // ── 6. Stream ────────────────────────────────────────────────────────────────
   const result = streamText({
-    model: groq("llama-3.3-70b-versatile"),
+    model: groq(AI_MODEL),
     system:
       process.env.AI_SYSTEM_PROMPT ??
       "You are a helpful assistant. Answer clearly and concisely.",

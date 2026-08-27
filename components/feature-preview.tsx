@@ -143,7 +143,7 @@ export function FeaturePreview() {
               </span>
               <span
                 className="ml-auto text-[9px] font-mono"
-                style={{ color: "oklch(0.6 0.15 265 / 90%)" }}
+                style={{ color: "oklch(0.75 0.12 265)" }}
               >
                 llama-3.3-70b
               </span>

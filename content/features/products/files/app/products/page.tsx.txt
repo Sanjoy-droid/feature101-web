@@ -1,72 +1,43 @@
-import { getProducts, getCategories } from "@/features/products";
-import {
-  ProductGrid,
-  ProductFilters,
-  Pagination,
-  FeaturedCarousel,
-} from "@/features/products";
-import type { GetProductsParams } from "@/features/products";
+import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import { getProducts } from "@/features/products/products";
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    category?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    sort?: string;
-    q?: string;
-    page?: string;
-  }>;
-}) {
-  const { category, minPrice, maxPrice, sort, q, page } = await searchParams;
-  const currentPage = Number(page) || 1;
-  const limit = 12;
-  const isUnfiltered =
-    !category && !minPrice && !maxPrice && !sort && !q && currentPage === 1;
-
-  const [{ products, total }, categories, featured] = await Promise.all([
-    getProducts({
-      category,
-      minPrice: minPrice ? Number(minPrice) : undefined,
-      maxPrice: maxPrice ? Number(maxPrice) : undefined,
-      sort: sort as GetProductsParams["sort"],
-      query: q,
-      page: currentPage,
-      limit,
-    }),
-    getCategories(),
-
-    isUnfiltered
-      ? getProducts({ sort: "rating-desc", limit: 8 })
-      : Promise.resolve({ products: [], total: 0 }),
-  ]);
-
-  const totalPages = Math.ceil(total / limit);
+export default async function ProductsPage() {
+  const { products } = await getProducts();
 
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="mb-6 text-2xl font-semibold">Products</h1>
 
-      <ProductFilters categories={categories} />
-
-      {isUnfiltered && <FeaturedCarousel products={featured.products} />}
-
-      <div className="mt-4 flex items-center justify-between rounded-lg border bg-muted/50 p-3 text-sm">
-        <span className="font-medium">Showing {total} results</span>
-      </div>
-
-      <div className="mt-6">
-        <ProductGrid products={products} />
-      </div>
-
-      <div className="mt-8">
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          category={category}
-        />
-      </div>
+      {products.length === 0 ? (
+        <p className="py-16 text-center text-muted-foreground">
+          No products found.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {products.map((product) => (
+            <Link key={product.id} href={`/products/${product.id}`}>
+              <Card className="group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="aspect-square overflow-hidden bg-muted">
+                  <img
+                    src={product.thumbnail}
+                    alt={product.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <CardContent className="p-3">
+                  <p className="line-clamp-1 text-sm font-medium">
+                    {product.title}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    ${product.price.toFixed(2)}
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

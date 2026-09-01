@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/docs-layout";
 import { getFeature, getAllFeatureSlugs } from "@/lib/features";
@@ -9,7 +8,6 @@ import { EnvRequirements } from "@/components/env-requirements";
 import { FeatureHeader } from "@/components/feature-page/feature-header";
 import { FeaturePreviewSection } from "@/components/feature-page/feature-preview-section";
 import { getImportUsageLines } from "@/lib/features-page-helpers";
-import { InstallSectionSkeleton } from "@/components/feature-page/gated-skeletons";
 import { GatedSections } from "@/components/feature-page/gated-sections";
 
 interface FeaturePageProps {
@@ -57,14 +55,12 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
         {feature.envVars && feature.envVars.length > 0 && (
           <EnvRequirements envVars={feature.envVars} />
         )}
-        <Suspense fallback={<InstallSectionSkeleton />}>
-          <GatedSections
-            slug={slug}
-            config={config}
-            importLine={importLine}
-            usageLines={usageLines}
-          />
-        </Suspense>
+        <GatedSections
+          slug={slug}
+          config={config}
+          importLine={importLine}
+          usageLines={usageLines}
+        />
       </div>
     </DocsLayout>
   );

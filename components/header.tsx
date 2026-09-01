@@ -45,7 +45,7 @@ export function Header() {
   const features = Object.values(groupFeaturesByCategory()).flat();
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-border/20 bg-background/60 backdrop-blur-md">
+    <header className="sticky top-0 z-100 w-full border-b border-border/20 bg-background/60 backdrop-blur-md">
       {/* Live region for dynamic status announcements */}
       <span
         role="status"

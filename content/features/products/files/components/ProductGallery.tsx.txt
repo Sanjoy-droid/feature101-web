@@ -1,0 +1,49 @@
+"use client";
+
+import { useState, memo } from "react";
+import Image from "next/image";
+import type { ProductGalleryProps } from "../products.types";
+
+export const ProductGallery = memo(function ProductGallery({
+  images,
+  thumbnail,
+  title,
+}: ProductGalleryProps) {
+  const [activeImage, setActiveImage] = useState(thumbnail ?? images[0]);
+
+  return (
+    <div>
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+        <Image
+          src={activeImage}
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          priority
+          className="object-cover"
+        />
+      </div>
+      {images.length > 1 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto">
+          {images.map((img, index) => (
+            <button
+              key={index}
+              onClick={() => setActiveImage(img)}
+              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-md border-2 transition-colors ${
+                activeImage === img ? "border-primary" : "border-transparent"
+              }`}
+            >
+              <Image
+                src={img}
+                alt={title}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+});

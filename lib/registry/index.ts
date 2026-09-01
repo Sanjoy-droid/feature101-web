@@ -7,6 +7,7 @@ import { booking } from "./booking";
 import { auth } from "./auth";
 import { payments } from "./payments";
 import { ai } from "./ai";
+import { products } from "./products";
 
 export interface NavItem {
   title: string;
@@ -30,6 +31,7 @@ export const featureRegistry: FeatureConfig[] = [
   auth,
   payments,
   ai,
+  products,
 
   // {
   //   slug: "bookmark",

@@ -1,0 +1,87 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { StarRating } from "./StarRating";
+import { memo } from "react";
+import type { ProductInfoProps } from "../products.types";
+
+export const ProductInfo = memo(function ProductInfo({
+  product,
+}: ProductInfoProps) {
+  const hasDiscount =
+    typeof product.discountPercentage === "number" &&
+    product.discountPercentage > 0;
+  const originalPrice = hasDiscount
+    ? product.price / (1 - product.discountPercentage! / 100)
+    : null;
+
+  return (
+    <div>
+      <Badge variant="secondary" className="mb-2 capitalize">
+        {product.category}
+      </Badge>
+      <h1 className="text-2xl font-semibold">{product.title}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">{product.brand}</p>
+
+      <div className="mt-3">
+        <StarRating rating={product.rating} />
+      </div>
+
+      <div className="mt-4 flex items-baseline gap-2">
+        <span className="text-3xl font-bold">${product.price.toFixed(2)}</span>
+        {originalPrice && (
+          <span className="text-sm text-muted-foreground line-through">
+            ${originalPrice.toFixed(2)}
+          </span>
+        )}
+      </div>
+
+      <p className="mt-2 text-sm">
+        {product.stock > 0 ? (
+          <span className="text-green-600">
+            In stock ({product.stock} available)
+          </span>
+        ) : (
+          <span className="text-destructive">Out of stock</span>
+        )}
+      </p>
+
+      <button
+        disabled
+        title="Coming soon"
+        className="mt-6 w-full cursor-not-allowed rounded-lg bg-primary/50 py-3 text-sm font-medium text-primary-foreground"
+      >
+        Add to Cart — Coming Soon
+      </button>
+
+      <Separator className="my-6" />
+
+      <Tabs defaultValue="description">
+        <TabsList>
+          <TabsTrigger value="description">Description</TabsTrigger>
+          <TabsTrigger value="details">Details</TabsTrigger>
+        </TabsList>
+        <TabsContent
+          value="description"
+          className="text-sm leading-relaxed text-muted-foreground"
+        >
+          {product.description}
+        </TabsContent>
+        <TabsContent value="details" className="space-y-2 text-sm">
+          <div className="flex justify-between border-b py-2">
+            <span className="text-muted-foreground">Brand</span>
+            <span>{product.brand}</span>
+          </div>
+          <div className="flex justify-between border-b py-2">
+            <span className="text-muted-foreground">Category</span>
+            <span className="capitalize">{product.category}</span>
+          </div>
+          <div className="flex justify-between border-b py-2">
+            <span className="text-muted-foreground">Stock</span>
+            <span>{product.stock} units</span>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+});

@@ -1,0 +1,20 @@
+import { ProductGallery } from "./ProductGallery";
+import { ProductInfo } from "./ProductInfo";
+import { memo } from "react";
+import type { ProductDetailProps } from "../products.types";
+
+export const ProductDetail = memo(function ProductDetail({
+  product,
+  className,
+}: ProductDetailProps) {
+  return (
+    <div className={`grid gap-8 md:grid-cols-2 ${className ?? ""}`}>
+      <ProductGallery
+        images={product.images}
+        thumbnail={product.thumbnail}
+        title={product.title}
+      />
+      <ProductInfo product={product} />
+    </div>
+  );
+});

@@ -1,9 +1,8 @@
 "use client";
 
-import { Check, Copy, Lock } from "lucide-react";
+import { Check, Copy, Crown } from "lucide-react";
 import { SiNpm, SiPnpm, SiYarn } from "react-icons/si";
 import { useState } from "react";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePackageManager } from "@/lib/use-package-manager";
 import type { PackageManager } from "@/lib/use-package-manager";
@@ -33,20 +32,19 @@ const PM_ICON_COLORS: Partial<Record<PackageManager, string>> = {
 interface PackageManagerCommandProps {
   slug: string;
   className?: string;
-  locked?: boolean;
+  premium?: boolean;
 }
 
 export function PackageManagerCommand({
   slug,
   className,
-  locked = false,
+  premium = false,
 }: PackageManagerCommandProps) {
   const [active, setActive] = usePackageManager();
   const [copied, setCopied] = useState(false);
   const command = PM_COMMANDS[active](slug);
 
   const copy = async () => {
-    if (locked) return;
     await navigator.clipboard.writeText(command);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -95,10 +93,23 @@ export function PackageManagerCommand({
             {pm}
           </button>
         ))}
-        {!locked && (
+
+        <div className="ml-auto flex items-center gap-1">
+          {premium && (
+            <span
+              title="Premium primitive"
+              className="flex h-7 w-7 items-center justify-center"
+            >
+              <Crown
+                className="h-3.5 w-3.5 text-premium"
+                fill="currentColor"
+                strokeWidth={1.5}
+              />
+            </span>
+          )}
           <button
             onClick={copy}
-            className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label="Copy command"
           >
             {copied ? (
@@ -107,30 +118,15 @@ export function PackageManagerCommand({
               <Copy className="h-3.5 w-3.5" />
             )}
           </button>
-        )}
+        </div>
       </div>
 
-      {/* Command / Locked state */}
-      {locked ? (
-        <div className="flex flex-col items-center justify-center gap-2 px-4 py-6 text-center">
-          <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <Lock className="h-3.5 w-3.5" />
-            Install command available with Pro
-          </div>
-          <Link
-            href="/pricing"
-            className="text-sm font-medium text-brand hover:underline"
-          >
-            Unlock →
-          </Link>
-        </div>
-      ) : (
-        <pre className="overflow-x-auto px-4 py-3.5">
-          <code className="font-mono text-sm text-muted-foreground">
-            {command}
-          </code>
-        </pre>
-      )}
+      {/* Command */}
+      <pre className="overflow-x-auto px-4 py-3.5">
+        <code className="font-mono text-sm text-muted-foreground">
+          {command}
+        </code>
+      </pre>
     </div>
   );
 }

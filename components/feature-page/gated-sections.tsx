@@ -39,9 +39,9 @@ export function GatedSections({
       ) : (
         <FeatureInstallSection
           slug={slug}
-          locked={locked}
           importLine={importLine}
           usageLines={usageLines}
+          premium={config?.premium ?? false}
         />
       )}
 

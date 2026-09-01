@@ -1,0 +1,72 @@
+import { getProducts, getCategories } from "@/features/products";
+import {
+  ProductGrid,
+  ProductFilters,
+  Pagination,
+  FeaturedCarousel,
+} from "@/features/products";
+import type { GetProductsParams } from "@/features/products";
+
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    category?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    sort?: string;
+    q?: string;
+    page?: string;
+  }>;
+}) {
+  const { category, minPrice, maxPrice, sort, q, page } = await searchParams;
+  const currentPage = Number(page) || 1;
+  const limit = 12;
+  const isUnfiltered =
+    !category && !minPrice && !maxPrice && !sort && !q && currentPage === 1;
+
+  const [{ products, total }, categories, featured] = await Promise.all([
+    getProducts({
+      category,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      sort: sort as GetProductsParams["sort"],
+      query: q,
+      page: currentPage,
+      limit,
+    }),
+    getCategories(),
+
+    isUnfiltered
+      ? getProducts({ sort: "rating-desc", limit: 8 })
+      : Promise.resolve({ products: [], total: 0 }),
+  ]);
+
+  const totalPages = Math.ceil(total / limit);
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="mb-6 text-2xl font-semibold">Products</h1>
+
+      <ProductFilters categories={categories} />
+
+      {isUnfiltered && <FeaturedCarousel products={featured.products} />}
+
+      <div className="mt-4 flex items-center justify-between rounded-lg border bg-muted/50 p-3 text-sm">
+        <span className="font-medium">Showing {total} results</span>
+      </div>
+
+      <div className="mt-6">
+        <ProductGrid products={products} />
+      </div>
+
+      <div className="mt-8">
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          category={category}
+        />
+      </div>
+    </div>
+  );
+}

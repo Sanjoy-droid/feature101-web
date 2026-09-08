@@ -31,7 +31,7 @@ export const featureRegistry: FeatureConfig[] = [
   auth,
   payments,
   ai,
-  products,
+  //products,
 
   // {
   //   slug: "bookmark",

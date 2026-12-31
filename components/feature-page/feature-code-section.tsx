@@ -15,7 +15,7 @@ export function FeatureCodeSection({ feature }: FeatureCodeSectionProps) {
   return (
     <>
       {/* Data Flow */}
-      {activeLayerDefs.length > 0 && (
+      {activeLayerDefs.length > 1 && (
         <div className="space-y-3">
           <SectionLabel icon={Workflow}>Data Flow</SectionLabel>
           <DataFlow layers={activeLayerDefs} />

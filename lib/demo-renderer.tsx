@@ -45,10 +45,16 @@ const SudoUpload = dynamic(() => import("@/demos/sudoUpload"), {
   loading: () => <DemoLoading label="Loading preview..." />,
 });
 
+const SudoCopyToClipboard = dynamic(
+  () => import("@/demos/sudoCopyToClipboard"),
+  { loading: () => <DemoLoading /> },
+);
+
 const demoComponents: Record<string, React.ComponentType> = {
   like: SudoLike,
   follow: SudoFollow,
   counter: SudoCounter,
+  "copy-to-clipboard": SudoCopyToClipboard,
 };
 
 const livePreviewComponents: Record<string, React.ComponentType> = {

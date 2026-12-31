@@ -1,5 +1,5 @@
 export function hasDemoComponent(slug: string): boolean {
-  return new Set(["like", "follow", "counter"]).has(slug);
+  return new Set(["like", "follow", "counter", "copy-to-clipboard"]).has(slug);
 }
 
 export function hasLivePreview(slug: string): boolean {

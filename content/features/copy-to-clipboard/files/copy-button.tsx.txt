@@ -1,0 +1,30 @@
+"use client";
+
+import { useCopyToClipboard } from "./copy-to-clipboard.hooks";
+import { Check, Copy, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+interface CopyButtonProps {
+  value: string;
+  className?: string;
+}
+
+export function CopyButton({ value, className }: CopyButtonProps) {
+  const { copy, copied, error } = useCopyToClipboard();
+  const Icon = copied ? Check : error ? X : Copy;
+  const label = copied ? "Copied" : error ? "Copy failed" : "Copy to clipboard";
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className={className}
+      aria-label={label}
+      title={label}
+      onClick={() => copy(value)}
+    >
+      <Icon className="size-4" />
+    </Button>
+  );
+}

@@ -1,0 +1,35 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+export function useCopyToClipboard(resetAfter = 2000) {
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clear = () => {
+    if (timeout.current) clearTimeout(timeout.current);
+  };
+
+  useEffect(() => clear, []);
+
+  const copy = useCallback(
+    async (text: string) => {
+      clear();
+      try {
+        await navigator.clipboard.writeText(text);
+        setError(null);
+        setCopied(true);
+        timeout.current = setTimeout(() => setCopied(false), resetAfter);
+        return true;
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error("Copy failed"));
+        setCopied(false);
+        return false;
+      }
+    },
+    [resetAfter],
+  );
+
+  return { copy, copied, error };
+}

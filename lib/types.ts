@@ -5,7 +5,8 @@ export type Category =
   | "productivity"
   | "messaging"
   | "video"
-  | "universal";
+  | "universal"
+  | "utility";
 
 export const categoryLabels: Record<Category, string> = {
   engagement: "Engagement",
@@ -15,6 +16,7 @@ export const categoryLabels: Record<Category, string> = {
   messaging: "Messaging",
   video: "Video",
   universal: "Universal",
+  utility: "Utility",
 };
 
 export interface PropDefinition {
